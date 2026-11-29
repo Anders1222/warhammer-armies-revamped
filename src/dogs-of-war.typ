@@ -679,12 +679,12 @@ No saves are allowed against Wounds caused by this weapon.
 - May choose one of the following:
   - Additional hand weapon +5 points
   - Spear +5 points
-  - Ironfist +7 points
+  - Ironfist +4 points
   - Great weapon +10 points
 - May choose one of the following:
   - Ogre pistol +6 points
   - Brace of Ogre pistols +9 points
-- May take light armour +8 points
+- May take light armour +12 points
 - May take Quirks of Character and/or Magic Items up to a total of 50 points
   ],
 )

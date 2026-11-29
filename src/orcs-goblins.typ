@@ -2383,7 +2383,7 @@ it.")))
   ),
   options: [
 - May choose one of the following:
-  - Additional hand weapon +3 points
+  - Additional hand weapon +5 points
   - Shield +5 points
   ],
 )

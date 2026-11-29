@@ -1824,7 +1824,7 @@ another victim. Roll again on this table to see what happens.")))
 - May choose one of the following:
   - Additional hand weapon +5 points
   - Great weapon +8 points
-- May take medium armour +6 points
+- May take medium armour +4 points
 - May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster) +95 points
 - May take Gifts of the Gods and/or Magic Items up to a total of 50 points
   ],

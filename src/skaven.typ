@@ -734,10 +734,10 @@ They may use a combination of spells from both Lores.
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Whip +7 points
+  - Whip +5 points
   - Great weapon +8 points
-  - Things-catcher +13 points
-  - Shock-prod +17 points
+  - Things-catcher +10 points
+  - Shock-prod +13 points
 - May take a tail weapon +5 points
 - May take a Rat Hound Bodyguard +3 points
 - May be mounted on one of the following:
@@ -762,7 +762,7 @@ They may use a combination of spells from both Lores.
   - Additional hand weapon +5 points
   - Flail +5 points
   - Great weapon +8 points
-  - Plague censer +13 points
+  - Plague censer +10 points
 - May be mounted on one of the following:
   - Great Pox Rat +20 points
 - May take Magic Items up to a total of 50 points

@@ -1160,7 +1160,7 @@ If a misfire is rolled, roll on the Black Powder Misfire Chart as normal, but su
   ),
   options: (
     opt("May take a heavy lance", "+4 points"),
-    opt("May take a shield", "+2 points"),
+    opt("May take a shield", "+5 points"),
     opt("May be mounted on a Warhorse", "+12 points"),
   ),
   special-rules: "Blessing of the Lady, Lance Formation, Magic Resistance (3), The Knight’s Vow, Purebred Warhorse, Terror",

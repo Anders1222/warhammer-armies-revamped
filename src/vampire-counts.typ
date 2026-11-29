@@ -800,7 +800,7 @@ Shadow)"), ("2", "The Enfeebling Foe (Lore of Shadow)"), ("3", "The Withering (L
   - Additional hand weapon +5 points
   - Heavy lance +10 points
   - Great weapon +10 points
-- May take heavy armour +12 points
+- May take heavy armour +18 points
 - May take a shield +5 points
 - May be mounted on one of the following:
   - Nightmare +20 points
