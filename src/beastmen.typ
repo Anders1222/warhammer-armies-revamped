@@ -525,7 +525,7 @@ A Bray-Shaman or Great Bray-Shaman with the Mark of Tzeentch, Nurgle or Slaanesh
   special-rules: "Forest Strider, Primal Fury",
   options: [
 - May choose one of the following:
-  - Spear +2 points
+  - Spear +3 points
   - Additional hand weapon +5 points
   - Light lance +4 points
   - Great weapon +11 points
@@ -596,7 +596,7 @@ A Bray-Shaman or Great Bray-Shaman with the Mark of Tzeentch, Nurgle or Slaanesh
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +8 points
+  - Great weapon +10 points
 - May choose one of the following:
   - Light armour +4 points
   - Medium armour +12 points
@@ -658,7 +658,7 @@ A Bray-Shaman or Great Bray-Shaman with the Mark of Tzeentch, Nurgle or Slaanesh
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Spear +1 points
+  - Spear +2 points
 - May choose one of the following:
   - Shortbow +3 points
   - Javelins +4 points

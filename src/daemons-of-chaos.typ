@@ -773,7 +773,7 @@ A Daemon Prince who is a Daemon of Tzeentch, Nurgle or Slaanesh must use the Lor
   equipment: "Hand weapon",
   special-rules: "Daemon of Khorne, Killing Blow, Natural Armour (6+)",
   options: [
-- May take a great weapon +4 points
+- May take a great weapon +5 points
 - May take light armour +4 points
 - May be mounted on one of the following:
   - Juggernaut +50 points

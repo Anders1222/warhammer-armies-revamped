@@ -602,7 +602,7 @@ When transforming, they become a Monster (Draconid) with the Dragon Form profile
 - May choose one of the following:
   - Spear +3 points
   - Light lance +3 points
-  - Polearm +7 points
+  - Polearm +5 points
 - May choose one of the following:
   - Shortbow +3 points
   - Longbow +5 points

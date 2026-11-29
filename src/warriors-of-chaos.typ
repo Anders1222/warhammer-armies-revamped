@@ -804,11 +804,11 @@ A Daemon Prince who is a Daemon of Tzeentch, Nurgle or Slaanesh must use the Lor
   - Mark of Tzeentch +20 points
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Light lance +4 points
-  - Flail +8 points
-  - Heavy lance +8 points
-  - Polearm +8 points
-  - Great weapon +8 points
+  - Light lance +5 points
+  - Flail +10 points
+  - Heavy lance +10 points
+  - Polearm +10 points
+  - Great weapon +10 points
 - May choose one of the following:
   - Medium armour +6 points
   - Heavy armour +12 points
@@ -844,11 +844,11 @@ A Daemon Prince who is a Daemon of Tzeentch, Nurgle or Slaanesh must use the Lor
   - Mark of Tzeentch +20 points
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Light lance +3 points
-  - Flail +6 points
-  - Heavy lance +6 points
-  - Polearm +6 points
-  - Great weapon +6 points
+  - Light lance +4 points
+  - Flail +8 points
+  - Heavy lance +8 points
+  - Polearm +8 points
+  - Great weapon +10 points
 - May choose one of the following:
   - Medium armour +6 points
   - Heavy armour +12 points
@@ -1823,7 +1823,7 @@ another victim. Roll again on this table to see what happens.")))
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +9 points
+  - Great weapon +8 points
 - May take medium armour +6 points
 - May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster) +95 points
 - May take Gifts of the Gods and/or Magic Items up to a total of 50 points

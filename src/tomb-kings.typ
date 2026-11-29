@@ -345,7 +345,7 @@ In addition to the normal rules for the army battle standard, units of Undead wi
   - Light lance +4 points
   - Flail +8 points
   - Polearm +8 points
-  - Great weapon +11 points
+  - Great weapon +8 points
 - May take light armour +3 points
 - May take a shield +5 points
 - May be mounted on one of the following:

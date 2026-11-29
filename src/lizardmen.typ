@@ -447,10 +447,10 @@ Strength 5 hits.")))
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Spear +4 points
-  - Light lance +4 points
-  - Polearm +8 points
-  - Great weapon +8 points
+  - Spear +5 points
+  - Light lance +5 points
+  - Polearm +10 points
+  - Great weapon +10 points
 - May take a shield +5 points
 - May take light armour +6 points
 - May be mounted on one of the following:

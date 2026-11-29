@@ -785,7 +785,7 @@ choose another victim. Roll again on this table to see what the Troll Hag does w
   - Spear +4 points
   - Light lance +4 points
   - Polearm +8 points
-  - Great weapon +11 points
+  - Great weapon +8 points
 - May choose one of the following:
   - Light armour +2 points
   - Medium armour (Common and Black Orc only) +6 points
@@ -962,7 +962,7 @@ choose another victim. Roll again on this table to see what the Troll Hag does w
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +19 points
+  - Great weapon +10 points
 - May take Magic Items up to a total of 50 points
   ],
 )

@@ -687,7 +687,7 @@ If a character with this special rule joins a unit of Knights, Foot Knights or D
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +7 points
+  - Great weapon +8 points
 - May choose one of the following:
   - Light armour +2 points
   - Medium armour +6 points
@@ -715,7 +715,7 @@ If a character with this special rule joins a unit of Knights, Foot Knights or D
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +7 points
+  - Great weapon +8 points
 - May take a brace of pistols +4 points
 - May choose one of the following:
   - Crossbow +6 points

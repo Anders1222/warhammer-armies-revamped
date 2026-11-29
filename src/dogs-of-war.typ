@@ -547,8 +547,8 @@ No saves are allowed against Wounds caused by this weapon.
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Polearm +3 points
-  - Great weapon +3 points
+  - Polearm +5 points
+  - Great weapon +5 points
 - May choose one of the following:
   - Shortbow +3 points
   - Pistol +4 points
@@ -680,7 +680,7 @@ No saves are allowed against Wounds caused by this weapon.
   - Additional hand weapon +5 points
   - Spear +5 points
   - Ironfist +7 points
-  - Great weapon +15 points
+  - Great weapon +10 points
 - May choose one of the following:
   - Ogre pistol +6 points
   - Brace of Ogre pistols +9 points
@@ -700,7 +700,7 @@ No saves are allowed against Wounds caused by this weapon.
   options: [
 - May choose any of the following:
   - Additional hand weapon +5 points
-  - Great weapon +11 points
+  - Great weapon +8 points
 - May choose one of the following:
   - Light armour +2 points
   - Medium armour +6 points

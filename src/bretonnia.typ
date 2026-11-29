@@ -432,8 +432,8 @@ At the start of each enemy turn, the transformed model must take a Leadership te
   options: (
     optgroup("May choose one of the following:",
     opt("Light lance", "+3 points"),
-    opt("Polearm (on foot only)", "+3 points"),
-    opt("Great weapon", "+5 points"),
+    opt("Polearm (on foot only)", "+5 points"),
+    opt("Great weapon", "+8 points"),
   ),
     optgroup("May choose one of the following:",
     opt("Shortbow", "+3 points"),

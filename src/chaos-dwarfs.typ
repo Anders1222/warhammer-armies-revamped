@@ -509,7 +509,7 @@ this turn.")))
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +12 points
+  - Great weapon +10 points
 - May choose one of the following:
   - Light armour +12 points
   - Medium armour +28 points

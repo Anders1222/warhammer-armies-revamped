@@ -798,8 +798,8 @@ Shadow)"), ("2", "The Enfeebling Foe (Lore of Shadow)"), ("3", "The Withering (L
   - Level 1 Wizard +35 points
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Heavy lance +8 points
-  - Great weapon +8 points
+  - Heavy lance +10 points
+  - Great weapon +10 points
 - May take heavy armour +12 points
 - May take a shield +5 points
 - May be mounted on one of the following:
@@ -905,7 +905,7 @@ Shadow)"), ("2", "The Enfeebling Foe (Lore of Shadow)"), ("3", "The Withering (L
   options: [
 - May choose one of the following:
   - Additional hand weapon +5 points
-  - Great weapon +3 points
+  - Great weapon +4 points
 - May be mounted on a Skeletal Steed +12 points
 - May take Magic Items up to a total of 50 points
   ],
