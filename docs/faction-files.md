@@ -85,15 +85,18 @@ names. A `name` with no lower-case letter is spelt, in this order of
 preference:
 
 1. as one of the entry's own profiles spells it, if one has the same name
-   ignoring case (MASTER ENGINEER is "Master Engineer");
-2. as the army's book spells the whole name elsewhere, in any of its strings
-   (rules, notes, option lines, items), opening on a capital and with no word
-   in capitals; the commonest such spelling if there are several (SISTERS OF
-   SIGMAR is "Sisters of Sigmar");
+   ignoring case and is not itself in capitals (MASTER ENGINEER is "Master
+   Engineer");
+2. as the army's book spells the whole name elsewhere, within one of its
+   strings (rules, notes, option lines, items), opening on a capital and with
+   no word of two letters or more in capitals bar a Roman numeral; the
+   commonest such spelling if there are several, the first met of those
+   equally common (SISTERS OF SIGMAR is "Sisters of Sigmar");
 3. by rule: each word capitalised, as is the letter after a hyphen and after
    an apostrophe that opens a word; of, the, and, on, in, to, with, from, a,
-   an, von, van and da in lower case unless first; a Roman numeral left in capitals
-   (BIG 'UNS is "Big 'Uns", BE'LAKOR "Be'lakor").
+   an, von, van and da in lower case unless first, whatever punctuation is
+   round them ("OF," is "of,"); a Roman numeral left in capitals (BIG 'UNS is
+   "Big 'Uns", BE'LAKOR "Be'lakor").
 
 The names in the extras and the common items are spelt the same way, by
 steps 2 and 3 (below). Only the case changes, so a name lower-cases to the
@@ -241,5 +244,8 @@ the builder's files to the bundle they were mapped from, and fails when:
 
 The build report then adds, per army, the builder units, the entries split
 and the options by type; the names the source itself repeats within an army;
+the unit names in capitals that fell to the rule, the book having no spelling
+of them, and how many army rule, item and upgrade names did; and any name in
+capitals that did not come out in normal case;
 and the units with no `pointsCost` and no `unitSize` that are not Character
 Mounts, which the builder files as Character Mounts whatever their category.

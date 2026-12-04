@@ -182,8 +182,12 @@ def normal_case(spelling: str) -> bool:
                    for w in re.split(r"[\s/-]+", spelling))
 
 
+# Between two strings of a book: not whitespace, so no name is matched across two.
+APART = "\x00"
+
+
 def book_text(fac: dict) -> str:
-    """Every string of a book, one a line: where a name's spelling is looked for."""
+    """Every string of a book, kept apart: where a name's spelling is looked for."""
     def strings(v):
         if isinstance(v, str):
             yield v
@@ -193,7 +197,7 @@ def book_text(fac: dict) -> str:
         elif isinstance(v, list):
             for x in v:
                 yield from strings(x)
-    return "\n".join(strings(fac))
+    return APART.join(strings(fac))
 
 
 @lru_cache(maxsize=4)
@@ -231,7 +235,8 @@ def title_case(name: str) -> str:
         w = parts[i]
         if not w or roman(w):
             continue
-        if i > 0 and w.lower() in SMALL_WORDS:
+        # A small word is known past any punctuation round it: "OF," and "(THE".
+        if i > 0 and re.sub(r"^\W+|\W+$", "", w).lower() in SMALL_WORDS:
             parts[i] = w.lower()
             continue
         # The first letter of the word, past any opening apostrophe or bracket,
