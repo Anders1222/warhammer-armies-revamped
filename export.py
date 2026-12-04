@@ -1220,7 +1220,8 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
 
     Returns what the build report says of them.
     """
-    rep: dict = {"factions": {}, "sourceDuplicates": [], "remapped": []}
+    rep: dict = {"factions": {}, "sourceDuplicates": [], "remapped": [], "ruleSpelt": [],
+                 "notNormal": []}
 
     # 5. Every file conforms to its entry in the builder schema.
     if BUILDER_SCHEMA.exists():
@@ -1254,17 +1255,31 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
         extras = files.get(f"factions/{key}-extras.json", {})
 
         # 7. Every entry yields its builder units in order: itself, or one per
-        # priced profile.
+        # priced profile. An unsplit entry's name differs from the printed one
+        # in case alone, so its slug, and every id, is the same.
         derived: list[tuple[dict, list[dict], bool]] = []
+        text = builder.book_text(fac)
         pos = 0
         for unit in fac["units"]:
             priced = builder.split_profiles(unit)
-            names = [p["name"] for p in priced] if priced else [unit["name"]]
+            spelt, how = builder.name_spelling(unit, text)
+            names = [p["name"] for p in priced] if priced else [spelt]
             got = units[pos:pos + len(names)]
             pos += len(names)
             if [u["name"] for u in got] != names:
                 fail(f"{key}: {unit['name']} yields {[u['name'] for u in got]!r}, not {names!r}")
             derived.append((unit, got, priced is not None))
+            if priced:
+                continue
+            if spelt.casefold() != unit["name"].casefold():
+                fail(f"{key}: {unit['name']} is named {spelt!r}, more than a change of case")
+            # What the comparison above cannot see, as it asks the code that
+            # wrote the name: which names fell to the rule, and whether a name
+            # in capitals came out in normal case.
+            if how == "rule":
+                rep["ruleSpelt"].append(f"{key}/{spelt}")
+            if got and builder.in_capitals(unit["name"]) and not builder.normal_case(got[0]["name"]):
+                rep["notNormal"].append(f"{key}/{got[0]['name']}")
         if pos != len(units):
             fail(f"{key}: {len(units) - pos} builder units come from no entry")
 
@@ -1359,6 +1374,13 @@ def print_layout_report(rep: dict, n_files: int) -> None:
     dups = rep["sourceDuplicates"]
     print(f"  unit names the source repeats: {len(dups)}"
           + (" - " + ", ".join(dups) if dups else ""))
+    ruled, odd = rep["ruleSpelt"], rep["notNormal"]
+    print(f"  unit names in capitals spelt by rule, the book having no spelling: {len(ruled)}"
+          + (" - " + ", ".join(ruled[:12]) if ruled else ""))
+    if len(ruled) > 12:
+        print(f"    .. and {len(ruled) - 12} more")
+    print(f"  unit names in capitals not in normal case here: {len(odd)}"
+          + (" - " + ", ".join(odd) if odd else ""))
     remapped = rep["remapped"]
     print(f"  units the builder files as Character Mounts (no pointsCost, no unitSize): "
           f"{len(remapped)}" + (" - " + ", ".join(remapped[:12]) if remapped else ""))

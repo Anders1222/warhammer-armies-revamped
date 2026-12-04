@@ -15,6 +15,7 @@ relative path -> JSON value out.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from .ids import slug
 
@@ -132,13 +133,124 @@ def unit_entry(unit: dict, name: str, rows: list[dict], pid: str | None) -> dict
     return {k: entry[k] for k in UNIT_KEYS}
 
 
-def units_of(unit: dict) -> list[dict]:
-    """The builder units one entry becomes: one, or one per priced profile."""
+def units_of(unit: dict, text: str) -> list[dict]:
+    """The builder units one entry becomes: one, or one per priced profile.
+
+    `text` is the army's book_text, where unit_name looks for its spelling.
+    """
     priced = split_profiles(unit)
     if priced is None:
-        return [unit_entry(unit, unit["name"], unit["profiles"], None)]
+        return [unit_entry(unit, unit_name(unit, text), unit["profiles"], None)]
     rest = [p for p in unit["profiles"] if not numeric(p["points"])]
     return [unit_entry(unit, p["name"], [p] + rest, p["id"]) for p in priced]
+
+
+# --- unit names -----------------------------------------------------------------
+#
+# The source sets a unit's heading in capitals, and the bundle keeps it so
+# (its gate holds string fields to the source). The builder lists units by
+# name, next to the split ones that take their profile's normal-case name, so
+# a heading in capitals is given the book's own spelling of it where the book
+# has one, and a title-case rule's where it does not. Only the case changes:
+# the name still lower-cases to the same slug, so no id moves.
+
+# The words a name keeps in lower case unless it opens on one; von, van, da and de
+# as the books' own names have them ("Vlad von Carstein", "Leonardo da Miragliano",
+# "The Fleur de Lys Banner").
+SMALL_WORDS = {"of", "the", "and", "on", "in", "to", "with", "from", "by", "over", "a",
+               "an", "von", "van", "da", "de"}
+
+ROMAN = re.compile(r"X{0,3}(?:IX|IV|V?I{0,3})")
+
+
+def in_capitals(name: str) -> bool:
+    return any(c.isupper() for c in name) and not any(c.islower() for c in name)
+
+
+def roman(word: str) -> bool:
+    letters = re.sub(r"[^A-Za-z]", "", word)
+    return bool(letters) and ROMAN.fullmatch(letters) is not None
+
+
+def normal_case(spelling: str) -> bool:
+    """Opens on a capital, and no word of two letters or more is in capitals bar a numeral."""
+    first = re.search(r"[^\W\d_]", spelling)
+    if first is None or not first.group().isupper():
+        return False
+    return not any(len(re.sub(r"[^\w]", "", w)) > 1 and in_capitals(w) and not roman(w)
+                   for w in re.split(r"[\s/-]+", spelling))
+
+
+# Between two strings of a book: not whitespace, so no name is matched across two.
+APART = "\x00"
+
+
+def book_text(fac: dict) -> str:
+    """Every string of a faction, kept apart: where unit_name looks for a book's spelling."""
+    def strings(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, dict):
+            for x in v.values():
+                yield from strings(x)
+        elif isinstance(v, list):
+            for x in v:
+                yield from strings(x)
+    return APART.join(strings(fac))
+
+
+def respace(name: str, spelt: str) -> str:
+    """`spelt`'s words between `name`'s own spaces, so that only the case differs."""
+    words = iter(spelt.split())
+    return "".join(next(words) if i % 2 == 0 and part else part
+                   for i, part in enumerate(re.split(r"(\s+)", name)))
+
+
+def book_spelling(name: str, text: str) -> str | None:
+    """The book's own normal-case spelling of the whole of `name`, the commonest if several."""
+    words = r"\s+".join(re.escape(w) for w in name.split())
+    found = Counter(respace(name, m.group())
+                    for m in re.finditer(rf"(?<![\w-]){words}(?![\w-])", text, re.I))
+    spellings = [s for s in found if normal_case(s)]
+    return max(spellings, key=found.__getitem__) if spellings else None
+
+
+def title_case(name: str) -> str:
+    """A name in capitals by rule: each word capitalised, after a hyphen too, the small
+    words lower bar the first, and a Roman numeral left as it is."""
+    parts = re.split(r"(\s+|/)", name)
+    for i in range(0, len(parts), 2):
+        w = parts[i]
+        if not w or roman(w):
+            continue
+        # A small word is known past any punctuation round it, "OF," and "(THE",
+        # bar an apostrophe, which is the word's own ("IN'" is not "in").
+        if i > 0 and re.sub(r"^[^\w']+|[^\w']+$", "", w).lower() in SMALL_WORDS:
+            parts[i] = w.lower()
+            continue
+        # The first letter of the word, past any opening apostrophe or bracket,
+        # and the letter after each hyphen; not one after an apostrophe inside it.
+        parts[i] = re.sub(r"(^[^\w]*|-)([^\W\d_])", lambda m: m[1] + m[2].upper(), w.lower())
+    return "".join(parts)
+
+
+def name_spelling(unit: dict, text: str) -> tuple[str, str]:
+    """An unsplit entry's builder name, and what chose it: "printed" (the heading has
+    lower case already), "profile", "book" or "rule"."""
+    name = unit["name"]
+    if not in_capitals(name):
+        return name, "printed"
+    for p in unit["profiles"]:
+        if p["name"].casefold() == name.casefold() and not in_capitals(p["name"]):
+            return p["name"], "profile"
+    spelt = book_spelling(name, text)
+    if spelt is not None:
+        return spelt, "book"
+    return title_case(name), "rule"
+
+
+def unit_name(unit: dict, text: str) -> str:
+    return name_spelling(unit, text)[0]
 
 
 # --- options ------------------------------------------------------------------
@@ -303,8 +415,9 @@ def layout(data: dict) -> dict[str, object]:
     }
     for fac in factions:
         key = faction_key(fac["id"])
+        text = book_text(fac)
         files[f"factions/{key}.json"] = {
             "factionName": fac["name"],
-            "units": [u for unit in fac["units"] for u in units_of(unit)]}
+            "units": [u for unit in fac["units"] for u in units_of(unit, text)]}
         files[f"factions/{key}-extras.json"] = extras(fac)
     return files
