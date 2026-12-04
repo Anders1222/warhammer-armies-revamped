@@ -91,8 +91,8 @@ preference:
    in capitals; the commonest such spelling if there are several (SISTERS OF
    SIGMAR is "Sisters of Sigmar");
 3. by rule: each word capitalised, as is the letter after a hyphen and after
-   an apostrophe that opens a word; of, the, and, on, in, to, with, from, a
-   and an in lower case unless first; a Roman numeral left in capitals
+   an apostrophe that opens a word; of, the, and, on, in, to, with, from, a,
+   an, von, van and da in lower case unless first; a Roman numeral left in capitals
    (BIG 'UNS is "Big 'Uns", BE'LAKOR "Be'lakor").
 
 Only the case changes, so the name lower-cases to the same slug it did and no
