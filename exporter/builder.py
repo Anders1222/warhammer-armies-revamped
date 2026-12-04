@@ -156,10 +156,11 @@ def units_of(unit: dict, text: str) -> list[dict]:
 # not. Only the case changes: the name still lower-cases to the same slug, so
 # no id moves.
 
-# The words a name keeps in lower case unless it opens on one; von, van and da as
-# the books' own names have them ("Vlad von Carstein", "Leonardo da Miragliano").
-SMALL_WORDS = {"of", "the", "and", "on", "in", "to", "with", "from", "a", "an",
-               "von", "van", "da"}
+# The words a name keeps in lower case unless it opens on one; von, van, da and de
+# as the books' own names have them ("Vlad von Carstein", "Leonardo da Miragliano",
+# "The Fleur de Lys Banner").
+SMALL_WORDS = {"of", "the", "and", "on", "in", "to", "with", "from", "by", "over", "a",
+               "an", "von", "van", "da", "de"}
 
 ROMAN = re.compile(r"X{0,3}(?:IX|IV|V?I{0,3})")
 
