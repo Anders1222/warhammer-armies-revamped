@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from functools import lru_cache
 
 from .ids import slug
 
@@ -145,14 +146,15 @@ def units_of(unit: dict, text: str) -> list[dict]:
     return [unit_entry(unit, p["name"], [p] + rest, p["id"]) for p in priced]
 
 
-# --- unit names -----------------------------------------------------------------
+# --- names ----------------------------------------------------------------------
 #
-# The source sets a unit's heading in capitals, and the bundle keeps it so
-# (its gate holds string fields to the source). The builder lists units by
-# name, next to the split ones that take their profile's normal-case name, so
-# a heading in capitals is given the book's own spelling of it where the book
-# has one, and a title-case rule's where it does not. Only the case changes:
-# the name still lower-cases to the same slug, so no id moves.
+# The source sets a unit's heading in capitals, and an item's, an upgrade's
+# and an army rule's name, and the bundle keeps them so (its gate holds string
+# fields to the source). The builder lists them in normal case, as it lists a
+# split unit by its profile's name: a name in capitals is given the book's own
+# spelling of it where the book has one, and a title-case rule's where it does
+# not. Only the case changes: the name still lower-cases to the same slug, so
+# no id moves.
 
 # The words a name keeps in lower case unless it opens on one; von, van and da as
 # the books' own names have them ("Vlad von Carstein", "Leonardo da Miragliano").
@@ -181,7 +183,7 @@ def normal_case(spelling: str) -> bool:
 
 
 def book_text(fac: dict) -> str:
-    """Every string of a faction, one a line: where unit_name looks for a book's spelling."""
+    """Every string of a book, one a line: where a name's spelling is looked for."""
     def strings(v):
         if isinstance(v, str):
             yield v
@@ -194,11 +196,29 @@ def book_text(fac: dict) -> str:
     return "\n".join(strings(fac))
 
 
+@lru_cache(maxsize=4)
+def lowered(text: str) -> str | None:
+    """`text` in lower case, if that leaves every character where it was."""
+    low = text.lower()
+    return low if len(low) == len(text) else None
+
+
 def book_spelling(name: str, text: str) -> str | None:
     """The book's own normal-case spelling of the whole of `name`, the commonest if several."""
-    words = r"\s+".join(re.escape(w) for w in name.split())
-    found = Counter(" ".join(m.group().split())
-                    for m in re.finditer(rf"(?<![\w-]){words}(?![\w-])", text, re.I))
+    words = name.split()
+    pattern = re.compile(rf"(?<![\w-]){r'\s+'.join(map(re.escape, words))}(?![\w-])", re.I)
+    # A scan that ignores case is slow over a whole book, so the pattern is
+    # tried only where the first word starts in a lower-case copy of it.
+    low, first = lowered(text), words[0].lower()
+    if low is None or len(first) != len(words[0]):
+        matches = list(pattern.finditer(text))
+    else:
+        starts, i = [], low.find(first)
+        while i >= 0:
+            starts.append(i)
+            i = low.find(first, i + 1)
+        matches = [m for i in starts if (m := pattern.match(text, i))]
+    found = Counter(" ".join(m.group().split()) for m in matches)
     spellings = [s for s in found if normal_case(s)]
     return max(spellings, key=found.__getitem__) if spellings else None
 
@@ -220,19 +240,31 @@ def title_case(name: str) -> str:
     return "".join(parts)
 
 
-def name_spelling(unit: dict, text: str) -> tuple[str, str]:
-    """An unsplit entry's builder name, and what chose it: "printed" (the heading has
-    lower case already), "profile", "book" or "rule"."""
-    name = unit["name"]
+def spelling(name: str, text: str) -> tuple[str, str]:
+    """A printed name as the builder spells it, and what chose that: "printed" (it
+    has lower case already), "book" or "rule". `text` is the book's book_text."""
     if not in_capitals(name):
         return name, "printed"
-    for p in unit["profiles"]:
-        if p["name"].casefold() == name.casefold() and not in_capitals(p["name"]):
-            return p["name"], "profile"
     spelt = book_spelling(name, text)
     if spelt is not None:
         return spelt, "book"
     return title_case(name), "rule"
+
+
+def record_name(name: str, text: str) -> str:
+    """An item's, upgrade's or army rule's name as the builder spells it."""
+    return spelling(name, text)[0]
+
+
+def name_spelling(unit: dict, text: str) -> tuple[str, str]:
+    """An unsplit entry's builder name, and what chose it: spelling's answers, or
+    "profile" where one of its profiles spells the heading."""
+    name = unit["name"]
+    if in_capitals(name):
+        for p in unit["profiles"]:
+            if p["name"].casefold() == name.casefold() and not in_capitals(p["name"]):
+                return p["name"], "profile"
+    return spelling(name, text)
 
 
 def unit_name(unit: dict, text: str) -> str:
@@ -338,8 +370,8 @@ def one_per_family(opts: list[dict], seen: set[str]) -> list[dict]:
 
 # --- extras -------------------------------------------------------------------
 
-def item(it: dict) -> dict:
-    return {"name": it["name"], "points": cost_text(it["cost"]),
+def item(it: dict, text: str) -> dict:
+    return {"name": record_name(it["name"], text), "points": cost_text(it["cost"]),
             "category": ITEM_CATEGORIES.get(it["category"], it["category"]),
             "description": it["text"], "restriction": it.get("only")}
 
@@ -365,15 +397,17 @@ def upgrade_family(up: dict) -> str:
     return family_key(slug(up["chapter"]))
 
 
-def extras(fac: dict) -> dict:
+def extras(fac: dict, text: str) -> dict:
+    """The faction's extras; `text` is its book_text, where its names' spellings are found."""
     families: dict[str, list[dict]] = {}
     for up in fac["upgrades"]:
         families.setdefault(upgrade_family(up), []).append(
-            {"name": up["name"], "points": cost_text(up["cost"]), "description": up["text"]})
+            {"name": record_name(up["name"], text), "points": cost_text(up["cost"]),
+             "description": up["text"]})
     return {"factionName": fac["name"],
-            "armySpecialRules": [{"name": r["name"], "description": r["text"]}
+            "armySpecialRules": [{"name": record_name(r["name"], text), "description": r["text"]}
                                  for r in fac["rules"]],
-            "magicItems": [item(it) for it in fac["items"]],
+            "magicItems": [item(it, text) for it in fac["items"]],
             "loresOfMagic": [lore(lo) for lo in fac["lores"]],
             "factionUpgrades": families}
 
@@ -393,11 +427,12 @@ def composition(comp: dict) -> dict:
 def layout(data: dict) -> dict[str, object]:
     """The builder's files for the bundle, keyed by path relative to the system folder."""
     factions = sorted(data["factions"].values(), key=lambda f: faction_key(f["id"]))
+    rulebook = book_text(data["rulebook"])
     files: dict[str, object] = {
         "manifest.json": {"system": SYSTEM,
                           "factions": [faction_key(f["id"]) for f in factions]},
         "composition.json": composition(data["composition"]),
-        "common-magic-items.json": [item(it) for it in data["rulebook"]["items"]],
+        "common-magic-items.json": [item(it, rulebook) for it in data["rulebook"]["items"]],
     }
     for fac in factions:
         key = faction_key(fac["id"])
@@ -405,5 +440,5 @@ def layout(data: dict) -> dict[str, object]:
         files[f"factions/{key}.json"] = {
             "factionName": fac["name"],
             "units": [u for unit in fac["units"] for u in units_of(unit, text)]}
-        files[f"factions/{key}-extras.json"] = extras(fac)
+        files[f"factions/{key}-extras.json"] = extras(fac, text)
     return files

@@ -95,8 +95,10 @@ preference:
    an, von, van and da in lower case unless first; a Roman numeral left in capitals
    (BIG 'UNS is "Big 'Uns", BE'LAKOR "Be'lakor").
 
-Only the case changes, so the name lower-cases to the same slug it did and no
-id moves; `python export.py --check` fails a name that changes more.
+The names in the extras and the common items are spelt the same way, by
+steps 2 and 3 (below). Only the case changes, so a name lower-cases to the
+same slug it did and no id moves; `python export.py --check` fails a name
+that changes more.
 
 A unit has every key, `null` when the entry has none, in this order:
 `name`, `category`, `profiles`, `troopType`, `baseSize`, `equipment`,
@@ -164,6 +166,12 @@ one of the fallbacks.
 
 ## Extras
 
+An army rule's, item's and upgrade's `name`, and a common item's, is in
+normal case: with no lower-case letter it is spelt as its book (the army's,
+or the rulebook's for a common item) spells it elsewhere, else by rule, as a
+unit's is (steps 2 and 3 under Units). A lore's and a spell's name are
+copied as printed.
+
 - `armySpecialRules`: the faction's `rules`, `{name, description}`.
 - `magicItems`: the faction's `items`, `{name, points, category,
   description, restriction}`, `restriction` the item's `only` or `null`.
@@ -216,7 +224,9 @@ the builder's files to the bundle they were mapped from, and fails when:
 2. a record is missing: a unit that does not yield its builder units, in
    order (one, or one per priced profile), or an unsplit one whose name is
    more than its printed name in another case; an item, army rule, upgrade or
-   spell that is not in the extras by name; a common item; a manifest key
+   spell that is not in the extras by name, or an item, army rule or upgrade
+   whose name there is more than its printed name in another case; a common
+   item, by name, in the rulebook's order; a manifest key
    with no files, or files with no key, or a `system` other than "war";
 3. a printed option line does not reach the builder: for every group, its
    line or every one of its choices' lines is the `raw` of some option, at

@@ -1215,6 +1215,18 @@ def allowance(unit: dict) -> int | None:
     return min((o["pointsLimit"] for o in mi if o["pointsLimit"] is not None), default=0)
 
 
+def respelt(records: list[dict], text: str, where: str, fail) -> list[str]:
+    """The records' names as the builder spells them, failing one that differs from
+    the printed name in more than case: its slug, and its id, must stay the same."""
+    names = []
+    for rec in records:
+        name = builder.record_name(rec["name"], text)
+        if name.casefold() != rec["name"].casefold():
+            fail(f"{where}: {rec['name']} is named {name!r}, more than a change of case")
+        names.append(name)
+    return names
+
+
 def check_layout(data: dict, files: dict[str, object], fail) -> dict:
     """Verify the builder's files against the bundle they were mapped from.
 
@@ -1247,6 +1259,10 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
     if len(files["common-magic-items.json"]) != len(data["rulebook"]["items"]):
         fail(f"common-magic-items.json: {len(files['common-magic-items.json'])} items, "
              f"the rulebook has {len(data['rulebook']['items'])}")
+    common = respelt(data["rulebook"]["items"], builder.book_text(data["rulebook"]),
+                     "common-magic-items.json", fail)
+    if [i["name"] for i in files["common-magic-items.json"]] != common:
+        fail("common-magic-items.json: the items are not the rulebook's, in its order")
 
     for slug_, fac in sorted(data["factions"].items()):
         key = builder.faction_key(slug_)
@@ -1272,13 +1288,14 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
         if pos != len(units):
             fail(f"{key}: {len(units) - pos} builder units come from no entry")
 
-        # ... and every record of the faction is in the extras, by name.
+        # ... and every record of the faction is in the extras, by name, an
+        # item's, upgrade's or army rule's in the builder's spelling of it.
         for what, want, have in (
-                ("army rules", [r["name"] for r in fac["rules"]],
+                ("army rules", respelt(fac["rules"], text, f"{key} army rules", fail),
                  [r["name"] for r in extras.get("armySpecialRules", [])]),
-                ("items", [i["name"] for i in fac["items"]],
+                ("items", respelt(fac["items"], text, f"{key} items", fail),
                  [i["name"] for i in extras.get("magicItems", [])]),
-                ("upgrades", [u["name"] for u in fac["upgrades"]],
+                ("upgrades", respelt(fac["upgrades"], text, f"{key} upgrades", fail),
                  [u["name"] for us in extras.get("factionUpgrades", {}).values() for u in us]),
                 ("spells", [s["name"] for lo in fac["lores"] for s in lo["spells"]
                             if s["level"] != "Lore Attribute"],
