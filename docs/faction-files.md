@@ -93,11 +93,11 @@ preference:
    commonest such spelling if there are several, the first met of those
    equally common (SISTERS OF SIGMAR is "Sisters of Sigmar");
 3. by rule: each word capitalised, as is the letter after a hyphen and after
-   an apostrophe that opens a word; of, the, and, on, in, to, with, from, a,
-   an, von, van and da in lower case unless first, whatever punctuation is
-   round them bar an apostrophe, which is the word's own ("OF," is "of,", but
-   "IN'" is "In'"); a Roman numeral left in capitals (BIG 'UNS is "Big 'Uns",
-   BE'LAKOR "Be'lakor").
+   an apostrophe that opens a word; of, the, and, on, in, to, with, from, by,
+   over, a, an, von, van, da and de in lower case unless first, whatever
+   punctuation is round them bar an apostrophe, which is the word's own ("OF,"
+   is "of,", but "IN'" is "In'"); a Roman numeral left in capitals (BIG 'UNS is
+   "Big 'Uns", BE'LAKOR "Be'lakor").
 
 Only the case changes, the printed name's spacing kept, so the name
 lower-cases to the same slug it did and no id moves; `python export.py
