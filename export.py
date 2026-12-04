@@ -1254,16 +1254,20 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
         extras = files.get(f"factions/{key}-extras.json", {})
 
         # 7. Every entry yields its builder units in order: itself, or one per
-        # priced profile.
+        # priced profile. An unsplit entry's name differs from the printed one
+        # in case alone, so its slug, and every id, is the same.
         derived: list[tuple[dict, list[dict], bool]] = []
+        text = builder.book_text(fac)
         pos = 0
         for unit in fac["units"]:
             priced = builder.split_profiles(unit)
-            names = [p["name"] for p in priced] if priced else [unit["name"]]
+            names = [p["name"] for p in priced] if priced else [builder.unit_name(unit, text)]
             got = units[pos:pos + len(names)]
             pos += len(names)
             if [u["name"] for u in got] != names:
                 fail(f"{key}: {unit['name']} yields {[u['name'] for u in got]!r}, not {names!r}")
+            if not priced and names[0].casefold() != unit["name"].casefold():
+                fail(f"{key}: {unit['name']} is named {names[0]!r}, more than a change of case")
             derived.append((unit, got, priced is not None))
         if pos != len(units):
             fail(f"{key}: {len(units) - pos} builder units come from no entry")

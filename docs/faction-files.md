@@ -63,8 +63,8 @@ builder already has for them:
 
 ## Units
 
-Each formatVersion 2 unit becomes one builder unit, keeping its printed
-`name` and all its profiles, with one exception: a **generic character
+Each formatVersion 2 unit becomes one builder unit, keeping its `name` (in
+normal case, below) and all its profiles, with one exception: a **generic character
 entry is split**. A unit whose `section` is `characters`, that is not
 `named`, that does not have the Mixed Unit special rule, and that has two or
 more profiles with numeric `points` becomes one builder unit per priced
@@ -78,6 +78,25 @@ that profile. A group left with no choices is dropped. Every other field is
 copied to each. The Empire's COMMANDERS is the builder's General (with the
 Griffons, which are General only) and Captain (with the Battle Standard,
 which a Captain carries).
+
+The source sets an entry's heading in capitals, and the bundle keeps it so;
+the builder lists it in normal case, as it lists a split entry's profile
+names. A `name` with no lower-case letter is spelt, in this order of
+preference:
+
+1. as one of the entry's own profiles spells it, if one has the same name
+   ignoring case (MASTER ENGINEER is "Master Engineer");
+2. as the army's book spells the whole name elsewhere, in any of its strings
+   (rules, notes, option lines, items), opening on a capital and with no word
+   in capitals; the commonest such spelling if there are several (SISTERS OF
+   SIGMAR is "Sisters of Sigmar");
+3. by rule: each word capitalised, as is the letter after a hyphen and after
+   an apostrophe that opens a word; of, the, and, on, in, to, with, from, a
+   and an in lower case unless first; a Roman numeral left in capitals
+   (BIG 'UNS is "Big 'Uns", BE'LAKOR "Be'lakor").
+
+Only the case changes, so the name lower-cases to the same slug it did and no
+id moves; `python export.py --check` fails a name that changes more.
 
 A unit has every key, `null` when the entry has none, in this order:
 `name`, `category`, `profiles`, `troopType`, `baseSize`, `equipment`,
@@ -195,7 +214,8 @@ the builder's files to the bundle they were mapped from, and fails when:
    unknown option type or unit category, a unit with no profiles, a string
    where the builder wants a number or the reverse, a `null` `perModel`;
 2. a record is missing: a unit that does not yield its builder units, in
-   order (one, or one per priced profile); an item, army rule, upgrade or
+   order (one, or one per priced profile), or an unsplit one whose name is
+   more than its printed name in another case; an item, army rule, upgrade or
    spell that is not in the extras by name; a common item; a manifest key
    with no files, or files with no key, or a `system` other than "war";
 3. a printed option line does not reach the builder: for every group, its
