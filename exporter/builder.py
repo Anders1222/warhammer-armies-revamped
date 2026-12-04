@@ -200,11 +200,17 @@ def book_text(fac: dict) -> str:
     return APART.join(strings(fac))
 
 
+# The letters a match ignoring case takes for one that lower() does not give:
+# a dotless i and a long s match "I" and "S".
+FOLDS = "ıſ"
+
+
 @lru_cache(maxsize=4)
 def lowered(text: str) -> str | None:
-    """`text` in lower case, if that leaves every character where it was."""
+    """`text` in lower case, if that leaves every character where it was and every
+    letter a match ignoring case would take is found by its lower case."""
     low = text.lower()
-    return low if len(low) == len(text) else None
+    return low if len(low) == len(text) and not any(c in text for c in FOLDS) else None
 
 
 def respace(name: str, spelt: str) -> str:
@@ -219,16 +225,18 @@ def book_spelling(name: str, text: str) -> str | None:
     words = name.split()
     pattern = re.compile(rf"(?<![\w-]){r'\s+'.join(map(re.escape, words))}(?![\w-])", re.I)
     # A scan that ignores case is slow over a whole book, so the pattern is
-    # tried only where the first word starts in a lower-case copy of it.
+    # tried only where the first word starts in a lower-case copy of it, and
+    # past the end of the last match, finding what the full scan finds.
     low, first = lowered(text), words[0].lower()
     if low is None or len(first) != len(words[0]):
         matches = list(pattern.finditer(text))
     else:
-        starts, i = [], low.find(first)
+        matches, end, i = [], 0, low.find(first)
         while i >= 0:
-            starts.append(i)
+            if i >= end and (m := pattern.match(text, i)):
+                matches.append(m)
+                end = m.end()
             i = low.find(first, i + 1)
-        matches = [m for i in starts if (m := pattern.match(text, i))]
     found = Counter(respace(name, m.group()) for m in matches)
     spellings = [s for s in found if normal_case(s)]
     return max(spellings, key=found.__getitem__) if spellings else None

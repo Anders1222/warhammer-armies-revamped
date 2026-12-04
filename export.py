@@ -1227,7 +1227,7 @@ def respelt(records: list[dict], text: str, written: list[str], kind: str, where
     for rec in records:
         name, how = builder.spelling(rec["name"], text)
         if name.casefold() != rec["name"].casefold():
-            fail(f"{where}: {rec['name']} is named {name!r}, more than a change of case")
+            fail(f"{where} {kind}: {rec['name']} is named {name!r}, more than a change of case")
         if how == "rule":
             rep["recordsRuled"][kind] += 1
         if builder.in_capitals(rec["name"]):
@@ -1273,7 +1273,7 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
              f"the rulebook has {len(data['rulebook']['items'])}")
     written = [i["name"] for i in files["common-magic-items.json"]]
     common = respelt(data["rulebook"]["items"], builder.book_text(data["rulebook"]), written,
-                     "common items", "common-magic-items.json", fail, rep)
+                     "common items", "rulebook", fail, rep)
     if written != common:
         fail("common-magic-items.json: the items are not the rulebook's, in its order")
 
@@ -1332,6 +1332,11 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
             if missing:
                 fail(f"{key}: {sum(missing.values())} {what} not in the extras, e.g. "
                      f"{list(missing)[:3]!r}")
+            # ... and nothing else, nor anything twice that the source has once.
+            extra = Counter(have) - Counter(want)
+            if extra:
+                fail(f"{key}: {sum(extra.values())} {what} in the extras that the source does "
+                     f"not have, e.g. {list(extra)[:3]!r}")
 
         # 8. Every printed option line reaches the builder: a group's line, or
         # each of its choices' lines, is an option's raw in a unit of its entry.
@@ -1414,7 +1419,8 @@ def print_layout_report(rep: dict, n_files: int) -> None:
     if len(ruled) > 12:
         print(f"    .. and {len(ruled) - 12} more")
     recs = rep["recordsRuled"]
-    print(f"  army rule, item and upgrade names in capitals spelt by rule: {sum(recs.values())}"
+    print(f"  army rule, item, upgrade and common item names in capitals spelt by rule: "
+          f"{sum(recs.values())}"
           + (" - " + ", ".join(f"{k} {n}" for k, n in recs.items()) if recs else ""))
     print(f"  names in capitals not in normal case here: {len(odd)}"
           + (" - " + ", ".join(odd) if odd else ""))
