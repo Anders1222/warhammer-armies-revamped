@@ -235,8 +235,9 @@ def title_case(name: str) -> str:
         w = parts[i]
         if not w or roman(w):
             continue
-        # A small word is known past any punctuation round it: "OF," and "(THE".
-        if i > 0 and re.sub(r"^\W+|\W+$", "", w).lower() in SMALL_WORDS:
+        # A small word is known past any punctuation round it, "OF," and "(THE",
+        # bar an apostrophe, which is the word's own ("IN'" is not "in").
+        if i > 0 and re.sub(r"^[^\w']+|[^\w']+$", "", w).lower() in SMALL_WORDS:
             parts[i] = w.lower()
             continue
         # The first letter of the word, past any opening apostrophe or bracket,
