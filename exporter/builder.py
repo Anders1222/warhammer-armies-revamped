@@ -207,6 +207,13 @@ def lowered(text: str) -> str | None:
     return low if len(low) == len(text) else None
 
 
+def respace(name: str, spelt: str) -> str:
+    """`spelt`'s words between `name`'s own spaces, so that only the case differs."""
+    words = iter(spelt.split())
+    return "".join(next(words) if i % 2 == 0 and part else part
+                   for i, part in enumerate(re.split(r"(\s+)", name)))
+
+
 def book_spelling(name: str, text: str) -> str | None:
     """The book's own normal-case spelling of the whole of `name`, the commonest if several."""
     words = name.split()
@@ -222,7 +229,7 @@ def book_spelling(name: str, text: str) -> str | None:
             starts.append(i)
             i = low.find(first, i + 1)
         matches = [m for i in starts if (m := pattern.match(text, i))]
-    found = Counter(" ".join(m.group().split()) for m in matches)
+    found = Counter(respace(name, m.group()) for m in matches)
     spellings = [s for s in found if normal_case(s)]
     return max(spellings, key=found.__getitem__) if spellings else None
 
