@@ -198,10 +198,17 @@ def book_text(fac: dict) -> str:
     return APART.join(strings(fac))
 
 
+def respace(name: str, spelt: str) -> str:
+    """`spelt`'s words between `name`'s own spaces, so that only the case differs."""
+    words = iter(spelt.split())
+    return "".join(next(words) if i % 2 == 0 and part else part
+                   for i, part in enumerate(re.split(r"(\s+)", name)))
+
+
 def book_spelling(name: str, text: str) -> str | None:
     """The book's own normal-case spelling of the whole of `name`, the commonest if several."""
     words = r"\s+".join(re.escape(w) for w in name.split())
-    found = Counter(" ".join(m.group().split())
+    found = Counter(respace(name, m.group())
                     for m in re.finditer(rf"(?<![\w-]){words}(?![\w-])", text, re.I))
     spellings = [s for s in found if normal_case(s)]
     return max(spellings, key=found.__getitem__) if spellings else None

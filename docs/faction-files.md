@@ -95,11 +95,18 @@ preference:
 3. by rule: each word capitalised, as is the letter after a hyphen and after
    an apostrophe that opens a word; of, the, and, on, in, to, with, from, a,
    an, von, van and da in lower case unless first, whatever punctuation is
-   round them ("OF," is "of,"); a Roman numeral left in capitals (BIG 'UNS is
-   "Big 'Uns", BE'LAKOR "Be'lakor").
+   round them bar an apostrophe, which is the word's own ("OF," is "of,", but
+   "IN'" is "In'"); a Roman numeral left in capitals (BIG 'UNS is "Big 'Uns",
+   BE'LAKOR "Be'lakor").
 
-Only the case changes, so the name lower-cases to the same slug it did and no
-id moves; `python export.py --check` fails a name that changes more.
+Only the case changes, the printed name's spacing kept, so the name
+lower-cases to the same slug it did and no id moves; `python export.py
+--check` fails a name that changes more.
+
+The builder reads a saved list's units by name ignoring case, so its saved
+lists still find them. Its own tests do not: some look a WAR unit up by its
+name in capitals, exactly ("CANNON", "KNIGHTS"), and have to take the new
+spelling in the change that brings these files into the builder.
 
 A unit has every key, `null` when the entry has none, in this order:
 `name`, `category`, `profiles`, `troopType`, `baseSize`, `equipment`,
