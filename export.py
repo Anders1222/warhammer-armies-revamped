@@ -1215,13 +1215,36 @@ def allowance(unit: dict) -> int | None:
     return min((o["pointsLimit"] for o in mi if o["pointsLimit"] is not None), default=0)
 
 
+def respelt(records: list[dict], text: str, written: list[str], kind: str, where: str,
+            fail, rep: dict) -> list[str]:
+    """The records' names as the builder spells them, failing one that differs from
+    the printed name in more than case: its slug, and its id, must stay the same.
+
+    The report counts those spelt by rule, and lists a name `written` in the
+    builder's files that was in capitals and did not come out in normal case.
+    """
+    names, capitals = [], set()
+    for rec in records:
+        name, how = builder.spelling(rec["name"], text)
+        if name.casefold() != rec["name"].casefold():
+            fail(f"{where} {kind}: {rec['name']} is named {name!r}, more than a change of case")
+        if how == "rule":
+            rep["recordsRuled"][kind] += 1
+        if builder.in_capitals(rec["name"]):
+            capitals.add(rec["name"].casefold())
+        names.append(name)
+    rep["notNormal"] += [f"{where}/{w}" for w in written
+                         if w.casefold() in capitals and not builder.normal_case(w)]
+    return names
+
+
 def check_layout(data: dict, files: dict[str, object], fail) -> dict:
     """Verify the builder's files against the bundle they were mapped from.
 
     Returns what the build report says of them.
     """
     rep: dict = {"factions": {}, "sourceDuplicates": [], "remapped": [], "ruleSpelt": [],
-                 "notNormal": []}
+                 "recordsRuled": Counter(), "notNormal": []}
 
     # 5. Every file conforms to its entry in the builder schema.
     if BUILDER_SCHEMA.exists():
@@ -1248,6 +1271,11 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
     if len(files["common-magic-items.json"]) != len(data["rulebook"]["items"]):
         fail(f"common-magic-items.json: {len(files['common-magic-items.json'])} items, "
              f"the rulebook has {len(data['rulebook']['items'])}")
+    written = [i["name"] for i in files["common-magic-items.json"]]
+    common = respelt(data["rulebook"]["items"], builder.book_text(data["rulebook"]), written,
+                     "common items", "rulebook", fail, rep)
+    if written != common:
+        fail("common-magic-items.json: the items are not the rulebook's, in its order")
 
     for slug_, fac in sorted(data["factions"].items()):
         key = builder.faction_key(slug_)
@@ -1283,14 +1311,20 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
         if pos != len(units):
             fail(f"{key}: {len(units) - pos} builder units come from no entry")
 
-        # ... and every record of the faction is in the extras, by name.
+        # ... and every record of the faction is in the extras, by name, an
+        # item's, upgrade's or army rule's in the builder's spelling of it.
+        written = {
+            "army rules": [r["name"] for r in extras.get("armySpecialRules", [])],
+            "items": [i["name"] for i in extras.get("magicItems", [])],
+            "upgrades": [u["name"] for us in extras.get("factionUpgrades", {}).values()
+                         for u in us]}
         for what, want, have in (
-                ("army rules", [r["name"] for r in fac["rules"]],
-                 [r["name"] for r in extras.get("armySpecialRules", [])]),
-                ("items", [i["name"] for i in fac["items"]],
-                 [i["name"] for i in extras.get("magicItems", [])]),
-                ("upgrades", [u["name"] for u in fac["upgrades"]],
-                 [u["name"] for us in extras.get("factionUpgrades", {}).values() for u in us]),
+                ("army rules", respelt(fac["rules"], text, written["army rules"], "army rules",
+                                       key, fail, rep), written["army rules"]),
+                ("items", respelt(fac["items"], text, written["items"], "items", key, fail, rep),
+                 written["items"]),
+                ("upgrades", respelt(fac["upgrades"], text, written["upgrades"], "upgrades",
+                                     key, fail, rep), written["upgrades"]),
                 ("spells", [s["name"] for lo in fac["lores"] for s in lo["spells"]
                             if s["level"] != "Lore Attribute"],
                  [s["name"] for lo in extras.get("loresOfMagic", []) for s in lo["spells"]])):
@@ -1298,6 +1332,11 @@ def check_layout(data: dict, files: dict[str, object], fail) -> dict:
             if missing:
                 fail(f"{key}: {sum(missing.values())} {what} not in the extras, e.g. "
                      f"{list(missing)[:3]!r}")
+            # ... and nothing else, nor anything twice that the source has once.
+            extra = Counter(have) - Counter(want)
+            if extra:
+                fail(f"{key}: {sum(extra.values())} {what} in the extras that the source does "
+                     f"not have, e.g. {list(extra)[:3]!r}")
 
         # 8. Every printed option line reaches the builder: a group's line, or
         # each of its choices' lines, is an option's raw in a unit of its entry.
@@ -1379,7 +1418,11 @@ def print_layout_report(rep: dict, n_files: int) -> None:
           + (" - " + ", ".join(ruled[:12]) if ruled else ""))
     if len(ruled) > 12:
         print(f"    .. and {len(ruled) - 12} more")
-    print(f"  unit names in capitals not in normal case here: {len(odd)}"
+    recs = rep["recordsRuled"]
+    print(f"  army rule, item, upgrade and common item names in capitals spelt by rule: "
+          f"{sum(recs.values())}"
+          + (" - " + ", ".join(f"{k} {n}" for k, n in recs.items()) if recs else ""))
+    print(f"  names in capitals not in normal case here: {len(odd)}"
           + (" - " + ", ".join(odd) if odd else ""))
     remapped = rep["remapped"]
     print(f"  units the builder files as Character Mounts (no pointsCost, no unitSize): "

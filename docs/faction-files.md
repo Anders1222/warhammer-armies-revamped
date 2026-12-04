@@ -99,9 +99,11 @@ preference:
    is "of,", but "IN'" is "In'"); a Roman numeral left in capitals (BIG 'UNS is
    "Big 'Uns", BE'LAKOR "Be'lakor").
 
-Only the case changes, the printed name's spacing kept, so the name
-lower-cases to the same slug it did and no id moves; `python export.py
---check` fails a name that changes more.
+Army rules, items and upgrades in the extras, and the common items, are
+spelt the same way, by steps 2 and 3 (see Extras); lore and spell names are
+copied as printed. Only the case changes, the printed name's spacing kept,
+so a name lower-cases to the same slug it did and no id moves; `python
+export.py --check` fails a name that changes more.
 
 The builder reads a saved list's units by name ignoring case, so its saved
 lists still find them. Its own tests do not: some look a WAR unit up by its
@@ -174,6 +176,19 @@ one of the fallbacks.
 
 ## Extras
 
+An army rule's, item's and upgrade's `name`, and a common item's, is in
+normal case: with no lower-case letter it is spelt as its book (the army's,
+or the rulebook's for a common item) spells it elsewhere, else by rule, as a
+unit's is (steps 2 and 3 under Units). A lore's and a spell's name are
+copied as printed.
+
+The builder's own tests look some upgrades up by their name in capitals,
+exactly ("RUNE OF FURY", "KNIGHTS PANTHER"), and its screens compare a saved
+list's upgrade and magic item picks with the extras by exact name, so a list
+saved with the names in capitals shows them unpicked. Both have to take the
+new spelling, or match ignoring case, in the change that brings these files
+into the builder.
+
 - `armySpecialRules`: the faction's `rules`, `{name, description}`.
 - `magicItems`: the faction's `items`, `{name, points, category,
   description, restriction}`, `restriction` the item's `only` or `null`.
@@ -223,11 +238,14 @@ the builder's files to the bundle they were mapped from, and fails when:
    (`manifest`, `composition`, `commonMagicItems`, `faction`, `extras`): an
    unknown option type or unit category, a unit with no profiles, a string
    where the builder wants a number or the reverse, a `null` `perModel`;
-2. a record is missing: a unit that does not yield its builder units, in
-   order (one, or one per priced profile), or an unsplit one whose name is
-   more than its printed name in another case; an item, army rule, upgrade or
-   spell that is not in the extras by name; a common item; a manifest key
-   with no files, or files with no key, or a `system` other than "war";
+2. a record is missing or misnamed: a unit that does not yield its builder
+   units, in order (one, or one per priced profile), or an unsplit one whose
+   name is more than its printed name in another case; an item, army rule,
+   upgrade or spell that is not in the extras by name, or is there more times
+   than the faction has it; an item, army rule, upgrade or common item whose
+   name is more than its printed name in another case; a common item missing
+   or out of the rulebook's order; a manifest key with no files, or files
+   with no key, or a `system` other than "war";
 3. a printed option line does not reach the builder: for every group, its
    line or every one of its choices' lines is the `raw` of some option, at
    any depth, in the units its entry yields;
@@ -242,6 +260,7 @@ the builder's files to the bundle they were mapped from, and fails when:
 The build report then adds, per army, the builder units, the entries split
 and the options by type; the names the source itself repeats within an army;
 the unit names in capitals that fell to the rule, the book having no spelling
-of them, and any that did not come out in normal case;
+of them, and how many army rule, item, upgrade and common item names did; and any name in
+capitals that did not come out in normal case;
 and the units with no `pointsCost` and no `unitSize` that are not Character
 Mounts, which the builder files as Character Mounts whatever their category.
