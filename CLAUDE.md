@@ -203,6 +203,16 @@ next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
+A rule that brings others with it says so twice: in its prose, and in a
+`#grants("Fear", "Magical Ward (5+)")` marker attached with no space to the end
+of the paragraph or bullet line that states it, each rule spelled as the books
+cite it. `#own-rule("Mark of Khorne")` at the end of a bullet, or of a run-in
+head's first paragraph, makes it a rule of its own in the export, split out of
+its parent. Both are invisible metadata - the page must stay byte-identical -
+and belong only in ARMY SPECIAL RULES and in the rulebook's SPECIAL RULES and
+TROOP TYPES; anywhere else the export stops. `docs/format.md` (Nested rules)
+says what counts as granted.
+
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
 page and a new page starts when the last one is full, in an unbreakable block so

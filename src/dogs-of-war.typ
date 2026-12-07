@@ -72,11 +72,11 @@ Enemies attacking Infantry models with this special rule suffer \-1 To Hit in cl
 
 #namecost("ELVEN GRACE", "")
 
-Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.
+Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.#grants("Dodge (6+)")
 
 #namecost("MERCENARIES", "")
 
-Every time a unit with this special rule fails a Break test, roll on the Mercenary Loyalty table below and apply the results. This rule has no effect on a unit that is joined by the Army General or Paymaster.
+Every time a unit with this special rule fails a Break test, roll on the Mercenary Loyalty table below and apply the results. This rule has no effect on a unit that is joined by the Army General or Paymaster.#grants("Disciplined")
 
 #chart((("D6", "Result"), ("1-3", "Wavering Loyalty: The unit flees as normal,
 and all models in the unit suffer a -1 modifier
@@ -85,7 +85,7 @@ special rule on their next Rally test.")))
 
 #namecost("OGRE CHARGE", "")
 
-The model has the Impact Hits (1) special rule. In addition, they add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge.
+The model has the Impact Hits (1) special rule. In addition, they add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge.#grants("Impact Hits (1)")
 
 #namecost("RACIAL DISTRUST", "")
 

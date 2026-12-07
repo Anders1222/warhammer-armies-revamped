@@ -52,7 +52,7 @@ This section of the book describes all the different units used in an Ogre Kingd
 
 #namecost("BENEATH CONTEMPT", "")
 
-Gnoblars have the Expendable special rule. In addition, even other Gnoblars treat them as being Expendable.
+Gnoblars have the Expendable special rule. In addition, even other Gnoblars treat them as being Expendable.#grants("Expendable")
 
 #namecost("BICKER", "")
 
@@ -60,7 +60,7 @@ Roll a D6 at the beginning of each of your turns for each unit with this special
 
 #namecost("OGRE CHARGE", "")
 
-Each model on foot with the Ogre Charge special rule that successfully charges an enemy has the Impact Hits (1) special rule. In addition, they add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge.
+Each model on foot with the Ogre Charge special rule that successfully charges an enemy has the Impact Hits (1) special rule. In addition, they add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge.#grants("Impact Hits (1)")
 
 #namecost("BLOOD VULTURE", "")
 

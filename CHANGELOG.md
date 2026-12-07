@@ -1,5 +1,34 @@
 # Changelog
 
+## Nested rules — 2026-12-07
+
+The army builder's unit cards can show the rules a rule brings with it:
+Daemonic brings Fear, Magical Attacks and Magical Ward (5+). The source
+declares them beside the sentence that grants them, with invisible markers
+the export reads, and the printed books do not change by a byte. No rule
+prose is parsed.
+
+Added:
+
+- `#grants(..)` and `#own-rule(..)` in `src/template.typ`, and 118 of them
+  in the rulebook and seventeen army books.
+- `nestedRules` on a faction's rule: the rules it grants, as citations.
+- `rulebook.nestedRules`, the same for the rulebook's rules, and
+  `rulebook.troopTypes`, the twelve troop types with the rules each is
+  subject to.
+- 23 rules split out of their parents, because units cite them or a rule
+  points at them: the Marks of Chaos and the Daemon alignments, the three
+  Slayers, Berserk Rage, Heroic Killing Blow, Loose Formation and
+  Skirmishers & Combat. Each follows its parent, which loses its text.
+- Gate checks: every pointer resolves, none runs in a circle, a split rule
+  left its parent; and a build report of the units' special-rule citations
+  that resolve to no rule, without the split rules and with them.
+
+Unchanged:
+
+- formatVersion 2, and every field outside the rules: the option classifier
+  does not learn the split rules, so `optionGroups` are as they were.
+
 ## The builder's layout moves to the builder — 2026-12-07
 
 The army builder converts the formatVersion 2 bundle into its own per-army

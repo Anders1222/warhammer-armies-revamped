@@ -14,7 +14,9 @@ template is the schema: add a field to `UNIT_FIELDS` and it is exported;
 rename a magic-item category and the export follows. The two chapters that
 have no record form - an army's special rules, and the rulebook's prose - are
 exported from the chapter body the column code drops, cut at the heads the
-way `balanced-columns(whole: true)` cuts it.
+way `balanced-columns(whole: true)` cuts it. A rule's `grants` and `own-rule`
+markers arrive in that body too: the rules it brings with it, and the bullets
+and run-in heads that are rules of their own.
 
 The bundle's shape, top down (docs/format.md has the full description and
 worked examples):
@@ -22,7 +24,10 @@ worked examples):
   formatVersion             2
   system, version, source   the edition, the rulebook's version, the commit
   rulebook
-    rules        {name: text}   every headed rule under SPECIAL RULES
+    rules        {name: text}   every headed rule under SPECIAL RULES, and each
+                                split out of one, after it
+    nestedRules  {name: [..]}   the rules a rule brings with it, as citations
+    troopTypes   [{name, nestedRules}]  the TROOP TYPES chapter's types
     items        [..]           the common magic items, by category
     lores        [..]           the eight lores, spells with level and cast
     weapons      [..]           WEAPONS & ARMOUR heads with their profile rows
@@ -30,7 +35,8 @@ worked examples):
   composition               CHOOSING YOUR ARMY as data: percentages, duplicates
   factions {slug:
     id, name, version, align
-    rules        [{id, name, text}]         ARMY SPECIAL RULES
+    rules        [{id, name, text, nestedRules}]  ARMY SPECIAL RULES, a rule
+                                split out of one after it
     items        [{id, category, name, cost, type, only, bound, oneUse, common, text}]
     upgrades     [{id, chapter, group, name, cost, only, bound, oneUse, text}]
     lores        [{id, name, spells: [{name, level, cast, text}]}]
@@ -66,13 +72,17 @@ by " | ".
     python export.py --check               # export, then verify against src/ and out/
 
 `--check` is the gate: every unit, item, spell, upgrade and rule head the
-source declares is in the bundle, every string field is byte-identical to the
-source and none is cut short (its line wrapped into its body, a special
-rule's bracket left open), every printed option line is in `optionGroups`
-exactly once and is in the source, every word of exported text is a word on
-the rendered page, and the bundle conforms to schema/war.schema.json. It then
-prints the build report: groups and choices per faction, what stayed
-unclassified, unit sizes that did not parse, and ids that needed a suffix.
+source declares is in the bundle, each `own-rule` one rule more, every string
+field is byte-identical to the source and none is cut short (its line wrapped
+into its body, a special rule's bracket left open), every printed option line
+is in `optionGroups` exactly once and is in the source, every word of
+exported text is a word on the rendered page, every nested-rule pointer names
+a rule and none runs in a circle, and the bundle conforms to
+schema/war.schema.json. It then prints the
+build report: groups and choices per faction, what stayed unclassified, unit
+sizes that did not parse, ids that needed a suffix, and the nested rules: the
+pointers and split rules per book, and the units' special-rule citations that
+resolve to no rule, without the split rules and with them.
 """
 
 from __future__ import annotations
@@ -132,6 +142,9 @@ SKIP = {"pagebreak", "colbreak", "v", "h", "image", "place", "repeat", "line",
 # up to the paragraph break that ends the record.
 RECORDS = {"magic-item", "upgrade", "spell"}
 
+# A rule's markers, never text: the rules it grants, a bullet or head that is a rule of its own.
+MARKERS = {"grants", "own-rule"}
+
 
 class Walker:
     """Turn a serialised content tree into blocks.
@@ -142,6 +155,9 @@ class Walker:
       ("table", [[cell, ..], ..])  first row is the header
       ("head", name, cost)        a `namecost` head
       ("heading", level, text)
+      ("mark", value)             a `grants`/`own-rule` marker, after its paragraph
+
+    A list item that carries markers has them in `marks`, and its bold name in `bold`.
     """
 
     def __init__(self) -> None:
@@ -149,6 +165,7 @@ class Walker:
         self.cur: list[str] = []
         self.list_open = False
         self.suppress = False
+        self.marks: list[dict] = []
 
     # -- inline -------------------------------------------------------------
 
@@ -162,6 +179,8 @@ class Walker:
         if text:
             self.out.append(("p", text))
             self.list_open = False
+        self.out.extend(("mark", m) for m in self.marks)
+        self.marks = []
 
     def push(self, block: tuple) -> None:
         self.flush()
@@ -238,6 +257,9 @@ class Walker:
         text = "\n".join(b[1] for b in inner.out if b[0] == "p")
         sub = [it for b in inner.out if b[0] == "list" for it in b[1]]
         item = {"text": text, "sub": sub}
+        marks = [b[1] for b in inner.out if b[0] == "mark"]
+        if marks:
+            item["marks"], item["bold"] = marks, bold_name(node.get("body"))
         if self.list_open and self.out and self.out[-1][0] == "list":
             self.out[-1][1].append(item)
         else:
@@ -258,7 +280,10 @@ class Walker:
         if not isinstance(value, dict):
             return
         kind = value.get("kind")
-        if kind in RECORDS:
+        if kind in MARKERS:
+            if not self.suppress:
+                self.marks.append(value)
+        elif kind in RECORDS:
             # The record's head and text follow, to the paragraph break; the
             # record itself arrives as its own event.
             self.flush()
@@ -303,6 +328,16 @@ def find_meta(node, kind: str):
             found = find_meta(n, kind)
             if found is not None:
                 return found
+    return None
+
+
+def bold_name(node) -> str | None:
+    """The bold name a bullet opens on, `*Name:*`, without its colon."""
+    seq = isinstance(node, dict) and node.get("func") == "sequence"
+    kids = node.get("children", []) if seq else [node]
+    first = next((k for k in kids if not (isinstance(k, dict) and k.get("func") == "space")), None)
+    if isinstance(first, dict) and first.get("func") == "strong":
+        return text_of(first.get("body")).strip().rstrip(":").strip()
     return None
 
 
@@ -538,16 +573,18 @@ def rule_names_of(unit: dict) -> dict[str, str]:
 class Vocab:
     """What the rulebook and a faction lend the option classifier."""
 
-    def __init__(self, rulebook: dict) -> None:
-        self.rules = {norm_rule(n) for n in rulebook["rules"]}
+    def __init__(self, rulebook: dict, split: set[str]) -> None:
+        # A rule split out of another is not offered to the classifier.
+        self.rules = {norm_rule(n) for n in rulebook["rules"] if n not in split}
         self.gear = {w["name"].casefold() for w in rulebook["weapons"]
                      if w["name"].isupper() and not re.search(r"chart|firing|resolving", w["name"], re.I)}
 
 
-def enrich_unit(unit: dict, args: dict, ids: Ids, vocab: Vocab, fac: dict, families,
-                upgrade_names, report: dict) -> None:
+def enrich_unit(unit: dict, args: dict, ids: Ids, vocab: Vocab, rules: set[str], fac: dict,
+                families, upgrade_names, report: dict) -> None:
     """The formatVersion 2 fields of a unit, added beside the record's own.
-    `args` is the entry as the source wrote it."""
+    `args` is the entry as the source wrote it; `rules` the rule names the
+    classifier knows, the rulebook's and the faction's."""
     unit["id"] = ids.assign(("units",), unit["name"])
     section, tier, named = SECTIONS.get(unit["category"], (None, None, False))
     unit["section"], unit["tier"], unit["named"] = section, tier, named
@@ -570,8 +607,7 @@ def enrich_unit(unit: dict, args: dict, ids: Ids, vocab: Vocab, fac: dict, famil
     if isinstance(args.get("special-rules"), str):
         unit["specialRulesList"] = rule_list(unit["specialRules"])
     profiles = sorted(((r["name"], r["id"]) for r in unit["profiles"]), key=lambda p: -len(p[0]))
-    ctx = Context(profiles=profiles,
-                  rules=vocab.rules | {norm_rule(r["name"]) for r in fac["rules"]},
+    ctx = Context(profiles=profiles, rules=rules,
                   unit_rules=rule_names_of(unit), gear=vocab.gear,
                   families=families, upgrade_names=upgrade_names)
     unit["optionGroups"] = option_groups(unit.get("options"), ctx, ids, unit["name"], report)
@@ -613,8 +649,8 @@ def upgrade_of(ev: dict, chapter: str, group: str | None) -> dict:
             "oneUse": ev.get("one-use", False), "text": text_of(ev.get("body"))}
 
 
-def heads_of(blocks: list[tuple]) -> tuple[str, list[dict]]:
-    """A prose chapter cut at its heads: the intro, then (name, text) records."""
+def cut_heads(blocks: list[tuple]) -> tuple[list[tuple], list[dict]]:
+    """A prose chapter cut at its heads: the intro's blocks, then each head with its blocks."""
     intro: list[tuple] = []
     records: list[dict] = []
     for b in blocks:
@@ -627,16 +663,119 @@ def heads_of(blocks: list[tuple]) -> tuple[str, list[dict]]:
             records[-1]["blocks"].append(b)
         else:
             intro.append(b)
-    out = []
-    for r in records:
-        rec = {"name": r["name"], "text": render(r["blocks"])}
-        if "cost" in r:
-            rec["cost"] = r["cost"]
-        tables = [b[1] for b in r["blocks"] if b[0] == "table"]
-        if tables:
-            rec["tables"] = tables
-        out.append(rec)
-    return render(intro), out
+    return intro, records
+
+
+def head_record(r: dict, blocks: list[tuple]) -> dict:
+    """A head cut by `cut_heads` as a (name, text) record, its text set from `blocks`."""
+    rec = {"name": r["name"], "text": render(blocks)}
+    if "cost" in r:
+        rec["cost"] = r["cost"]
+    tables = [b[1] for b in blocks if b[0] == "table"]
+    if tables:
+        rec["tables"] = tables
+    return rec
+
+
+def heads_of(blocks: list[tuple]) -> tuple[str, list[dict]]:
+    """A prose chapter cut at its heads: the intro, then (name, text) records."""
+    intro, records = cut_heads(blocks)
+    return render(intro), [head_record(r, r["blocks"]) for r in records]
+
+
+# --- nested rules -------------------------------------------------------------
+
+def marks_in(item: dict) -> list[dict]:
+    """A bullet's markers, its sub-bullets' included, in order."""
+    return item.get("marks", []) + [m for s in item["sub"] for m in marks_in(s)]
+
+
+def marks_of(blocks: list[tuple]) -> list[dict]:
+    """Every marker in blocks, in order, those in bullets included."""
+    out: list[dict] = []
+    for b in blocks:
+        if b[0] == "mark":
+            out.append(b[1])
+        elif b[0] == "list":
+            out.extend(m for it in b[1] for m in marks_in(it))
+    return out
+
+
+def granted(marks: list[dict]) -> list[str]:
+    return [r for m in marks if m["kind"] == "grants" for r in m["rules"]]
+
+
+def split_record(name: str, text: str, pointers: list[str]) -> dict:
+    rec = {"name": name, "text": text}
+    if pointers:
+        rec["nestedRules"] = pointers
+    return rec
+
+
+def read_region(blocks: list[tuple], where: str
+                ) -> tuple[list[tuple], list[str], list[str], list[dict]]:
+    """A rule's blocks with its markers read out of them: the blocks without
+    the markers and without the bullets that are rules of their own, the rules
+    the rest grants in marker order, the `own-rule` names standing outside a
+    bullet, and each split bullet as a record, its text without the bold name
+    it opens on."""
+    kept: list[tuple] = []
+    pointers: list[str] = []
+    own: list[str] = []
+    splits: list[dict] = []
+    for b in blocks:
+        if b[0] == "mark":
+            if b[1]["kind"] == "grants":
+                pointers.extend(b[1]["rules"])
+            else:
+                own.append(b[1]["name"])
+        elif b[0] == "list":
+            items = []
+            for it in b[1]:
+                marks = marks_in(it)
+                names = [m["name"] for m in marks if m["kind"] == "own-rule"]
+                if not names:
+                    items.append(it)
+                    pointers.extend(granted(marks))
+                    continue
+                name = names[0]
+                if (len(names) > 1 or it.get("bold") != name
+                        or not it["text"].startswith(name + ":")):
+                    raise SystemExit(f"export: {where}: #own-rule({name!r}) must name, once, "
+                                     f"the bold name its bullet opens on ({it.get('bold')!r})")
+                text = "\n".join([it["text"][len(name) + 1:].strip()] + render_items(it["sub"]))
+                splits.append(split_record(name, text, granted(marks)))
+            if items:
+                kept.append(("list", items))
+        else:
+            kept.append(b)
+    return kept, pointers, own, splits
+
+
+def faction_rules(blocks: list[tuple], where: str
+                  ) -> tuple[list[dict], list[tuple[dict, dict]], int]:
+    """ARMY SPECIAL RULES as rules: each head a rule with the rules it grants
+    as `nestedRules`, and each bullet that is a rule of its own after it.
+    Returns the rules, (parent, split) pairs, and the markers read."""
+    intro, heads = cut_heads(blocks)
+    if marks_of(intro):
+        raise SystemExit(f"export: {where}: a #grants or #own-rule before the first rule")
+    rules: list[dict] = []
+    pairs: list[tuple[dict, dict]] = []
+    read = 0
+    for h in heads:
+        read += len(marks_of(h["blocks"]))
+        kept, pointers, own, splits = read_region(h["blocks"], f"{where}: {h['name']}")
+        if own:
+            raise SystemExit(f"export: {where}: {h['name']}: #own-rule({own[0]!r}) outside a "
+                             f"bullet; every head here is a rule already")
+        rec = head_record(h, kept)
+        if pointers:
+            rec["nestedRules"] = pointers
+        rules.append(rec)
+        rules.extend(splits)
+        pairs.extend((rec, s) for s in splits)
+    return rules, pairs, read
 
 
 def is_lore(title: str) -> bool:
@@ -649,11 +788,18 @@ def build_faction(book: dict, ids: Ids, vocab: Vocab, report: dict) -> dict:
                  "align": meta.get("align"), "rules": [], "items": [],
                  "upgrades": [], "lores": [], "prose": [], "units": []}
     written: list[dict] = []   # each unit's arguments as the source wrote them
-    chapter = ""
+    split: list[tuple[dict, dict]] = []   # (parent, rule split out of it)
+    placed: list[tuple[str, str]] = []    # (chapter, nearest name) of each marker
+    read = 0                              # markers the special rules account for
+    chapter = place = ""
     section: str | None = None
     lore: dict | None = None
     for ev in book["events"]:
         kind = ev.get("kind")
+        if kind in MARKERS:
+            placed.append((chapter, place))
+            continue
+        place = text_of(ev["body"]) if kind == "heading" else ev.get("name") or place
         if kind == "heading":
             text = text_of(ev["body"])
             if ev["level"] == 1:
@@ -679,21 +825,36 @@ def build_faction(book: dict, ids: Ids, vocab: Vocab, report: dict) -> dict:
                 fac["lores"].append(lore)
             lore["spells"].append(spell_of(ev))
         elif kind == "prose":
-            intro, records = heads_of(blocks_of(ev["body"]))
+            blocks = blocks_of(ev["body"])
             if chapter.upper() == "ARMY SPECIAL RULES":
-                fac["rules"].extend(records)
+                rules, pairs, n = faction_rules(blocks, f"{meta['slug']}: {chapter}")
+                fac["rules"].extend(rules)
+                split.extend(pairs)
+                read += n
             else:
-                for r in records:
+                for r in heads_of(blocks)[1]:
                     fac["prose"].append({"chapter": chapter, **r})
+    # A marker belongs to a rule of ARMY SPECIAL RULES and nowhere else.
+    stray = [p for p in placed if p[0].upper() != "ARMY SPECIAL RULES"]
+    if stray:
+        raise SystemExit(f"export: {meta['slug']}: #grants/#own-rule outside ARMY SPECIAL RULES, "
+                         f"in {stray[0][0]} at {stray[0][1]!r}")
+    if len(placed) != read:
+        raise SystemExit(f"export: {meta['slug']}: {len(placed) - read} #grants/#own-rule in "
+                         f"ARMY SPECIAL RULES belong to no rule")
 
     # formatVersion 2: ids on every record, then the units' typed fields, which
     # need the faction's rules and upgrade families to classify against.
     for table in ("rules", "items", "upgrades", "lores"):
         for rec in fac[table]:
             rec["id"] = ids.assign((table,), rec["name"])
+    report["split"] = [(p["id"], s["id"]) for p, s in split]
     families, upgrade_names = family_patterns(fac["upgrades"])
+    # The classifier is not offered split rules, so the option groups stay as they were.
+    rules = vocab.rules | {norm_rule(r["name"]) for r in fac["rules"]
+                           if not any(r is s for _, s in split)}
     for unit, args in zip(fac["units"], written):
-        enrich_unit(unit, args, ids, vocab, fac, families, upgrade_names, report)
+        enrich_unit(unit, args, ids, vocab, rules, fac, families, upgrade_names, report)
     by_name = {u["name"].casefold(): u["id"] for u in fac["units"]}
     constraints = []
     for unit in fac["units"]:
@@ -704,8 +865,9 @@ def build_faction(book: dict, ids: Ids, vocab: Vocab, report: dict) -> dict:
     return fac
 
 
-def build_rulebook(book: dict) -> dict:
-    """The rulebook as a heading tree, with the parts the builder wants lifted out."""
+def build_rulebook(book: dict) -> tuple[dict, list[tuple[str, str]]]:
+    """The rulebook as a heading tree, with the parts the builder wants lifted
+    out, and the (parent, split) pairs of the rules split out of another."""
     meta = book["meta"]
     chapters: list[dict] = []
     stack: list[dict] = []
@@ -713,6 +875,9 @@ def build_rulebook(book: dict) -> dict:
     lores: list[dict] = []
     seen_headings: list[str] = []   # headings a prose body already placed
     lore: dict | None = None
+    own_blocks: dict[int, list[tuple]] = {}   # a node's blocks before its first head
+    placed: list[tuple[str, str]] = []        # (chapter, heading) of each marker
+    chapter = place = ""
 
     def open_node(level: int, title: str) -> None:
         nonlocal stack
@@ -724,8 +889,13 @@ def build_rulebook(book: dict) -> dict:
 
     for ev in book["events"]:
         kind = ev.get("kind")
-        if kind == "heading":
+        if kind in MARKERS:
+            placed.append((chapter, place))
+        elif kind == "heading":
             text = text_of(ev["body"])
+            place = text
+            if ev["level"] == 1:
+                chapter = text
             # A heading inside a two-columns body was placed by the prose walk
             # already; the realised element is the same heading a second time.
             if seen_headings and seen_headings[0] == text:
@@ -757,6 +927,7 @@ def build_rulebook(book: dict) -> dict:
                         node["heads"][-1]["blocks"].append(b)
                     else:
                         node["text"] = "\n".join(t for t in (node["text"], render([b])) if t)
+                        own_blocks.setdefault(id(node), []).append(b)
                 else:
                     pending.append(b)
         elif kind == "magic-item":
@@ -766,6 +937,96 @@ def build_rulebook(book: dict) -> dict:
                 lore = {"name": stack[-1]["title"] if stack else "", "spells": []}
                 lores.append(lore)
             lore["spells"].append(spell_of(ev))
+
+    def find(title: str) -> dict | None:
+        return next((c for c in chapters if c["title"].upper() == title), None)
+
+    # Every headed rule under SPECIAL RULES, whatever its depth: the chapter's
+    # own level-3 heads and those under DEPLOYMENT / FORMATION SPECIAL RULES.
+    # Read before `finish` renders the heads, for the markers in their blocks.
+    rules: dict[str, str] = {}
+    nested: dict[str, list[str]] = {}
+    split: list[tuple[str, str]] = []
+    read = 0
+
+    def add(name: str, text: str, pointers: list[str], parent: str | None = None) -> None:
+        if name in rules:
+            raise SystemExit(f"export: rulebook: two rules are named {name!r}")
+        rules[name] = text
+        if pointers:
+            nested[name] = pointers
+        if parent:
+            split.append((parent, name))
+
+    def take(title: str, blocks: list[tuple], heads: list[dict], tail: list[str]) -> None:
+        """A rule, its own blocks, its run-in heads and its sub-headings' text,
+        and after it the rules split out of it, in source order."""
+        nonlocal read
+        where = f"rulebook: {title}"
+        read += len(marks_of(blocks)) + sum(len(marks_of(h["blocks"])) for h in heads)
+        kept, pointers, own, splits = read_region(blocks, where)
+        if own:
+            raise SystemExit(f"export: {where}: #own-rule({own[0]!r}) outside a run-in head "
+                             f"or bullet")
+        parts = [render(kept)]
+        after = [(title, s) for s in splits]
+        for h in heads:
+            hkept, hpointers, hown, hsplits = read_region(h["blocks"], f"{where}: {h['name']}")
+            if hown and hown != [h["name"]]:
+                raise SystemExit(f"export: {where}: #own-rule({hown[0]!r}) under the head "
+                                 f"{h['name']!r}")
+            if hown:
+                after.append((title, split_record(h["name"], render(hkept), hpointers)))
+            else:
+                parts.append(h["name"] + "\n" + render(hkept))
+                pointers += hpointers
+            after.extend((h["name"] if hown else title, s) for s in hsplits)
+        add(title, "\n".join(t for t in parts + tail if t), pointers)
+        for parent, s in after:
+            add(s["name"], s["text"], s.get("nestedRules", []), parent)
+
+    def collect(node: dict, depth: int) -> None:
+        if depth >= 3 and node["level"] >= 3:
+            take(node["title"], own_blocks.get(id(node), []), node["heads"],
+                 [c["title"] + "\n" + c["text"] for c in node["children"]])
+        for c in node["children"]:
+            collect(c, c["level"])
+
+    special = find("SPECIAL RULES")
+    if special:
+        for c in special["children"]:
+            collect(c, c["level"])
+        for h in special["heads"]:
+            take(h["name"], h["blocks"], [], [])
+
+    # Each troop type, with the rules its SPECIAL RULES head lists.
+    troop_types: list[dict] = []
+
+    def region_marks(node: dict) -> list[dict]:
+        return (marks_of(own_blocks.get(id(node), []))
+                + [m for h in node["heads"] for m in marks_of(h["blocks"])]
+                + [m for c in node["children"] for m in region_marks(c)])
+
+    types = find("TROOP TYPES")
+    for c in types["children"] if types else []:
+        marks = region_marks(c)
+        read += len(marks)
+        if any(m["kind"] == "own-rule" for m in marks):
+            raise SystemExit(f"export: rulebook: TROOP TYPES: {c['title']}: #own-rule; a troop "
+                             f"type has no rule to split one out of")
+        rec = {"name": c["title"]}
+        if granted(marks):
+            rec["nestedRules"] = granted(marks)
+        troop_types.append(rec)
+
+    # A marker belongs to a rule or a troop type and nowhere else.
+    stray = [p for p in placed if p[0].upper() not in ("SPECIAL RULES", "TROOP TYPES")]
+    if stray:
+        raise SystemExit(f"export: rulebook: #grants/#own-rule outside SPECIAL RULES and TROOP "
+                         f"TYPES, in {stray[0][0]} at {stray[0][1]!r}")
+    if len(placed) != read:
+        raise SystemExit(f"export: rulebook: {len(placed) - read} #grants/#own-rule in SPECIAL "
+                         f"RULES or TROOP TYPES belong to no rule or troop type")
 
     def finish(node: dict) -> None:
         heads = []
@@ -784,28 +1045,6 @@ def build_rulebook(book: dict) -> dict:
     for c in chapters:
         finish(c)
 
-    def find(title: str) -> dict | None:
-        return next((c for c in chapters if c["title"].upper() == title), None)
-
-    # Every headed rule under SPECIAL RULES, whatever its depth: the chapter's
-    # own level-3 heads and those under DEPLOYMENT / FORMATION SPECIAL RULES.
-    rules: dict[str, str] = {}
-
-    def collect(node: dict, depth: int) -> None:
-        if depth >= 3 and node["level"] >= 3:
-            rules[node["title"]] = "\n".join(
-                t for t in ([node["text"]] + [h["name"] + "\n" + h["text"] for h in node["heads"]]
-                            + [c["title"] + "\n" + c["text"] for c in node["children"]]) if t)
-        for c in node["children"]:
-            collect(c, c["level"])
-
-    special = find("SPECIAL RULES")
-    if special:
-        for c in special["children"]:
-            collect(c, c["level"])
-        for h in special["heads"]:
-            rules[h["name"]] = h["text"]
-
     weapons: list[dict] = []
     arms = find("WEAPONS & ARMOUR")
     if arms:
@@ -817,8 +1056,9 @@ def build_rulebook(book: dict) -> dict:
         lift(arms, arms["title"])
 
     return {"name": meta["army"], "version": meta["version"], "rules": rules,
+            "nestedRules": nested, "troopTypes": troop_types,
             "items": items, "lores": lores, "weapons": weapons,
-            "chapters": chapters}
+            "chapters": chapters}, split
 
 
 # --- assembly -----------------------------------------------------------------
@@ -846,13 +1086,13 @@ def export() -> tuple[dict, dict[str, dict], dict]:
     rules_books = [b for b in books if b["meta"]["layout"] == "rules"]
     if not rules_books:
         raise SystemExit("export: no book declares layout: \"rules\"")
-    rulebook = build_rulebook(rules_books[0])
+    rulebook, split = build_rulebook(rules_books[0])
     data: dict = {"formatVersion": FORMAT_VERSION, "system": "war",
                   "version": rules_books[0]["meta"]["version"], "source": git_head(),
                   "rulebook": rulebook, "composition": rulebook_composition(rulebook),
                   "factions": {}}
-    vocab = Vocab(rulebook)
-    report: dict = {"factions": {}}
+    vocab = Vocab(rulebook, {name for _, name in split})
+    report: dict = {"factions": {}, "rulebook": {"split": split}}
     for book in books:
         meta = book["meta"]
         if meta["layout"] == "rules":
@@ -877,10 +1117,10 @@ def words(text: str) -> list[str]:
 
 
 # Keys whose value is data the export made up, not words from the page: ids,
-# kinds and the slugs that point at other records.
+# kinds, the slugs that point at other records, and the rules a rule grants.
 NOT_TEXT = {"tables", "id", "kind", "select", "role", "family", "families", "appliesTo",
             "section", "tier", "itemTypes", "unitIds", "profileId", "requires", "type",
-            "unitId", "per"}
+            "unitId", "per", "nestedRules"}
 
 
 def texts_of(value) -> list[str]:
@@ -964,20 +1204,21 @@ def count_src(src: str, pattern: str) -> int:
 
 
 def rules_heads_in_src(src: str) -> int:
-    """The heads under ARMY SPECIAL RULES, to the chapter that follows it."""
+    """The heads under ARMY SPECIAL RULES, to the chapter that follows it, and
+    the rules split out of them."""
     m = re.search(r"^= ARMY SPECIAL RULES\n(.*?)"
                   r"(?=^= |^#lore\(|^#upgrade-chapter\(|^#magic-item-chapter)",
                   src, re.S | re.M)
-    return count_src(m.group(1), r'^#namecost\(') if m else 0
+    return count_src(m.group(1), r'^#namecost\(') + m.group(1).count("#own-rule(") if m else 0
 
 
 def rulebook_rules_in_src(src: str) -> int:
     m = re.search(r"^= SPECIAL RULES\n(.*?)(?=^= )", src, re.S | re.M)
-    return count_src(m.group(1), r'^=== ') if m else 0
+    return count_src(m.group(1), r'^=== ') + m.group(1).count("#own-rule(") if m else 0
 
 
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
-              "weapons", "chapters")
+              "weapons", "chapters", "troopTypes")
 
 
 def check(data: dict, raw: dict[str, dict], report: dict) -> int:
@@ -1150,6 +1391,10 @@ def check(data: dict, raw: dict[str, dict], report: dict) -> int:
                     if name.casefold() not in defined | own:
                         unresolved[name] += 1
 
+    # 5. Nested rules: pointers resolve, without a cycle; split rules left their parents.
+    check_nesting(data, report, fail)
+    report["nesting"] = nesting_stats(data, report)
+
     print("exported: " + ", ".join(f"{totals[k]} {k}" for k in ("units", "items", "spells", "upgrades", "rules")))
     unparsed = [f"{s}/{u['name']}" for s in slugs for u in data["factions"][s]["units"]
                 if isinstance(u.get("options"), str)]
@@ -1187,6 +1432,152 @@ def print_report(report: dict) -> None:
         print("    " + s)
     if len(suffixed) > 12:
         print(f"    .. and {len(suffixed) - 12} more")
+    if "nesting" not in report:
+        return
+    nest = report["nesting"]
+    print(f"  {'nested rules':<20} {'rules':>5} {'pointers':>8} {'split':>5}")
+    for book, (rules, pointers, split) in nest["books"].items():
+        print(f"  {book:<20} {rules:>5} {pointers:>8} {split:>5}")
+    rules, pointers = nest["troopTypes"]
+    print(f"  {'rulebook troop types':<20} {rules:>5} {pointers:>8}")
+    print("  special-rule citations resolving to no rule, without and with the split rules:")
+    print(f"  {'faction':<20} {'before':>6} {'after':>6}")
+    for slug, (before, after) in nest["citations"].items():
+        print(f"  {slug:<20} {sum(before.values()):>6} {sum(after.values()):>6}")
+    print(f"  {'total':<20} {sum(sum(b.values()) for b, _ in nest['citations'].values()):>6} "
+          f"{sum(sum(a.values()) for _, a in nest['citations'].values()):>6}")
+    print("  unresolved after:")
+    for slug, (_, after) in nest["citations"].items():
+        if after:
+            print(f"    {slug}: " + ", ".join(f"{n} ({c})" for n, c in after.most_common()))
+
+
+# --- the gate: nested rules ---------------------------------------------------
+
+def cite_key(name: str) -> str:
+    """A rule as cited, as looked up: the value in brackets dropped, a
+    trailing "." off, case folded."""
+    return re.sub(r"\s*\([^)]*\)", "", name).strip().rstrip(".").casefold()
+
+
+def keyed(names, book: str) -> dict[str, tuple[str, str]]:
+    """Each citation key to the first rule that answers to it, as a (book, name) node."""
+    out: dict[str, tuple[str, str]] = {}
+    for n in names:
+        out.setdefault(cite_key(n), (book, n))
+    return out
+
+
+def lookups(data: dict, slug: str, report: dict, split: bool = True) -> list[dict]:
+    """Where a rule cited in `slug` is looked up, in order: the faction's rules,
+    the named rules any of its units define, the rulebook's rules; a rulebook
+    rule looks in the rulebook alone. Without `split`, split rules are left out."""
+    rb_split = {name for _, name in report["rulebook"]["split"]}
+    rulebook = keyed((n for n in data["rulebook"]["rules"] if split or n not in rb_split),
+                     "rulebook")
+    if slug == "rulebook":
+        return [rulebook]
+    fac = data["factions"][slug]
+    fac_split = {sid for _, sid in report["factions"][slug]["split"]}
+    own = keyed((r["name"] for r in fac["rules"] if split or r["id"] not in fac_split), slug)
+    units = keyed((r["name"] for u in fac["units"] for v in u.values() if isinstance(v, list)
+                   for r in v if isinstance(r, dict) and "name" in r and "text" in r),
+                  f"{slug} units")
+    return [own, units, rulebook]
+
+
+def resolve(name: str, tables: list[dict]) -> tuple[str, str] | None:
+    key = cite_key(name)
+    return next((t[key] for t in tables if key in t), None)
+
+
+def check_nesting(data: dict, report: dict, fail) -> None:
+    """Every pointer resolves and none is twice in one rule, the graph of
+    resolved pointers has no cycle, and a split rule has text that its
+    parent's text no longer holds."""
+    graph: dict[tuple[str, str], list[tuple[str, str]]] = {}
+
+    def link(book: str, owner: str, pointers: list[str], tables: list[dict]) -> None:
+        for p in sorted({p for p in pointers if pointers.count(p) > 1}):
+            fail(f"{book}: {owner} points at {p!r} twice")
+        for p in pointers:
+            target = resolve(p, tables)
+            if target is None:
+                fail(f"{book}: {owner} points at {p!r}, which names no rule")
+            else:
+                graph.setdefault((book, owner), []).append(target)
+
+    rb = data["rulebook"]
+    tables = lookups(data, "rulebook", report)
+    for name, pointers in rb["nestedRules"].items():
+        link("rulebook", name, pointers, tables)
+    for t in rb["troopTypes"]:
+        link("rulebook", f"troop type {t['name']}", t.get("nestedRules", []), tables)
+    for slug in sorted(data["factions"]):
+        tables = lookups(data, slug, report)
+        for r in data["factions"][slug]["rules"]:
+            link(slug, r["name"], r.get("nestedRules", []), tables)
+
+    state: dict[tuple[str, str], int] = {}   # 1 while on the path, 2 when done
+    path: list[tuple[str, str]] = []
+
+    def visit(node: tuple[str, str]) -> None:
+        state[node] = 1
+        path.append(node)
+        for nxt in graph.get(node, []):
+            if state.get(nxt) == 1:
+                ring = path[path.index(nxt):] + [nxt]
+                fail(f"{node[0]}: nested rules run in a circle: "
+                     + " -> ".join(f"{b}/{n}" for b, n in ring))
+            elif nxt not in state:
+                visit(nxt)
+        path.pop()
+        state[node] = 2
+
+    for node in list(graph):
+        if node not in state:
+            visit(node)
+
+    def cut(book: str, parent: str, name: str, parent_text: str, text: str) -> None:
+        if not text.strip():
+            fail(f"{book}: split rule {name!r} has no text")
+        elif text in parent_text:
+            fail(f"{book}: split rule {name!r} is still in the text of {parent!r}")
+
+    for parent, name in report["rulebook"]["split"]:
+        cut("rulebook", parent, name, rb["rules"][parent], rb["rules"][name])
+    for slug in sorted(data["factions"]):
+        by_id = {r["id"]: r for r in data["factions"][slug]["rules"]}
+        for pid, sid in report["factions"][slug]["split"]:
+            parent, rule = by_id[pid], by_id[sid]
+            cut(slug, parent["name"], rule["name"], parent["text"], rule["text"])
+
+
+def nesting_stats(data: dict, report: dict) -> dict:
+    """For the build report: per book, the rules with pointers, the pointers
+    and the split rules; per faction, the units' special-rule citations that
+    resolve to no rule, without the split rules and with them."""
+    rb = data["rulebook"]
+    books = {"rulebook": (len(rb["nestedRules"]), sum(map(len, rb["nestedRules"].values())),
+                          len(report["rulebook"]["split"]))}
+    citations: dict[str, tuple[Counter, Counter]] = {}
+    for slug in sorted(data["factions"]):
+        fac = data["factions"][slug]
+        pointed = [r["nestedRules"] for r in fac["rules"] if r.get("nestedRules")]
+        books[slug] = (len(pointed), sum(map(len, pointed)), len(report["factions"][slug]["split"]))
+        before, after = Counter(), Counter()
+        without, with_ = lookups(data, slug, report, split=False), lookups(data, slug, report)
+        for unit in fac["units"]:
+            for c in unit.get("specialRulesList", []):
+                name = re.sub(r"\s*\([^)]*\)", "", c).strip().rstrip(".")
+                if resolve(c, without) is None:
+                    before[name] += 1
+                if resolve(c, with_) is None:
+                    after[name] += 1
+        citations[slug] = (before, after)
+    pointed = [t["nestedRules"] for t in rb["troopTypes"] if t.get("nestedRules")]
+    return {"books": books, "troopTypes": (len(pointed), sum(map(len, pointed))),
+            "citations": citations}
 
 
 def cited(rules: str) -> list[str]:

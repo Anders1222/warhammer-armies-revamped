@@ -56,11 +56,11 @@ A unit with this special rule that successfully restrains from pursuing after br
 
 #namecost("BLACKSHARD ARMOUR", "")
 
-Models with this special rule have Immunity (Flaming Attacks) if they wear a light, medium or heavy armour.
+Models with this special rule have Immunity (Flaming Attacks) if they wear a light, medium or heavy armour.#grants("Immunity (Flaming Attacks)")
 
 #namecost("BLAZING BODY", "")
 
-All models with this special have Flaming Attacks and Immunity (Flaming Attacks). In addition, any model in base contact with a model with this special rule at the start of the Close Combat phase takes an automatic non-physical Strength 3 Hit with the Flaming Attacks special rule. In addition, any non-magical attacks suffer a \-1 Strength penalty against them.
+All models with this special have Flaming Attacks and Immunity (Flaming Attacks). In addition, any model in base contact with a model with this special rule at the start of the Close Combat phase takes an automatic non-physical Strength 3 Hit with the Flaming Attacks special rule. In addition, any non-magical attacks suffer a \-1 Strength penalty against them.#grants("Flaming Attacks", "Immunity (Flaming Attacks)")
 
 #namecost("CONTEMPT", "")
 
@@ -72,13 +72,13 @@ Models with this special rule gain +1 To Hit in the first round of combat if the
 
 #namecost("DAEMONIC", "")
 
-Models with this special rule have the Magical Attacks, Magical Ward (5+) and Unbreakable special rules.
+Models with this special rule have the Magical Attacks, Magical Ward (5+) and Unbreakable special rules.#grants("Magical Attacks", "Magical Ward (5+)", "Unbreakable")
 
 If a unit of Daemons loses a round of close combat it must take a Daemonic Instability test. This works like a normal Break test, except that for every point they fail the test by, the Daemon suffers one additional Wound with no saves allowed. The Daemonic Instability test can use Inspiring Presence and/or Hold Your Ground as normal.
 
 #namecost("HELLBOUND", "")
 
-Models with this special rule have the Fear, Magical Attacks and Magical Ward (6+) special rules. Additionally, once per game, an artillery weapon with this special rule may re-roll one scatter dice or one artillery dice. However, should a Hellbound model ever have to make a roll on a Misfire table, it suffers a \-1 modifier to the result.
+Models with this special rule have the Fear, Magical Attacks and Magical Ward (6+) special rules. Additionally, once per game, an artillery weapon with this special rule may re-roll one scatter dice or one artillery dice. However, should a Hellbound model ever have to make a roll on a Misfire table, it suffers a \-1 modifier to the result.#grants("Fear", "Magical Attacks", "Magical Ward (6+)")
 
 #namecost("RELENTLESS", "")
 
