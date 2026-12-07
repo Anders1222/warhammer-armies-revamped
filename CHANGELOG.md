@@ -1,5 +1,30 @@
 # Changelog
 
+## The builder's layout moves to the builder — 2026-12-07
+
+The army builder converts the formatVersion 2 bundle into its own per-army
+files itself. `exporter/builder.py`, its gate checks and
+`schema/builder.schema.json` were copied unchanged into the builder's
+`tools/war-data/war_layout/`, and its fetch script runs
+`python export.py --bundle` at a pinned commit. The bundle is the whole
+contract between this repository and the builder.
+
+Removed:
+
+- `exporter/builder.py`, `schema/builder.schema.json` and
+  `docs/faction-files.md`.
+- `build/war/` and `--out`: the export writes no builder files.
+- The gate's checks on the builder's files, and the build report's builder
+  half.
+
+Changed:
+
+- The bundle is the contract, written with `--bundle path.json`, and is
+  byte-identical to before. `python export.py` alone builds it, checks
+  nothing and writes nothing.
+- `--check` is the bundle gate: checks 0 to 4 and the build report, as
+  before.
+
 ## Twelve armies leave the edition — 2026-11-14
 
 The edition supports eighteen armies and the rulebook, not thirty. Albion,

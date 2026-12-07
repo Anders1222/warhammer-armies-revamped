@@ -5,8 +5,9 @@ builds from the Typst sources in `src/` and checks against them. It is
 written to a file only on request, `python export.py --bundle path.json`.
 The army builder
 ([Warhammer_Calculator_Edition](https://github.com/dkma26709/Warhammer_Calculator_Edition))
-does not read it: it reads the per-army files mapped from it, described in
-`docs/faction-files.md`. Nothing edits either by hand.
+reads it: its fetch script runs `python export.py --bundle` at a pinned
+commit and converts the bundle into its own files with its own copy of the
+layout code. Nothing edits the bundle by hand.
 `python export.py --check` is the gate, and `schema/war.schema.json` is the
 JSON Schema the gate validates the bundle against.
 
