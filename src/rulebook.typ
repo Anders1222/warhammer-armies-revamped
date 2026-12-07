@@ -2399,25 +2399,11 @@ Note that a character may only join a unit deploying with the Vanguard special r
 
 === FAST CAVALRY
 
-Fast Cavalry have the following rules:
+Fast Cavalry have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:
 
 #namecost("Vanguard", "")
 
 Fast Cavalry automatically have the Vanguard deployment special rule.
-
-#namecost("Swift Manoeuvre", "")
-
-Fast Cavalry may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
-
-#namecost("Fire & Flee", "")
-
-A unit of Fast Cavalry armed with missile weapons that chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
-
-Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
-
-#namecost("Feigned Flight", "")
-
-A unit of Fast Cavalry that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
 
 #namecost("Characters", "")
 
@@ -2429,7 +2415,7 @@ Units containing one or more models with an unmodified close combat armour save 
 
 === SKIRMISHERS
 
-Skirmishers have the following rules:
+Skirmishers have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:
 
 #namecost("Loose Formation", "")
 
@@ -2456,20 +2442,6 @@ Skirmishers gain no bonus from their ranks (such as rank bonus or Steadfast) in 
 
 Skirmishers have the Vanguard deployment special rule.
 
-#namecost("Swift Manoeuvre", "")
-
-Skirmishers may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
-
-#namecost("Fire & Flee", "")
-
-A unit of Skirmishers armed with missile weapons that chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
-
-Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
-
-#namecost("Feigned Flight", "")
-
-A unit of Skirmishers that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
-
 #namecost("Characters", "")
 
 A Character model that joins a unit of Skirmishers gains the Skirmishers special rule as long as they stay with the unit. Characters may only join Skirmishers with the same troop type (explained in the troop types chapter) as them.
@@ -2485,6 +2457,20 @@ Units made up entirely of models that can Fly can choose to either use their nor
 A unit that flies can move over other units and terrain as it does so, treating the entire move as taking place over open ground. It may not finish the move on top of another unit or in Impassable Terrain. Models that Fly can make a flying charge over intervening units and terrain as long as they can draw Line of Sight to their target as normal. Flying units may march as normal.
 
 In addition, flying units containing two or more models follow the following rules for Skirmishers: Loose Formation, Skirmishers & Combat, Swift Manoeuvre.
+
+=== FEIGNED FLIGHT
+
+A unit with this special rule that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
+
+=== FIRE & FLEE
+
+A unit with this special rule that is armed with missile weapons and chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
+
+Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
+
+=== SWIFT MANOEUVRE
+
+Units with this special rule may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
 
 = TROOP TYPES
 
