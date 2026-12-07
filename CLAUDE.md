@@ -77,7 +77,10 @@ python extract/roundtrip.py lizardmen --source "path/to/book.pdf"    # rendered 
 one self-contained Typst file — front matter, metadata, colophon, every entry —
 importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
-unit means copying the entry above it and editing the values.
+unit means copying the entry above it and editing the values. The one
+exception is the rulebook's special rules: they are `src/special-rules.json`,
+which the book reads with `json()`. That file is hand-edited source too, not
+generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -92,7 +95,8 @@ Four things read *out* of that, none write back into it:
   Typst compiler — no Python, and never the source PDFs — so anything Python
   produces must be committed before it can ship.
 - **`extract/rule_nodes.py` / `item_nodes.py`** parse `src/rulebook.typ` into
-  memory-graph nodes for an external consumer. They preserve hand-written
+  memory-graph nodes for an external consumer, and `rule_nodes.py` reads the
+  special rules from `src/special-rules.json`. They preserve hand-written
   `## Traps` sections across regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
@@ -214,6 +218,17 @@ kept on one column, so a rule that does not fit moves whole to the top of the
 next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
+
+The rulebook's special rules are written in `src/special-rules.json`, not in
+`rulebook.typ`, which sets them with `#special-rules(json(..))`. A rule is
+`{"name": .., "body": [..]}` under `rules`, or under a group's `rules` in
+`groups`, and its body is a list of blocks: a string is a paragraph,
+`{"head": ..}` a run-in head, `{"note": ..}` an italic note, `{"chart":
+[[..], ..]}` a chart, `{"diagram": path, "fraction": ..}` a diagram (`span`
+optional). Any other key is a compile error naming the rule. Text is stored
+as printed, with no Typst escapes: a string is never read as markup, so `-1`
+and an apostrophe need nothing, and the smart-quote and minus traps under
+Invariants do not apply there.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the

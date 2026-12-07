@@ -1550,8 +1550,16 @@
 // on their own: both are floated across the page's columns when they are
 // wide, and a float cannot be placed from inside a block. Whatever stands
 // before the first head passes through as it is.
+//
+// A call in the body that returns several blocks - `special-rules` - arrives
+// as one child, a sequence, since markup does not splice a call's content
+// into its own. It is spread back into its blocks here, so the heads inside
+// it open subsections as the heads written in markup do.
 #let _subsections(body) = {
-  let kids = if body.has("children") { body.children } else { (body,) }
+  let sequence = [].func()
+  let spread(k) = if k.func() == sequence { k.children.map(spread).flatten() }
+    else { (k,) }
+  let kids = spread(body)
   // `context` is a keyword, so the element it makes is named by making one.
   let contextual = (context none).func()
   // A markup heading knows its depth, not yet its level - that is resolved
@@ -1591,6 +1599,91 @@
   // As `balanced-columns` does: the chapter as data, for `export.py`.
   [#metadata((kind: "prose", body: body))<meta>]
   _subsections(body)
+}
+
+// --- the rulebook's special rules -------------------------------------------
+
+// The rules of the rulebook's SPECIAL RULES chapter, set from data. They live
+// in `src/special-rules.json`, which is source, not generated output: a
+// special rule is added or edited there, and nothing writes the file. The book
+// reads it with `json()` and passes it here, so the template does no I/O.
+//
+// `rules` are the chapter's own rules, in order; `groups` follow them, each a
+// level-2 heading over its `rules`. A rule is its `name`, set as a level-3
+// heading, and its `body`, a list of blocks, each one of:
+//   "text"                                     a paragraph
+//   (head: "Name")                             a run-in head, `namecost`
+//   (diagram: "/assets/..", fraction: 0.463)   a `diagram`; `span` optional
+//   (note: "text")                             a `note`, set in italics
+//   (chart: (("D6", "Result"), ..))            a `chart`
+// Text is stored as printed. A string is never read as markup, so `-1` stays a
+// hyphen and an apostrophe stays straight with no escape.
+//
+// It emits what the markup it replaced did - headings, the same helpers, a
+// paragraph break between blocks as a blank line was - and as plain content,
+// not under a `context`: `two-columns` cuts the chapter at these heads and
+// `export.py` reads the rules from the same body. The blank line after the
+// call in the book is the break after the last block.
+//
+// The vocabulary is closed, as `unit`'s is: an unknown key or block is an
+// error naming the rule it is in.
+#let _SPECIAL_RULES_KEYS = ("rules", "groups")
+#let _SPECIAL_GROUP_KEYS = ("name", "rules")
+#let _SPECIAL_RULE_KEYS = ("name", "body")
+#let _SPECIAL_BLOCK_KEYS = (
+  head: ("head",),
+  diagram: ("diagram", "fraction", "span"),
+  note: ("note",),
+  chart: ("chart",),
+)
+
+#let _closed(d, keys, where) = {
+  let unknown = d.keys().filter(k => k not in keys)
+  if unknown.len() > 0 {
+    panic(where + ": unknown key " + unknown.join(", ")
+      + " (known: " + keys.join(", ") + ")")
+  }
+}
+
+#let _special-block(b, where) = {
+  if _typeof(b) == str { return b }
+  if _typeof(b) != dictionary {
+    panic(where + ": a block is a string or a dictionary, not " + repr(_typeof(b)))
+  }
+  let kind = b.keys().find(k => k in _SPECIAL_BLOCK_KEYS)
+  if kind == none {
+    panic(where + ": unknown block " + b.keys().join(", ")
+      + " (known: " + _SPECIAL_BLOCK_KEYS.keys().join(", ") + ")")
+  }
+  _closed(b, _SPECIAL_BLOCK_KEYS.at(kind), where + ", " + kind)
+  if kind == "head" { namecost(b.head, "") }
+  else if kind == "diagram" {
+    if "fraction" not in b { panic(where + ": a diagram needs its fraction") }
+    diagram(b.diagram, b.fraction, span: b.at("span", default: auto))
+  }
+  else if kind == "note" { note(emph(b.note)) }
+  else { chart(b.chart) }
+}
+
+#let _special-rule(r, depth) = {
+  let where = "special rule " + r.at("name", default: "(no name)")
+  _closed(r, _SPECIAL_RULE_KEYS, where)
+  if "name" not in r or "body" not in r { panic(where + ": needs a name and a body") }
+  (heading(depth: depth, r.name),) + r.body.map(b => _special-block(b, where))
+}
+
+#let special-rules(data) = {
+  _closed(data, _SPECIAL_RULES_KEYS, "special-rules")
+  let blocks = ()
+  for r in data.at("rules", default: ()) { blocks += _special-rule(r, 3) }
+  for g in data.at("groups", default: ()) {
+    let where = "special-rules group " + g.at("name", default: "(no name)")
+    _closed(g, _SPECIAL_GROUP_KEYS, where)
+    if "name" not in g or "rules" not in g { panic(where + ": needs a name and rules") }
+    blocks.push(heading(depth: 2, g.name))
+    for r in g.rules { blocks += _special-rule(r, 3) }
+  }
+  blocks.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------

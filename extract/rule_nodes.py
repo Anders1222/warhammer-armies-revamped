@@ -4,7 +4,8 @@ one per named sub-rule, and one per troop type.
 Zero-LLM by design, in the same spirit as jarvis/hooks/memory-graph.py: the
 rulebook already declares every rule, its text, its sub-rules and (via the
 TROOP TYPES chapter) which troop types issue what. So the skeleton is a parse,
-not a reconstruction, and it can be regenerated whenever rulebook.typ changes.
+not a reconstruction, and it can be regenerated whenever special-rules.json,
+where the rules live, or rulebook.typ, where the troop types do, changes.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
                     issuing troop types, rider/mount transfer status, and edges
@@ -18,59 +19,67 @@ What is hand-written: the `## Traps` section, which the generator reads back out
     python extract/rule_nodes.py --out <dir> --dry    # report only
 """
 import argparse
+import json
 import os
 import re
 import sys
 
 RULEBOOK = "src/rulebook.typ"
+SPECIAL_RULES = "src/special-rules.json"
 TRAPS_RE = re.compile(r"\n## Traps\n(.*?)(?=\n## |\Z)", re.S)
 NAMECOST = re.compile(r'^#namecost\("([^"]+)",\s*""\)\s*$')
 PLACEHOLDER = "_None recorded. Add one the first time this rule surprises you._"
-
-# `== NAME` headings inside SPECIAL RULES that are sub-chapter titles, not rules.
-SUBCHAPTER = {"DEPLOYMENT SPECIAL", "FORMATION SPECIAL", "RULES"}
 
 
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _flush(cur, rules):
-    if cur and (cur["body"] or cur["subs"]):
-        rules.append(cur)
-
-
 def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
-    Rule headings are `=== NAME`. TERROR was `== TERROR` until 2026-08-27, so
-    both levels are accepted -- a future slip must not silently drop a rule
-    out of the graph the way that one did.
+    The rules live in special-rules.json: the ungrouped ones, then each
+    group's. A body block is a paragraph string or a dictionary: a `head`
+    opens a sub-rule, a `note` is its text and a `chart` a `cell | cell` line
+    per row; a `diagram` has no text. `line` is the line of the rule's name or
+    the sub-rule's head in the file, which the node cites as its source.
     """
-    lines = open(path, encoding="utf-8").read().split("\n")
-    start = next(i for i, l in enumerate(lines) if l.startswith("= SPECIAL RULES"))
-    end = next(i for i, l in enumerate(lines) if l.startswith("= TROOP TYPES"))
-    rules, cur, sub = [], None, None
-    for i in range(start, end):
-        line = lines[i]
-        m = re.match(r"^==+ ([A-Z][A-Z '&\-]+)$", line)
-        if m and m.group(1).strip() in SUBCHAPTER:
-            m = None
-        if m:
-            _flush(cur, rules)
-            cur, sub = {"name": m.group(1).strip(), "line": i + 1,
-                        "body": [], "subs": []}, None
-            continue
-        if cur is None:
-            continue
-        ms = NAMECOST.match(line.strip())
-        if ms:
-            sub = {"name": ms.group(1).strip(), "line": i + 1, "body": []}
-            cur["subs"].append(sub)
-            continue
-        if line.strip() and not line.startswith("=="):
-            (sub["body"] if sub else cur["body"]).append(line.strip())
-    _flush(cur, rules)
+    text = open(path, encoding="utf-8").read()
+    data = json.loads(text)
+    lines = text.split("\n")
+    cursor = 0
+
+    def line_of(key, value):
+        # The next line holding this key and value, in file order; from the top
+        # again if a hand edit put it earlier.
+        nonlocal cursor
+        pat = re.compile(r'"%s"\s*:\s*%s'
+                         % (key, re.escape(json.dumps(value, ensure_ascii=False))))
+        for start in (cursor, 0):
+            for i in range(start, len(lines)):
+                if pat.search(lines[i]):
+                    cursor = i + 1
+                    return i + 1
+        sys.exit("%s: no line holds %s %r" % (path, key, value))
+
+    rules = []
+    for r in data["rules"] + [r for g in data["groups"] for r in g["rules"]]:
+        cur = {"name": r["name"], "line": line_of("name", r["name"]),
+               "body": [], "subs": []}
+        sub = None
+        for b in r["body"]:
+            into = (sub if sub is not None else cur)["body"]
+            if isinstance(b, str):
+                into.append(b)
+            elif "head" in b:
+                sub = {"name": b["head"], "line": line_of("head", b["head"]), "body": []}
+                cur["subs"].append(sub)
+            elif "note" in b:
+                into.append(b["note"])
+            elif "chart" in b:
+                into.extend(" | ".join(" ".join(c.split()) for c in row)
+                            for row in b["chart"])
+        rules.append(cur)
     return rules
 
 
@@ -160,7 +169,7 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
 
-    rules = load_rules(RULEBOOK)
+    rules = load_rules(SPECIAL_RULES)
     types, transfers = load_troop_types(RULEBOOK)
     names = {r["name"] for r in rules}
 
@@ -239,7 +248,7 @@ def main():
                                                        (r["subs"][0]["body"] if r["subs"] else []))),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n# %s"
             % (r["line"], title),
             body, fields, a.dry)
@@ -258,7 +267,7 @@ def main():
                  % (s["name"], title, one_line(s["body"])),
                  "type: reference"],
                 "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-                "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+                "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
                 "generated, do not hand-edit above the Traps heading.\n\n# %s"
                 % (s["line"], s["name"]),
                 s["body"], sf, a.dry)

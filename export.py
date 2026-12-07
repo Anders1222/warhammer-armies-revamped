@@ -109,6 +109,7 @@ TYPST = os.environ.get("TYPST", "typst")
 FORMAT_VERSION = 2
 SCHEMA = ROOT / "schema" / "war.schema.json"
 BUILDER_SCHEMA = ROOT / "schema" / "builder.schema.json"
+SPECIAL_RULES = ROOT / "src" / "special-rules.json"
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -980,9 +981,10 @@ def rules_heads_in_src(src: str) -> int:
     return count_src(m.group(1), r'^#namecost\(') if m else 0
 
 
-def rulebook_rules_in_src(src: str) -> int:
-    m = re.search(r"^= SPECIAL RULES\n(.*?)(?=^= )", src, re.S | re.M)
-    return count_src(m.group(1), r'^=== ') if m else 0
+def rulebook_rules_in_src() -> int:
+    """The rulebook's special rules, which live in src/special-rules.json, not its markup."""
+    data = json.loads(SPECIAL_RULES.read_text(encoding="utf-8"))
+    return len(data["rules"]) + sum(len(g["rules"]) for g in data["groups"])
 
 
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
@@ -1035,7 +1037,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             "rules": len(book["rules"]),
         }
         if slug == "rulebook":
-            want["rules"] = rulebook_rules_in_src(src)
+            want["rules"] = rulebook_rules_in_src()
             for k in ("units", "upgrades"):
                 want.pop(k); got.pop(k)
         for k in want:
