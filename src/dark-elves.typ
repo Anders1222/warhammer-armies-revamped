@@ -52,11 +52,11 @@ This section of the book describes all the different units used in a Dark Elf ar
 
 #namecost("ELVEN GRACE", "")
 
-Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.
+Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.#grants("Dodge (6+)")
 
 #namecost("ETERNAL HATRED", "")
 
-Models with this special rule have the Hatred special rule in addition to Hatred (High Elves).
+Models with this special rule have the Hatred special rule in addition to Hatred (High Elves).#grants("Hatred", "Hatred (High Elves)")
 
 #namecost("HEKARTI'S BLESSING", "")
 
@@ -72,7 +72,7 @@ Models who are Khainites (except models deploying using the Hidden special rule)
 
 #namecost("SEA DRAGON CLOAK", "")
 
-A Sea Dragon Cloak gives the wearer the Natural Armour (5+) special rule against missile attacks.
+A Sea Dragon Cloak gives the wearer the Natural Armour (5+) special rule against missile attacks.#grants("Natural Armour (5+)")
 
 #namecost("DEATHRAIN CROSSBOW", "")
 

@@ -61,6 +61,36 @@
   )
 })
 
+// The rules a rule brings with it, as data: Daemonic gives a model Fear,
+// Magical Attacks and Magical Ward (5+), and an army builder showing Daemonic
+// on a unit card wants those beside it. `grants` names them, each spelled as
+// the books cite a rule, its value in brackets where it takes one, and
+// `export.py` hands them on as the rule's `nestedRules`. Only what the rule
+// says a model has because it has the rule: one merely mentioned, modified or
+// excluded is not granted. It is attached with no space to the end of the
+// paragraph or bullet line that states the grant - `special rule.#grants(..)` -
+// or to the paragraph before a table whose rows state it. It sets nothing:
+// the metadata is invisible, and the page is the same byte for byte.
+#let grants(..rules) = {
+  assert(rules.named().len() == 0, message: "grants: rule names only, no named arguments")
+  assert(rules.pos().len() > 0, message: "grants: name at least one rule")
+  for r in rules.pos() {
+    assert(type(r) == str, message: "grants: every rule must be a string, as the books cite it")
+  }
+  [#metadata((kind: "grants", rules: rules.pos()))<meta>]
+}
+
+// A rule set inside another that is a rule of its own: the four Marks of
+// Chaos are bullets under MARKS OF CHAOS, yet a unit cites "Mark of Khorne"
+// directly. Attached to the end of the bullet line, or of the first paragraph
+// under a run-in head, it makes that bullet or head a rule of its own in the
+// export, cut out of its parent's text; `name` is the bullet's bold name
+// without its colon, or the head's name, as written. Invisible, as `grants` is.
+#let own-rule(name) = {
+  assert(type(name) == str, message: "own-rule: the name must be a string")
+  [#metadata((kind: "own-rule", name: name))<meta>]
+}
+
 #let para(rs, style: "body") = {
   if style == "italic" {
     // Flavour text: inset from the rules body, and at its size.

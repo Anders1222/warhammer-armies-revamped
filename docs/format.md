@@ -5,8 +5,9 @@ builds from the Typst sources in `src/` and checks against them. It is
 written to a file only on request, `python export.py --bundle path.json`.
 The army builder
 ([Warhammer_Calculator_Edition](https://github.com/dkma26709/Warhammer_Calculator_Edition))
-does not read it: it reads the per-army files mapped from it, described in
-`docs/faction-files.md`. Nothing edits either by hand.
+reads it: its fetch script runs `python export.py --bundle` at a pinned
+commit and converts the bundle into its own files with its own copy of the
+layout code. Nothing edits the bundle by hand.
 `python export.py --check` is the gate, and `schema/war.schema.json` is the
 JSON Schema the gate validates the bundle against.
 
@@ -25,14 +26,16 @@ formatVersion 2 file unchanged.
   "system": "war",
   "version": "1.0",
   "source": "<git commit the file was exported from>",
-  "rulebook": { ...unchanged from formatVersion 1... },
+  "rulebook": { ...formatVersion 1's, with the nested rules beside it... },
   "composition": { ...see Composition... },
   "factions": { "empire": { ... }, "bretonnia": { ... } }
 }
 ```
 
 `rulebook` is the rulebook as a heading tree with `rules`, `items`, `lores`
-and `weapons` lifted out, exactly as formatVersion 1 had it.
+and `weapons` lifted out, exactly as formatVersion 1 had it, and with
+`nestedRules` and `troopTypes` beside them (see Nested rules); `rules` also
+holds the rules split out of another.
 
 ## Faction
 
@@ -41,8 +44,66 @@ Keeps `name`, `version`, `align`, `rules`, `items`, `upgrades`, `lores`,
 
 - `id`: the book's slug, the same as its key under `factions`.
 - `id` on every entry of `rules`, `items`, `upgrades` and `lores`.
+- `nestedRules` on an entry of `rules` that brings other rules with it, and
+  the rules split out of another as entries of their own (see Nested rules).
 - `composition`: present when the book states constraints of its own, the
   same shape as the top-level block but holding only `unitConstraints`.
+
+## Nested rules
+
+A rule often brings others with it: Daemonic gives a model Fear, Magical
+Attacks and Magical Ward (5+). The book says so in prose, and the source
+declares it beside that sentence with an invisible `#grants(..)` marker
+(`src/template.typ`), which the export hands on as data. No rule prose is
+parsed.
+
+Nested means the rules a model has because it has this rule, as the book
+states them. A grant under a stated condition counts - Tusker Charge's
+Mighty Blow (1) "in any turn that they charge" - and the condition stays in
+the parent's text for a reader to apply. A rule the text only mentions,
+modifies, restricts or excludes is not nested: Indomitable lessens what
+Unstable does, and the Tomb Kings' Undead ignore the Independent special
+rule, and neither grants the rule it names.
+
+- `nestedRules` on an entry of a faction's `rules`: the pointers, in the
+  order the source declares them; absent when the rule declares none.
+- `rulebook.nestedRules`: `{NAME: [pointer, ..]}` for each rulebook rule
+  that declares any, keyed as in `rulebook.rules` and in its order.
+- `rulebook.troopTypes`: `[{name, nestedRules?}]`, one per troop type of the
+  TROOP TYPES chapter, in order, `name` as printed, with the rules the type
+  is subject to.
+
+A pointer is a citation, spelled as the books cite a rule, with its value
+in brackets where the rule takes one: `"Magical Ward (5+)"`,
+`"Hatred (Orcs, Goblins and Skaven)"`, `"Immunity (Psychology)"`. It names a
+rule; it is not a copy of one, and the value in brackets is what the model
+has. To resolve it, drop the bracketed value, trim, drop a trailing `.` and
+casefold, then look the name up, in order, in:
+
+1. the faction's `rules`, split rules included;
+2. the named rules the faction's units define, any `{name, text}` record in
+   a unit field;
+3. the rulebook's `rules`, split rules included.
+
+A rulebook rule's or a troop type's pointer looks in the rulebook's `rules`
+alone.
+
+**Split rules.** Some rules a unit cites, or a pointer names, are printed
+inside another: the four Marks of Chaos are bullets under MARKS OF CHAOS,
+and units cite "Mark of Khorne" directly; Berserk Rage is a run-in head
+inside FRENZY. The source marks each with `#own-rule(name)`, and the export
+makes it a rule of its own:
+
+- in a faction, a new entry of `rules`, `{id, name, text, nestedRules?}`,
+  directly after its parent, in source order: `name` as written (the
+  bullet's bold name, the head's name), `text` the bullet without its
+  "Name: " or the run-in head's text, and an id minted like any rule's;
+- in the rulebook, a new key of `rules` directly after its parent's, named
+  as written: `"Berserk Rage"`.
+
+The parent's text loses exactly the split bullet or run-in head and nothing
+else; `rulebook.chapters` keeps the book whole. The option classifier does
+not learn split rules, so `optionGroups` are what they were without them.
 
 ## Unit
 
@@ -469,14 +530,24 @@ same nine lines as printed and is elided here after its first entry.
    package when installed, otherwise with the validator in
    `exporter/schema.py`, which covers the subset the schema is written in);
 2. every unit, item, spell, upgrade and rule head the source declares is in
-   the file, and every string field is byte-identical to the source;
+   the file, each `#own-rule` one rule more, and every string field is
+   byte-identical to the source;
 3. every printed option line is in `optionGroups` exactly once and is in the
    source, whole or as the two strings an `opt(desc, cost)` record joins;
 4. every unit constraint is a note of its unit and is in the source, and
    every composition sentence is in the rulebook source;
 5. every line of exported text, the new fields included, is on the rendered
-   page in `out/`.
+   page in `out/`; `nestedRules` are pointers, not page text, and are not
+   held to it, but the troop types' names are;
+6. every nested-rule pointer resolves as Nested rules says, and none is
+   twice in one rule; the resolved pointers, the rulebook's included, make
+   no cycle; and a split rule has text that its parent's text no longer
+   holds.
 
 It then prints the build report: units, groups and choices per faction; the
 `unclassified` count per faction; units whose `unitSize` did not parse; ids
-that carry a collision suffix.
+that carry a collision suffix. Then the nested rules: per book the rules
+with pointers, the pointers and the split rules, and the troop types'; per
+faction the units' special-rule citations (`specialRulesList`) that resolve
+to no rule, looked up as a pointer is, without the split rules and with
+them; and the names still unresolved with them, with their counts.

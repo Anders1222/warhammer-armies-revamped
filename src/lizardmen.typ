@@ -53,7 +53,7 @@ This section of the book describes all the different units used in a Lizardmen a
 
 #namecost("BLOOD FRENZY", "")
 
-Once a model or unit with this special rule has inflicted one or more unsaved Wounds, it immediately becomes subject to Frenzy until the end of the next turn.
+Once a model or unit with this special rule has inflicted one or more unsaved Wounds, it immediately becomes subject to Frenzy until the end of the next turn.#grants("Frenzy")
 
 #namecost("CHAMELEON", "")
 
@@ -61,7 +61,7 @@ Models shooting at a unit with this special rule suffer a \-1 penalty To Hit.
 
 #namecost("FIREFLY FROG VENOM", "")
 
-Models with this upgrade gain the Poisoned Attacks special rule for their missile attacks.
+Models with this upgrade gain the Poisoned Attacks special rule for their missile attacks.#grants("Poisoned Attacks")
 
 #namecost("PREDATORY FIGHTER", "")
 

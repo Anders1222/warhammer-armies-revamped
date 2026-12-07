@@ -23,15 +23,36 @@
   "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
   "nullableId": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
   "points": {"type": ["number", "null"]},
+  "nestedRules": {
+   "type": "array",
+   "description": "The rules a rule brings with it, as the source declares them with #grants: each a citation spelled as the books cite a rule, its value in brackets where it takes one. A pointer, not a record: with the value dropped, it names a rule of the faction, a named rule one of its units defines, or a rule of the rulebook, looked up in that order.",
+   "minItems": 1,
+   "items": {"type": "string"}
+  },
 
   "rulebook": {
    "type": "object",
-   "description": "Unchanged from formatVersion 1: the whole book as a heading tree, with the parts the builder wants lifted out.",
-   "required": ["name", "version", "rules", "items", "lores", "weapons", "chapters"],
+   "description": "The whole book as a heading tree, with the parts the builder wants lifted out, as formatVersion 1 had it, and the nested rules beside them.",
+   "required": ["name", "version", "rules", "nestedRules", "troopTypes", "items", "lores", "weapons", "chapters"],
    "properties": {
     "name": {"type": "string"},
     "version": {"type": "string"},
     "rules": {"type": "object", "additionalProperties": {"type": "string"}},
+    "nestedRules": {
+     "type": "object",
+     "description": "The rules each rulebook rule brings with it, for each rule that declares any, keyed as in `rules`.",
+     "additionalProperties": {"$ref": "#/$defs/nestedRules"}
+    },
+    "troopTypes": {
+     "type": "array",
+     "description": "The troop types of the TROOP TYPES chapter, in order, each with the rules it is subject to.",
+     "items": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "nestedRules": {"$ref": "#/$defs/nestedRules"}}
+     }
+    },
     "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
     "lores": {"type": "array", "items": {"$ref": "#/$defs/lore"}},
     "weapons": {"type": "array", "items": {"type": "object"}},
@@ -160,7 +181,8 @@
     "name": {"type": "string"},
     "text": {"type": "string"},
     "cost": {"type": "string"},
-    "tables": {"type": "array"}
+    "tables": {"type": "array"},
+    "nestedRules": {"$ref": "#/$defs/nestedRules"}
    }
   },
   "item": {

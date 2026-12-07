@@ -54,7 +54,7 @@ becomes implement the unambiguous part and report every open question;
 ## Phase B — implement
 
 One `implementer` per change. It returns its report; it never commits or
-exports into the builder repo. Long build logs or export build reports
+writes outside this repository. Long build logs or export build reports
 it names go through `log-summarizer`, not into this session.
 
 ## Phase C — review
@@ -107,7 +107,7 @@ brief when delegated.
 
 The implementer writes only inside this repository and never commits.
 This session pushes only the feature branch, only to open the PR;
-merging and pushing to `main` are the user's, and so is the release
-export into the builder repo. A report claiming the checks pass without
-result lines counts as not verified. A brief whose acceptance criteria
-cannot be written means the change does not fit this skill.
+merging and pushing to `main` are the user's. A report claiming the
+checks pass without result lines counts as not verified. A brief whose
+acceptance criteria cannot be written means the change does not fit this
+skill.

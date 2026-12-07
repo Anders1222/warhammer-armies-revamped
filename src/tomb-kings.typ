@@ -62,7 +62,7 @@ If more than one unit is responsible for the destruction of the model with this 
 
 #namecost("ENTOMBED BENEATH THE SANDS", "")
 
-A unit with this ability has the Ambushers special rule, with the following exceptions.
+A unit with this ability has the Ambushers special rule, with the following exceptions.#grants("Ambushers")
 
 When these units enter the battle in the Remaining Moves sub-phase, they do not move onto the board as reinforcements in the normal way. Instead, when a unit that is Entombed Beneath the Sands enters the battle, place a small marker (max 1" diameter) anywhere on the battlefield, but not in impassable terrain or within 1" of a deployed unit.
 
@@ -89,7 +89,7 @@ rules for reinforcements.")))
 
 Your army must include at least one Wizard to be the army's Hierophant. If your army includes several Wizards, this will be the one with the highest Wizard Level. If two or more models have the highest Wizard Level, choose which of them will be the Hierophant. The Hierophant must use the Lore of Nehekhara.
 
-The Hierophant, and all models in the same unit, have the Regeneration (6+) special rule.
+The Hierophant, and all models in the same unit, have the Regeneration (6+) special rule.#grants("Regeneration (6+)")
 
 At the end of the phase in which the Hierophant is removed as a casualty, and at the start of every friendly turn thereafter, all friendly Undead units (except characters) on the battlefield must take a Leadership test. If the test is failed, the unit immediately suffers a number of Wounds equal to the amount by which it failed the Leadership test, with no saves of any kind allowed. These Wounds are distributed as if from a shooting attack.
 
@@ -107,7 +107,7 @@ If all characters with the My Will Be Done rule in the unit are killed, the unit
 
 #namecost("UNDEAD", "")
 
-All models with the Undead special rule have the Animated Construct, Fear, and Unstable special rules. In addition, they ignore the Independent special rule. However, they may make march moves if they are within 6" of the Hierophant or are joined by a character with the My Will Be Done special rule.
+All models with the Undead special rule have the Animated Construct, Fear, and Unstable special rules. In addition, they ignore the Independent special rule. However, they may make march moves if they are within 6" of the Hierophant or are joined by a character with the My Will Be Done special rule.#grants("Animated Construct", "Fear", "Unstable")
 
 #namecost("BANNER OF THE KING", "")
 

@@ -50,7 +50,7 @@
 #balanced-columns(whole: true)[
 #namecost("ANCESTRAL GRUDGE", "")
 
-Dwarfs have the Hatred special rule against Orcs, Goblins and Skaven.
+Dwarfs have the Hatred special rule against Orcs, Goblins and Skaven.#grants("Hatred (Orcs, Goblins and Skaven)")
 
 #namecost("DEATHBLOW", "")
 
@@ -71,7 +71,7 @@ Models with this special rule add +1 to their armour saves if they wear light, m
 
 #namecost("OATH STONES", "")
 
-A model with an Oathstone gains the Magic Resistance (2) special rule. A unit that contains one or more models with an Oath Stone can never choose to flee as a charge reaction, cannot be disrupted and can make Parry saves against attacks made to their flanks and rear. In addition, a character with an Oath Stone must always accept a challenge. However, if a model on an Oathstone fails a Break Test, they are removed as a casualty.
+A model with an Oathstone gains the Magic Resistance (2) special rule. A unit that contains one or more models with an Oath Stone can never choose to flee as a charge reaction, cannot be disrupted and can make Parry saves against attacks made to their flanks and rear. In addition, a character with an Oath Stone must always accept a challenge. However, if a model on an Oathstone fails a Break Test, they are removed as a casualty.#grants("Magic Resistance (2)")
 
 #namecost("RELENTLESS", "")
 
@@ -85,13 +85,13 @@ When taking Break tests, models with this special rule count as having lost the 
 
 Models with this special rule always Wound on a To Wound roll of 4+ in close combat, unless they would need a lower result. Use the model's Strength to determine the armour save modifier for any successful Wounds. In addition, there are three forms of Slayers with the following additional rules:
 
-- *Giant Slayer:* The model has the Multiple Wounds (D3) special rule when attacking Monstrous Infantry, Monstrous Beasts or Monstrous Cavalry.
-- *Dragon Slayer:* The model has the Giant Slayer special rule. The model has the Multiple Wounds (D3) special rule when attacking Monstrous Creatures and Monsters.
-- *Daemon Slayer:* The model has the Dragon Slayer special rule. In addition, any successful Magical Ward saves against Attacks made by the model must be re-rolled.
+- *Giant Slayer:* The model has the Multiple Wounds (D3) special rule when attacking Monstrous Infantry, Monstrous Beasts or Monstrous Cavalry.#own-rule("Giant Slayer")#grants("Multiple Wounds (D3)")
+- *Dragon Slayer:* The model has the Giant Slayer special rule. The model has the Multiple Wounds (D3) special rule when attacking Monstrous Creatures and Monsters.#own-rule("Dragon Slayer")#grants("Giant Slayer", "Multiple Wounds (D3)")
+- *Daemon Slayer:* The model has the Dragon Slayer special rule. In addition, any successful Magical Ward saves against Attacks made by the model must be re-rolled.#own-rule("Daemon Slayer")#grants("Dragon Slayer")
 
 #namecost("WARDS OF GRIMNIR", "")
 
-A model with Wards of Grimnir has the Magical Ward (6+) special rule against missile attacks and the Magic Resistance (2) special rule.
+A model with Wards of Grimnir has the Magical Ward (6+) special rule against missile attacks and the Magic Resistance (2) special rule.#grants("Magical Ward (6+)", "Magic Resistance (2)")
 ]
 
 #magic-item-chapter(intro: [This section contains the rules for some of the most iconic and powerful magical artefacts used by the Dwarfs. Dwarfs may not use magic items found in the Warhammer rulebook.])

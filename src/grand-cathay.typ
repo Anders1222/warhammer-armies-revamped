@@ -52,7 +52,7 @@ This section of the book describes all the different units used in a Grand Catha
 
 #namecost("CELESTIAL FORGED ARMOUR", "")
 
-Models with this special rule gain a Magical Ward (6+).
+Models with this special rule gain a Magical Ward (6+).#grants("Magical Ward (6+)")
 
 #namecost("HARMONY", "")
 

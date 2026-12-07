@@ -52,7 +52,7 @@ This section of the book describes all the different units used in a High Elf ar
 
 #namecost("ELVEN GRACE", "")
 
-Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.
+Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.#grants("Dodge (6+)")
 
 #namecost("FIERY BREATH", "")
 
@@ -68,7 +68,7 @@ Models with this special rule may re-roll all To Hit rolls of 1 when making clos
 
 #namecost("SWORDMASTER", "")
 
-Models with this special rule ignore Initiative penalties from great weapons and gain the Dodge (6+) special rule against non-magical missile attacks with Strength 3 or below (except templates).
+Models with this special rule ignore Initiative penalties from great weapons and gain the Dodge (6+) special rule against non-magical missile attacks with Strength 3 or below (except templates).#grants("Dodge (6+)")
 
 #namecost("VALOUR OF AGES", "")
 
@@ -91,13 +91,13 @@ Models with this special rule re-roll all failed Panic tests caused by Dark Elve
 
 #namecost("DRAGON ARMOUR", "")
 
-Heavy armour. Models with dragon armour gain a Magical Ward (6+) and the Immunity (Flaming Attacks) special rule.
+Heavy armour. Models with dragon armour gain a Magical Ward (6+) and the Immunity (Flaming Attacks) special rule.#grants("Magical Ward (6+)", "Immunity (Flaming Attacks)")
 
 #namecost("ITHILMAR BARDING", "")
 #minitable(("Combat", "Missile", "Special Rules"), ("+1/6+", "+1/6+", "-"))
 #namecost("LION CLOAK", "")
 
-The bearer gains the Natural Armour (6+) special rule against missile attacks.
+The bearer gains the Natural Armour (6+) special rule against missile attacks.#grants("Natural Armour (6+)")
 ]
 
 #lore("THE LORE OF HIGH MAGIC")[

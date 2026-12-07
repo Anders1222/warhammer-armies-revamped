@@ -57,11 +57,11 @@ Any Cavalry unit with this special rule may deploy in the Lance Formation and/or
 
 A Wizard may be placed in the centre of the second rank of the Lance Formation rather than the front rank. Note that she remains fully in play even if she is not in the front rank (so the unit may use her Leadership, she may cast magic, etc.). If a second Wizard joins the unit, she may be placed in the centre of the third rank. If the rank in front of the Wizard ever falls below three models, she will move forward to take up the empty space. A Wizard in the second rank still counts as having line of sight for the purpose of casting spells. When casting a direct damage or magical vortex spell that originates from the Wizard's base, draw this spell from the base of the model in front of the Wizard instead.
 
-On a turn that a unit in Lance Formation makes a successful charge, all models with this special rule gain the Fight in Extra Ranks (1) special rule, and every rider that gets to fight can make up to 2 Supporting Attacks rather than 1. In addition, they count each of their ranks as double for the purpose of determining whether they are Steadfast in turns that they charge.
+On a turn that a unit in Lance Formation makes a successful charge, all models with this special rule gain the Fight in Extra Ranks (1) special rule, and every rider that gets to fight can make up to 2 Supporting Attacks rather than 1. In addition, they count each of their ranks as double for the purpose of determining whether they are Steadfast in turns that they charge.#grants("Fight in Extra Ranks (1)")
 
 #namecost("THE BLESSING OF THE LADY", "")
 
-Models with this special rule have the Magical Ward (6+) special rule. This is increased to Magical Ward (5+) against missile attacks. Models with the Grail Vow always have a Magical Ward (5+). Models with the Blessing of the Lady will lose it if they flee for any reason or refuse a challenge.
+Models with this special rule have the Magical Ward (6+) special rule. This is increased to Magical Ward (5+) against missile attacks. Models with the Grail Vow always have a Magical Ward (5+). Models with the Blessing of the Lady will lose it if they flee for any reason or refuse a challenge.#grants("Magical Ward (6+)")
 
 #namecost("CHIVALROUS VOWS", "")
 
@@ -69,19 +69,19 @@ Many units in the Bretonnian army have one of the following Vows:
 
 #namecost("The Knight's Vow", "")
 
-Models with the Knight's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow. In addition, they may only join units with the Knight's Vow.
+Models with the Knight's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow. In addition, they may only join units with the Knight's Vow.#grants("Immunity (Panic)")
 
 #namecost("The Crusader's Vow", "")
 
-Models with the Crusader's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Panic tests. In addition, they may only join units with the Knight's Vow or the Crusader's Vow. Furthermore, a character with the Crusader Vow allows any unit they join to roll an additional D6 for their charge distance roll and discard the lowest result.
+Models with the Crusader's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Panic tests. In addition, they may only join units with the Knight's Vow or the Crusader's Vow. Furthermore, a character with the Crusader Vow allows any unit they join to roll an additional D6 for their charge distance roll and discard the lowest result.#grants("Immunity (Panic)")
 
 #namecost("The Questing Vow", "")
 
-Models with the Questing's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Psychology tests. In addition, they may only join units with the Knight's Vow, the Crusader's Vow or the Questing Vow. Furthermore, they ignore Initiative penalties from using great weapons in any turn that they charge, but they may not use a heavy lance (unless specified).
+Models with the Questing's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Psychology tests. In addition, they may only join units with the Knight's Vow, the Crusader's Vow or the Questing Vow. Furthermore, they ignore Initiative penalties from using great weapons in any turn that they charge, but they may not use a heavy lance (unless specified).#grants("Immunity (Panic)")
 
 #namecost("The Grail Vow", "")
 
-Models with the Grail Vow gain +1 Weapon Skill and Attacks (if taken as an upgrade), as well as the Immunity (Psychology) and Magical Attacks special rules. In addition, they may only join units with the Knight's Vow, the Crusader's Vow, the Questing Vow or the Grail Vow. Furthermore, characters with the Grail Vow add +1 to their Leadership.
+Models with the Grail Vow gain +1 Weapon Skill and Attacks (if taken as an upgrade), as well as the Immunity (Psychology) and Magical Attacks special rules. In addition, they may only join units with the Knight's Vow, the Crusader's Vow, the Questing Vow or the Grail Vow. Furthermore, characters with the Grail Vow add +1 to their Leadership.#grants("Immunity (Psychology)", "Magical Attacks")
 
 #namecost("THE PEASANT'S DUTY", "")
 

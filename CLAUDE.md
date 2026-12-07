@@ -35,25 +35,18 @@ typst compile --ignore-system-fonts --root . src/lizardmen.typ out/lizardmen.pdf
 # #book-meta — CI walks render.json and compiles nothing that is not in it.
 python emit.py
 
-# Export the whole edition for the army builder
-# (dkma26709/Warhammer_Calculator_Edition) as the folder it reads a system
-# from, into build/war/: three system files and two per army
-# (docs/faction-files.md), mapped from the formatVersion 2 bundle
-# (docs/format.md), which --bundle path.json also writes. --check is its gate:
-# the bundle holds every record the source declares, string fields
-# byte-identical, every option line in optionGroups once, every line on the
-# rendered page in out/ (so build first), and conforms to
-# schema/war.schema.json; the builder's files hold all of it, conform to
-# schema/builder.schema.json and pass the builder's own data tests. It then
-# prints the build report. Needs pymupdf.
+# Export the whole edition as the formatVersion 2 bundle (docs/format.md),
+# built in memory and checked. --check is its gate: the bundle holds every
+# record the source declares, string fields byte-identical, every option line
+# in optionGroups once, every line on the rendered page in out/ (so build
+# first), and conforms to schema/war.schema.json. It then prints the build
+# report. Needs pymupdf.
 python export.py --check
 
-# The files ship by copy, on a release, not from here: build/ is gitignored
-# and the builder commits its copy so its tests run against the files it
-# ships. --out overwrites only the files the export writes; the builder's own
-# core-rules.json and troop-types.json stay. One command, so the gate always
-# runs with the copy:
-python export.py --check --out ../Warhammer_Calculator_Edition/Warhammer/wwwroot/data/war
+# Write the bundle. The army builder (dkma26709/Warhammer_Calculator_Edition)
+# reads nothing else from here: its fetch script runs this at a pinned commit
+# and converts the bundle into its own files.
+python export.py --bundle path.json
 
 # Import a new book (one-off, needs the source PDF; see "Never re-import").
 python extract/batch.py "path/to/Rules" "path/to/Warhammer - Lizardmen 3.0.pdf"
@@ -95,8 +88,7 @@ Four things read *out* of that, none write back into it:
   memory-graph nodes for an external consumer. They preserve hand-written
   `## Traps` sections across regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
-  as one formatVersion 2 bundle in memory, and writes it for the army
-  builder as the builder's own per-army files. It parses no Typst: every record
+  as one formatVersion 2 bundle in memory. It parses no Typst: every record
   (`unit`, `magic-item`, `upgrade`, `spell`, a `namecost` head) drops a
   `<meta>` metadata element as it renders, and `balanced-columns` and
   `two-columns` drop their body, so the chapters with no record form (an
@@ -108,11 +100,7 @@ Four things read *out* of that, none write back into it:
   classifies each printed option line into a typed `optionGroups` entry by
   wording and vocabulary, `composition.py` reads CHOOSING YOUR ARMY and unit
   NOTES into data, `ids.py` mints the ids, `schema.py` validates against
-  `schema/war.schema.json` and `schema/builder.schema.json`. `builder.py`
-  maps the bundle onto the builder's files: a generic character entry
-  split into one unit per priced profile, option groups into the builder's
-  option types, the builder's types throughout. Nothing there parses Typst
-  either.
+  `schema/war.schema.json`. Nothing there parses Typst either.
 - **Ids are minted, not stored.** `exporter/ids.py` derives every id from
   the source names on each run — the slug of the printed name, then a
   numeric suffix where two names in one parent collide, by the order the
@@ -159,9 +147,9 @@ assumed:
   and confirm `check: ok`. Read the build report under it: a new
   `unclassified` line or a jump in suffixed ids is a regression the gate does
   not fail on.
-- Renamed a unit, option, item or upgrade in a book → its id in the bundle,
-  and its name in `build/war/`, change with it. There is nothing to update
-  here; the builder reconciles the old one at release time.
+- Renamed a unit, option, item or upgrade in a book → its id in the bundle
+  changes with it. There is nothing to update here; the builder reconciles
+  the old one at release time.
 - Changed anything under `extract/` → the gates need the source PDFs, which are
   not in the repo. If you don't have them, say so rather than reporting the
   change as verified.
@@ -215,6 +203,16 @@ next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
+A rule that brings others with it says so twice: in its prose, and in a
+`#grants("Fear", "Magical Ward (5+)")` marker attached with no space to the end
+of the paragraph or bullet line that states it, each rule spelled as the books
+cite it. `#own-rule("Mark of Khorne")` at the end of a bullet, or of a run-in
+head's first paragraph, makes it a rule of its own in the export, split out of
+its parent. Both are invisible metadata - the page must stay byte-identical -
+and belong only in ARMY SPECIAL RULES and in the rulebook's SPECIAL RULES and
+TROOP TYPES; anywhere else the export stops. `docs/format.md` (Nested rules)
+says what counts as granted.
+
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
 page and a new page starts when the last one is full, in an unbreakable block so
@@ -257,5 +255,4 @@ words had to change". No conventional-commit prefixes, no bullet lists.
   merging is the user's.
 - Build: `python build.py`. Checks: `python export.py --check` after
   the build, `python emit.py` when a book's meta changed. Never
-  unattended: `to_book.py` against an existing slug, and `export.py
-  --out` into the builder repo, which is a release step.
+  unattended: `to_book.py` against an existing slug.

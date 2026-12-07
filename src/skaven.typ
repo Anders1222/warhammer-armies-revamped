@@ -102,7 +102,7 @@ A unit with Smoke Bombs may use them at the end of any Close Combat phase in whi
 #minitable(("Range", "Strength", "Special Rules"), ("6/12\"", "5", "Armour Piercing (1), Magical Attacks, Quick Shot, Unstable Ammunition"))
 #namecost("WHIP", "")
 
-A whip gives the wielder +1 Attack and the Fight in Extra Ranks (2) special rule. In addition, they may make supporting attacks equal to their Attack characteristic.
+A whip gives the wielder +1 Attack and the Fight in Extra Ranks (2) special rule. In addition, they may make supporting attacks equal to their Attack characteristic.#grants("Fight in Extra Ranks (2)")
 ]
 
 #lore("THE LORE OF RUIN")[

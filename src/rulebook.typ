@@ -1968,7 +1968,7 @@ In addition, if the model's Initiative is lower than their enemy's when it is th
 
 === ANIMATED CONSTRUCT
 
-Animated Constructs have the Unbreakable special rule (explained later in this chapter). However, they may not march.
+Animated Constructs have the Unbreakable special rule (explained later in this chapter). However, they may not march.#grants("Unbreakable")
 
 === ARMOUR PIERCING
 
@@ -2028,7 +2028,7 @@ Whenever a unit where the majority of the models have this special rule takes a 
 
 Ethereal creatures treat all terrain as Open Terrain for the purposes of movement. They may not finish their movement inside Impassable Terrain. They are also never slowed by any special rule, spell or item that would otherwise reduce their movement or stop them from moving completely.
 
-Models with this rule have the Magical Attacks, Magical Ward (3+) and Unstable special rules (described later in this chapter).
+Models with this rule have the Magical Attacks, Magical Ward (3+) and Unstable special rules (described later in this chapter).#grants("Magical Attacks", "Magical Ward (3+)", "Unstable")
 
 Characters that are not themselves Ethereal are not permitted to join units that are (even if they become temporarily Ethereal for some reason).
 
@@ -2044,7 +2044,7 @@ A unit containing one or more Fear-causing models gains +1 to its Combat Resolut
 
 If a model has the Fear special rule from two or more different sources (such as a combination of different special rules, spells or magic items), it instead gains the Terror special rule (described later).
 
-If the majority of the models in a unit cause Fear, they also gain the Immunity (Fear) special rule (described later), and thus the Combat Resolution bonus of their Fear-causing enemies is ignored for that unit.
+If the majority of the models in a unit cause Fear, they also gain the Immunity (Fear) special rule (described later), and thus the Combat Resolution bonus of their Fear-causing enemies is ignored for that unit.#grants("Immunity (Fear)")
 
 === FIGHT IN EXTRA RANKS
 
@@ -2052,7 +2052,7 @@ If a unit has this special rule then supporting attacks can be made by one more 
 
 === FLAMING ATTACKS
 
-Models with Flaming Attacks cause Fear in War Beasts, Cavalry, Chariots and Flammable creatures. Any Panic test taken by any of these troop types from a Flaming Attack suffer \-1 to their Leadership when taking the test.
+Models with Flaming Attacks cause Fear in War Beasts, Cavalry, Chariots and Flammable creatures. Any Panic test taken by any of these troop types from a Flaming Attack suffer \-1 to their Leadership when taking the test.#grants("Fear")
 
 Unless otherwise stated, a model with this special rule has both Flaming shooting and close combat attacks (though any spells cast by the model or special attacks are unaffected).
 
@@ -2062,13 +2062,13 @@ If a model with the Flammable rule is attacked with a Flaming Attack, all failed
 
 === FRENZY
 
-Frenzied troops gain +1 Attack and the Immunity (Psychology) special rule (explained later).
+Frenzied troops gain +1 Attack and the Immunity (Psychology) special rule (explained later).#grants("Immunity (Psychology)", "Berserk Rage")
 
 If a model has the Frenzy special rule from two or more different sources (such as a combination of different special rules, spells or magic items), it gains an additional +1 Attack. However, they must always pursue, with no chance to restrain.
 
 #namecost("Berserk Rage", "")
 
-A unit that includes one or more Frenzied models can never choose Flee as a Charge Reaction, and must pass a Leadership test if it wishes to choose a charge reaction other than Counter-charge. If this test is failed, the unit must declare a Counter-charge instead as per the normal rules for it.
+A unit that includes one or more Frenzied models can never choose Flee as a Charge Reaction, and must pass a Leadership test if it wishes to choose a charge reaction other than Counter-charge. If this test is failed, the unit must declare a Counter-charge instead as per the normal rules for it.#own-rule("Berserk Rage")
 
 If, during the Charge sub-phase, a unit that includes one or more Frenzied models does not declare a charge, then it must do so unless a Leadership test is passed. If the Leadership test is failed, the Frenzied unit must declare a charge against the nearest viable enemy.
 
@@ -2104,7 +2104,7 @@ This rule is cumulative with other sources of Hold Your Ground. If the model has
 
 === ICE ATTACKS
 
-Models with the Ice Attacks special rule cause all enemy models in base contact with them to be subject to the Always Strikes Last special rule. Spells or missile attacks that are Ice Attacks cause the enemy unit to be subject to the Always Strikes Last special rule until the start of your next turn if they are successfully cast or Hit. Models with Ice Attacks have Immunity (Ice Attacks) (see Immunity special rule).
+Models with the Ice Attacks special rule cause all enemy models in base contact with them to be subject to the Always Strikes Last special rule. Spells or missile attacks that are Ice Attacks cause the enemy unit to be subject to the Always Strikes Last special rule until the start of your next turn if they are successfully cast or Hit. Models with Ice Attacks have Immunity (Ice Attacks) (see Immunity special rule).#grants("Immunity (Ice Attacks)")
 
 Unless otherwise stated, a model with this special rule has Ice Attacks for both shooting and close combat, (though any spells cast by the model or special attacks are unaffected).
 
@@ -2132,7 +2132,7 @@ Unless specified, any special rules or bonuses that apply to the model’s norma
 
 === IMPALE
 
-A mount with this special rule has the Mighty Blow (1) special rule in any turn that it charges.
+A mount with this special rule has the Mighty Blow (1) special rule in any turn that it charges.#grants("Mighty Blow (1)")
 
 === INDEPENDENT
 
@@ -2166,11 +2166,11 @@ If a model has the Killing Blow special rule from two or more different sources 
 
 #namecost("Heroic Killing Blow", "")
 
-Heroic Killing Blow functions exactly like a normal Killing Blow, except it works on any troop type except for Swarms. Models with Immunity (Killing Blow) treat Heroic Killing Blow as normal Killing Blow.
+Heroic Killing Blow functions exactly like a normal Killing Blow, except it works on any troop type except for Swarms. Models with Immunity (Killing Blow) treat Heroic Killing Blow as normal Killing Blow.#own-rule("Heroic Killing Blow")
 
 === LIGHTNING ATTACKS
 
-Lightning Attacks have the Ignores Armour Saves special rule against all armour types except Natural Armour (explained later).
+Lightning Attacks have the Ignores Armour Saves special rule against all armour types except Natural Armour (explained later).#grants("Ignores Armour Saves")
 
 Unless otherwise stated, a model with this special rule has both Lightning shooting and close combat attacks (though any spells cast by the model or special attacks are unaffected).
 
@@ -2312,7 +2312,7 @@ If a model has the Stubborn special rule from two or more different sources (suc
 
 === STUPIDITY
 
-Provided that they are not engaged in close combat, a unit that contains one or more models with the Stupidity special rule must roll a D6 at the start of its Compulsory Movement sub-phase and consult the table below to see what effect it has until the start of your next turn:
+Provided that they are not engaged in close combat, a unit that contains one or more models with the Stupidity special rule must roll a D6 at the start of its Compulsory Movement sub-phase and consult the table below to see what effect it has until the start of your next turn:#grants("Random Movement (D6)", "Immunity (Psychology)")
 
 #chart((("D6", "Result"), ("1", "Me Head Hurts: The model and any unit
 they are with must move directly forwards
@@ -2337,7 +2337,7 @@ When charging, fleeing and pursuing, units entirely made of models with the Swif
 
 === TERROR
 
-Models that cause Terror also cause Fear. In addition, the following rules apply. Fear-causing models or models with Immunity (Fear) treat Terror-causing monsters as causing Fear, rather than Terror – this is an exception to the rule that makes Fear-causing creatures immune to Fear. Terror-causing models have the Immunity (Fear/Terror) special rule.
+Models that cause Terror also cause Fear. In addition, the following rules apply. Fear-causing models or models with Immunity (Fear) treat Terror-causing monsters as causing Fear, rather than Terror – this is an exception to the rule that makes Fear-causing creatures immune to Fear. Terror-causing models have the Immunity (Fear/Terror) special rule.#grants("Fear", "Immunity (Fear/Terror)")
 
 #namecost("Run for Your Lives!", "")
 
@@ -2347,13 +2347,13 @@ If a unit wishes to declare a charge against an enemy that causes Terror, it mus
 
 === UNBREAKABLE
 
-Models with this special rule have the Immunity (Psychology) special rule and pass Break tests automatically. However, they may never choose Flee as a Charge Reaction.
+Models with this special rule have the Immunity (Psychology) special rule and pass Break tests automatically. However, they may never choose Flee as a Charge Reaction.#grants("Immunity (Psychology)")
 
 Characters that are Unbreakable may only join units that are also Unbreakable, and characters that are not Unbreakable are not permitted to join units that are Unbreakable (even if a character is Unstable – explained below – or was to become temporarily Unbreakable for some reason).
 
 === UNSTABLE
 
-Unstable units are Unbreakable, and suffer one extra Wound for every point they have lost the round of combat by, with no saves of any kind permitted against these wounds. If an Unstable unit would normally be eligible to be Steadfast, they instead suffer 1 less Wound than they would normally do.
+Unstable units are Unbreakable, and suffer one extra Wound for every point they have lost the round of combat by, with no saves of any kind permitted against these wounds. If an Unstable unit would normally be eligible to be Steadfast, they instead suffer 1 less Wound than they would normally do.#grants("Unbreakable")
 
 If an Unstable unit also contains Unstable characters, the controlling player first allocates wounds to the unit, then divides any remaining wounds (if any) as equally as possible amongst the characters.
 
@@ -2399,25 +2399,11 @@ Note that a character may only join a unit deploying with the Vanguard special r
 
 === FAST CAVALRY
 
-Fast Cavalry have the following rules:
+Fast Cavalry have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:#grants("Swift Manoeuvre", "Fire & Flee", "Feigned Flight")
 
 #namecost("Vanguard", "")
 
-Fast Cavalry automatically have the Vanguard deployment special rule.
-
-#namecost("Swift Manoeuvre", "")
-
-Fast Cavalry may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
-
-#namecost("Fire & Flee", "")
-
-A unit of Fast Cavalry armed with missile weapons that chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
-
-Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
-
-#namecost("Feigned Flight", "")
-
-A unit of Fast Cavalry that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
+Fast Cavalry automatically have the Vanguard deployment special rule.#grants("Vanguard")
 
 #namecost("Characters", "")
 
@@ -2429,18 +2415,18 @@ Units containing one or more models with an unmodified close combat armour save 
 
 === SKIRMISHERS
 
-Skirmishers have the following rules:
+Skirmishers have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:#grants("Swift Manoeuvre", "Fire & Flee", "Feigned Flight", "Loose Formation", "Skirmishers & Combat")
 
 #namecost("Loose Formation", "")
 
-Skirmishers are deployed in a 'loose' formation, where the models are not placed in base contact, but are positioned roughly 1/2" apart. The models in the unit must still face the same direction and the unit will still have a front, two flanks and a rear.
+Skirmishers are deployed in a 'loose' formation, where the models are not placed in base contact, but are positioned roughly 1/2" apart. The models in the unit must still face the same direction and the unit will still have a front, two flanks and a rear.#own-rule("Loose Formation")
 
 All shots aimed at a unit of two or more Skirmisher models with an individual Unit Strength of 2 or less suffer an additional \-1 To Hit penalty.
 
 #diagram("/assets/figures/rulebook/img-0541.svg", 0.463)
 #namecost("Skirmishers & Combat", "")
 
-If skirmishers declare a charge (or a charge reaction that does not involve fleeing) they tighten their loose formation into a 'normal' formation after the charge distance is rolled and the chargers are moved. This happens 'for free' at the moment both units move into base contact. The unit immediately forms up in base contact around the centremost model in the front rank (the Skirmishers' controlling player can choose which if the front rank has an even number of models) that is also in base contact with the enemy.
+If skirmishers declare a charge (or a charge reaction that does not involve fleeing) they tighten their loose formation into a 'normal' formation after the charge distance is rolled and the chargers are moved. This happens 'for free' at the moment both units move into base contact. The unit immediately forms up in base contact around the centremost model in the front rank (the Skirmishers' controlling player can choose which if the front rank has an even number of models) that is also in base contact with the enemy.#own-rule("Skirmishers & Combat")
 
 The number of ranks, files and the formation's facing do not alter as the Skirmishers tighten up – all that happens is that models that were previously spaced out are now in base contact with one another. This has the effect of rendering the Skirmishers' loose formation into a regular shape so that other units can fight them in the normal way.
 
@@ -2454,21 +2440,7 @@ Skirmishers gain no bonus from their ranks (such as rank bonus or Steadfast) in 
 
 #namecost("Vanguard", "")
 
-Skirmishers have the Vanguard deployment special rule.
-
-#namecost("Swift Manoeuvre", "")
-
-Skirmishers may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
-
-#namecost("Fire & Flee", "")
-
-A unit of Skirmishers armed with missile weapons that chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
-
-Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
-
-#namecost("Feigned Flight", "")
-
-A unit of Skirmishers that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
+Skirmishers have the Vanguard deployment special rule.#grants("Vanguard")
 
 #namecost("Characters", "")
 
@@ -2484,7 +2456,21 @@ Units made up entirely of models that can Fly can choose to either use their nor
 
 A unit that flies can move over other units and terrain as it does so, treating the entire move as taking place over open ground. It may not finish the move on top of another unit or in Impassable Terrain. Models that Fly can make a flying charge over intervening units and terrain as long as they can draw Line of Sight to their target as normal. Flying units may march as normal.
 
-In addition, flying units containing two or more models follow the following rules for Skirmishers: Loose Formation, Skirmishers & Combat, Swift Manoeuvre.
+In addition, flying units containing two or more models follow the following rules for Skirmishers: Loose Formation, Skirmishers & Combat, Swift Manoeuvre.#grants("Loose Formation", "Skirmishers & Combat", "Swift Manoeuvre")
+
+=== FEIGNED FLIGHT
+
+A unit with this special rule that chooses Flee or Fire & Flee as a charge reaction does not cause Panic from fleeing through friendly units and may re-roll failed Rally tests in its next Compulsory Movement Phase (unless it is forced to Flee again from another source). In addition, it is then also free to move during the remaining moves part of the Movement phase. The unit is also free to shoot as normal (but always counts as having moved).
+
+=== FIRE & FLEE
+
+A unit with this special rule that is armed with missile weapons and chooses Flee as a Charge Reaction can choose to fire their weapons first (unless they are within the enemy's minimum charge range or Ponderous). If it chooses to do so, the unit will first fire upon the target. After this, the unit makes a flee move.
+
+Any shots fired in this manner suffer a \-1 To Hit penalty. This may cause a Panic test following the rules for Heavy Casualties as normal.
+
+=== SWIFT MANOEUVRE
+
+Units with this special rule may turn without losing any movement, redress the ranks for a quarter of their movement and reform for half their movement. In addition, they may perform two manoeuvres during their move (even while marching), and still shoot after reforming.
 
 = TROOP TYPES
 
@@ -2542,7 +2528,7 @@ A Monstrous Infantry model may make up to three supporting attacks.
 
 #namecost("SPECIAL RULES", "")
 
-Monstrous Infantry are subject to the following special rules:
+Monstrous Infantry are subject to the following special rules:#grants("Fear")
 
 - Fear
 
@@ -2633,7 +2619,7 @@ A Monstrous Cavalry model can make one supporting attack from the rider. Mounts 
 
 #namecost("SPECIAL RULES", "")
 
-Monstrous Cavalry are subject to the following special rules:
+Monstrous Cavalry are subject to the following special rules:#grants("Fear")
 
 - Fear
 
@@ -2661,7 +2647,7 @@ A Swarm model may make up to five supporting attacks.
 
 #namecost("SPECIAL RULES", "")
 
-Swarms are subject to the following special rules:
+Swarms are subject to the following special rules:#grants("Expendable", "Independent", "Unstable", "Vanguard")
 
 - Expendable
 - Independent
@@ -2692,7 +2678,7 @@ A War Beast model may make up to one supporting attack.
 
 #namecost("SPECIAL RULES", "")
 
-War Beasts are subject to the following special rules:
+War Beasts are subject to the following special rules:#grants("Expendable", "Independent", "Vanguard")
 
 - Expendable
 - Independent
@@ -2724,7 +2710,7 @@ A Monstrous Beast model may make up to three supporting attacks.
 
 #namecost("SPECIAL RULES", "")
 
-Monstrous Beasts are subject to the following special rules:
+Monstrous Beasts are subject to the following special rules:#grants("Fear", "Independent")
 
 - Fear
 - Independent
@@ -2747,7 +2733,7 @@ The following rules apply to Monstrous Creatures:
 
 #namecost("SPECIAL RULES", "")
 
-Monstrous Creatures are subject to the following special rules:
+Monstrous Creatures are subject to the following special rules:#grants("Independent", "Stomp (D3)", "Terror")
 
 - Independent
 - Stomp (D3)
@@ -2771,7 +2757,7 @@ The following rules apply to Monsters:
 
 #namecost("SPECIAL RULES", "")
 
-Monsters are subject to the following special rules:
+Monsters are subject to the following special rules:#grants("Independent", "Stomp (D6)", "Terror")
 
 - Independent
 - Stomp (D6)
@@ -2831,7 +2817,7 @@ Chariots cannot make supporting attacks. However, Chariots in the second rank ad
 
 #namecost("SPECIAL RULES", "")
 
-Chariots are subject to the following special rules:
+Chariots are subject to the following special rules:#grants("Impact Hits (D6)")
 
 - Impact Hits (D6)
 
@@ -2891,7 +2877,7 @@ The following rules apply to War Machines:
 
 #namecost("SPECIAL RULES", "")
 
-War Machines are subject to the following special rules:
+War Machines are subject to the following special rules:#grants("Cumbersome", "Move or Fire")
 
 - Cumbersome
 - Move or Fire

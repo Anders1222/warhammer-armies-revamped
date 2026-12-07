@@ -57,21 +57,21 @@ Models with this rule cannot have their armour save reduced below a 6+ save from
 
 #namecost("ENSORCELLED WEAPONS", "")
 
-Models with this rule gain the Armour Piercing (1) and Magical Attacks special rules when using hand weapons.
+Models with this rule gain the Armour Piercing (1) and Magical Attacks special rules when using hand weapons.#grants("Armour Piercing (1)", "Magical Attacks")
 
 #namecost("DAEMONIC", "")
 
-Models with this rule have the Fear, Magical Attacks, and Magical Ward (5+) special rules.
+Models with this rule have the Fear, Magical Attacks, and Magical Ward (5+) special rules.#grants("Fear", "Magical Attacks", "Magical Ward (5+)")
 
 In addition, a Daemon can have any of the following in addition to the rules above:
 
-- *Daemon of Khorne:* A Daemon of Khorne has the Hatred (Daemons of Slaanesh), Magic Resistance (1) and Mighty Blow (1) special rules.
+- *Daemon of Khorne:* A Daemon of Khorne has the Hatred (Daemons of Slaanesh), Magic Resistance (1) and Mighty Blow (1) special rules.#own-rule("Daemon of Khorne")#grants("Hatred (Daemons of Slaanesh)", "Magic Resistance (1)", "Mighty Blow (1)")
 
-- *Daemon of Nurgle:* A Daemon of Nurgle has the Hatred (Daemons of Tzeentch) and Poisoned Attacks special rules. Enemy models in base contact suffer \-1 to their Weapon Skill.
+- *Daemon of Nurgle:* A Daemon of Nurgle has the Hatred (Daemons of Tzeentch) and Poisoned Attacks special rules. Enemy models in base contact suffer \-1 to their Weapon Skill.#own-rule("Daemon of Nurgle")#grants("Hatred (Daemons of Tzeentch)", "Poisoned Attacks")
 
-- *Daemon of Tzeentch:* A Daemon of Tzeentch has the Hatred (Daemons of Nurgle) a Magical Ward (6+) special rules. Wizards with the Daemon of Tzeentch upgrade can also re-roll channelling results of 1.
+- *Daemon of Tzeentch:* A Daemon of Tzeentch has the Hatred (Daemons of Nurgle) a Magical Ward (6+) special rules. Wizards with the Daemon of Tzeentch upgrade can also re-roll channelling results of 1.#own-rule("Daemon of Tzeentch")#grants("Hatred (Daemons of Nurgle)", "Magical Ward (6+)")
 
-- *Daemon of Slaanesh:* A Daemon of Slaanesh has the Hatred (Daemons of Khorne) and Armour Piercing (1) special rules. For every close combat Attack that causes an unsaved Wound, the model may may an additional Attack. These additional Attacks cannot generate further attacks.
+- *Daemon of Slaanesh:* A Daemon of Slaanesh has the Hatred (Daemons of Khorne) and Armour Piercing (1) special rules. For every close combat Attack that causes an unsaved Wound, the model may may an additional Attack. These additional Attacks cannot generate further attacks.#own-rule("Daemon of Slaanesh")#grants("Hatred (Daemons of Khorne)", "Armour Piercing (1)")
 
 #namecost("EYE OF THE GODS", "")
 
@@ -97,17 +97,17 @@ In addition, models with a different Mark of Chaos treat each other as Suspiciou
 
 Characters without a Mark of Chaos may not join units that have one.
 
-- *Mark of Khorne:* Models with the Mark of Khorne have the Frenzy special rule.
+- *Mark of Khorne:* Models with the Mark of Khorne have the Frenzy special rule.#own-rule("Mark of Khorne")#grants("Frenzy")
 
-- *Mark of Nurgle:* Models with the Mark of Nurgle add +1 to their Toughness.
+- *Mark of Nurgle:* Models with the Mark of Nurgle add +1 to their Toughness.#own-rule("Mark of Nurgle")
 
-- *Mark of Slaanesh:* Models with the Mark of Slaanesh have the Immunity (Psychology) special rule and may re-roll the lowest dice on their charge and pursuit distances.
+- *Mark of Slaanesh:* Models with the Mark of Slaanesh have the Immunity (Psychology) special rule and may re-roll the lowest dice on their charge and pursuit distances.#own-rule("Mark of Slaanesh")#grants("Immunity (Psychology)")
 
-- *Mark of Tzeentch:* Models with the Mark of Tzeentch have a Magical Ward (6+) and the Magic Resistance (1) special rule.
+- *Mark of Tzeentch:* Models with the Mark of Tzeentch have a Magical Ward (6+) and the Magic Resistance (1) special rule.#own-rule("Mark of Tzeentch")#grants("Magical Ward (6+)", "Magic Resistance (1)")
 
 #namecost("WILL OF CHAOS", "")
 
-Models with this special rule have the Cold-blooded special rule when taking Panic tests.
+Models with this special rule have the Cold-blooded special rule when taking Panic tests.#grants("Cold-blooded")
 ]
 
 #lore("THE LORE OF CHAOS")[

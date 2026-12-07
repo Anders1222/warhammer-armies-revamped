@@ -80,7 +80,7 @@ Elven longbows have the following profile:
 
 #namecost("ELVEN GRACE", "")
 
-Models with this rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.
+Models with this rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace.#grants("Dodge (6+)")
 
 #namecost("ENCHANTED ARROWS", "")
 
@@ -100,7 +100,7 @@ Some models in the Wood Elf army have the option to purchase enchanted arrows. I
 
 #namecost("FOREST SPIRIT", "")
 
-A model with this rule has the Fear, Forest Strider, Immunity (Psychology), Magical Attacks and Magical Ward (5+) special rules. However, units of Forest Spirits may only be joined by characters that are also Forest Spirits and vice versa.
+A model with this rule has the Fear, Forest Strider, Immunity (Psychology), Magical Attacks and Magical Ward (5+) special rules. However, units of Forest Spirits may only be joined by characters that are also Forest Spirits and vice versa.#grants("Fear", "Immunity (Psychology)", "Magical Attacks", "Magical Ward (5+)")
 
 #namecost("FOREST STALKER", "")
 
@@ -108,7 +108,7 @@ While inside a wood, models with this special rule are at an additional \-1 to b
 
 #namecost("LETHAL SHOT", "")
 
-Models with this rule have the Killing Blow special rule with missile attacks from their Elven longbows or shortbows.
+Models with this rule have the Killing Blow special rule with missile attacks from their Elven longbows or shortbows.#grants("Killing Blow")
 
 #namecost("MARTIAL MEMORIES", "")
 
@@ -122,13 +122,13 @@ Spear. Unless used with a shield in combat or when using the Mighty Blow (1) spe
 
 Models with this rule may choose one of the following Shadow Dances at the start of each round of close combat. This is done before Impact Hits are resolved. All models in the same unit must choose the same Shadow Dance. The effect of each Shadow Dance lasts until the end of that turn or until a new Shadow Dance is chosen. Models cannot choose the same Shadow Dance in two consecutive rounds of combat.
 
-- *Whirling Death:* The model gains the Armour Piercing (1) and Killing Blow special rules.
+- *Whirling Death:* The model gains the Armour Piercing (1) and Killing Blow special rules.#grants("Armour Piercing (1)", "Killing Blow")
 
 - *Storm of Blades:* The model gains +1 Attack.
 
 - *The Shadows Coil:* All close combat attacks against the model suffer \-1 To Hit.
 
-- *Woven Mist:* The model gains the Always Strikes First special rule.
+- *Woven Mist:* The model gains the Always Strikes First special rule.#grants("Always Strikes First")
 
 #namecost("TREE ASPECTS", "")
 

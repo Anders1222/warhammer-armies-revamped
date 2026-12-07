@@ -52,19 +52,19 @@ This section of the book describes the different units in a Daemons of Chaos arm
 
 #namecost("DAEMONIC", "")
 
-Models with this rule have the Fear, Magical Attacks, Magical Ward (5+) and Unbreakable special rules (including mounts).
+Models with this rule have the Fear, Magical Attacks, Magical Ward (5+) and Unbreakable special rules (including mounts).#grants("Fear", "Magical Attacks", "Magical Ward (5+)", "Unbreakable")
 
 #namecost("Daemonic Alignment", "")
 
 In addition to the rules above, a Daemon (including any mount they have) can have any of the following Daemonic Alignments:
 
-- *Daemon of Khorne:* A Daemon of Khorne has the Hatred (Daemons of Slaanesh), Magic Resistance (1) and Mighty Blow (1) special rules.
+- *Daemon of Khorne:* A Daemon of Khorne has the Hatred (Daemons of Slaanesh), Magic Resistance (1) and Mighty Blow (1) special rules.#own-rule("Daemon of Khorne")#grants("Hatred (Daemons of Slaanesh)", "Magic Resistance (1)", "Mighty Blow (1)")
 
-- *Daemon of Nurgle:* A Daemon of Nurgle has the Hatred (Daemons of Tzeentch) and Poisoned Attacks special rules. Enemy models in base contact suffer \-1 to their Weapon Skill.
+- *Daemon of Nurgle:* A Daemon of Nurgle has the Hatred (Daemons of Tzeentch) and Poisoned Attacks special rules. Enemy models in base contact suffer \-1 to their Weapon Skill.#own-rule("Daemon of Nurgle")#grants("Hatred (Daemons of Tzeentch)", "Poisoned Attacks")
 
-- *Daemon of Slaanesh:* A Daemon of Slaanesh has the Hatred (Daemons of Khorne) and Armour Piercing (1) special rules. For every close combat Attack that causes an unsaved Wound, the model may may an additional Attack. These additional Attacks cannot generate further attacks.
+- *Daemon of Slaanesh:* A Daemon of Slaanesh has the Hatred (Daemons of Khorne) and Armour Piercing (1) special rules. For every close combat Attack that causes an unsaved Wound, the model may may an additional Attack. These additional Attacks cannot generate further attacks.#own-rule("Daemon of Slaanesh")#grants("Hatred (Daemons of Khorne)", "Armour Piercing (1)")
 
-- *Daemon of Tzeentch:* A Daemon of Tzeentch has the Hatred (Daemons of Nurgle) and Magical Ward (6+) special rules. Wizards with the Daemon of Tzeentch upgrade can also re-roll channelling results of 1.
+- *Daemon of Tzeentch:* A Daemon of Tzeentch has the Hatred (Daemons of Nurgle) and Magical Ward (6+) special rules. Wizards with the Daemon of Tzeentch upgrade can also re-roll channelling results of 1.#own-rule("Daemon of Tzeentch")#grants("Hatred (Daemons of Nurgle)", "Magical Ward (6+)")
 
 #namecost("Daemonic Animosity", "")
 
@@ -96,7 +96,7 @@ If your Army General has a Daemonic Alignment, then one of the following bonuses
 
 #namecost("SUMMONED FROM BEYOND", "")
 
-A unit with the Summoned from Beyond special rule gives them the Ambushers special rule. However, instead of deploying like normal Ambushers, the unit can arrive anywhere on the battlefield.
+A unit with the Summoned from Beyond special rule gives them the Ambushers special rule. However, instead of deploying like normal Ambushers, the unit can arrive anywhere on the battlefield.#grants("Ambushers")
 
 When the unit emerges, place a marker anywhere on the battlefield and roll 2D6 and the scatter dice. If you roll a hit on the scatter dice, the marker stays in place; if you roll an arrow, move the marker the number of inches indicated by the 2D6 in the direction shown by the arrow. If the marker is moved off the tabletop, the unit is considered lost; treat them as casualties.
 

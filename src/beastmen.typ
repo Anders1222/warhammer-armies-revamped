@@ -56,11 +56,11 @@ Beastmen are divided into Gors, Ungors, Centigors and Minotaurs. Characters may 
 
 #namecost("BLOODGREED", "")
 
-Whenever a model with this special rule wins a round of close combat in which it has caused at least one unsaved Wound, it gains the Frenzy special rule until the end of the next close combat phase. However, they may never choose to Overrun. Bloodgreed has no effect against Animated Constructs, Daemons, Forest Spirits or Vampires.
+Whenever a model with this special rule wins a round of close combat in which it has caused at least one unsaved Wound, it gains the Frenzy special rule until the end of the next close combat phase. However, they may never choose to Overrun. Bloodgreed has no effect against Animated Constructs, Daemons, Forest Spirits or Vampires.#grants("Frenzy")
 
 #namecost("DRUNKEN", "")
 
-Roll a D6 for each unit containing models with this special rule at the beginning of each of their turns and consult the table below to see what effect they have until the start of their next turn:
+Roll a D6 for each unit containing models with this special rule at the beginning of each of their turns and consult the table below to see what effect they have until the start of their next turn:#grants("Stupidity", "Frenzy", "Stubborn")
 
 #chart((("D6", "Result"), ("1-2", "Drunken Stupor: The unit is subject to the
 Stupidity special rule."), ("3-4", "Drunken Frenzy: The unit is subject to the
@@ -71,25 +71,25 @@ Stubborn special rule.")))
 
 Several characters and regiments in the Beastmen army have, or can purchase, one of the four Marks of Chaos detailed below. A character with a Mark of Chaos cannot join a unit that has a different Mark of Chaos. A character with a Mark of Chaos cannot join a unit that has already been joined by a character that has a different Mark of Chaos.
 
-- *Mark of Khorne:* Models with the Mark of Khorne have the Frenzy special rule.
+- *Mark of Khorne:* Models with the Mark of Khorne have the Frenzy special rule.#own-rule("Mark of Khorne")#grants("Frenzy")
 
-- *Mark of Nurgle:* Models with the Mark of Nurgle add +1 to their Toughness.
+- *Mark of Nurgle:* Models with the Mark of Nurgle add +1 to their Toughness.#own-rule("Mark of Nurgle")
 
-- *Mark of Slaanesh:* Models with the Mark of Slaanesh have the Immunity (Psychology) special rule and may re-roll the lowest dice on their charge and pursuit distances.
+- *Mark of Slaanesh:* Models with the Mark of Slaanesh have the Immunity (Psychology) special rule and may re-roll the lowest dice on their charge and pursuit distances.#own-rule("Mark of Slaanesh")#grants("Immunity (Psychology)")
 
-- *Mark of Tzeentch:* Models with the Mark of Tzeentch have the Magical Ward (6+) and Magic Resistance (1) special rules.
+- *Mark of Tzeentch:* Models with the Mark of Tzeentch have the Magical Ward (6+) and Magic Resistance (1) special rules.#own-rule("Mark of Tzeentch")#grants("Magical Ward (6+)", "Magic Resistance (1)")
 
 #namecost("PRIMAL FURY", "")
 
-At the beginning of each round of close combat, each engaged unit with the Primal Fury special rule must take a Leadership test. If the test is passed, that unit gains the Hatred special rule until the end of the close combat phase. In addition, if they passed the Leadership test and rolled a double, they also gain the Frenzy special rule until the end of the close combat phase.
+At the beginning of each round of close combat, each engaged unit with the Primal Fury special rule must take a Leadership test. If the test is passed, that unit gains the Hatred special rule until the end of the close combat phase. In addition, if they passed the Leadership test and rolled a double, they also gain the Frenzy special rule until the end of the close combat phase.#grants("Hatred", "Frenzy")
 
 #namecost("TUSKER CHARGE", "")
 
-Models with this special rule have the Mighty Blow (1) special rule in any turn that they charge.
+Models with this special rule have the Mighty Blow (1) special rule in any turn that they charge.#grants("Mighty Blow (1)")
 
 #namecost("UNRULY", "")
 
-All models with this special rule follow the Berserk Rage rules from Frenzy. In addition, if they are forced to charge as a result of a failed Berserk Rage test, they may re-roll failed charge distance results.
+All models with this special rule follow the Berserk Rage rules from Frenzy. In addition, if they are forced to charge as a result of a failed Berserk Rage test, they may re-roll failed charge distance results.#grants("Berserk Rage")
 ]
 
 #lore("THE LORE OF THE WILD")[

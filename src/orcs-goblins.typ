@@ -118,7 +118,7 @@ A Wizard with this special rule may re-roll one dice per Magic phase when castin
 
 #namecost("TUSKER CHARGE", "")
 
-Models with this special rule have the Mighty Blow (1) special rule in any turn that they charge.
+Models with this special rule have the Mighty Blow (1) special rule in any turn that they charge.#grants("Mighty Blow (1)")
 
 #namecost("WAAAGH!", "")
 
@@ -130,7 +130,7 @@ Models with this rule have the Forest Strider and Obstacle Strider special rules
 
 #namecost("WAAAGH! MISCAST", "")
 
-If an Orc or Goblin Wizard rolls a Miscast, they roll on the following table instead of the normal Miscast Table used by other wizards:
+If an Orc or Goblin Wizard rolls a Miscast, they roll on the following table instead of the normal Miscast Table used by other wizards:#grants("Frenzy", "Stupidity")
 
 #chart((("D6", "Result"), ("1-3", "FZZZZZZAP! Resolve the effects as if the
 Wizard had cast the Gaze of Mork spell and
