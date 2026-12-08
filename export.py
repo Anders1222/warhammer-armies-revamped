@@ -1045,7 +1045,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
         }
         if slug == "rulebook":
             want["rules"] = rulebook_rules_in_src()
-            want["items"] = rulebook_items_in_src()
+            want["items"] += rulebook_items_in_src()
             for k in ("units", "upgrades"):
                 want.pop(k); got.pop(k)
         for k in want:

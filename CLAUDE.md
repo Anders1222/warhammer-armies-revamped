@@ -95,10 +95,12 @@ Four things read *out* of that, none write back into it:
   `main` and compiles each id with the same two flags as above. It has only the
   Typst compiler — no Python, and never the source PDFs — so anything Python
   produces must be committed before it can ship.
-- **`extract/rule_nodes.py` / `item_nodes.py`** parse `src/rulebook.typ` into
-  memory-graph nodes for an external consumer, and `rule_nodes.py` reads the
-  special rules from `src/special-rules.json`. They preserve hand-written
-  `## Traps` sections across regeneration — don't clobber those.
+- **`extract/rule_nodes.py` / `item_nodes.py`** write memory-graph nodes for
+  an external consumer. `rule_nodes.py` reads the special rules from
+  `src/special-rules.json` and the troop types from `src/rulebook.typ`; the
+  common magic items are in `src/magic-items.json`, which `item_nodes.py` does
+  not read yet. They preserve hand-written `## Traps` sections across
+  regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
   builder as the builder's own per-army files. It parses no Typst: every record

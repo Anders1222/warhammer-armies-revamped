@@ -1652,7 +1652,12 @@
 // A paragraph in runs, each set as the markup it stands for set it: `emph` as
 // `_.._`, `strong` as `*..*`, a string as itself.
 #let _runs(runs, where) = {
-  if runs.len() == 0 { panic(where + ": a paragraph of runs needs at least one run") }
+  // Runs of plain strings alone are a body nested one level too deep, whose
+  // paragraphs would otherwise be printed as one with no space between them.
+  if not runs.any(r => _typeof(r) == dictionary) {
+    panic(where + ": a paragraph of runs needs an emph or strong run;"
+      + " write plain text as one string")
+  }
   runs.map(r => {
     if _typeof(r) == str { r }
     else if (_typeof(r) == dictionary and r.len() == 1
@@ -1790,11 +1795,12 @@
 // stay in the book's markup; the sections, their intros and their items are
 // the data.
 //
-// `sections` are set in the order written, each its `category` - one of
-// `MAGIC_ITEM_KINDS`, which also titles it - an optional `intro`, a list of
-// blocks, and its `items`. The first runs on from the chapter's opening rules,
-// as `first:` sets it, and each later one places its own page break, so the
-// file's order decides which runs on.
+// `sections` are set in the order written, one per category, each its
+// `category` - one of `MAGIC_ITEM_KINDS`, which also titles it - an optional
+// `intro`, a list of blocks, and its `items`, at least one, each with a body.
+// The first runs on from the chapter's opening rules, as `first:` sets it, and
+// each later one places its own page break, so the file's order decides which
+// runs on.
 //
 // An item is `magic-item`'s own arguments under their own names: `name`,
 // `cost` and `body` always, and `type`, `only`, `bound`, `one-use` and
@@ -1833,6 +1839,7 @@
     if k in item { _need(item, k, bool, "true or false", where) }
   }
   _need(item, "body", array, "an array of blocks", where)
+  if item.body.len() == 0 { panic(where + ": body needs at least one block") }
   let args = (kind: kind)
   for k in _MAGIC_ITEM_ARGS {
     if k in item { args.insert(k, item.at(k)) }
@@ -1847,9 +1854,9 @@
   }
   _closed(data, _MAGIC_ITEMS_KEYS, "magic-items")
   _need(data, "sections", array, "an array of sections", "magic-items")
-  // `sequence` is not a name Typst exposes, so it is taken from an element.
-  let sequence = [].func()
-  data.sections.enumerate().map(((i, s)) => {
+  let seen = ()
+  let sections = ()
+  for (i, s) in data.sections.enumerate() {
     let at = "magic-items: section " + str(i + 1)
     if _typeof(s) != dictionary {
       panic(at + " must be a dictionary of category, intro and items, not "
@@ -1863,18 +1870,25 @@
     if s.category not in MAGIC_ITEM_KINDS {
       panic(where + ": category must be one of " + MAGIC_ITEM_KINDS.join(", "))
     }
+    // A category set twice would print its heading twice, one list split in two.
+    if s.category in seen {
+      panic(where + ": category " + s.category
+        + " is already a section; add its items there")
+    }
+    seen.push(s.category)
     if "intro" in s { _need(s, "intro", array, "an array of blocks", where) }
     _need(s, "items", array, "an array of items", where)
+    if s.items.len() == 0 { panic(where + ": items needs at least one item") }
     let items = s.items.enumerate()
       .map(((j, item)) => _magic-item-data(item, s.category, where + ", item " + str(j + 1)))
-    // Built as markup builds a section body: each item one child, a paragraph
-    // break between. `join` would spread each item's own children into the
-    // body instead; `_records` gathers them back into the same records, but
-    // the body would no longer be the one the markup gave it.
-    magic-item-section(s.category, first: i == 0,
+    // `join` spreads each item's children into the body, but an item's own
+    // paragraph breaks stay nested in its rules text, so `_records` still cuts
+    // the body between items only.
+    sections.push(magic-item-section(s.category, first: i == 0,
       intro: if "intro" in s { _data-body(s.intro, where) },
-      sequence(items.intersperse(parbreak())))
-  }).join(parbreak())
+      items.join(parbreak())))
+  }
+  sections.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------
