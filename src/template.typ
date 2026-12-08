@@ -1601,44 +1601,37 @@
   _subsections(body)
 }
 
-// --- the rulebook's special rules -------------------------------------------
+// --- the rulebook's data ----------------------------------------------------
 
-// The rules of the rulebook's SPECIAL RULES chapter, set from data. They live
-// in `src/special-rules.json`, which is source, not generated output: a
-// special rule is added or edited there, and nothing writes the file. The book
-// reads it with `json()` and passes it here, so the template does no I/O.
+// Two of the rulebook's chapters are set from data: its special rules, from
+// `src/special-rules.json`, and its common magic items, from
+// `src/magic-items.json`. Both are source, not generated output: a rule or an
+// item is added or edited there, and nothing writes the files. The book reads
+// each with `json()` and passes it here, so the template does no I/O.
 //
-// `rules` are the chapter's own rules, in order; `groups` follow them, each a
-// level-2 heading over its `rules`. Both are required, empty if there are
-// none, as the Python readers of the file index them. A rule is its `name`,
-// set as a level-3 heading, and its `body`, a list of blocks, each one of:
+// Both write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
+//   ("text", (emph: "text"), (strong: ".."))   a paragraph in runs
 //   (head: "Name")                             a run-in head, `namecost`
 //   (diagram: "/assets/..", fraction: 0.463)   a `diagram`; `span` optional
 //   (note: "text")                             a `note`, set in italics
 //   (chart: (("D6", "Result"), ..))            a `chart`
 // Text is stored as printed. A string is never read as markup, so `-1` stays a
-// hyphen and an apostrophe stays straight with no escape.
-//
-// It emits what the markup it replaced did - headings, the same helpers, a
-// paragraph break between blocks as a blank line was - and as plain content,
-// not under a `context`: `two-columns` cuts the chapter at these heads and
-// `export.py` reads the rules from the same body. The blank line after the
-// call in the book is the break after the last block.
+// hyphen and an apostrophe stays straight with no escape. That is also why a
+// paragraph with emphasis in it is written in runs: in a string, `_Fireball_`
+// would be printed with its underscores.
 //
 // The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
-// key or block, or a value of the wrong type, is an error naming the rule or
-// group it is in, where without the checks it would be an error from deep in
-// the template naming neither.
-#let _SPECIAL_RULES_KEYS = ("rules", "groups")
-#let _SPECIAL_GROUP_KEYS = ("name", "rules")
-#let _SPECIAL_RULE_KEYS = ("name", "body")
-#let _SPECIAL_BLOCK_KEYS = (
+// key, block or run, or a value of the wrong type, is an error naming the
+// rule, group, item or section it is in, where without the checks it would be
+// an error from deep in the template naming none of them.
+#let _BLOCK_KEYS = (
   head: ("head",),
   diagram: ("diagram", "fraction", "span"),
   note: ("note",),
   chart: ("chart",),
 )
+#let _RUN_KEYS = ("emph", "strong")
 
 #let _closed(d, keys, where) = {
   let unknown = d.keys().filter(k => k not in keys)
@@ -1656,17 +1649,41 @@
   }
 }
 
-#let _special-block(b, where) = {
-  if _typeof(b) == str { return b }
-  if _typeof(b) != dictionary {
-    panic(where + ": a block is a string or a dictionary, not " + repr(_typeof(b)))
+// A paragraph in runs, each set as the markup it stands for set it: `emph` as
+// `_.._`, `strong` as `*..*`, a string as itself.
+#let _runs(runs, where) = {
+  // Runs of plain strings alone are a body nested one level too deep, whose
+  // paragraphs would otherwise be printed as one with no space between them.
+  if not runs.any(r => _typeof(r) == dictionary) {
+    panic(where + ": a paragraph of runs needs an emph or strong run;"
+      + " write plain text as one string")
   }
-  let kind = b.keys().find(k => k in _SPECIAL_BLOCK_KEYS)
+  runs.map(r => {
+    if _typeof(r) == str { r }
+    else if (_typeof(r) == dictionary and r.len() == 1
+        and r.keys().first() in _RUN_KEYS) {
+      let k = r.keys().first()
+      _need(r, k, str, "a string", where + ", " + k + " run")
+      if k == "emph" { emph(r.at(k)) } else { strong(r.at(k)) }
+    } else {
+      panic(where + ": a run is a string, (emph: ..) or (strong: ..), not " + repr(r))
+    }
+  }).join()
+}
+
+#let _data-block(b, where) = {
+  if _typeof(b) == str { return b }
+  if _typeof(b) == array { return _runs(b, where) }
+  if _typeof(b) != dictionary {
+    panic(where + ": a block is a string, an array of runs or a dictionary, not "
+      + repr(_typeof(b)))
+  }
+  let kind = b.keys().find(k => k in _BLOCK_KEYS)
   if kind == none {
     panic(where + ": unknown block " + b.keys().join(", ")
-      + " (known: " + _SPECIAL_BLOCK_KEYS.keys().join(", ") + ")")
+      + " (known: " + _BLOCK_KEYS.keys().join(", ") + ")")
   }
-  _closed(b, _SPECIAL_BLOCK_KEYS.at(kind), where + ", " + kind)
+  _closed(b, _BLOCK_KEYS.at(kind), where + ", " + kind)
   // The values are checked too: a JSON null would otherwise set an empty head
   // or note, and a flat list of cells a one-row chart, without a word.
   if kind == "head" {
@@ -1709,6 +1726,24 @@
   }
 }
 
+// --- the rulebook's special rules -------------------------------------------
+
+// The rules of the rulebook's SPECIAL RULES chapter, from
+// `src/special-rules.json`. `rules` are the chapter's own rules, in order;
+// `groups` follow them, each a level-2 heading over its `rules`. Both are
+// required, empty if there are none, as the Python readers of the file index
+// them. A rule is its `name`, set as a level-3 heading, and its `body`, a list
+// of blocks.
+//
+// It emits what the markup it replaced did - headings, the same helpers, a
+// paragraph break between blocks as a blank line was - and as plain content,
+// not under a `context`: `two-columns` cuts the chapter at these heads and
+// `export.py` reads the rules from the same body. The blank line after the
+// call in the book is the break after the last block.
+#let _SPECIAL_RULES_KEYS = ("rules", "groups")
+#let _SPECIAL_GROUP_KEYS = ("name", "rules")
+#let _SPECIAL_RULE_KEYS = ("name", "body")
+
 // `at` is the rule's place in the data, which names it until its name can.
 #let _special-rule(r, depth, at) = {
   if _typeof(r) != dictionary {
@@ -1720,7 +1755,7 @@
   _closed(r, _SPECIAL_RULE_KEYS, where)
   _need(r, "name", str, "a string", where)
   _need(r, "body", array, "an array of blocks", where)
-  (heading(depth: depth, r.name),) + r.body.map(b => _special-block(b, where))
+  (heading(depth: depth, r.name),) + r.body.map(b => _data-block(b, where))
 }
 
 #let special-rules(data) = {
@@ -1751,6 +1786,109 @@
     }
   }
   blocks.join(parbreak())
+}
+
+// --- the rulebook's common magic items --------------------------------------
+
+// The six category sections of the rulebook's MAGIC ITEMS chapter, from
+// `src/magic-items.json`. The chapter's head and its rules for choosing items
+// stay in the book's markup; the sections, their intros and their items are
+// the data.
+//
+// `sections` are set in the order written, one per category, each its
+// `category` - one of `MAGIC_ITEM_KINDS`, which also titles it - an optional
+// `intro`, a list of blocks, and its `items`, at least one, each with a body.
+// The first runs on from the chapter's opening rules, as `first:` sets it, and
+// each later one places its own page break, so the file's order decides which
+// runs on.
+//
+// An item is `magic-item`'s own arguments under their own names: `name`,
+// `cost` and `body` always, and `type`, `only`, `bound`, `one-use` and
+// `common` where the item has them, written in that order. A key left out is
+// left out of the call, so the default applies and the item's metadata is the
+// one the markup made. `bound` and the type vocabulary are left to
+// `magic-item`, whose errors already name the item.
+#let _MAGIC_ITEMS_KEYS = ("sections",)
+#let _MAGIC_SECTION_KEYS = ("category", "intro", "items")
+#let _MAGIC_ITEM_ARGS = ("type", "only", "bound", "one-use", "common")
+#let _MAGIC_ITEM_KEYS = ("name", "cost") + _MAGIC_ITEM_ARGS + ("body",)
+
+// A body's blocks with a paragraph break between, as a blank line was. Each
+// block is made content, so a body of one string is content as the markup's
+// was, and the item's metadata carries the same type.
+#let _data-body(blocks, where) = {
+  blocks.map(b => [#_data-block(b, where)]).join(parbreak())
+}
+
+// `at` is the item's place in its section, which names it until its name can.
+#let _magic-item-data(item, kind, at) = {
+  if _typeof(item) != dictionary {
+    panic(at + ": an item must be a dictionary, not " + repr(_typeof(item)))
+  }
+  let where = if _typeof(item.at("name", default: none)) == str { "magic item " + item.name }
+    else { at }
+  _closed(item, _MAGIC_ITEM_KEYS, where)
+  _need(item, "name", str, "a string", where)
+  _need(item, "cost", int, "a number of points", where)
+  if "type" in item and not (_typeof(item.type) == str or (_typeof(item.type) == array
+      and item.type.all(t => _typeof(t) == str))) {
+    panic(where + ": type must be a string or an array of strings, not " + repr(item.type))
+  }
+  if "only" in item { _need(item, "only", str, "a string", where) }
+  for k in ("one-use", "common") {
+    if k in item { _need(item, k, bool, "true or false", where) }
+  }
+  _need(item, "body", array, "an array of blocks", where)
+  if item.body.len() == 0 { panic(where + ": body needs at least one block") }
+  let args = (kind: kind)
+  for k in _MAGIC_ITEM_ARGS {
+    if k in item { args.insert(k, item.at(k)) }
+  }
+  magic-item(item.name, item.cost, _data-body(item.body, where), ..args)
+}
+
+#let magic-items(data) = {
+  if _typeof(data) != dictionary {
+    panic("magic-items: the data must be a dictionary of sections, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _MAGIC_ITEMS_KEYS, "magic-items")
+  _need(data, "sections", array, "an array of sections", "magic-items")
+  let seen = ()
+  let sections = ()
+  for (i, s) in data.sections.enumerate() {
+    let at = "magic-items: section " + str(i + 1)
+    if _typeof(s) != dictionary {
+      panic(at + " must be a dictionary of category, intro and items, not "
+        + repr(_typeof(s)))
+    }
+    let where = if _typeof(s.at("category", default: none)) == str {
+      "magic-items section " + s.category
+    } else { at }
+    _closed(s, _MAGIC_SECTION_KEYS, where)
+    _need(s, "category", str, "one of " + MAGIC_ITEM_KINDS.join(", "), where)
+    if s.category not in MAGIC_ITEM_KINDS {
+      panic(where + ": category must be one of " + MAGIC_ITEM_KINDS.join(", "))
+    }
+    // A category set twice would print its heading twice, one list split in two.
+    if s.category in seen {
+      panic(where + ": category " + s.category
+        + " is already a section; add its items there")
+    }
+    seen.push(s.category)
+    if "intro" in s { _need(s, "intro", array, "an array of blocks", where) }
+    _need(s, "items", array, "an array of items", where)
+    if s.items.len() == 0 { panic(where + ": items needs at least one item") }
+    let items = s.items.enumerate()
+      .map(((j, item)) => _magic-item-data(item, s.category, where + ", item " + str(j + 1)))
+    // `join` spreads each item's children into the body, but an item's own
+    // paragraph breaks stay nested in its rules text, so `_records` still cuts
+    // the body between items only.
+    sections.push(magic-item-section(s.category, first: i == 0,
+      intro: if "intro" in s { _data-body(s.intro, where) },
+      items.join(parbreak())))
+  }
+  sections.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------

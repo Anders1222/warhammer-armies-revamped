@@ -1,0 +1,737 @@
+{
+  "sections": [
+    {
+      "category": "weapon",
+      "intro": [
+        "Unless otherwise stated, a magic weapon is treated as a hand weapon (replacing the model's regular hand weapon), and follows the rules for such. This means that a magic weapon can be used with both an additional hand weapon or shield/buckler following their normal rules. In the case of non-magical additional hand weapons, the +1 Attack does not benefit from any special rules from the magic weapon.",
+        "In order for a model to be able to choose a particular piece of weapon (such as great weapon, polearm or two hand weapons) they must be able to pick this as a mundane option or have it as part of their default equipment, unless it is specified. Note that magic weapons that count as normal hand weapons may be taken by any model that can choose magic weapons.",
+        "A character that has a magic close combat weapon cannot use any other close combat weapons. If a character has more than one magic weapon, they must choose which one to use at the start of the combat (unless a rule specifies that both can be used at the same time) – the chosen weapon must be used for the duration of the combat."
+      ],
+      "items": [
+        {
+          "name": "GIANT BLADE",
+          "cost": 45,
+          "body": [
+            "The wielder gains +3 Strength."
+          ]
+        },
+        {
+          "name": "SWORD OF BLOODSHED",
+          "cost": 45,
+          "body": [
+            "The wielder gains +3 Attacks."
+          ]
+        },
+        {
+          "name": "SWORD OF POWER",
+          "cost": 30,
+          "body": [
+            "The wielder gains +2 Strength."
+          ]
+        },
+        {
+          "name": "SWORD OF STRIFE",
+          "cost": 30,
+          "body": [
+            "The wielder gains +2 Attacks."
+          ]
+        },
+        {
+          "name": "SWORD OF SWIFT SLAYING",
+          "cost": 25,
+          "body": [
+            "The wielder gains the Always Strikes First special rule."
+          ]
+        },
+        {
+          "name": "PARRYING BLADE",
+          "cost": 20,
+          "body": [
+            "The wielder gains the Parry (5+) special rule."
+          ]
+        },
+        {
+          "name": "BLADE OF SEA GOLD",
+          "cost": 15,
+          "body": [
+            "The wielder gains the Armour Piercing (3) special rule."
+          ]
+        },
+        {
+          "name": "OGRE BLADE",
+          "cost": 15,
+          "body": [
+            "The wielder gains the Multiple Wounds (D3) special rule."
+          ]
+        },
+        {
+          "name": "HEADSMAN'S AXE",
+          "cost": 15,
+          "body": [
+            "The wielder gains the Killing Blow special rule."
+          ]
+        },
+        {
+          "name": "SWORD OF STRIKING",
+          "cost": 15,
+          "common": true,
+          "body": [
+            "The wielder gains +1 To Hit."
+          ]
+        },
+        {
+          "name": "SWORD OF MIGHT",
+          "cost": 15,
+          "common": true,
+          "body": [
+            "The wielder gains +1 Strength."
+          ]
+        },
+        {
+          "name": "SWORD OF BATTLE",
+          "cost": 15,
+          "common": true,
+          "body": [
+            "The wielder gains +1 Attack."
+          ]
+        },
+        {
+          "name": "SHRIEKING BLADE",
+          "cost": 15,
+          "body": [
+            "The wielder gains the Fear special rule."
+          ]
+        },
+        {
+          "name": "BERSERKER SWORD",
+          "cost": 10,
+          "body": [
+            "The wielder gains the Frenzy special rule and can never lose their Frenzy."
+          ]
+        },
+        {
+          "name": "BLADE OF SLICING",
+          "cost": 10,
+          "body": [
+            "The wielder gains the Armour Piercing (2) special rule."
+          ]
+        },
+        {
+          "name": "VENOM SWORD",
+          "cost": 10,
+          "body": [
+            "The wielder gains the Poisoned Attacks special rule."
+          ]
+        },
+        {
+          "name": "BITING BLADE",
+          "cost": 5,
+          "common": true,
+          "body": [
+            "The wielder gains the Armour Piercing (1) special rule."
+          ]
+        },
+        {
+          "name": "BURNING BLADE",
+          "cost": 5,
+          "common": true,
+          "body": [
+            "The wielder gains the Flaming Attacks special rule."
+          ]
+        }
+      ]
+    },
+    {
+      "category": "armour",
+      "intro": [
+        "Except where otherwise stated, magical suits of armour (light, medium or heavy) and bucklers/shields follow the same rules as mundane ones, but keep in mind that a model can only have one suit of armour and one buckler/shield, so if you give a model a magical suit of armour or a magical shield, it replaces any mundane equivalent already worn by the model.",
+        "In order for a model to be able to choose a particular piece of armour (such as heavy armour or a shield) they must be able to pick this as a mundane option or have it as part of their default equipment.",
+        "Magic armours that are not specified as suits or shields (such as helmets, gauntlets and so on) can always be worn by models that are allowed to wear any non- magical armour."
+      ],
+      "items": [
+        {
+          "name": "ARMOUR OF DESTINY",
+          "cost": 60,
+          "type": "Heavy armour",
+          "body": [
+            "The wearer gains the Magical Ward (4+) special rule."
+          ]
+        },
+        {
+          "name": "ARMOUR OF RESILIENCE",
+          "cost": 40,
+          "type": "Heavy armour",
+          "body": [
+            "The wearer gains +1 Toughness."
+          ]
+        },
+        {
+          "name": "ARMOUR OF SILVERED STEEL",
+          "cost": 40,
+          "type": "Heavy armour",
+          "body": [
+            "The wearer gains a 2+ armour save."
+          ]
+        },
+        {
+          "name": "ARMOUR OF FORTUNE",
+          "cost": 35,
+          "type": "Medium armour",
+          "body": [
+            "The wearer gains the Magical Ward (5+) special rule."
+          ]
+        },
+        {
+          "name": "TRICKSTER'S HELM",
+          "cost": 30,
+          "only": "Infantry, Monstrous Infantry or Cavalry",
+          "body": [
+            "The helmet gives the wearer a 6+ armour save. Any successful roll To Wound made against the wearer of the Trickster's Helm must be re-rolled."
+          ]
+        },
+        {
+          "name": "GLITTERING SCALES",
+          "cost": 25,
+          "type": "Light armour",
+          "body": [
+            "Enemy models suffer -1 To Hit the wearer in close combat."
+          ]
+        },
+        {
+          "name": "SEAMLESS ARMOUR",
+          "cost": 25,
+          "type": "Medium armour",
+          "body": [
+            "This armour ignores negative modifiers to its save, meaning it cannot be reduced below 5+."
+          ]
+        },
+        {
+          "name": "ALLEVIATING ARMOUR",
+          "cost": 20,
+          "type": "Medium armour",
+          "body": [
+            "The bearer gains the Regeneration (6+) special rule."
+          ]
+        },
+        {
+          "name": "GAMBLER'S ARMOUR",
+          "cost": 20,
+          "type": "Light armour",
+          "body": [
+            "The wearer gains the Magical Ward (6+) special rule."
+          ]
+        },
+        {
+          "name": "BEDAZZLING HELM",
+          "cost": 20,
+          "body": [
+            "The helmet gives the wearer a 6+ armour save. Enemy models targeting the wearer in close combat must re- roll 6's To Hit against them."
+          ]
+        },
+        {
+          "name": "SHIELD OF THE WARRIOR TRUE",
+          "cost": 15,
+          "type": "Shield",
+          "body": [
+            "The bearer gains the Magical Ward (5+) special rule against missile attacks."
+          ]
+        },
+        {
+          "name": "DRAGONHELM",
+          "cost": 10,
+          "body": [
+            "The helmet gives the wearer a 6+ armour save and the Immunity (Flaming Attacks) special rule."
+          ]
+        },
+        {
+          "name": "ENCHANTED SHIELD",
+          "cost": 10,
+          "type": "Shield",
+          "common": true,
+          "body": [
+            "The bearer gains an additional +1 to their armour save against attacks to the front arc."
+          ]
+        },
+        {
+          "name": "CHARMED SHIELD",
+          "cost": 5,
+          "type": "Shield",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The first hit suffered by the bearer is ignored on a roll of 2+."
+          ]
+        }
+      ]
+    },
+    {
+      "category": "talisman",
+      "intro": [
+        "The Talismans category includes items that offer protection for the bearer."
+      ],
+      "items": [
+        {
+          "name": "TALISMAN OF PRESERVATION",
+          "cost": 40,
+          "body": [
+            "The bearer gains the Magical Ward (4+) special rule."
+          ]
+        },
+        {
+          "name": "OBSIDIAN LODESTONE",
+          "cost": 30,
+          "body": [
+            "The bearer and any unit they join gain the Magic Resistance (3) special rule."
+          ]
+        },
+        {
+          "name": "TALISMAN OF ENDURANCE",
+          "cost": 25,
+          "body": [
+            "The bearer gains the Magical Ward (5+) special rule."
+          ]
+        },
+        {
+          "name": "OBSIDIAN AMULET",
+          "cost": 20,
+          "body": [
+            "The bearer and any unit they join gain the Magic Resistance (2) special rule."
+          ]
+        },
+        {
+          "name": "DAWNSTONE",
+          "cost": 15,
+          "only": "Infantry, Monstrous Infantry or Cavalry",
+          "common": true,
+          "body": [
+            "The bearer may re-roll 1's when taking armour saves."
+          ]
+        },
+        {
+          "name": "OPAL AMULET",
+          "cost": 15,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The bearer gains the Magical Ward (2+) special rule against the first unsaved wound suffered by the bearer."
+          ]
+        },
+        {
+          "name": "OBSIDIAN TRINKET",
+          "cost": 10,
+          "common": true,
+          "body": [
+            "The bearer and any unit they join gain the Magic Resistance (1) special rule."
+          ]
+        },
+        {
+          "name": "SEED OF REBIRTH",
+          "cost": 10,
+          "common": true,
+          "body": [
+            "The bearer gains the Regeneration (6+) special rule."
+          ]
+        },
+        {
+          "name": "TALISMAN OF PROTECTION",
+          "cost": 10,
+          "common": true,
+          "body": [
+            "The bearer gains the Magical Ward (6+) special rule."
+          ]
+        },
+        {
+          "name": "LUCKY TRINKET",
+          "cost": 5,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The bearer may re-roll a single failed armour or invulnerable save."
+          ]
+        }
+      ]
+    },
+    {
+      "category": "arcane",
+      "intro": [
+        "Only a character with a Wizard level can carry Arcane Items. Unlike other magic item types, Wizards may take several Arcane Items, chosen from the categories below. A Wizard may not take more than one item from the same category.",
+        [
+          {
+            "strong": "Staffs"
+          },
+          " cover things like wands, staves, rods and sceptres, and usually provide bonuses to casting or dispelling."
+        ],
+        [
+          {
+            "strong": "Charms"
+          },
+          " include scrolls, stones and gems, and provide temporary effects with a limited number of uses."
+        ],
+        [
+          {
+            "strong": "Relics"
+          },
+          " include tomes, cloaks, rings and familiars, and provide magical abilities or utility effects."
+        ]
+      ],
+      "items": [
+        {
+          "name": "WAND OF THE WINDS",
+          "cost": 40,
+          "type": "Staff",
+          "body": [
+            "The bearer of this item may re-roll one D3 when determining the Winds of Magic in each Magic phase."
+          ]
+        },
+        {
+          "name": "DESTROY MAGIC SCROLL",
+          "cost": 35,
+          "type": "Charm",
+          "one-use": true,
+          "body": [
+            "When an enemy cast a spell, the bearer may immediately counter its effects by using this item instead of attempting to dispel the spell by using dispel dice. This gives them 6 free dispel dice to attempt to dispel the spell, which cannot be combined with any other dispel dice (Ultimate Power applies as normal). In addition, roll a D6. On a 4+, the spell is destroyed and the enemy caster loses access to the spell for the rest of the game."
+          ]
+        },
+        {
+          "name": "FEEDBACK SCROLL",
+          "cost": 35,
+          "type": "Charm",
+          "one-use": true,
+          "body": [
+            "When an enemy spell has been cast, the bearer can use this item instead of attempting to dispel the spell. The spell is cast as normal, but, after the spell has been resolved, roll a dice for every dice used to cast the spell. The casting Wizard suffer 1 Wound which Ignores Armour Saves for every result of 5+ rolled."
+          ]
+        },
+        {
+          "name": "DISPEL SCROLL",
+          "cost": 25,
+          "type": "Charm",
+          "one-use": true,
+          "body": [
+            "When an enemy spell has been cast, the bearer can use it instead of attempting to dispel the spell by using dispel dice. This gives them 6 free dispel dice to attempt to dispel the spell, which cannot be combined with any other dispel dice (Ultimate Power applies as normal). This may also be used to dispel spells that Remains in Play."
+          ]
+        },
+        {
+          "name": "SCROLL OF LEACHING",
+          "cost": 25,
+          "type": "Charm",
+          "one-use": true,
+          "body": [
+            "When an enemy spell has been cast, the bearer can use this item instead of attempting to dispel the spell. The spell is cast as normal, but, after the spell has been resolved, the bearer of the scroll adds a number of dispel dice to his pool equal to the number of dice used to cast the spell."
+          ]
+        },
+        {
+          "name": "POWER FAMILIAR",
+          "cost": 25,
+          "type": "Relic",
+          "body": [
+            "The Familiar adds one Power Dice in each of your Magic phases."
+          ]
+        },
+        {
+          "name": "WAND OF JADE",
+          "cost": 25,
+          "type": "Staff",
+          "body": [
+            "The bearer gains +6\" casting range to their spells (excluding auras)."
+          ]
+        },
+        {
+          "name": "WAND OF JET",
+          "cost": 25,
+          "type": "Staff",
+          "body": [
+            "The bearer gains +6\" dispel range."
+          ]
+        },
+        {
+          "name": "CHANNELLING STAFF",
+          "cost": 20,
+          "type": "Staff",
+          "body": [
+            "The bearer rolls one additional dice whenever they attempt to channel power or dispel dice."
+          ]
+        },
+        {
+          "name": "FORBIDDEN ROD",
+          "cost": 20,
+          "type": "Staff",
+          "one-use": true,
+          "body": [
+            "The Forbidden Rod adds +D6 dice to the power pool at the start of the caster's own Magic phase. However, it also inflicts 1 Wound which Ignores Armour Saves on the bearer."
+          ]
+        },
+        {
+          "name": "WAND OF ONYX",
+          "cost": 20,
+          "type": "Staff",
+          "body": [
+            "The bearer gains a +1 casting bonus."
+          ]
+        },
+        {
+          "name": "SCEPTRE OF STABILITY",
+          "cost": 20,
+          "type": "Staff",
+          "body": [
+            "The bearer gains a +1 dispel bonus."
+          ]
+        },
+        {
+          "name": "ARCANE FAMILIAR",
+          "cost": 15,
+          "type": "Relic",
+          "common": true,
+          "body": [
+            "The bearer can choose one Signature spell as an additional spell from any of the eight Winds of Magic in this book, even if they normally cannot choose that lore."
+          ]
+        },
+        {
+          "name": "EARTHING ROD",
+          "cost": 15,
+          "type": "Staff",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "If the bearer suffers a miscast, they do not add the number of power dice used to the result."
+          ]
+        },
+        {
+          "name": "POWER SCROLL",
+          "cost": 15,
+          "type": "Charm",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "This item can be used before the bearer makes a casting attempt. During that casting attempt, any roll of a double (except 1's) counts as a 6 for the purpose of resolving Ultimate Power."
+          ]
+        },
+        {
+          "name": "LUCKSTONE",
+          "cost": 10,
+          "type": "Charm",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The bearer can re-roll all of the dice rolled to cast or dispel a spell. This can effectively cancel a miscast result, and cause Ultimate Power or a miscast."
+          ]
+        },
+        {
+          "name": "POWER STONE",
+          "cost": 10,
+          "type": "Charm",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The bearer can declare that they are using the power stone immediately before casting a spell. If they do so, +D3 dice are added to the power dice that they are going to roll (you still need to roll at least one dice from the power pool). This allows a Wizard to use more than they are normally allowed to."
+          ]
+        },
+        {
+          "name": "SCROLL OF SHIELDING",
+          "cost": 10,
+          "type": "Charm",
+          "one-use": true,
+          "common": true,
+          "body": [
+            "This item can be used when an enemy attempts to cast a spell targeting one of your units within dispel range. The target is granted Magic Resistance (3) against the spell."
+          ]
+        },
+        {
+          "name": "SPELL FAMILIAR",
+          "cost": 10,
+          "type": "Relic",
+          "common": true,
+          "body": [
+            "The bearer knows one additional spell from those normally allowed to them."
+          ]
+        }
+      ]
+    },
+    {
+      "category": "enchanted",
+      "intro": [
+        "The Enchanted Items category includes items that typically offer a utility ability for either the bearer or any unit they are with."
+      ],
+      "items": [
+        {
+          "name": "RUBY RING OF RUIN",
+          "cost": 35,
+          "bound": true,
+          "body": [
+            [
+              "The Ruby Ring of Ruin contains the ",
+              {
+                "emph": "Fireball"
+              },
+              " spell from the Lore of Fire."
+            ]
+          ]
+        },
+        {
+          "name": "BOOTS OF FLIGHT",
+          "cost": 20,
+          "only": "Infantry",
+          "body": [
+            "The Boots of Flight give the wearer the Movement 10 and the Strider special rule."
+          ]
+        },
+        {
+          "name": "CROWN OF COMMAND",
+          "cost": 20,
+          "body": [
+            "The Crown of Command gives the bearer and any unit they join the Disciplined special rule for as long as the bearer remains with the unit."
+          ]
+        },
+        {
+          "name": "HEALING POTION",
+          "cost": 15,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The Healing Potion can be drunk at the start of the controlling player's turn. The model immediately recovers D3 Wounds (ignoring any additional Wounds from mounts) up to their starting value."
+          ]
+        },
+        {
+          "name": "POTION OF STRENGTH",
+          "cost": 10,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The Potion of Strength can be used at the start of any phase. The character gains +D3 Strength until the end of the turn."
+          ]
+        },
+        {
+          "name": "POTION OF TOUGHNESS",
+          "cost": 10,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The Potion of Toughness can be used at the start of any phase. The character gains +D3 Toughness until the end of the turn."
+          ]
+        },
+        {
+          "name": "POTION OF SPEED",
+          "cost": 10,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The Potion of Speed can be used at the start of any phase. The character gains +D3 Attacks until the end of the turn."
+          ]
+        },
+        {
+          "name": "POTION OF FOOLHARDINESS",
+          "cost": 5,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "The Potion of Foolhardiness can be drunk at the start of any phase. The character gains the Frenzy special rule until the end of the turn."
+          ]
+        },
+        {
+          "name": "WARRIOR FAMILIAR",
+          "cost": 5,
+          "common": true,
+          "body": [
+            "The model gains an additional Strength 3 Attack. This does not benefit from any weapon, item or special rule used by the character. You may still take another Enchanted Item in addition to the Warrior Familiar, and it also does not count against the maximum points limit of magic items normally allowed for the character."
+          ]
+        }
+      ]
+    },
+    {
+      "category": "standard",
+      "intro": [
+        "Some units are allowed to carry magic banners, as detailed in their army list entry. The only character permitted to carry a Magic Standard is the army's battle Standard Bearer.",
+        "Standards can only be carried by a standard bearer, as shown in the army list in the relevant Warhammer Armies book."
+      ],
+      "items": [
+        {
+          "name": "BANNER OF DEFIANCE",
+          "cost": 25,
+          "body": [
+            "A unit with this standard gains the Stubborn special rule."
+          ]
+        },
+        {
+          "name": "BANNER OF IRON RESOLVE",
+          "cost": 25,
+          "body": [
+            "A unit with this standard gains the Immunity (Psychology) special rule."
+          ]
+        },
+        {
+          "name": "RAMPAGER'S STANDARD",
+          "cost": 25,
+          "body": [
+            "A unit with this standard can re-roll its charge distance dice."
+          ]
+        },
+        {
+          "name": "BANNER OF SWIFTNESS",
+          "cost": 25,
+          "body": [
+            "A unit with this standard gains the Swiftstride special rule."
+          ]
+        },
+        {
+          "name": "RAZOR STANDARD",
+          "cost": 25,
+          "body": [
+            "A unit with this standard gains the Armour Piercing (1) special rule."
+          ]
+        },
+        {
+          "name": "RANGER'S STANDARD",
+          "cost": 20,
+          "body": [
+            "A unit with this standard gains the Strider special rule."
+          ]
+        },
+        {
+          "name": "BANNER OF ETERNAL FLAME",
+          "cost": 15,
+          "body": [
+            "A unit with this standard gains the Magical Attacks and Flaming Attacks special rules."
+          ]
+        },
+        {
+          "name": "STANDARD OF DISCIPLINE",
+          "cost": 15,
+          "body": [
+            "A unit with this standard has +1 Leadership, but cannot use the Inspiring Presence special rule. If a model with this special rule joins this unit, other units using their Inspiring Presence do not benefit from the +1 Leadership."
+          ]
+        },
+        {
+          "name": "STANDARD OF SHIELDING",
+          "cost": 15,
+          "body": [
+            "A unit with this standard gains the Magical Ward (6+) special rule against missile attacks."
+          ]
+        },
+        {
+          "name": "WAR BANNER",
+          "cost": 15,
+          "common": true,
+          "body": [
+            "A unit with this standard adds +1 to combat resolution."
+          ]
+        },
+        {
+          "name": "LICHBONE PENNANT",
+          "cost": 10,
+          "common": true,
+          "body": [
+            "A unit with this standard gains the Magic Resistance (1) special rule."
+          ]
+        },
+        {
+          "name": "GLEAMING PENNANT",
+          "cost": 5,
+          "one-use": true,
+          "common": true,
+          "body": [
+            "A unit with this standard can re-roll one failed Leadership test."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -78,9 +78,10 @@ one self-contained Typst file — front matter, metadata, colophon, every entry 
 importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
-exception is the rulebook's special rules: they are `src/special-rules.json`,
-which the book reads with `json()`. That file is hand-edited source too, not
-generated output.
+exception is two of the rulebook's chapters: its special rules are
+`src/special-rules.json` and its common magic items `src/magic-items.json`,
+which the book reads with `json()`. Those files are hand-edited source too,
+not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -94,10 +95,12 @@ Four things read *out* of that, none write back into it:
   `main` and compiles each id with the same two flags as above. It has only the
   Typst compiler — no Python, and never the source PDFs — so anything Python
   produces must be committed before it can ship.
-- **`extract/rule_nodes.py` / `item_nodes.py`** parse `src/rulebook.typ` into
-  memory-graph nodes for an external consumer, and `rule_nodes.py` reads the
-  special rules from `src/special-rules.json`. They preserve hand-written
-  `## Traps` sections across regeneration — don't clobber those.
+- **`extract/rule_nodes.py` / `item_nodes.py`** write memory-graph nodes for
+  an external consumer. `rule_nodes.py` reads the special rules from
+  `src/special-rules.json` and the troop types from `src/rulebook.typ`; the
+  common magic items are in `src/magic-items.json`, which `item_nodes.py` does
+  not read yet. They preserve hand-written `## Traps` sections across
+  regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
   builder as the builder's own per-army files. It parses no Typst: every record
@@ -153,10 +156,10 @@ prose as it goes.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book, `src/special-rules.json` or `template.typ` → `python build.py`
-  and confirm exit 0. A template change affects all 19 books, and the whole
-  corpus takes seconds, so build all of it rather than the one book you
-  touched.
+- Changed a book, `src/special-rules.json`, `src/magic-items.json` or
+  `template.typ` → `python build.py` and confirm exit 0. A template change
+  affects all 19 books, and the whole corpus takes seconds, so build all of it
+  rather than the one book you touched.
 - Changed `#book-meta`, or added/removed/renamed a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
 - Changed a record's metadata in `template.typ`, `export.py`, anything under
@@ -220,16 +223,23 @@ next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
-The rulebook's special rules are written in `src/special-rules.json`, not in
-`rulebook.typ`, which sets them with `#special-rules(json(..))`. A rule is
+The rulebook's special rules are written in `src/special-rules.json` and its
+common magic items in `src/magic-items.json`, not in `rulebook.typ`, which sets
+them with `#special-rules(json(..))` and `#magic-items(json(..))`. A rule is
 `{"name": .., "body": [..]}` under `rules`, or under a group's `rules` in
-`groups`, both required, and its body is a list of blocks: a string is a
-paragraph, `{"head": ..}` a run-in head, `{"note": ..}` an italic note,
+`groups`, both required. A magic item, in a section's `items`, is
+`{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
+`one-use` and `common` where it has them, as `magic-item` takes them; a
+section, under `sections`, is its `category`, an optional `intro` and its
+`items`, and the first runs on from the chapter's opening rules. A body or an
+intro, in either file, is a list of blocks: a string is a paragraph, and so is
+a list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
+has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"diagram": path, "fraction": ..}` a diagram
 (`span` optional). Any other key, or a value of the wrong type, is a compile
-error naming the rule or group. Text is stored as printed, with no Typst
-escapes: a string is never read as markup, so `-1` and an apostrophe need
-nothing, and the smart-quote and minus traps under Invariants do not apply
+error naming the rule, group, item or section. Text is stored as printed, with
+no Typst escapes: a string is never read as markup, so `-1` and an apostrophe
+need nothing, and the smart-quote and minus traps under Invariants do not apply
 there. `\n` inside a string is a forced line break, which the Stupidity
 chart's cells use.
 
