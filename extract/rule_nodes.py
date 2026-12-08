@@ -5,7 +5,7 @@ Zero-LLM by design, in the same spirit as jarvis/hooks/memory-graph.py: the
 rulebook already declares every rule, its text, its sub-rules and (via the
 TROOP TYPES chapter) which troop types issue what. So the skeleton is a parse,
 not a reconstruction, and it can be regenerated whenever special-rules.json,
-where the rules live, or rulebook.typ, where the troop types do, changes.
+where the rules live, or troop-types.json, where the troop types do, changes.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
                     issuing troop types, rider/mount transfer status, and edges
@@ -26,8 +26,8 @@ import sys
 
 RULEBOOK = "src/rulebook.typ"
 SPECIAL_RULES = "src/special-rules.json"
+TROOP_TYPES = "src/troop-types.json"
 TRAPS_RE = re.compile(r"\n## Traps\n(.*?)(?=\n## |\Z)", re.S)
-NAMECOST = re.compile(r'^#namecost\("([^"]+)",\s*""\)\s*$')
 PLACEHOLDER = "_None recorded. Add one the first time this rule surprises you._"
 
 
@@ -101,6 +101,13 @@ def read_json(text, path):
     return data
 
 
+def para(b):
+    """A paragraph block's text: a string, or a list of runs joined, each run a
+    string or an `emph` or `strong` key holding one."""
+    return b if isinstance(b, str) else "".join(
+        run if isinstance(run, str) else next(iter(run.values())) for run in b)
+
+
 def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
@@ -113,11 +120,6 @@ def load_rules(path):
     `name` key or the sub-rule's `head` key in the file, which the node cites
     as its source.
     """
-    def para(b):
-        # A run is a string, or an `emph` or `strong` key holding one.
-        return b if isinstance(b, str) else "".join(
-            run if isinstance(run, str) else next(iter(run.values())) for run in b)
-
     text = open(path, encoding="utf-8").read()
     plain = json.loads(text)
     data = read_json(text, path)
@@ -147,72 +149,67 @@ def load_rules(path):
 
 
 def check_rulebook(path):
-    """Exit if the rulebook's SPECIAL RULES chapter still has a heading.
+    """Exit if the rulebook's SPECIAL RULES or TROOP TYPES chapter still has a
+    heading.
 
-    The rules are read from special-rules.json alone, so one left in the
-    rulebook as a `=== NAME` heading - by a rebase of a branch from before the
-    move, say - would otherwise get no node and no warning.
+    The rules are read from special-rules.json alone and the troop types from
+    troop-types.json alone, so one left in the rulebook as a `=== NAME` or
+    `== NAME` heading - by a rebase of a branch from before the move, say -
+    would otherwise get no node and no warning.
     """
-    inside = False
+    chapter = None
     for i, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
-        if line.startswith("= SPECIAL RULES"):
-            inside = True
-        elif line.startswith("= TROOP TYPES"):
-            return
-        elif inside and re.match(r"==+ ", line):
+        if line.startswith("= "):
+            chapter = line[2:].strip()
+        elif chapter == "SPECIAL RULES" and re.match(r"==+ ", line):
             sys.exit("%s:%d: %r is a heading in SPECIAL RULES, where there should "
                      "be none: special rules are written in %s"
                      % (path, i, line.strip(), SPECIAL_RULES))
+        elif chapter == "TROOP TYPES" and line.startswith("== "):
+            sys.exit("%s:%d: %r is a heading in TROOP TYPES, where there should "
+                     "be none: troop types are written in %s"
+                     % (path, i, line.strip(), TROOP_TYPES))
 
 
 def load_troop_types(path):
     """Troop types: prose, the rules each GRANTS, and the rider/mount transfer
     list.
 
-    Two bulleted lists live in this chapter and they mean opposite things. A
-    list under "X are subject to the following special rules:" is a GRANT. The
-    list under Cavalry's "if either the rider or the mount has one of the
-    following ... then the whole model has it" is a TRANSFER list -- those
-    rules are not granted to anybody, they merely cross the rider/mount
-    boundary. Conflating the two put Fear on Infantry in the first draft.
+    The types live in troop-types.json, each a `name` and a `body` of blocks.
+    Two lists live in this chapter and they mean opposite things, so each is a
+    block of its own kind. A `grants` block, under "X are subject to the
+    following special rules:", is a GRANT. The `whole-model` block, under
+    Cavalry's "if either the rider or the mount has one of the following ...
+    then the whole model has it", is a TRANSFER list -- those rules are not
+    granted to anybody, they merely cross the rider/mount boundary. Conflating
+    the two put Fear on Infantry in the first draft. The body is the type's
+    other blocks, read as `load_rules` reads them, less its `head`s; `line` is
+    the line of the type's `name` key in the file, which the node cites as its
+    source.
     """
-    lines = open(path, encoding="utf-8").read().split("\n")
-    start = next(i for i, l in enumerate(lines) if l.startswith("= TROOP TYPES"))
-    types, transfers, cur, mode, pending = [], [], None, None, None
-    for i in range(start, len(lines)):
-        line, l = lines[i], lines[i].strip()
-        if line.startswith("= ") and not line.startswith("= TROOP"):
-            break
-        m = re.match(r"^== ([A-Z][A-Z ]+)$", line)
-        if m:
-            nm = m.group(1).strip()
-            # Headings wrap across two source lines ("== MONSTROUS" then
-            # "== CAVALRY"). Look ahead rather than guessing from the previous
-            # section, which produced "Cavalry Monstrous Cavalry" once.
-            nxt = next((lines[j] for j in range(i + 1, len(lines))
-                        if lines[j].strip()), "")
-            if re.match(r"^== [A-Z]", nxt):
-                pending = nm
-                continue
-            if pending:
-                nm, pending = (pending + " " + nm).strip(), None
-            cur = {"name": nm, "line": i + 1, "body": [], "grants": []}
-            types.append(cur)
-            mode = None
-            continue
-        if re.search(r"subject to the following special rules", l, re.I):
-            mode = "grant"
-        elif re.search(r"then the whole model has it", l, re.I):
-            mode = "transfer"
-        if re.match(r"^- [A-Z]", l):
-            item = re.sub(r"^- ", "", l).strip()
-            if mode == "grant" and cur:
-                cur["grants"].append(item)
-            elif mode == "transfer":
-                transfers.append(item)
-            continue
-        if cur is not None and l and not NAMECOST.match(l):
-            cur["body"].append(l)
+    text = open(path, encoding="utf-8").read()
+    plain = json.loads(text)
+    data = read_json(text, path)
+    assert data == plain, "%s: the line reader disagrees with json.loads" % path
+
+    types, transfers = [], []
+    for t in data["types"]:
+        cur = {"name": t["name"], "line": t.lines["name"], "body": [], "grants": []}
+        for b in t["body"]:
+            if isinstance(b, (str, list)):
+                cur["body"].append(para(b))
+            elif "grants" in b:
+                cur["grants"].extend(b["grants"])
+            elif "whole-model" in b:
+                transfers.extend(b["whole-model"])
+            elif "note" in b:
+                cur["body"].append(b["note"])
+            elif "chart" in b:
+                cur["body"].extend(" | ".join(" ".join(c.split()) for c in row)
+                                   for row in b["chart"])
+            elif "list" in b:
+                cur["body"].extend("- " + para(it) for it in b["list"])
+        types.append(cur)
     return types, transfers
 
 
@@ -253,7 +250,7 @@ def main():
 
     check_rulebook(RULEBOOK)
     rules = load_rules(SPECIAL_RULES)
-    types, transfers = load_troop_types(RULEBOOK)
+    types, transfers = load_troop_types(TROOP_TYPES)
     names = {r["name"] for r in rules}
 
     def base_of(s):
@@ -373,7 +370,7 @@ def main():
              "description: Troop type %s — %s" % (title, one_line(t["body"])),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/troop-types.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n"
             "# Troop type: %s" % (t["line"], title),
             t["body"], fields, a.dry)

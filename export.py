@@ -112,6 +112,7 @@ BUILDER_SCHEMA = ROOT / "schema" / "builder.schema.json"
 SPECIAL_RULES = ROOT / "src" / "special-rules.json"
 MAGIC_ITEMS = ROOT / "src" / "magic-items.json"
 SPELLS = ROOT / "src" / "spells.json"
+TROOP_TYPES = ROOT / "src" / "troop-types.json"
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -1001,6 +1002,12 @@ def rulebook_spells_in_src() -> int:
     return sum(len(l["spells"]) for l in data["lores"])
 
 
+def troop_type_heads_in_src(src: str) -> int:
+    """The level-2 heads under TROOP TYPES: none, as the types are in src/troop-types.json."""
+    m = re.search(r"^= TROOP TYPES\n(.*?)(?=^= |\Z)", src, re.S | re.M)
+    return count_src(m.group(1), r"^== ") if m else 0
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1059,6 +1066,10 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if want[k]:
                     fail(f"rulebook: rulebook.typ still has {call} markup ({want[k]}); "
                          f"the {what} are in src/{path.name}")
+            # Nothing counts troop types, so a type left as a heading would only print twice.
+            if heads := troop_type_heads_in_src(src):
+                fail(f"rulebook: rulebook.typ still has troop type headings ({heads}); "
+                     f"the troop types are in src/{TROOP_TYPES.name}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()

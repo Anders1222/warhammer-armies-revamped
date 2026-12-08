@@ -1605,12 +1605,13 @@
 
 // Part of the rulebook is set from data: its special rules, from
 // `src/special-rules.json`, its common magic items, from
-// `src/magic-items.json`, and its eight lores, from `src/spells.json`. All
-// three files are source, not generated output: a rule, an item or a spell is
-// added or edited there, and nothing writes the files. The book reads each
-// with `json()` and passes it here, so the template does no I/O.
+// `src/magic-items.json`, its eight lores, from `src/spells.json`, and its
+// twelve troop types, from `src/troop-types.json`. All four files are source,
+// not generated output: a rule, an item, a spell or a troop type is added or
+// edited there, and nothing writes the files. The book reads each with
+// `json()` and passes it here, so the template does no I/O.
 //
-// All three write a body as a list of blocks, each one of:
+// All four write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
 //   ("text", (emph: "text"), (strong: ".."))   a paragraph in runs
 //   (head: "Name")                             a run-in head, `namecost`
@@ -1618,6 +1619,7 @@
 //   (note: "text")                             a `note`, set in italics
 //   (chart: (("D6", "Result"), ..))            a `chart`
 //   (list: ("text", ("text", (emph: ..))))     a bulleted list, item by item
+// A troop type's body has two more, set out under `troop-types`.
 // Text is stored as printed. A string is never read as markup, so `-1` stays a
 // hyphen and an apostrophe stays straight with no escape. That is also why a
 // paragraph with emphasis in it is written in runs: in a string, `_Fireball_`
@@ -1625,8 +1627,9 @@
 //
 // The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
 // key, block or run, or a value of the wrong type, is an error naming the
-// rule, group, item, section, spell or lore it is in, where without the checks
-// it would be an error from deep in the template naming none of them.
+// rule, group, item, section, spell, lore or troop type it is in, where
+// without the checks it would be an error from deep in the template naming
+// none of them.
 #let _BLOCK_KEYS = (
   head: ("head",),
   diagram: ("diagram", "fraction", "span"),
@@ -1747,9 +1750,10 @@
 
 // Two list blocks in a row would print as one list: the page groups list items
 // across the paragraph break between them, and `export.py` reads them so. Every
-// body's blocks are checked here before they are set.
-#let _lists-apart(blocks, where) = {
-  let is-list(b) = _typeof(b) == dictionary and "list" in b
+// body's blocks are checked here before they are set. `kinds` are the blocks
+// that print as a list: a troop type's body has three.
+#let _lists-apart(blocks, where, kinds: ("list",)) = {
+  let is-list(b) = _typeof(b) == dictionary and kinds.any(k => k in b)
   for i in range(1, blocks.len()) {
     if is-list(blocks.at(i - 1)) and is-list(blocks.at(i)) {
       panic(where + ": two lists in a row print as one; put their items in one"
@@ -2002,6 +2006,86 @@
     lores.push(lore(l.title, body.join(parbreak())))
   }
   lores.join(parbreak())
+}
+
+// --- the rulebook's troop types ---------------------------------------------
+
+// The twelve troop types of the rulebook's TROOP TYPES chapter, from
+// `src/troop-types.json`. The chapter's head, its opening paragraph and its
+// four opening sections stay in the book's markup; the types are the data.
+//
+// `types` are set in the order written, at least one, each its `name`, set as
+// a level-2 heading, and its `body`, a list of blocks. No two types share a
+// name, in any case, since the page prints it in capitals.
+//
+// A type's body takes two blocks no other body does, each a list of rule
+// names set exactly as a `list` block: `grants`, the rules every model of the
+// type has, under "X are subject to the following special rules:", and
+// `whole-model`, Cavalry's list of the rules that, on rider or mount, the
+// whole model has. They print alike and mean opposite things - a rule in the
+// second is granted to nobody - so each is its own kind, which
+// `extract/rule_nodes.py` reads by key rather than guessing from the sentence
+// above it.
+//
+// It emits what the markup it replaced did, as `special-rules` does:
+// headings, the same helpers, a paragraph break between blocks, as plain
+// content. The blank line after the call in the book is the break after the
+// last block.
+#let _TROOP_TYPES_KEYS = ("types",)
+#let _TROOP_TYPE_KEYS = ("name", "body")
+#let _TROOP_LISTS = ("grants", "whole-model")
+
+// A `grants` or `whole-model` block is checked and set here, and any other
+// goes to `_data-block`, so either one outside a troop type is unknown there.
+#let _troop-block(b, where) = {
+  let kind = if _typeof(b) == dictionary { b.keys().find(k => k in _TROOP_LISTS) }
+  if kind == none { return _data-block(b, where) }
+  _closed(b, (kind,), where + ", " + kind)
+  _need(b, kind, array, "an array of rule names", where)
+  if b.at(kind).len() == 0 { panic(where + ": " + kind + " needs at least one rule") }
+  for (i, it) in b.at(kind).enumerate() {
+    let at = where + ": " + kind + " item " + str(i + 1)
+    // A rule name, so no runs; a blank one would print as a bare bullet.
+    if _typeof(it) != str { panic(at + " must be a string, not " + repr(_typeof(it))) }
+    if it.trim() == "" { panic(at + " is empty") }
+  }
+  _data-block((list: b.at(kind)), where)
+}
+
+#let troop-types(data) = {
+  if _typeof(data) != dictionary {
+    panic("troop-types: the data must be a dictionary of types, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _TROOP_TYPES_KEYS, "troop-types")
+  _need(data, "types", array, "an array of troop types", "troop-types")
+  // No types would drop the chapter's twelve without a word.
+  if data.types.len() == 0 { panic("troop-types: types needs at least one troop type") }
+  let seen = ()
+  let blocks = ()
+  for (i, t) in data.types.enumerate() {
+    let at = "troop-types: type " + str(i + 1)
+    if _typeof(t) != dictionary {
+      panic(at + " must be a dictionary of name and body, not " + repr(_typeof(t)))
+    }
+    let where = if _typeof(t.at("name", default: none)) == str { "troop type " + t.name }
+      else { at }
+    _closed(t, _TROOP_TYPE_KEYS, where)
+    _need(t, "name", str, "a string", where)
+    // A name set twice would print its heading twice, one type split in two;
+    // compared as the page prints it, in capitals.
+    let key = upper(t.name.trim())
+    if key in seen {
+      panic(where + ": the name is already a troop type; add its rules there")
+    }
+    seen.push(key)
+    _need(t, "body", array, "an array of blocks", where)
+    if t.body.len() == 0 { panic(where + ": body needs at least one block") }
+    _lists-apart(t.body, where, kinds: ("list",) + _TROOP_LISTS)
+    blocks.push(heading(depth: 2, t.name))
+    blocks += t.body.map(b => _troop-block(b, where))
+  }
+  blocks.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------
