@@ -170,7 +170,9 @@ release time, when it takes a new copy of the bundle.
 The top-level `composition` block is read from the rulebook's CHOOSING YOUR
 ARMY chapter. A value the chapter does not state is left out rather than
 guessed, and `sources` holds the sentence each value was read from, which
-the gate holds to the page like any other text.
+the gate holds to the page like any other text. The rulebook sets the limits
+and the DUPLICATE CHOICES chart from `src/composition.json`, and the gate
+holds the values read back off the page to that file.
 
 ```json
 {

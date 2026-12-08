@@ -1607,11 +1607,13 @@
 // `src/special-rules.json`, its common magic items, from
 // `src/magic-items.json`, its eight lores, from `src/spells.json`, its twelve
 // troop types, from `src/troop-types.json`, its weapons and armour, from
-// `src/weapons.json`, and its to-hit, to-wound and save charts, from
-// `src/rolls.json`. All six files are source, not generated output: a rule,
-// an item, a spell, a troop type or a weapon is added or edited there, as is a
-// chart's formula, and nothing writes the files. The book reads each with
-// `json()` and passes it here, so the template does no I/O.
+// `src/weapons.json`, its to-hit, to-wound and save charts, from
+// `src/rolls.json`, and its army composition limits and duplicates chart,
+// from `src/composition.json`. All seven files are source, not generated
+// output: a rule, an item, a spell, a troop type or a weapon is added or
+// edited there, as is a chart's formula or a composition limit, and nothing
+// writes the files. The book reads each with `json()` and passes it here, so
+// the template does no I/O.
 //
 // The first five write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
@@ -1629,9 +1631,9 @@
 //
 // The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
 // key, block or run, or a value of the wrong type, is an error naming the
-// rule, group, item, section, spell, lore or troop type it is in, where
-// without the checks it would be an error from deep in the template naming
-// none of them.
+// rule, group, item, section, spell, lore, troop type or composition key it is
+// in, where without the checks it would be an error from deep in the template
+// naming none of them.
 #let _BLOCK_KEYS = (
   head: ("head",),
   diagram: ("diagram", "fraction", "span"),
@@ -2755,6 +2757,174 @@
     let cell(v) = if v == 0 { "-" } else if v < 0 { _signed(v) } else { "+" + str(v) }
     (spec.head,) + span.map(s => (str(s), cell(score(s))))
   }
+  chart(rows)
+}
+
+// --- the rulebook's army composition ----------------------------------------
+
+// The army composition limits of the rulebook's CHOOSING YOUR ARMY chapter and
+// its DUPLICATE CHOICES chart, from `src/composition.json`. The file holds the
+// limits as values and the chart as the formula it follows, never its cells:
+// `composition` writes every sentence and every cell from them.
+//
+// Six keys, all required:
+//   characters, core,  the share of the army's points the category takes:
+//   special, rare      `min` and `max`, each optional, whole percentages from
+//                      1 to 100. Without `max` the page says there is none
+//   cost-limit         (max: n), the most one character or unit may cost, as a
+//                      whole percentage of the army's points
+//   duplicates         the chart: `band`, the points in one row; `print`,
+//                      (from, to), the rows printed, counted in bands from 0;
+//                      and `special` and `rare`, its two columns
+// A column is a `formula` on `bands`, the number of full bands in the game's
+// size, written as rolls.json writes one, and an optional `at-least`: with a
+// band of 1000, 2500 points is 2 bands, and Rare's (base: -1, bands: 1) with
+// at-least 1 allows one of each Rare unit there. Every limit printed is 1 or
+// more. The chart's last row prints the `bands` coefficient as what each band
+// past it adds, so the coefficient is 1 or more and `at-least` no longer
+// raises the limit at the last row printed.
+//
+// The book calls `composition` with a key where its sentences or chart go.
+// Each call checks the whole file, so an error anywhere in it stops the build.
+
+// Each category, by key, and the name its sentences print.
+#let _COMPOSITION_CATEGORIES = (
+  characters: "Characters",
+  core: "Core units",
+  special: "Special units",
+  rare: "Rare units",
+)
+#let _COMPOSITION_KEYS = _COMPOSITION_CATEGORIES.keys() + ("cost-limit", "duplicates")
+// The duplicates chart's columns, in the order its header names them.
+#let _COMPOSITION_COLUMNS = ("special", "rare")
+
+// A key of the file, there and a dictionary.
+#let _composition-part(data, key, what) = {
+  let where = "composition.json, " + key
+  if key not in data { panic(where + ": missing; all six keys are required") }
+  let d = data.at(key)
+  if _typeof(d) != dictionary {
+    panic(where + " must be a dictionary of " + what + ", not " + repr(_typeof(d)))
+  }
+  d
+}
+
+// The duplicates chart's row `b` bands in, as the points it spans.
+#let _composition-span(d, b) = str(b * d.band) + "-" + str((b + 1) * d.band - 1)
+
+// A column's limit at `b` full bands, before `at-least` and after it.
+#let _composition-raw(col, b) = _roll-value(col.formula, (bands: b))
+#let _composition-limit(col, b) = {
+  let v = _composition-raw(col, b)
+  if "at-least" in col { calc.max(v, col.at("at-least")) } else { v }
+}
+
+#let _composition-check(data) = {
+  if _typeof(data) != dictionary {
+    panic("composition.json: the data must be a dictionary of limits, not " + repr(_typeof(data)))
+  }
+  _closed(data, _COMPOSITION_KEYS, "composition.json")
+  let mins = (:)
+  for key in _COMPOSITION_CATEGORIES.keys() {
+    let where = "composition.json, " + key
+    let c = _composition-part(data, key, "min and max")
+    _closed(c, ("min", "max"), where)
+    for k in ("min", "max") { if k in c { _roll-int(c, k, 1, 100, where) } }
+    if "min" in c and "max" in c and c.min > c.max {
+      panic(where + ": min " + str(c.min) + "% is above max " + str(c.max) + "%")
+    }
+    if "min" in c { mins.insert(key, c.min) }
+  }
+  // Every minimum has to be met at once, out of the one army.
+  let total = mins.values().sum(default: 0)
+  if total > 100 {
+    panic("composition.json, " + mins.keys().join(", ") + ": the minimums add up to "
+      + str(total) + "%, more than the army's 100%")
+  }
+
+  let c = _composition-part(data, "cost-limit", "max")
+  _closed(c, ("max",), "composition.json, cost-limit")
+  _roll-int(c, "max", 1, 100, "composition.json, cost-limit")
+
+  let where = "composition.json, duplicates"
+  let d = _composition-part(data, "duplicates", "band, print, special and rare")
+  _closed(d, ("band", "print") + _COMPOSITION_COLUMNS, where)
+  _troop-key(d, "band", "a whole number of at least 1", v => _whole(v, 1), where)
+  _need(d, "print", array, "(from, to)", where)
+  let p = d.print
+  if p.len() != 2 or p.any(v => _typeof(v) != int) or p.first() < 0 or p.first() > p.last() {
+    panic(where + ": print must be two whole numbers, from and to, with 0 <= from <= to, not "
+      + repr(p))
+  }
+  for key in _COMPOSITION_COLUMNS {
+    let at = where + ", " + key
+    if key not in d { panic(at + ": the column is missing; both are required") }
+    let col = d.at(key)
+    if _typeof(col) != dictionary {
+      panic(at + " must be a dictionary of formula and at-least, not " + repr(_typeof(col)))
+    }
+    _closed(col, ("formula", "at-least"), at)
+    if "formula" not in col { panic(at + ": needs formula, a dictionary of base and bands") }
+    // A limit does not fall as the game grows, and the last row prints this as +n.
+    let n = if _typeof(col.formula) == dictionary { col.formula.at("bands", default: none) }
+    if _typeof(n) == int and n < 1 {
+      panic(at + ", formula: bands is " + _signed(n) + "; a limit grows with the game, by 1 or more")
+    }
+    _roll-formula(col.formula, ("bands",), at + ", formula")
+    if "at-least" in col {
+      _troop-key(col, "at-least", "a whole number of at least 1", v => _whole(v, 1), at)
+    }
+    for b in range(p.first(), p.last() + 1) {
+      let v = _composition-limit(col, b)
+      if v < 1 {
+        panic(where + ": " + key + " at " + _composition-span(d, b) + " points comes out "
+          + _signed(v) + "; a limit is 1 or more")
+      }
+    }
+    // Past the chart a limit grows by its coefficient alone, so `at-least` must be spent.
+    if "at-least" in col and _composition-raw(col, p.last()) < col.at("at-least") {
+      panic(where + ": " + key + " at-least still holds at " + _composition-span(d, p.last())
+        + " points, so the chart's last row would be wrong; print further")
+    }
+  }
+}
+
+#let composition(data, key) = {
+  if _typeof(key) != str or key not in _COMPOSITION_KEYS {
+    panic("composition: unknown key " + repr(key) + " (known: "
+      + _COMPOSITION_KEYS.join(", ") + ")")
+  }
+  _composition-check(data)
+
+  if key in _COMPOSITION_CATEGORIES {
+    let c = data.at(key)
+    let label = _COMPOSITION_CATEGORIES.at(key)
+    let paras = ()
+    if "min" in c {
+      paras.push("You must spend a minimum of " + str(c.min) + "% of your points on " + label + ".")
+    }
+    if "max" in c {
+      paras.push("You can spend up to " + str(c.max) + "% of your points on " + label + ".")
+    } else {
+      let unlike = _COMPOSITION_CATEGORIES.keys().filter(k => k != key)
+        .all(k => "max" in data.at(k))
+      paras.push((if unlike { "Unlike other types of units, there" } else { "There" })
+        + " is no maximum to the proportion of your points that you can spend on "
+        + label + ".")
+    }
+    return paras.join(parbreak())
+  }
+  if key == "cost-limit" {
+    return ("No single character or unit in your army may cost more than "
+      + str(data.at("cost-limit").max) + "% of your total points.")
+  }
+  let d = data.duplicates
+  let cols = _COMPOSITION_COLUMNS.map(k => d.at(k))
+  let rows = (("Points Level:", "Special Units:", "Rare Units:"),)
+  for b in range(d.print.first(), d.print.last() + 1) {
+    rows.push((_composition-span(d, b),) + cols.map(col => str(_composition-limit(col, b))))
+  }
+  rows.push(("Each +" + str(d.band),) + cols.map(col => "+" + str(col.formula.bands)))
   chart(rows)
 }
 
