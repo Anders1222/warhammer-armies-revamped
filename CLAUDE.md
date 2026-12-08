@@ -81,9 +81,10 @@ unit means copying the entry above it and editing the values. The one
 exception is in the rulebook: its special rules are `src/special-rules.json`,
 its common magic items `src/magic-items.json`, its eight lores
 `src/spells.json`, its troop types `src/troop-types.json`, its weapons and
-armour `src/weapons.json` and its to-hit, to-wound and save charts, as
-formulas, `src/rolls.json`, which the book reads with `json()`. Those files
-are hand-edited source too, not generated output.
+armour `src/weapons.json`, its to-hit, to-wound and save charts, as formulas,
+`src/rolls.json` and its army composition limits and duplicate choices
+`src/composition.json`, which the book reads with `json()`. Those files are
+hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -160,7 +161,7 @@ assumed:
 
 - Changed a book, `src/special-rules.json`, `src/magic-items.json`,
   `src/spells.json`, `src/troop-types.json`, `src/weapons.json`,
-  `src/rolls.json` or `template.typ` →
+  `src/rolls.json`, `src/composition.json` or `template.typ` →
   `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
@@ -230,11 +231,12 @@ records run on as before.
 The rulebook's special rules are written in `src/special-rules.json`, its
 common magic items in `src/magic-items.json`, its eight lores in
 `src/spells.json`, its twelve troop types in `src/troop-types.json`, its
-weapons and armour in `src/weapons.json` and its to-hit, to-wound and save
-charts in `src/rolls.json`, not in `rulebook.typ`, which sets them with
+weapons and armour in `src/weapons.json`, its to-hit, to-wound and save
+charts in `src/rolls.json` and its army composition limits and duplicate
+choices in `src/composition.json`, not in `rulebook.typ`, which sets them with
 `#special-rules(json(..))`, `#magic-items(json(..))`, `#spells(json(..))`,
-`#troop-types(json(..))`, `#weapons(json(..))` and, once per chart,
-`#roll-chart(json(..), ..)`.
+`#troop-types(json(..))`, `#weapons(json(..))`, once per chart,
+`#roll-chart(json(..), ..)` and, once per limit, `#composition(json(..), ..)`.
 A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
 `rules` in `groups`, both required. A magic item, in a section's `items`, is
 `{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
@@ -291,7 +293,23 @@ never reach a second roll, but both keys are taken there all the same, to say
 what a modified score does. `print`, `[from, to]`, is the range of each input
 the page prints, and `at-least` and `at-most` clamp a save modifier or a save;
 every save in `print` must come out from 2+ to 6+. `to-hit-shooting` also
-prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. A body,
+prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. The
+composition is six keys, all required, from which the template writes the
+limits' sentences and the chart's cells under CHOOSING YOUR ARMY's heads,
+which stay in the book with the chapter's other prose.
+`characters`, `core`, `special` and `rare` are each the share of the army's
+points the category takes, `min` and `max`, both optional, whole percentages
+from 1 to 100, and a category with no `max` prints that it has none; the
+minimums add up to 100 at most. `cost-limit` is `{"max": ..}`, the most one
+character or unit may cost. `duplicates` is the DUPLICATE CHOICES chart:
+`band`, the points in one row; `print`, `[from, to]`, the rows printed,
+counted in bands from 0; and `special` and `rare`, each a `formula` on `bands`,
+the number of full bands in the game's size, and an optional `at-least`, so
+Rare's `{"base": -1, "bands": 1}` with `at-least` 1 is one of each Rare unit at
+2500 points. Every limit printed comes out 1 or more, and the `bands`
+coefficient is 1 or more too, since the chart's last row prints it as what
+each band past it adds; for the same reason `at-least` must no longer raise
+the limit at the last row printed. A body,
 an intro or a note, in any of the other five files, is a list of blocks: a
 string is a paragraph, and so is a list of runs — each a string,
 `{"emph": ..}` or `{"strong": ..}` — where it has emphasis;
@@ -305,10 +323,11 @@ like `special-rules` and means the opposite, so `rule_nodes.py` tells them
 apart by key. Two list blocks in a row, of either kind, are an error, since
 they would print as one list. Any other key, or a value of the wrong type, is
 a compile error naming the rule, group, item, section, spell, lore, troop
-type or table. Text is stored as printed, with no Typst escapes: a string is
-never read as markup, so `-1` and an apostrophe need nothing, and the
-smart-quote and minus traps under Invariants do not apply there. `\n` inside a
-string is a forced line break, which the Stupidity chart's cells use.
+type, table or composition key. Text is stored as printed, with no Typst
+escapes: a string is never read as markup, so `-1` and an apostrophe need
+nothing, and the smart-quote and minus traps under Invariants do not apply
+there. `\n` inside a string is a forced line break, which the Stupidity
+chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the

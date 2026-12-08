@@ -2945,7 +2945,7 @@ Each army list divides the forces available into several categories. In a standa
 
 #namecost("CHARACTERS", "")
 
-You can spend up to 35% of your points on Characters.
+#composition(json("/src/composition.json"), "characters")
 
 #namecost("CHARACTER MOUNTS", "")
 
@@ -2953,19 +2953,17 @@ Many characters can take different mounts as listed in each separate book. Chara
 
 #namecost("CORE UNITS", "")
 
-You must spend a minimum of 25% of your points on Core units.
-
-Unlike other types of units, there is no maximum to the proportion of your points that you can spend on Core units.
+#composition(json("/src/composition.json"), "core")
 
 For every Core unit with the Expendable special rule in your army, you are required to include at least one other Core Unit without the Expendable rule.
 
 #namecost("SPECIAL UNITS", "")
 
-You can spend up to 50% of your points on Special units.
+#composition(json("/src/composition.json"), "special")
 
 #namecost("RARE UNITS", "")
 
-You can spend up to 25% of your points on Rare units.
+#composition(json("/src/composition.json"), "rare")
 
 #namecost("WIZARDS AND SPELL LORES", "")
 
@@ -2983,13 +2981,13 @@ Some units are incredibly rare to the point where there is a set limit on the nu
 
 #namecost("COST LIMIT", "")
 
-No single character or unit in your army may cost more than 25% of your total points.
+#composition(json("/src/composition.json"), "cost-limit")
 
 #namecost("DUPLICATE CHOICES", "")
 
 There is a limit on how many duplicates of each Special and Rare unit you can include in your army. This limit does not apply to the total number of Special and Rare units overall. Note that this limit applies to the basic unit type and is not dependent on the size of the unit or optional equipment. If a character has a Monstrous Creature, Monster, Chariot, Shrine or War Machine mount that is available as a Special or Rare choice, then these will also count towards the limit of duplicate choices.
 
-#chart((("Points Level:", "Special Units:", "Rare Units:"), ("0-999", "1", "1"), ("1000-1999", "2", "1"), ("2000-2999", "3", "1"), ("3000-3999", "4", "2"), ("4000-4999", "5", "3"), ("Each +1000", "+1", "+1")))
+#composition(json("/src/composition.json"), "duplicates")
 
 #note[_Example: if you play a 2500 points game; you may choose three of the same special unit in your army, but only one of each rare unit. At 3000 points, you may choose up to four of the same special unit, and two of the same rare unit._]
 
