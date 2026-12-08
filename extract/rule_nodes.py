@@ -35,36 +35,90 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
+class Obj(dict):
+    """A JSON object that knows the 1-based line each of its keys is written on,
+    in `lines`."""
+    lines = None
+
+
+WS = re.compile(r"[ \t\n\r]*")
+SCALAR = re.compile(r'"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?'
+                    r"|true|false|null", re.S)
+
+
+def read_json(text, path):
+    """`json.loads(text)`, with every object an `Obj`.
+
+    A rule is cited at the line its key is on, so the lines come from where the
+    parse finds each key rather than from searching the file for its value: a
+    search finds the wrong rule when two share a head, and misses a value whose
+    spelling uses an escape. Each string and number token is decoded by
+    `json.loads` itself, so the values are the ones it would give.
+    """
+    def fail(i):
+        sys.exit("%s:%d: not JSON the line reader follows"
+                 % (path, text.count("\n", 0, i) + 1))
+
+    def expect(i, ch):
+        i = WS.match(text, i).end()
+        if text[i:i + 1] != ch:
+            fail(i)
+        return WS.match(text, i + 1).end()
+
+    def value(i):
+        i = WS.match(text, i).end()
+        if text[i:i + 1] == "{":
+            obj, i = Obj(), WS.match(text, i + 1).end()
+            obj.lines = {}
+            while text[i:i + 1] != "}":
+                if obj:
+                    i = expect(i, ",")
+                line = text.count("\n", 0, i) + 1
+                key, i = value(i)
+                if not isinstance(key, str):
+                    fail(i)
+                obj[key], i = value(expect(i, ":"))
+                obj.lines[key] = line
+                i = WS.match(text, i).end()
+            return obj, i + 1
+        if text[i:i + 1] == "[":
+            arr, i = [], WS.match(text, i + 1).end()
+            while text[i:i + 1] != "]":
+                if arr:
+                    i = expect(i, ",")
+                item, i = value(i)
+                arr.append(item)
+                i = WS.match(text, i).end()
+            return arr, i + 1
+        m = SCALAR.match(text, i)
+        if not m:
+            fail(i)
+        return json.loads(m.group()), m.end()
+
+    data, end = value(0)
+    if WS.match(text, end).end() != len(text):
+        fail(end)
+    return data
+
+
 def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
     The rules live in special-rules.json: the ungrouped ones, then each
     group's. A body block is a paragraph string or a dictionary: a `head`
     opens a sub-rule, a `note` is its text and a `chart` a `cell | cell` line
-    per row; a `diagram` has no text. `line` is the line of the rule's name or
-    the sub-rule's head in the file, which the node cites as its source.
+    per row; a `diagram` has no text. `line` is the line of the rule's `name`
+    key or the sub-rule's `head` key in the file, which the node cites as its
+    source.
     """
     text = open(path, encoding="utf-8").read()
-    data = json.loads(text)
-    lines = text.split("\n")
-    cursor = 0
-
-    def line_of(key, value):
-        # The next line holding this key and value, in file order; from the top
-        # again if a hand edit put it earlier.
-        nonlocal cursor
-        pat = re.compile(r'"%s"\s*:\s*%s'
-                         % (key, re.escape(json.dumps(value, ensure_ascii=False))))
-        for start in (cursor, 0):
-            for i in range(start, len(lines)):
-                if pat.search(lines[i]):
-                    cursor = i + 1
-                    return i + 1
-        sys.exit("%s: no line holds %s %r" % (path, key, value))
+    plain = json.loads(text)
+    data = read_json(text, path)
+    assert data == plain, "%s: the line reader disagrees with json.loads" % path
 
     rules = []
     for r in data["rules"] + [r for g in data["groups"] for r in g["rules"]]:
-        cur = {"name": r["name"], "line": line_of("name", r["name"]),
+        cur = {"name": r["name"], "line": r.lines["name"],
                "body": [], "subs": []}
         sub = None
         for b in r["body"]:
@@ -72,7 +126,7 @@ def load_rules(path):
             if isinstance(b, str):
                 into.append(b)
             elif "head" in b:
-                sub = {"name": b["head"], "line": line_of("head", b["head"]), "body": []}
+                sub = {"name": b["head"], "line": b.lines["head"], "body": []}
                 cur["subs"].append(sub)
             elif "note" in b:
                 into.append(b["note"])
@@ -81,6 +135,25 @@ def load_rules(path):
                             for row in b["chart"])
         rules.append(cur)
     return rules
+
+
+def check_rulebook(path):
+    """Exit if the rulebook's SPECIAL RULES chapter still has a heading.
+
+    The rules are read from special-rules.json alone, so one left in the
+    rulebook as a `=== NAME` heading - by a rebase of a branch from before the
+    move, say - would otherwise get no node and no warning.
+    """
+    inside = False
+    for i, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+        if line.startswith("= SPECIAL RULES"):
+            inside = True
+        elif line.startswith("= TROOP TYPES"):
+            return
+        elif inside and re.match(r"==+ ", line):
+            sys.exit("%s:%d: %r is a heading in SPECIAL RULES, where there should "
+                     "be none: special rules are written in %s"
+                     % (path, i, line.strip(), SPECIAL_RULES))
 
 
 def load_troop_types(path):
@@ -169,6 +242,7 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
 
+    check_rulebook(RULEBOOK)
     rules = load_rules(SPECIAL_RULES)
     types, transfers = load_troop_types(RULEBOOK)
     names = {r["name"] for r in rules}

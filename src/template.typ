@@ -1667,13 +1667,46 @@
       + " (known: " + _SPECIAL_BLOCK_KEYS.keys().join(", ") + ")")
   }
   _closed(b, _SPECIAL_BLOCK_KEYS.at(kind), where + ", " + kind)
-  if kind == "head" { namecost(b.head, "") }
+  // The values are checked too: a JSON null would otherwise set an empty head
+  // or note, and a flat list of cells a one-row chart, without a word.
+  if kind == "head" {
+    _need(b, "head", str, "a string", where)
+    namecost(b.head, "")
+  }
   else if kind == "diagram" {
+    _need(b, "diagram", str, "a path string", where)
     if "fraction" not in b { panic(where + ": a diagram needs its fraction") }
+    if _typeof(b.fraction) not in (int, float) {
+      panic(where + ": fraction must be a number, not " + repr(_typeof(b.fraction)))
+    }
+    if "span" in b { _need(b, "span", bool, "true or false", where) }
     diagram(b.diagram, b.fraction, span: b.at("span", default: auto))
   }
-  else if kind == "note" { note(emph(b.note)) }
-  else { chart(b.chart) }
+  else if kind == "note" {
+    _need(b, "note", str, "a string", where)
+    note(emph(b.note))
+  }
+  else {
+    // `chart` takes its column count from the first row, so a row of another
+    // length would shift every cell after it rather than fail.
+    _need(b, "chart", array, "an array of rows", where)
+    if b.chart.len() == 0 { panic(where + ": chart needs at least one row") }
+    for (i, row) in b.chart.enumerate() {
+      let at = where + ": chart row " + str(i + 1)
+      if _typeof(row) != array {
+        panic(at + " must be an array of strings, not " + repr(_typeof(row)))
+      }
+      if row.len() == 0 { panic(at + " is empty") }
+      if row.len() != b.chart.first().len() {
+        panic(at + " has " + str(row.len()) + " cells where row 1 has "
+          + str(b.chart.first().len()))
+      }
+      for c in row {
+        if _typeof(c) != str { panic(at + ": a cell must be a string, not " + repr(_typeof(c))) }
+      }
+    }
+    chart(b.chart)
+  }
 }
 
 // `at` is the rule's place in the data, which names it until its name can.
