@@ -1619,7 +1619,7 @@
 //   (note: "text")                             a `note`, set in italics
 //   (chart: (("D6", "Result"), ..))            a `chart`
 //   (list: ("text", ("text", (emph: ..))))     a bulleted list, item by item
-// A troop type's body has two more, set out under `troop-types`.
+// A troop type's `notes` and `body` take one more, set out under `troop-types`.
 // Text is stored as printed. A string is never read as markup, so `-1` stays a
 // hyphen and an apostrophe stays straight with no escape. That is also why a
 // paragraph with emphasis in it is written in runs: in a string, `_Fireball_`
@@ -2014,29 +2014,51 @@
 // `src/troop-types.json`. The chapter's head, its opening paragraph and its
 // four opening sections stay in the book's markup; the types are the data.
 //
-// `types` are set in the order written, at least one, each its `name`, set as
-// a level-2 heading, and its `body`, a list of blocks. No two types share a
-// name, in any case, since the page prints it in capitals.
+// `types` are set in the order written, at least one, each a level-2 heading
+// of its `name`. No two types share a name, in any case, since the page prints
+// it in capitals.
 //
-// A type's body takes two blocks no other body does, each a list of rule
-// names set exactly as a `list` block: `grants`, the rules every model of the
-// type has, under "X are subject to the following special rules:", and
-// `whole-model`, Cavalry's list of the rules that, on rider or mount, the
-// whole model has. They print alike and mean opposite things - a rule in the
-// second is granted to nobody - so each is its own kind, which
-// `extract/rule_nodes.py` reads by key rather than guessing from the sentence
-// above it.
+// A type holds its figures as values, and the values write the stock
+// sentences the page prints, so each number has one copy:
+//   ranks               5, or null for no RANKS section
+//   fighting-rank       5, or 3 where it is three models; null where ranks is
+//   supporting-attacks  1, 0 for none, (rider:, mount:,
+//                       without-split-profile:), or null for no section
+//   special-rules       ("Fear", ..), the rules every model has; may be empty
+//   unit-strength       2, or one of (value: 4), (per-wound: 2) and
+//                       (per-crew: 1), with plus-riders or plus-crew: true
+//   line-of-sight       2, or (value: 3, ridden: 4)
+//   split-profile       true, false or "ridden", data the page does not print
+// The sections print in one order whatever order they are written, as a
+// unit's fields do: `intro`, RANKS, SUPPORTING ATTACKS, SPECIAL RULES, then
+// `body`, the type's prose sections, each opened by a head, then UNIT STRENGTH
+// and LINE OF SIGHT. `notes` holds, under a valued section's key, the blocks
+// its values cannot say, set inside that section after its sentence.
 //
-// It emits what the markup it replaced did, as `special-rules` does:
-// headings, the same helpers, a paragraph break between blocks, as plain
-// content. The blank line after the call in the book is the break after the
-// last block.
+// `whole-model` is a block only a type's `notes` and `body` take: Cavalry's
+// list of the rules that, on rider or mount, the whole model has, set exactly
+// as a `list` block. It prints as `special-rules` does and means the opposite
+// - a rule in it is granted to nobody - so it is a kind of its own, which
+// `extract/rule_nodes.py` reads by key.
+//
+// It emits headings, the same helpers and a paragraph break between blocks,
+// as plain content, as `special-rules` does. The blank line after the call in
+// the book is the break after the last block.
 #let _TROOP_TYPES_KEYS = ("types",)
-#let _TROOP_TYPE_KEYS = ("name", "body")
-#let _TROOP_LISTS = ("grants", "whole-model")
+#let _TROOP_TYPE_KEYS = ("name", "split-profile", "intro", "ranks", "fighting-rank",
+  "supporting-attacks", "special-rules", "body", "unit-strength", "line-of-sight", "notes")
+#let _TROOP_NOTE_KEYS = ("ranks", "supporting-attacks", "special-rules", "unit-strength",
+  "line-of-sight")
+#let _TROOP_SUPPORT_KEYS = ("rider", "mount", "without-split-profile")
+#let _TROOP_STRENGTH_BASES = ("value", "per-wound", "per-crew")
+#let _TROOP_STRENGTH_KEYS = _TROOP_STRENGTH_BASES + ("plus-riders", "plus-crew")
+#let _TROOP_SIGHT_KEYS = ("value", "ridden")
+#let _TROOP_LISTS = ("whole-model",)
+#let _NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven",
+  "eight", "nine", "ten")
 
-// A `grants` or `whole-model` block is checked and set here, and any other
-// goes to `_data-block`, so either one outside a troop type is unknown there.
+// A `whole-model` block is checked and set here, and any other goes to
+// `_data-block`, so one outside a troop type is unknown there.
 #let _troop-block(b, where) = {
   let kind = if _typeof(b) == dictionary { b.keys().find(k => k in _TROOP_LISTS) }
   if kind == none { return _data-block(b, where) }
@@ -2052,6 +2074,32 @@
   _data-block((list: b.at(kind)), where)
 }
 
+// A type's list of blocks under `key`, checked and set; `kinds` are the blocks
+// that print as a list, `whole-model` among them where the list may hold one.
+#let _troop-blocks(blocks, key, where, kinds: ("list",) + _TROOP_LISTS) = {
+  if _typeof(blocks) != array {
+    panic(where + ": " + key + " must be an array of blocks, not " + repr(_typeof(blocks)))
+  }
+  if blocks.len() == 0 { panic(where + ": " + key + " needs at least one block") }
+  _lists-apart(blocks, where + ", " + key, kinds: kinds)
+  let setter = if "whole-model" in kinds { _troop-block } else { _data-block }
+  blocks.map(b => setter(b, where + ", " + key))
+}
+
+#let _whole(v, least) = _typeof(v) == int and v >= least
+
+// A key the data must hold, null or not, and its test; `what` says what passes.
+#let _troop-key(d, key, what, ok, where) = {
+  if key not in d { panic(where + ": needs " + key + ", " + what) }
+  if not ok(d.at(key)) {
+    panic(where + ": " + key + " must be " + what + ", not " + repr(d.at(key)))
+  }
+}
+
+// A number as the stock sentences write it: "three", and 11 as "11".
+#let _word(n) = if n < _NUMBER_WORDS.len() { _NUMBER_WORDS.at(n) } else { str(n) }
+#let _attacks(n) = _word(n) + " supporting attack" + (if n == 1 { "" } else { "s" })
+
 #let troop-types(data) = {
   if _typeof(data) != dictionary {
     panic("troop-types: the data must be a dictionary of types, not "
@@ -2066,12 +2114,15 @@
   for (i, t) in data.types.enumerate() {
     let at = "troop-types: type " + str(i + 1)
     if _typeof(t) != dictionary {
-      panic(at + " must be a dictionary of name and body, not " + repr(_typeof(t)))
+      panic(at + " must be a dictionary of its name, values and blocks, not "
+        + repr(_typeof(t)))
     }
     let where = if _typeof(t.at("name", default: none)) == str { "troop type " + t.name }
       else { at }
     _closed(t, _TROOP_TYPE_KEYS, where)
     _need(t, "name", str, "a string", where)
+    // The sentences take their words from the name, which a blank one has none of.
+    if t.name.trim() == "" { panic(at + ": name is empty") }
     // A name set twice would print its heading twice, one type split in two;
     // compared as the page prints it, in capitals.
     let key = upper(t.name.trim())
@@ -2079,11 +2130,152 @@
       panic(where + ": the name is already a troop type; add its rules there")
     }
     seen.push(key)
-    _need(t, "body", array, "an array of blocks", where)
-    if t.body.len() == 0 { panic(where + ": body needs at least one block") }
-    _lists-apart(t.body, where, kinds: ("list",) + _TROOP_LISTS)
+
+    _troop-key(t, "split-profile", "true, false or \"ridden\"",
+      v => v in (true, false, "ridden"), where)
+    _troop-key(t, "ranks", "a whole number of at least 1, or null for no RANKS section",
+      v => v == none or _whole(v, 1), where)
+    if t.ranks == none {
+      _troop-key(t, "fighting-rank", "null where ranks is null", v => v == none, where)
+    } else {
+      _troop-key(t, "fighting-rank", "a whole number of at least 1 where ranks is one",
+        v => _whole(v, 1), where)
+    }
+    _troop-key(t, "supporting-attacks", "a whole number, a dictionary of "
+      + _TROOP_SUPPORT_KEYS.join(", ") + ", or null for no SUPPORTING ATTACKS section",
+      v => v == none or _whole(v, 0) or _typeof(v) == dictionary, where)
+    let support = t.at("supporting-attacks")
+    if _typeof(support) == dictionary {
+      _closed(support, _TROOP_SUPPORT_KEYS, where + ", supporting-attacks")
+      for k in _TROOP_SUPPORT_KEYS {
+        _troop-key(support, k, "a whole number", v => _whole(v, 0),
+          where + ", supporting-attacks")
+      }
+    }
+    _need(t, "special-rules", array, "an array of rule names, empty if there are none", where)
+    let rules = t.at("special-rules")
+    for (j, r) in rules.enumerate() {
+      let at = where + ": special-rules item " + str(j + 1)
+      if _typeof(r) != str { panic(at + " must be a string, not " + repr(_typeof(r))) }
+      if r.trim() == "" { panic(at + " is empty") }
+    }
+    _troop-key(t, "unit-strength", "a whole number or a dictionary of "
+      + _TROOP_STRENGTH_KEYS.join(", "), v => _whole(v, 0) or _typeof(v) == dictionary, where)
+    let strength = t.at("unit-strength")
+    if _typeof(strength) == dictionary {
+      let at = where + ", unit-strength"
+      _closed(strength, _TROOP_STRENGTH_KEYS, at)
+      let bases = _TROOP_STRENGTH_BASES.filter(k => k in strength)
+      if bases.len() != 1 {
+        panic(at + ": needs exactly one of " + _TROOP_STRENGTH_BASES.join(", ") + ", not "
+          + (if bases.len() == 0 { "none" } else { bases.join(" and ") }))
+      }
+      _troop-key(strength, bases.first(), "a whole number of at least 1",
+        v => _whole(v, 1), at)
+      for k in ("plus-riders", "plus-crew") {
+        if k in strength { _need(strength, k, bool, "true or false", at) }
+      }
+    }
+    _troop-key(t, "line-of-sight", "a whole number or a dictionary of value and ridden",
+      v => _whole(v, 0) or _typeof(v) == dictionary, where)
+    let sight = t.at("line-of-sight")
+    if _typeof(sight) == dictionary {
+      _closed(sight, _TROOP_SIGHT_KEYS, where + ", line-of-sight")
+      for k in _TROOP_SIGHT_KEYS {
+        _troop-key(sight, k, "a whole number", v => _whole(v, 0), where + ", line-of-sight")
+      }
+    }
+    let notes = t.at("notes", default: (:))
+    if "notes" in t {
+      _need(t, "notes", dictionary, "a dictionary of blocks by section", where)
+      _closed(notes, _TROOP_NOTE_KEYS, where + ", notes")
+    }
+    let notes-of(k) = if k in notes { _troop-blocks(notes.at(k), "notes." + k, where) }
+      else { () }
+    // A note opening on a list would run on into the rules' list above it.
+    if rules.len() > 0 and _typeof(notes.at("special-rules", default: none)) == array {
+      _lists-apart(((list: rules),) + notes.at("special-rules"),
+        where + ", notes.special-rules", kinds: ("list",) + _TROOP_LISTS)
+    }
+    let intro = if "intro" in t { _troop-blocks(t.intro, "intro", where, kinds: ("list",)) }
+      else { panic(where + ": needs intro, an array of blocks") }
+    let body = if "body" in t {
+      let body = _troop-blocks(t.body, "body", where)
+      // Its first section would otherwise print under SPECIAL RULES.
+      if not (_typeof(t.body.first()) == dictionary and "head" in t.body.first()) {
+        panic(where + ": body must open on a head block")
+      }
+      body
+    } else { () }
+
+    // The words the sentences take from the name: "War Machines", "War Machine".
+    let p = lower(t.name).replace(regex("\\b\\w"), m => upper(m.text))
+    let s = if p.ends-with("s") { p.slice(0, -1) } else { p }
+    let a = if lower(s.first()) in ("a", "e", "i", "o", "u") { "An " + s } else { "A " + s }
+    // A section is its head, its sentences and its notes, and is left out if
+    // it has none of either.
+    let section(k, head, lines) = {
+      let n = notes-of(k)
+      if lines.len() + n.len() == 0 { () } else { (namecost(head, ""),) + lines + n }
+    }
+    let ranks = if t.ranks == none { () } else {
+      ("A unit of " + p + " is required to be " + _word(t.ranks)
+        + " or more models wide in order to have a complete rank."
+        + (if t.at("fighting-rank") == 5 { "" } else {
+          (" In addition, their fighting rank is " + _word(t.at("fighting-rank"))
+            + " models rather than five.")
+        }),)
+    }
+    let support = if support == none { () }
+      else if _typeof(support) == dictionary {
+        (a + " model can make " + _attacks(support.rider) + " from the rider."
+          + (if support.mount == 0 { " Mounts are not allowed to make supporting attacks." }
+            else { " Mounts may make up to " + _attacks(support.mount) + "." })
+          + " " + p + " without a split profile can make up to "
+          + _attacks(support.at("without-split-profile")) + ".",)
+      }
+      else if support == 0 { (p + " cannot make supporting attacks.",) }
+      else { (a + " model may make up to " + _attacks(support) + ".",) }
+    let granted = if rules.len() == 0 { () } else {
+      (p + " are subject to the following special rules:", _data-block((list: rules), where))
+    }
+    let strength = if _typeof(strength) == int {
+      p + " have a Unit Strength of " + str(strength) + "."
+    } else {
+      let base = if "value" in strength { "of " + str(strength.value) }
+        else if "per-wound" in strength {
+          let k = strength.at("per-wound")
+          if k == 1 { "equal to their starting number of Wounds" }
+          else if k == 2 { "of double their original starting number of Wounds" }
+          else { "of " + str(k) + " times their starting number of Wounds" }
+        } else {
+          let k = strength.at("per-crew")
+          if k == 1 { "equal to their current number of crew" }
+          else { "of " + str(k) + " times their current number of crew" }
+        }
+      (p + " have a Unit Strength " + base
+        + (if strength.at("plus-crew", default: false) {
+          (" (unless specified) and add the number of additional crew and/or mounts"
+            + " purchased to their Unit Strength.")
+        } else { "." })
+        + (if strength.at("plus-riders", default: false) {
+          " Ridden " + p + " add the number of riders to their Unit Strength."
+        } else { "" }))
+    }
+    let sight = if _typeof(sight) == int {
+      p + " have a Line of Sight value of " + str(sight) + "."
+    } else {
+      (p + " have a Line of Sight value of " + str(sight.value) + ". Ridden " + p
+        + " have a Line of Sight value of " + str(sight.ridden) + ".")
+    }
     blocks.push(heading(depth: 2, t.name))
-    blocks += t.body.map(b => _troop-block(b, where))
+    blocks += intro
+    blocks += section("ranks", "RANKS", ranks)
+    blocks += section("supporting-attacks", "SUPPORTING ATTACKS", support)
+    blocks += section("special-rules", "SPECIAL RULES", granted)
+    blocks += body
+    blocks += section("unit-strength", "UNIT STRENGTH", (strength,))
+    blocks += section("line-of-sight", "LINE OF SIGHT", (sight,))
   }
   blocks.join(parbreak())
 }

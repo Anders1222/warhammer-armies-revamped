@@ -238,25 +238,35 @@ section, under `sections`, is its `category`, an optional `intro` and its
 `items`, and the first runs on from the chapter's opening rules. A spell, in a
 lore's `spells`, is `{"name": .., "level": .., "body": [..]}` with `cast` where
 it has one, as `spell` takes them; a lore, under `lores`, is its `title` and
-its `spells`, and no two lores share a title. A troop type, under `types`, is
-`{"name": .., "body": [..]}`, and no two share a name. A body or an intro, in
-any of the four files, is a list of blocks: a string is a paragraph, and so is
-a list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
+its `spells`, and no two lores share a title. A troop type, under `types`,
+holds its figures as values, and the values write the page's stock sentences,
+in one order whatever order they are written: `name`; `intro`, its opening
+blocks; `ranks` and `fighting-rank`, numbers, or both null for no RANKS;
+`supporting-attacks`, a number, `{"rider": .., "mount": ..,
+"without-split-profile": ..}` or null; `special-rules`, the names of the rules
+every model has, possibly empty; then `body`, optional, its prose sections
+each opened by a head; `unit-strength`, a number or one of `{"value": ..}`,
+`{"per-wound": ..}` and `{"per-crew": ..}` with `plus-riders` or `plus-crew`;
+and `line-of-sight`, a number or `{"value": .., "ridden": ..}`. `notes` holds,
+under one of those sections' keys, the blocks its values cannot say, set after
+its sentence; `split-profile`, `true`, `false` or `"ridden"`, is data the page
+does not print. No two types share a name. A body, an intro or a note, in any
+of the four files, is a list of blocks: a string is a paragraph, and so is a
+list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
 has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
-diagram (`span` optional). A troop type's body, and only a troop type's, takes
-two more, each a list of rule names as strings set as a bulleted list:
-`{"grants": [..]}`, the rules every model of the type has, and
-`{"whole-model": [..]}`, Cavalry's rules that the whole model has if rider or
-mount does. They print alike and mean opposite things, so `rule_nodes.py`
-tells them apart by key. Two list blocks in a row, of any of the three kinds,
-are an error, since they would print as one list. Any other key, or a value of
-the wrong type, is a compile error naming the rule, group, item, section,
-spell, lore or troop type. Text is stored as printed, with no Typst escapes: a
-string is never read as markup, so `-1` and an apostrophe need nothing, and
-the smart-quote and minus traps under Invariants do not apply there. `\n`
-inside a string is a forced line break, which the Stupidity chart's cells use.
+diagram (`span` optional). A troop type's `notes` and `body`, and nothing
+else, take one more, `{"whole-model": [..]}`: Cavalry's rules that the whole
+model has if rider or mount does, rule names set as a bulleted list. It prints
+like `special-rules` and means the opposite, so `rule_nodes.py` tells them
+apart by key. Two list blocks in a row, of either kind, are an error, since
+they would print as one list. Any other key, or a value of the wrong type, is
+a compile error naming the rule, group, item, section, spell, lore or troop
+type. Text is stored as printed, with no Typst escapes: a string is never read
+as markup, so `-1` and an apostrophe need nothing, and the smart-quote and
+minus traps under Invariants do not apply there. `\n` inside a string is a
+forced line break, which the Stupidity chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the

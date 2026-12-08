@@ -8,8 +8,9 @@ not a reconstruction, and it can be regenerated whenever special-rules.json,
 where the rules live, or troop-types.json, where the troop types do, changes.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
-                    issuing troop types, rider/mount transfer status, and edges
-                    to every other rule the text names.
+                    issuing troop types, rider/mount transfer status, edges
+                    to every other rule the text names, and each troop type's
+                    figures.
 What is hand-written: the `## Traps` section, which the generator reads back out
                     of the existing file and preserves across regeneration.
                     That split is the whole point -- the facts cannot drift from
@@ -27,6 +28,11 @@ import sys
 RULEBOOK = "src/rulebook.typ"
 SPECIAL_RULES = "src/special-rules.json"
 TROOP_TYPES = "src/troop-types.json"
+# A troop type's notes in printed order, around its body, and its figures.
+NOTES_BEFORE_BODY = ("ranks", "supporting-attacks", "special-rules")
+NOTES_AFTER_BODY = ("unit-strength", "line-of-sight")
+FIGURES = ("ranks", "fighting-rank", "supporting-attacks", "unit-strength",
+           "line-of-sight", "split-profile")
 TRAPS_RE = re.compile(r"\n## Traps\n(.*?)(?=\n## |\Z)", re.S)
 PLACEHOLDER = "_None recorded. Add one the first time this rule surprises you._"
 
@@ -172,20 +178,22 @@ def check_rulebook(path):
 
 
 def load_troop_types(path):
-    """Troop types: prose, the rules each GRANTS, and the rider/mount transfer
-    list.
+    """Troop types: prose, figures, the rules each GRANTS, and the rider/mount
+    transfer list.
 
-    The types live in troop-types.json, each a `name` and a `body` of blocks.
-    Two lists live in this chapter and they mean opposite things, so each is a
-    block of its own kind. A `grants` block, under "X are subject to the
-    following special rules:", is a GRANT. The `whole-model` block, under
-    Cavalry's "if either the rider or the mount has one of the following ...
-    then the whole model has it", is a TRANSFER list -- those rules are not
-    granted to anybody, they merely cross the rider/mount boundary. Conflating
-    the two put Fear on Infantry in the first draft. The body is the type's
-    other blocks, read as `load_rules` reads them, less its `head`s; `line` is
-    the line of the type's `name` key in the file, which the node cites as its
-    source.
+    The types live in troop-types.json, each a `name`, its figures as values,
+    from which the template writes the page's stock sentences, and its blocks.
+    Two lists live in this chapter and they mean opposite things. A type's
+    `special-rules`, printed under "X are subject to the following special
+    rules:", is a GRANT. A `whole-model` block, under Cavalry's "if either the
+    rider or the mount has one of the following ... then the whole model has
+    it", is a TRANSFER list -- those rules are not granted to anybody, they
+    merely cross the rider/mount boundary. Conflating the two put Fear on
+    Infantry in the first draft. The body is the type's text blocks in printed
+    order - `intro`, then each section's `notes` and the `body` prose - read
+    as `load_rules` reads them, less the `head`s; the stock sentences are not
+    rewritten here. `line` is the line of the type's `name` key in the file,
+    which the node cites as its source.
     """
     text = open(path, encoding="utf-8").read()
     plain = json.loads(text)
@@ -194,12 +202,14 @@ def load_troop_types(path):
 
     types, transfers = [], []
     for t in data["types"]:
-        cur = {"name": t["name"], "line": t.lines["name"], "body": [], "grants": []}
-        for b in t["body"]:
+        notes = t.get("notes", {})
+        blocks = (t["intro"] + [b for k in NOTES_BEFORE_BODY for b in notes.get(k, [])]
+                  + t.get("body", []) + [b for k in NOTES_AFTER_BODY for b in notes.get(k, [])])
+        cur = {"name": t["name"], "line": t.lines["name"], "body": [],
+               "grants": list(t["special-rules"]), "figures": {k: t[k] for k in FIGURES}}
+        for b in blocks:
             if isinstance(b, (str, list)):
                 cur["body"].append(para(b))
-            elif "grants" in b:
-                cur["grants"].extend(b["grants"])
             elif "whole-model" in b:
                 transfers.extend(b["whole-model"])
             elif "note" in b:
@@ -211,6 +221,20 @@ def load_troop_types(path):
                 cur["body"].extend("- " + para(it) for it in b["list"])
         types.append(cur)
     return types, transfers
+
+
+def figures_line(f):
+    """A troop type's figures as one line; a null is "none", a dict its compact JSON."""
+    def v(x):
+        return ("none" if x is None else json.dumps(x, separators=(", ", ": "))
+                if isinstance(x, dict) else str(x))
+    ranks = ("ranks none" if f["ranks"] is None else "ranks %s wide, fighting rank %s"
+             % (f["ranks"], f["fighting-rank"]))
+    return ("**Figures:** %s · supporting attacks %s · "
+            "Unit Strength %s · Line of Sight %s · split profile %s"
+            % (ranks, v(f["supporting-attacks"]),
+               v(f["unit-strength"]), v(f["line-of-sight"]),
+               {True: "yes", False: "no", "ridden": "when ridden"}[f["split-profile"]]))
 
 
 def one_line(body, limit=240):
@@ -355,7 +379,7 @@ def main():
 
     for t in types:
         title = t["name"].title()
-        fields = []
+        fields = [figures_line(t["figures"]), ""]
         if t["grants"]:
             fields += ["**Issues these rules to every model of this type:** "
                        + " · ".join(link_for(g) for g in t["grants"]), ""]
