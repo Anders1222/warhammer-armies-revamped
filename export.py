@@ -1023,11 +1023,16 @@ def rulebook_weapons_in_src() -> dict[str, int]:
     return {title: len(data[key]["items"]) for key, title in WEAPON_SECTIONS.items()}
 
 
-def weapon_heads_in_src(src: str) -> int:
-    """The section heads under WEAPONS & ARMOUR: none, as the sections are in src/weapons.json."""
+def weapon_markup_in_src(src: str) -> int:
+    """The section heads under WEAPONS & ARMOUR, and the profiles before ARTILLERY:
+    none, as the sections are in src/weapons.json."""
     m = re.search(r"^= WEAPONS & ARMOUR\b[^\n]*\n(.*?)(?=^= |\Z)", src, re.S | re.M)
+    if not m:
+        return 0
     heads = "|".join(re.escape(t) for t in WEAPON_SECTIONS.values())
-    return count_src(m.group(1), rf"^== (?:{heads})[ \t]*$") if m else 0
+    before = re.split(r"^== ARTILLERY\b", m.group(1), maxsplit=1, flags=re.M)[0]
+    return (count_src(m.group(1), rf"^== (?:{heads})[ \t]*$")
+            + count_src(before, r"^#(?:namecost|minitable)\("))
 
 
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
@@ -1104,8 +1109,8 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                     fail(f"rulebook: TROOP TYPES sets {sets} troop types, "
                          f"src/{TROOP_TYPES.name} has {has}")
             # The same for the weapons and armour, section by section.
-            if heads := weapon_heads_in_src(src):
-                fail(f"rulebook: rulebook.typ still has weapons and armour headings ({heads}); "
+            if left := weapon_markup_in_src(src):
+                fail(f"rulebook: rulebook.typ still has weapons and armour markup ({left}); "
                      f"the weapons and armour are in src/{WEAPONS.name}")
             if not any(c["level"] == 1 and c["title"].upper() == "WEAPONS & ARMOUR"
                        for c in book["chapters"]):
@@ -1116,6 +1121,11 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                     if sets != has:
                         fail(f"rulebook: WEAPONS & ARMOUR sets {sets} {title.lower()}, "
                              f"src/{WEAPONS.name} has {has}")
+                # A profile left in ARTILLERY's markup as well as in the data prints twice.
+                names = Counter(w["name"].casefold() for w in book["weapons"])
+                for name, n in sorted(names.items()):
+                    if n > 1:
+                        fail(f"rulebook: WEAPONS & ARMOUR sets {name.upper()} {n} times")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()

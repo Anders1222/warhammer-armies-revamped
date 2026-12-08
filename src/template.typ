@@ -2320,8 +2320,8 @@
 // The sections are `close-combat`, `missile` and `armour`, all three required
 // and set in that order whatever order they are written, each a level-2
 // heading of its fixed title over an optional `intro`, a list of blocks, and
-// its `items`, at least one. No two items in the file share a name, in any
-// case, since the page prints it in capitals.
+// its `items`, at least one. A name is written in capitals, as the page prints
+// it, and no two items in the file share one.
 //
 // An item is its `name`, its profile's values, its `special-rules`, and
 // `marks` and `notes` where it has them, written in that order. The values
@@ -2379,8 +2379,8 @@
     }
     // The first range is the effective one and the second the maximum.
     if r.long <= r.short {
-      panic(where + ": range long must be more than short, not " + str(r.long) + " to "
-        + str(r.short))
+      panic(where + ": range long must be more than short, not " + str(r.short) + "/"
+        + str(r.long) + "\"")
     }
     str(r.short) + "/" + str(r.long) + "\""
   } else {
@@ -2421,10 +2421,11 @@
       _need(item, "name", str, "a string", where)
       if item.name.trim() == "" { panic(at + ": name is empty") }
       _troop-spacing(item.name, "name", where)
-      // A name set twice would print two profiles for one item; compared as the
-      // page prints it, in capitals.
-      if upper(item.name) in seen { panic(where + ": the name is already a weapon or armour") }
-      seen.push(upper(item.name))
+      // Written as the page prints it; the export's gear words keep only capitals.
+      if item.name != upper(item.name) { panic(where + ": name must be in capitals") }
+      // A name set twice would print two profiles for one item.
+      if item.name in seen { panic(where + ": the name is already a weapon or armour") }
+      seen.push(item.name)
 
       let printed = (:)
       for k in sec.values { printed.insert(k, _weapon-value(item, k, where)) }
@@ -2435,6 +2436,15 @@
         let at = where + ": special-rules item " + str(j + 1)
         if _typeof(r) != str { panic(at + " must be a string, not " + repr(_typeof(r))) }
         if r.trim() == "" { panic(at + " is empty") }
+        _troop-spacing(r, "special-rules item " + str(j + 1), where)
+        // Its asterisks come from marks, and `rule-lines` splits a cell at a comma
+        // outside brackets, so either would print a name the data does not hold.
+        if r.contains("*") { panic(at + ", " + r + ", has an asterisk; marks sets those") }
+        let depth = 0
+        for c in r.clusters() {
+          if c == "(" { depth += 1 } else if c == ")" { depth -= 1 }
+          if c == "," and depth == 0 { panic(at + ", " + r + ", is two rules; list each") }
+        }
         if lower(r) in names { panic(at + ", " + r + ", is already in the list") }
         names.push(lower(r))
       }
@@ -2442,6 +2452,8 @@
       if "marks" in item {
         _need(item, "marks", dictionary, "a dictionary of asterisks by rule or value", where)
         if marks.len() == 0 { panic(where + ": marks needs at least one mark") }
+        // The notes explain the asterisks; without them a mark explains nothing.
+        if "notes" not in item { panic(where + ": marks need notes to explain them") }
         for (k, n) in marks {
           // A mark on nothing the item prints would point its note at nothing.
           if k not in rules and k not in sec.values {

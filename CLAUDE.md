@@ -256,19 +256,21 @@ its sentence; `split-profile`, `true`, `false` or `"ridden"`, is data the page
 does not print. No two types share a name. The weapons and armour are three
 sections, `close-combat`, `missile` and `armour`, all required, each an
 optional `intro` and its `items`; ARTILLERY stays in the book. An item holds
-its profile as values, and the values write its table's cells: `name`; then
-`strength`, a number or `{"user": n}` for "As user" plus n, on a weapon;
-`range`, `{"short": .., "long": ..}`, on a missile weapon, where a close
-combat weapon prints Combat; `combat` and `missile`, the save modifier from 1
-to 6, on armour, which prints with the basic save it gives; `special-rules`,
-the names, possibly empty; then `marks`, optional, the number of asterisks
-after a value or a rule, by its key or name; and `notes`, optional, its blocks
-after the table. No two items share a name, and a section's intro and an
-item's notes take no head, which would print as one more item. A body, an
-intro or a note, in any of the five files, is a list of blocks: a string is a
-paragraph, and so is a list of runs — each a string, `{"emph": ..}` or
-`{"strong": ..}` — where it has emphasis; `{"head": ..}` is a run-in head,
-`{"note": ..}` an italic note, `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
+its profile as values, and the values write its table's cells: `name`, in
+capitals; then `strength`, a number or `{"user": n}` for "As user" plus n, on
+a weapon; `range`, `{"short": .., "long": ..}`, on a missile weapon, where a
+close combat weapon prints Combat; `combat` and `missile`, the save modifier
+from 1 to 6, on armour, which prints with the basic save it gives;
+`special-rules`, the names, each one rule with no comma outside its brackets
+and no asterisk, possibly empty; then `marks`, optional, the number of
+asterisks after a value or a rule, by its key or name, which needs `notes` to
+explain it; and `notes`, optional otherwise, its blocks after the table. No
+two items share a name, and a section's intro and an item's notes take no
+head, which would print as one more item. A body, an intro or a note, in any
+of the five files, is a list of blocks: a string is a paragraph, and so is a
+list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
+has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
+`{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
 diagram (`span` optional). A troop type's `notes` and `body`, and nothing
 else, take one more, `{"whole-model": [..]}`: Cavalry's rules that the whole
