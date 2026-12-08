@@ -117,6 +117,28 @@ WEAPONS = ROOT / "src" / "weapons.json"
 # The sections of src/weapons.json, by key, and the heading each prints.
 WEAPON_SECTIONS = {"close-combat": "CLOSE COMBAT WEAPONS", "missile": "MISSILE WEAPONS",
                    "armour": "ARMOUR"}
+ROLLS = ROOT / "src" / "rolls.json"
+
+
+def roll_charts() -> dict[str, tuple[list[str], str | None, int]]:
+    """The charts src/rolls.json sets in the rulebook, by name: the header row
+    each opens with, the label after it that tells the two grids apart, and how
+    many times the book sets it. A grid's header follows the file's `print`."""
+    rolls = json.loads(ROLLS.read_text(encoding="utf-8"))
+
+    def span(key: str) -> list[str]:
+        first, last = rolls[key]["print"]
+        return [str(n) for n in range(first, last + 1)]
+
+    return {
+        "to-hit-combat": (["", *span("to-hit-combat")], "ATTACKER'S WEAPON SKILL", 1),
+        "to-wound": (["", *span("to-wound")], "ATTACKER'S STRENGTH", 2),
+        "save-modifier": (["Strength:", "Save modifier:"], None, 2),
+        "save": (["Save modifier:", "Save:"], None, 1),
+        "to-hit-shooting": (["Ballistic Skill", *span("to-hit-shooting")], None, 1),
+        "to-hit-shooting second-roll": (["To Hit Score", "Requirement to Hit:"], None, 1),
+        "to-hit-shooting re-roll": (["To Hit Score", "Requirement to Hit on re-roll:"], None, 1),
+    }
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -1035,6 +1057,36 @@ def weapon_markup_in_src(src: str) -> int:
             + count_src(before, r"^#(?:namecost|minitable)\("))
 
 
+def roll_markup_in_src(src: str) -> int:
+    """The to-hit, to-wound and save charts left in a book's markup: a #chart
+    opening with one of their header rows, and the Ballistic Skill paragraphs
+    they replaced. None, as src/rolls.json sets them."""
+    heads = {tuple(h) for h, _, _ in roll_charts().values()}
+    rows = "|".join(r"\s*,\s*".join(re.escape(json.dumps(c)) for c in h) for h in heads)
+    return (count_src(src, rf"^#chart\(\(\(\s*(?:{rows})\s*\)")
+            + count_src(src, r"^\*Ballistic Skill\b"))
+
+
+def roll_charts_in_export(events: list[dict]) -> Counter:
+    """The to-hit, to-wound and save charts among a book's prose tables, by name.
+    The bundle keeps a table whole only under a head, so they are read from the
+    prose the chapters are built from."""
+    kinds = roll_charts()
+    found: Counter = Counter()
+    for ev in events:
+        if ev.get("kind") != "prose":
+            continue
+        blocks = blocks_of(ev["body"])
+        for i, b in enumerate(blocks):
+            if b[0] != "table":
+                continue
+            after = blocks[i + 1] if i + 1 < len(blocks) else ("",)
+            for name, (head, label, _) in kinds.items():
+                if b[1][:1] == [head] and (label is None or after == ("p", label)):
+                    found[name] += 1
+    return found
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1126,6 +1178,18 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 for name, n in sorted(names.items()):
                     if n > 1:
                         fail(f"rulebook: WEAPONS & ARMOUR sets {name.upper()} {n} times")
+            # The to-hit, to-wound and save charts have no record: one left in
+            # markup as well prints twice, and a roll-chart call lost drops one.
+            if left := roll_markup_in_src(src):
+                fail(f"rulebook: rulebook.typ still has to-hit, to-wound or save chart markup "
+                     f"({left}); src/{ROLLS.name} sets them")
+            charts = roll_charts_in_export(raw[slug]["events"])
+            for name, (_, _, expected) in roll_charts().items():
+                if not charts[name]:
+                    fail(f"rulebook: the {name} chart is missing from the export")
+                elif charts[name] != expected:
+                    fail(f"rulebook: the {name} chart is set {charts[name]} times, "
+                         f"expected {expected}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()

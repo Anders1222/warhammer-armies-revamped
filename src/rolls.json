@@ -1,0 +1,33 @@
+{
+  "to-hit-combat": {
+    "print": [1, 10],
+    "steps": [
+      {"score": 2, "when": {"base": -1, "attacker": 1, "target": -2}},
+      {"score": 3, "when": {"base": -1, "attacker": 1, "target": -1}},
+      {"score": 4, "when": {"attacker": 2, "target": -1}},
+      {"score": 5, "when": {"base": 2, "attacker": 2, "target": -1}},
+      {"score": 6}
+    ]
+  },
+  "to-hit-shooting": {
+    "print": [1, 10],
+    "formula": {"base": 7, "ballistic-skill": -1},
+    "re-roll": {"to": -3},
+    "second-roll": {"to": 10, "beyond": "as-last"}
+  },
+  "to-wound": {
+    "print": [1, 10],
+    "formula": {"base": 4, "toughness": 1, "strength": -1},
+    "second-roll": {"to": 11, "beyond": "impossible"}
+  },
+  "save-modifier": {
+    "print": [1, 10],
+    "formula": {"base": 3, "strength": -1},
+    "at-most": 0
+  },
+  "save": {
+    "print": [1, 5],
+    "formula": {"base": 7, "modifier": -1},
+    "at-least": 2
+  }
+}

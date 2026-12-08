@@ -1606,13 +1606,14 @@
 // Part of the rulebook is set from data: its special rules, from
 // `src/special-rules.json`, its common magic items, from
 // `src/magic-items.json`, its eight lores, from `src/spells.json`, its twelve
-// troop types, from `src/troop-types.json`, and its weapons and armour, from
-// `src/weapons.json`. All five files are source, not generated output: a rule,
-// an item, a spell, a troop type or a weapon is added or edited there, and
-// nothing writes the files. The book reads each with `json()` and passes it
-// here, so the template does no I/O.
+// troop types, from `src/troop-types.json`, its weapons and armour, from
+// `src/weapons.json`, and its to-hit, to-wound and save charts, from
+// `src/rolls.json`. All six files are source, not generated output: a rule,
+// an item, a spell, a troop type or a weapon is added or edited there, as is a
+// chart's formula, and nothing writes the files. The book reads each with
+// `json()` and passes it here, so the template does no I/O.
 //
-// All five write a body as a list of blocks, each one of:
+// The first five write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
 //   ("text", (emph: "text"), (strong: ".."))   a paragraph in runs
 //   (head: "Name")                             a run-in head, `namecost`
@@ -2479,6 +2480,264 @@
     }
   }
   blocks.join(parbreak())
+}
+
+// --- the rulebook's to-hit, to-wound and save charts ------------------------
+
+// The to-hit, to-wound and save charts of the rulebook's SHOOTING and CLOSE
+// COMBAT chapters, from `src/rolls.json`. The file holds each chart as the
+// formula it follows, never its cells: `roll-chart` computes every cell.
+//
+// Five tables, all required, each with its own inputs:
+//   to-hit-combat    attacker and target, each a Weapon Skill, in `steps`
+//   to-hit-shooting  ballistic-skill
+//   to-wound         strength and toughness
+//   save-modifier    strength
+//   save             modifier
+// A formula is `base`, 0 if left out, plus a whole-number coefficient on each
+// input it names: (base: 4, toughness: 1, strength: -1) is 4 + T - S. A
+// coefficient of 0 is left out rather than written.
+// `steps` are to-hit-combat's formula: the score is that of the first step
+// whose `when` formula is 0 or more, and the last step, with no `when`, is
+// every other case.
+// `print`, (1, 10), is the range of each input the page prints, on both axes
+// of a grid alike. `at-least` and `at-most` clamp a save modifier or a save.
+//
+// A score is the roll needed on one open-ended scale, so "6+/3+" is 8, "n/a"
+// is 12 and a modifier is plain arithmetic on it. The to-hit and to-wound
+// tables say how a score outside 2 to 6 is rolled:
+//   2 to 6    that or more
+//   above 6   with `second-roll`, (to: 10, beyond: "as-last"), a 6 and then the
+//             score less 5 or more, up to `to`; past it the score counts as
+//             `to` with "as-last", and cannot succeed with "impossible".
+//             Without, as 6: a natural 6 always succeeds
+//   below 2   with `re-roll`, (to: -3), 2+ and a miss re-rolled needing the
+//             score plus 5 or more, down to `to`; past it the score counts as
+//             `to`. Without, as 2: a natural 1 always fails
+//
+// The book calls `roll-chart` with a table's key where its chart goes, and
+// to-hit-shooting's two ladders with `ladder:` "second-roll" and "re-roll".
+// Each call checks the whole file, so an error anywhere in it stops the build.
+
+// The die's arithmetic, not data: a 7 is a 6 and then a 2+, and a 1 a re-roll
+// on 6+.
+#let _ROLL_CARRY = 5
+
+// Each table's inputs, the key holding its formula, its optional keys and the
+// strings its charts print. A grid's rows are its first input and its columns
+// its second, with `axes` its labels above and below; `labels` head the rows
+// of a chart set across, and `head` is the header row of one set down.
+#let _ROLL_TABLES = (
+  to-hit-combat: (inputs: ("attacker", "target"), rule: "steps",
+    optional: ("re-roll", "second-roll"),
+    axes: ("TARGET'S WEAPON SKILL", "ATTACKER'S WEAPON SKILL")),
+  to-hit-shooting: (inputs: ("ballistic-skill",), rule: "formula",
+    optional: ("re-roll", "second-roll"),
+    labels: ("Ballistic Skill", "To Hit score"),
+    ladders: (
+      second-roll: ("To Hit Score", "Requirement to Hit:"),
+      re-roll: ("To Hit Score", "Requirement to Hit on re-roll:"),
+    )),
+  to-wound: (inputs: ("strength", "toughness"), rule: "formula",
+    optional: ("re-roll", "second-roll"),
+    axes: ("TARGET'S TOUGHNESS", "ATTACKER'S STRENGTH")),
+  save-modifier: (inputs: ("strength",), rule: "formula",
+    optional: ("at-least", "at-most"),
+    head: ("Strength:", "Save modifier:")),
+  save: (inputs: ("modifier",), rule: "formula",
+    optional: ("at-least", "at-most"),
+    head: ("Save modifier:", "Save:")),
+)
+
+// `str` writes a negative number with U+2212; the page prints a hyphen-minus.
+#let _signed(n) = if n < 0 { "-" + str(-n) } else { str(n) }
+
+#let _roll-int(d, key, least, most, where) = _troop-key(d, key,
+  "a whole number from " + _signed(least) + " to " + _signed(most),
+  v => _typeof(v) == int and v >= least and v <= most, where)
+
+// A formula on `inputs`: whole numbers, at least one input, no coefficient of 0.
+#let _roll-formula(f, inputs, where) = {
+  if _typeof(f) != dictionary {
+    panic(where + " must be a dictionary of base and coefficients, not " + repr(_typeof(f)))
+  }
+  _closed(f, ("base",) + inputs, where)
+  for (k, c) in f {
+    if _typeof(c) != int { panic(where + ": " + k + " must be a whole number, not " + repr(c)) }
+    // A 0 would name an input the score does not depend on.
+    if k != "base" and c == 0 { panic(where + ": " + k + " is 0; leave it out") }
+  }
+  if not inputs.any(k => k in f) {
+    panic(where + " needs at least one of " + inputs.join(", "))
+  }
+}
+
+// A formula's value where `at` holds the inputs.
+#let _roll-value(f, at) = f.pairs().map(((k, c)) =>
+  if k == "base" { c } else { c * at.at(k) }).sum()
+
+#let _roll-table(data, key, spec) = {
+  let where = "rolls.json, " + key
+  if key not in data { panic(where + ": the table is missing; all five are required") }
+  let t = data.at(key)
+  if _typeof(t) != dictionary {
+    panic(where + " must be a dictionary of print and " + spec.rule + ", not " + repr(_typeof(t)))
+  }
+  _closed(t, ("print", spec.rule) + spec.optional, where)
+  _need(t, "print", array, "(from, to)", where)
+  let p = t.print
+  if p.len() != 2 or p.any(v => _typeof(v) != int) or p.first() < 1 or p.first() > p.last() {
+    panic(where + ": print must be two whole numbers, from and to, with 1 <= from <= to, not "
+      + repr(p))
+  }
+  if spec.rule == "formula" {
+    if "formula" not in t {
+      panic(where + ": needs formula, a dictionary of base and coefficients")
+    }
+    _roll-formula(t.formula, spec.inputs, where + ", formula")
+  } else {
+    _need(t, "steps", array, "an array of steps", where)
+    if t.steps.len() == 0 { panic(where + ": steps needs at least one step") }
+    let last = none
+    for (i, s) in t.steps.enumerate() {
+      let at = where + ", step " + str(i + 1)
+      if _typeof(s) != dictionary {
+        panic(at + " must be a dictionary of score and when, not " + repr(_typeof(s)))
+      }
+      _closed(s, ("score", "when"), at)
+      // A grid cell prints one requirement, so a step's score needs no other roll.
+      _roll-int(s, "score", 2, 6, at)
+      // The first step that holds is the score, so the best comes first.
+      if last != none and s.score <= last {
+        panic(at + ": score " + str(s.score) + " comes after " + str(last)
+          + "; steps run from the lowest score up")
+      }
+      last = s.score
+      if i == t.steps.len() - 1 {
+        if "when" in s { panic(at + ": the last step is every other case, so it has no when") }
+      } else {
+        if "when" not in s { panic(at + ": needs when; only the last step is every other case") }
+        _roll-formula(s.when, spec.inputs, at + ", when")
+      }
+    }
+  }
+  // Either roll needs from 2+ to 6+.
+  if "re-roll" in t {
+    _need(t, "re-roll", dictionary, "(to: n)", where)
+    _closed(t.at("re-roll"), ("to",), where + ", re-roll")
+    _roll-int(t.at("re-roll"), "to", 2 - _ROLL_CARRY, 6 - _ROLL_CARRY, where + ", re-roll")
+  }
+  if "second-roll" in t {
+    _need(t, "second-roll", dictionary, "(to: n, beyond: ..)", where)
+    let r = t.at("second-roll")
+    _closed(r, ("to", "beyond"), where + ", second-roll")
+    _roll-int(r, "to", 2 + _ROLL_CARRY, 6 + _ROLL_CARRY, where + ", second-roll")
+    _troop-key(r, "beyond", "\"as-last\" or \"impossible\"",
+      v => v in ("as-last", "impossible"), where + ", second-roll")
+  }
+  for k in ("at-least", "at-most") {
+    if k in t { _troop-key(t, k, "a whole number", v => _typeof(v) == int, where) }
+  }
+  if "at-least" in t and "at-most" in t and t.at("at-least") > t.at("at-most") {
+    panic(where + ": at-least " + _signed(t.at("at-least")) + " is above at-most "
+      + _signed(t.at("at-most")))
+  }
+}
+
+#let _rolls-check(data) = {
+  if _typeof(data) != dictionary {
+    panic("rolls.json: the data must be a dictionary of tables, not " + repr(_typeof(data)))
+  }
+  _closed(data, _ROLL_TABLES.keys(), "rolls.json")
+  for (key, spec) in _ROLL_TABLES { _roll-table(data, key, spec) }
+}
+
+// A table's score for its inputs in order, clamped.
+#let _roll-score(t, spec, ..vals) = {
+  let at = (:)
+  for (name, v) in spec.inputs.zip(vals.pos()) { at.insert(name, v) }
+  let s = if spec.rule == "steps" {
+    t.steps.find(s => "when" not in s or _roll-value(s.when, at) >= 0).score
+  } else { _roll-value(t.formula, at) }
+  if "at-least" in t { s = calc.max(s, t.at("at-least")) }
+  if "at-most" in t { s = calc.min(s, t.at("at-most")) }
+  s
+}
+
+// A score as it is rolled: 2 to 6, above 6 for a second roll, below 2 for a
+// re-roll, or none where it cannot succeed.
+#let _rolled(t, s) = {
+  if s > 6 {
+    if "second-roll" not in t { return 6 }
+    let r = t.at("second-roll")
+    if s <= r.to { s } else if r.beyond == "as-last" { r.to } else { none }
+  } else if s < 2 {
+    if "re-roll" in t { calc.max(s, t.at("re-roll").to) } else { 2 }
+  } else { s }
+}
+
+// A grid cell has room for one requirement, so a re-roll's is not printed.
+#let _roll-cell(t, s) = {
+  let s = _rolled(t, s)
+  if s == none { "n/a" }
+  else if s > 6 { "6+/" + str(s - _ROLL_CARRY) + "+" }
+  else { str(calc.max(s, 2)) + "+" }
+}
+
+#let roll-chart(data, key, ladder: none) = {
+  if _typeof(key) != str or key not in _ROLL_TABLES {
+    panic("roll-chart: unknown table " + repr(key) + " (known: "
+      + _ROLL_TABLES.keys().join(", ") + ")")
+  }
+  _rolls-check(data)
+  let spec = _ROLL_TABLES.at(key)
+  let t = data.at(key)
+  let span = range(t.print.first(), t.print.last() + 1)
+  let score(..vals) = _roll-score(t, spec, ..vals)
+
+  if ladder != none {
+    let ladders = spec.at("ladders", default: (:))
+    if ladders.len() == 0 {
+      panic("roll-chart, " + key + ": takes no ladder; only to-hit-shooting has them")
+    }
+    if _typeof(ladder) != str or ladder not in ladders {
+      panic("roll-chart, " + key + ": unknown ladder " + repr(ladder) + " (known: "
+        + ladders.keys().join(", ") + ")")
+    }
+    if ladder not in t {
+      panic("roll-chart, " + key + ": the " + ladder + " ladder needs " + ladder
+        + " in rolls.json")
+    }
+    let r = t.at(ladder)
+    let rows = if ladder == "second-roll" {
+      let label(s) = if s == r.to and r.beyond == "as-last" { str(s) + "+" } else { str(s) }
+      let rows = range(2 + _ROLL_CARRY, r.to + 1).map(s =>
+        (label(s), "6 followed by a " + str(s - _ROLL_CARRY) + "+"))
+      if r.beyond == "impossible" { rows.push((str(r.to + 1) + "+", "n/a")) }
+      rows
+    } else {
+      range(1, r.to - 1, step: -1).map(s =>
+        (_signed(s) + (if s == r.to { " or less" } else { "" }), str(s + _ROLL_CARRY) + "+"))
+    }
+    return chart((ladders.at(ladder),) + rows)
+  }
+
+  if "axes" in spec {
+    let head = ("",) + span.map(str)
+    let rows = span.map(r => (str(r),) + span.map(c => _roll-cell(t, score(r, c))))
+    return [#chartlabel(spec.axes.first()) #chart((head,) + rows) #chartlabel(spec.axes.last())]
+  }
+  let rows = if key == "to-hit-shooting" {
+    // The score before it is rolled; the two ladders set out how it is rolled.
+    ((spec.labels.first(),) + span.map(str),
+     (spec.labels.last(),) + span.map(b => _signed(score(b))))
+  } else if key == "save" {
+    (spec.head,) + span.map(m => ("+" + str(m), _signed(score(m)) + "+"))
+  } else {
+    let cell(v) = if v == 0 { "-" } else if v < 0 { _signed(v) } else { "+" + str(v) }
+    (spec.head,) + span.map(s => (str(s), cell(score(s))))
+  }
+  chart(rows)
 }
 
 // --- document ---------------------------------------------------------------
