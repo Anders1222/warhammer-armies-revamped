@@ -1550,8 +1550,16 @@
 // on their own: both are floated across the page's columns when they are
 // wide, and a float cannot be placed from inside a block. Whatever stands
 // before the first head passes through as it is.
+//
+// A call in the body that returns several blocks - `special-rules` - arrives
+// as one child, a sequence, since markup does not splice a call's content
+// into its own. It is spread back into its blocks here, so the heads inside
+// it open subsections as the heads written in markup do.
 #let _subsections(body) = {
-  let kids = if body.has("children") { body.children } else { (body,) }
+  let sequence = [].func()
+  let spread(k) = if k.func() == sequence { k.children.map(spread).flatten() }
+    else { (k,) }
+  let kids = spread(body)
   // `context` is a keyword, so the element it makes is named by making one.
   let contextual = (context none).func()
   // A markup heading knows its depth, not yet its level - that is resolved
@@ -1591,6 +1599,158 @@
   // As `balanced-columns` does: the chapter as data, for `export.py`.
   [#metadata((kind: "prose", body: body))<meta>]
   _subsections(body)
+}
+
+// --- the rulebook's special rules -------------------------------------------
+
+// The rules of the rulebook's SPECIAL RULES chapter, set from data. They live
+// in `src/special-rules.json`, which is source, not generated output: a
+// special rule is added or edited there, and nothing writes the file. The book
+// reads it with `json()` and passes it here, so the template does no I/O.
+//
+// `rules` are the chapter's own rules, in order; `groups` follow them, each a
+// level-2 heading over its `rules`. Both are required, empty if there are
+// none, as the Python readers of the file index them. A rule is its `name`,
+// set as a level-3 heading, and its `body`, a list of blocks, each one of:
+//   "text"                                     a paragraph
+//   (head: "Name")                             a run-in head, `namecost`
+//   (diagram: "/assets/..", fraction: 0.463)   a `diagram`; `span` optional
+//   (note: "text")                             a `note`, set in italics
+//   (chart: (("D6", "Result"), ..))            a `chart`
+// Text is stored as printed. A string is never read as markup, so `-1` stays a
+// hyphen and an apostrophe stays straight with no escape.
+//
+// It emits what the markup it replaced did - headings, the same helpers, a
+// paragraph break between blocks as a blank line was - and as plain content,
+// not under a `context`: `two-columns` cuts the chapter at these heads and
+// `export.py` reads the rules from the same body. The blank line after the
+// call in the book is the break after the last block.
+//
+// The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
+// key or block, or a value of the wrong type, is an error naming the rule or
+// group it is in, where without the checks it would be an error from deep in
+// the template naming neither.
+#let _SPECIAL_RULES_KEYS = ("rules", "groups")
+#let _SPECIAL_GROUP_KEYS = ("name", "rules")
+#let _SPECIAL_RULE_KEYS = ("name", "body")
+#let _SPECIAL_BLOCK_KEYS = (
+  head: ("head",),
+  diagram: ("diagram", "fraction", "span"),
+  note: ("note",),
+  chart: ("chart",),
+)
+
+#let _closed(d, keys, where) = {
+  let unknown = d.keys().filter(k => k not in keys)
+  if unknown.len() > 0 {
+    panic(where + ": unknown key " + unknown.join(", ")
+      + " (known: " + keys.join(", ") + ")")
+  }
+}
+
+// A key the data must hold, of the type it must be; `what` says both.
+#let _need(d, key, kind, what, where) = {
+  if key not in d { panic(where + ": needs " + key + ", " + what) }
+  if _typeof(d.at(key)) != kind {
+    panic(where + ": " + key + " must be " + what + ", not " + repr(_typeof(d.at(key))))
+  }
+}
+
+#let _special-block(b, where) = {
+  if _typeof(b) == str { return b }
+  if _typeof(b) != dictionary {
+    panic(where + ": a block is a string or a dictionary, not " + repr(_typeof(b)))
+  }
+  let kind = b.keys().find(k => k in _SPECIAL_BLOCK_KEYS)
+  if kind == none {
+    panic(where + ": unknown block " + b.keys().join(", ")
+      + " (known: " + _SPECIAL_BLOCK_KEYS.keys().join(", ") + ")")
+  }
+  _closed(b, _SPECIAL_BLOCK_KEYS.at(kind), where + ", " + kind)
+  // The values are checked too: a JSON null would otherwise set an empty head
+  // or note, and a flat list of cells a one-row chart, without a word.
+  if kind == "head" {
+    _need(b, "head", str, "a string", where)
+    namecost(b.head, "")
+  }
+  else if kind == "diagram" {
+    _need(b, "diagram", str, "a path string", where)
+    if "fraction" not in b { panic(where + ": a diagram needs its fraction") }
+    if _typeof(b.fraction) not in (int, float) {
+      panic(where + ": fraction must be a number, not " + repr(_typeof(b.fraction)))
+    }
+    if "span" in b { _need(b, "span", bool, "true or false", where) }
+    diagram(b.diagram, b.fraction, span: b.at("span", default: auto))
+  }
+  else if kind == "note" {
+    _need(b, "note", str, "a string", where)
+    note(emph(b.note))
+  }
+  else {
+    // `chart` takes its column count from the first row, so a row of another
+    // length would shift every cell after it rather than fail.
+    _need(b, "chart", array, "an array of rows", where)
+    if b.chart.len() == 0 { panic(where + ": chart needs at least one row") }
+    for (i, row) in b.chart.enumerate() {
+      let at = where + ": chart row " + str(i + 1)
+      if _typeof(row) != array {
+        panic(at + " must be an array of strings, not " + repr(_typeof(row)))
+      }
+      if row.len() == 0 { panic(at + " is empty") }
+      if row.len() != b.chart.first().len() {
+        panic(at + " has " + str(row.len()) + " cells where row 1 has "
+          + str(b.chart.first().len()))
+      }
+      for c in row {
+        if _typeof(c) != str { panic(at + ": a cell must be a string, not " + repr(_typeof(c))) }
+      }
+    }
+    chart(b.chart)
+  }
+}
+
+// `at` is the rule's place in the data, which names it until its name can.
+#let _special-rule(r, depth, at) = {
+  if _typeof(r) != dictionary {
+    panic("special-rules: " + at + " must be a dictionary of name and body, not "
+      + repr(_typeof(r)))
+  }
+  let where = if _typeof(r.at("name", default: none)) == str { "special rule " + r.name }
+    else { "special-rules: " + at }
+  _closed(r, _SPECIAL_RULE_KEYS, where)
+  _need(r, "name", str, "a string", where)
+  _need(r, "body", array, "an array of blocks", where)
+  (heading(depth: depth, r.name),) + r.body.map(b => _special-block(b, where))
+}
+
+#let special-rules(data) = {
+  if _typeof(data) != dictionary {
+    panic("special-rules: the data must be a dictionary of rules and groups, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _SPECIAL_RULES_KEYS, "special-rules")
+  _need(data, "rules", array, "an array of rules, empty if there are none", "special-rules")
+  _need(data, "groups", array, "an array of groups, empty if there are none", "special-rules")
+  let blocks = ()
+  for (i, r) in data.rules.enumerate() {
+    blocks += _special-rule(r, 3, "rule " + str(i + 1) + " of rules")
+  }
+  for (i, g) in data.groups.enumerate() {
+    if _typeof(g) != dictionary {
+      panic("special-rules: group " + str(i + 1) + " must be a dictionary of name and rules, not "
+        + repr(_typeof(g)))
+    }
+    let where = if _typeof(g.at("name", default: none)) == str { "special-rules group " + g.name }
+      else { "special-rules: group " + str(i + 1) }
+    _closed(g, _SPECIAL_GROUP_KEYS, where)
+    _need(g, "name", str, "a string", where)
+    _need(g, "rules", array, "an array of rules", where)
+    blocks.push(heading(depth: 2, g.name))
+    for (j, r) in g.rules.enumerate() {
+      blocks += _special-rule(r, 3, "rule " + str(j + 1) + " of group " + g.name)
+    }
+  }
+  blocks.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------

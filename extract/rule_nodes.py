@@ -4,7 +4,8 @@ one per named sub-rule, and one per troop type.
 Zero-LLM by design, in the same spirit as jarvis/hooks/memory-graph.py: the
 rulebook already declares every rule, its text, its sub-rules and (via the
 TROOP TYPES chapter) which troop types issue what. So the skeleton is a parse,
-not a reconstruction, and it can be regenerated whenever rulebook.typ changes.
+not a reconstruction, and it can be regenerated whenever special-rules.json,
+where the rules live, or rulebook.typ, where the troop types do, changes.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
                     issuing troop types, rider/mount transfer status, and edges
@@ -18,60 +19,141 @@ What is hand-written: the `## Traps` section, which the generator reads back out
     python extract/rule_nodes.py --out <dir> --dry    # report only
 """
 import argparse
+import json
 import os
 import re
 import sys
 
 RULEBOOK = "src/rulebook.typ"
+SPECIAL_RULES = "src/special-rules.json"
 TRAPS_RE = re.compile(r"\n## Traps\n(.*?)(?=\n## |\Z)", re.S)
 NAMECOST = re.compile(r'^#namecost\("([^"]+)",\s*""\)\s*$')
 PLACEHOLDER = "_None recorded. Add one the first time this rule surprises you._"
-
-# `== NAME` headings inside SPECIAL RULES that are sub-chapter titles, not rules.
-SUBCHAPTER = {"DEPLOYMENT SPECIAL", "FORMATION SPECIAL", "RULES"}
 
 
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def _flush(cur, rules):
-    if cur and (cur["body"] or cur["subs"]):
-        rules.append(cur)
+class Obj(dict):
+    """A JSON object that knows the 1-based line each of its keys is written on,
+    in `lines`."""
+    lines = None
+
+
+WS = re.compile(r"[ \t\n\r]*")
+SCALAR = re.compile(r'"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?'
+                    r"|true|false|null", re.S)
+
+
+def read_json(text, path):
+    """`json.loads(text)`, with every object an `Obj`.
+
+    A rule is cited at the line its key is on, so the lines come from where the
+    parse finds each key rather than from searching the file for its value: a
+    search finds the wrong rule when two share a head, and misses a value whose
+    spelling uses an escape. Each string and number token is decoded by
+    `json.loads` itself, so the values are the ones it would give.
+    """
+    def fail(i):
+        sys.exit("%s:%d: not JSON the line reader follows"
+                 % (path, text.count("\n", 0, i) + 1))
+
+    def expect(i, ch):
+        i = WS.match(text, i).end()
+        if text[i:i + 1] != ch:
+            fail(i)
+        return WS.match(text, i + 1).end()
+
+    def value(i):
+        i = WS.match(text, i).end()
+        if text[i:i + 1] == "{":
+            obj, i = Obj(), WS.match(text, i + 1).end()
+            obj.lines = {}
+            while text[i:i + 1] != "}":
+                if obj:
+                    i = expect(i, ",")
+                line = text.count("\n", 0, i) + 1
+                key, i = value(i)
+                if not isinstance(key, str):
+                    fail(i)
+                obj[key], i = value(expect(i, ":"))
+                obj.lines[key] = line
+                i = WS.match(text, i).end()
+            return obj, i + 1
+        if text[i:i + 1] == "[":
+            arr, i = [], WS.match(text, i + 1).end()
+            while text[i:i + 1] != "]":
+                if arr:
+                    i = expect(i, ",")
+                item, i = value(i)
+                arr.append(item)
+                i = WS.match(text, i).end()
+            return arr, i + 1
+        m = SCALAR.match(text, i)
+        if not m:
+            fail(i)
+        return json.loads(m.group()), m.end()
+
+    data, end = value(0)
+    if WS.match(text, end).end() != len(text):
+        fail(end)
+    return data
 
 
 def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
-    Rule headings are `=== NAME`. TERROR was `== TERROR` until 2026-08-27, so
-    both levels are accepted -- a future slip must not silently drop a rule
-    out of the graph the way that one did.
+    The rules live in special-rules.json: the ungrouped ones, then each
+    group's. A body block is a paragraph string or a dictionary: a `head`
+    opens a sub-rule, a `note` is its text and a `chart` a `cell | cell` line
+    per row; a `diagram` has no text. `line` is the line of the rule's `name`
+    key or the sub-rule's `head` key in the file, which the node cites as its
+    source.
     """
-    lines = open(path, encoding="utf-8").read().split("\n")
-    start = next(i for i, l in enumerate(lines) if l.startswith("= SPECIAL RULES"))
-    end = next(i for i, l in enumerate(lines) if l.startswith("= TROOP TYPES"))
-    rules, cur, sub = [], None, None
-    for i in range(start, end):
-        line = lines[i]
-        m = re.match(r"^==+ ([A-Z][A-Z '&\-]+)$", line)
-        if m and m.group(1).strip() in SUBCHAPTER:
-            m = None
-        if m:
-            _flush(cur, rules)
-            cur, sub = {"name": m.group(1).strip(), "line": i + 1,
-                        "body": [], "subs": []}, None
-            continue
-        if cur is None:
-            continue
-        ms = NAMECOST.match(line.strip())
-        if ms:
-            sub = {"name": ms.group(1).strip(), "line": i + 1, "body": []}
-            cur["subs"].append(sub)
-            continue
-        if line.strip() and not line.startswith("=="):
-            (sub["body"] if sub else cur["body"]).append(line.strip())
-    _flush(cur, rules)
+    text = open(path, encoding="utf-8").read()
+    plain = json.loads(text)
+    data = read_json(text, path)
+    assert data == plain, "%s: the line reader disagrees with json.loads" % path
+
+    rules = []
+    for r in data["rules"] + [r for g in data["groups"] for r in g["rules"]]:
+        cur = {"name": r["name"], "line": r.lines["name"],
+               "body": [], "subs": []}
+        sub = None
+        for b in r["body"]:
+            into = (sub if sub is not None else cur)["body"]
+            if isinstance(b, str):
+                into.append(b)
+            elif "head" in b:
+                sub = {"name": b["head"], "line": b.lines["head"], "body": []}
+                cur["subs"].append(sub)
+            elif "note" in b:
+                into.append(b["note"])
+            elif "chart" in b:
+                into.extend(" | ".join(" ".join(c.split()) for c in row)
+                            for row in b["chart"])
+        rules.append(cur)
     return rules
+
+
+def check_rulebook(path):
+    """Exit if the rulebook's SPECIAL RULES chapter still has a heading.
+
+    The rules are read from special-rules.json alone, so one left in the
+    rulebook as a `=== NAME` heading - by a rebase of a branch from before the
+    move, say - would otherwise get no node and no warning.
+    """
+    inside = False
+    for i, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+        if line.startswith("= SPECIAL RULES"):
+            inside = True
+        elif line.startswith("= TROOP TYPES"):
+            return
+        elif inside and re.match(r"==+ ", line):
+            sys.exit("%s:%d: %r is a heading in SPECIAL RULES, where there should "
+                     "be none: special rules are written in %s"
+                     % (path, i, line.strip(), SPECIAL_RULES))
 
 
 def load_troop_types(path):
@@ -160,7 +242,8 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
 
-    rules = load_rules(RULEBOOK)
+    check_rulebook(RULEBOOK)
+    rules = load_rules(SPECIAL_RULES)
     types, transfers = load_troop_types(RULEBOOK)
     names = {r["name"] for r in rules}
 
@@ -239,7 +322,7 @@ def main():
                                                        (r["subs"][0]["body"] if r["subs"] else []))),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n# %s"
             % (r["line"], title),
             body, fields, a.dry)
@@ -258,7 +341,7 @@ def main():
                  % (s["name"], title, one_line(s["body"])),
                  "type: reference"],
                 "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-                "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+                "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
                 "generated, do not hand-edit above the Traps heading.\n\n# %s"
                 % (s["line"], s["name"]),
                 s["body"], sf, a.dry)
