@@ -1605,13 +1605,14 @@
 
 // Part of the rulebook is set from data: its special rules, from
 // `src/special-rules.json`, its common magic items, from
-// `src/magic-items.json`, its eight lores, from `src/spells.json`, and its
-// twelve troop types, from `src/troop-types.json`. All four files are source,
-// not generated output: a rule, an item, a spell or a troop type is added or
-// edited there, and nothing writes the files. The book reads each with
-// `json()` and passes it here, so the template does no I/O.
+// `src/magic-items.json`, its eight lores, from `src/spells.json`, its twelve
+// troop types, from `src/troop-types.json`, and its weapons and armour, from
+// `src/weapons.json`. All five files are source, not generated output: a rule,
+// an item, a spell, a troop type or a weapon is added or edited there, and
+// nothing writes the files. The book reads each with `json()` and passes it
+// here, so the template does no I/O.
 //
-// All four write a body as a list of blocks, each one of:
+// All five write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
 //   ("text", (emph: "text"), (strong: ".."))   a paragraph in runs
 //   (head: "Name")                             a run-in head, `namecost`
@@ -2305,6 +2306,177 @@
     blocks += body
     blocks += section("unit-strength", "UNIT STRENGTH", (strength,))
     blocks += section("line-of-sight", "LINE OF SIGHT", (sight,))
+  }
+  blocks.join(parbreak())
+}
+
+// --- the rulebook's weapons and armour --------------------------------------
+
+// The close combat weapons, missile weapons and armour of the rulebook's
+// WEAPONS & ARMOUR chapter, from `src/weapons.json`. The chapter's head, its
+// opening paragraphs and WEAPON PROFILES stay in the book's markup, and so
+// does ARTILLERY after them; the three sections are the data.
+//
+// The sections are `close-combat`, `missile` and `armour`, all three required
+// and set in that order whatever order they are written, each a level-2
+// heading of its fixed title over an optional `intro`, a list of blocks, and
+// its `items`, at least one. A name is written in capitals, as the page prints
+// it, and no two items in the file share one.
+//
+// An item is its `name`, its profile's values, its `special-rules`, and
+// `marks` and `notes` where it has them, written in that order. The values
+// write the table's cells, so each figure has one copy:
+//   strength       3, a fixed Strength, or (user: 0) for "As user" and
+//                  (user: 1) for "As user +1"; close combat and missile
+//   range          (short: 16, long: 24) for 16/24"; missile only, since a
+//                  close combat weapon's Range is Combat
+//   combat         1 to 6, the save modifier, set with the basic save it gives,
+//   missile        so 1 is "+1/6+"; armour only, and both required
+//   special-rules  ("Volley Fire", ..), set one to a line; empty is set "-"
+//   marks          (strength: 1, "Volley Fire": 2), the asterisks after a value
+//                  or one of the item's rules, which its notes explain
+//   notes          the blocks set after the table
+//
+// It emits headings, the same helpers and a paragraph break between blocks,
+// as plain content, as `troop-types` does. The blank line after the call in
+// the book is the break after the last block.
+#let _WEAPON_SECTIONS = (
+  close-combat: (title: "CLOSE COMBAT WEAPONS", noun: "close combat weapon",
+    values: ("strength",), cols: ("Range", "Strength", "Special Rules")),
+  missile: (title: "MISSILE WEAPONS", noun: "missile weapon",
+    values: ("range", "strength"), cols: ("Range", "Strength", "Special Rules")),
+  armour: (title: "ARMOUR", noun: "armour",
+    values: ("combat", "missile"), cols: ("Combat", "Missile", "Special Rules")),
+)
+#let _WEAPON_SECTION_KEYS = ("intro", "items")
+
+// An intro's or a note's blocks; a head there would print as one more item.
+#let _weapon-blocks(blocks, key, where) = {
+  let out = _troop-blocks(blocks, key, where, kinds: ("list",))
+  if blocks.any(b => _typeof(b) == dictionary and "head" in b) {
+    panic(where + ", " + key + ": a head would print as one more item, so " + key
+      + " has none")
+  }
+  out
+}
+
+// One of an item's values, checked and printed as its cell prints it.
+#let _weapon-value(item, key, where) = {
+  if key == "strength" {
+    _troop-key(item, key, "a whole number of at least 1, or (user: n) with n a whole"
+      + " number of at least 0", v => _whole(v, 1) or _typeof(v) == dictionary, where)
+    let v = item.strength
+    if _typeof(v) == int { return str(v) }
+    _closed(v, ("user",), where + ", strength")
+    _troop-key(v, "user", "a whole number of at least 0", v => _whole(v, 0), where + ", strength")
+    if v.user == 0 { "As user" } else { "As user +" + str(v.user) }
+  } else if key == "range" {
+    _troop-key(item, key, "a dictionary of short and long", v => _typeof(v) == dictionary, where)
+    let r = item.range
+    _closed(r, ("short", "long"), where + ", range")
+    for k in ("short", "long") {
+      _troop-key(r, k, "a whole number of at least 1", v => _whole(v, 1), where + ", range")
+    }
+    // The first range is the effective one and the second the maximum.
+    if r.long <= r.short {
+      panic(where + ": range long must be more than short, not " + str(r.short) + "/"
+        + str(r.long) + "\"")
+    }
+    str(r.short) + "/" + str(r.long) + "\""
+  } else {
+    // The basic save is the modifier's, so it is derived and never stored.
+    _troop-key(item, key, "a whole number from 1 to 6",
+      v => _typeof(v) == int and v >= 1 and v <= 6, where)
+    "+" + str(item.at(key)) + "/" + str(7 - item.at(key)) + "+"
+  }
+}
+
+#let weapons(data) = {
+  if _typeof(data) != dictionary {
+    panic("weapons: the data must be a dictionary of close-combat, missile and armour, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _WEAPON_SECTIONS.keys(), "weapons")
+  let seen = ()
+  let blocks = ()
+  for (key, sec) in _WEAPON_SECTIONS {
+    _need(data, key, dictionary, "a dictionary of intro and items", "weapons")
+    let s = data.at(key)
+    let where = "weapons section " + key
+    _closed(s, _WEAPON_SECTION_KEYS, where)
+    _need(s, "items", array, "an array of items", where)
+    // No items would drop the section's profiles without a word.
+    if s.items.len() == 0 { panic(where + ": items needs at least one item") }
+    blocks.push(heading(depth: 2, sec.title))
+    if "intro" in s { blocks += _weapon-blocks(s.intro, "intro", where) }
+    for (i, item) in s.items.enumerate() {
+      let at = where + ": item " + str(i + 1)
+      if _typeof(item) != dictionary {
+        panic(at + " must be a dictionary of its name, values and rules, not "
+          + repr(_typeof(item)))
+      }
+      let where = if _typeof(item.at("name", default: none)) == str { sec.noun + " " + item.name }
+        else { at }
+      _closed(item, ("name",) + sec.values + ("special-rules", "marks", "notes"), where)
+      _need(item, "name", str, "a string", where)
+      if item.name.trim() == "" { panic(at + ": name is empty") }
+      _troop-spacing(item.name, "name", where)
+      // Written as the page prints it; the export's gear words keep only capitals.
+      if item.name != upper(item.name) { panic(where + ": name must be in capitals") }
+      // A name set twice would print two profiles for one item.
+      if item.name in seen { panic(where + ": the name is already a weapon or armour") }
+      seen.push(item.name)
+
+      let printed = (:)
+      for k in sec.values { printed.insert(k, _weapon-value(item, k, where)) }
+      _need(item, "special-rules", array, "an array of rule names, empty if there are none", where)
+      let rules = item.at("special-rules")
+      let names = ()
+      for (j, r) in rules.enumerate() {
+        let at = where + ": special-rules item " + str(j + 1)
+        if _typeof(r) != str { panic(at + " must be a string, not " + repr(_typeof(r))) }
+        if r.trim() == "" { panic(at + " is empty") }
+        _troop-spacing(r, "special-rules item " + str(j + 1), where)
+        // Its asterisks come from marks, and `rule-lines` splits a cell at a comma
+        // outside brackets, so either would print a name the data does not hold.
+        if r.contains("*") { panic(at + ", " + r + ", has an asterisk; marks sets those") }
+        let depth = 0
+        for c in r.clusters() {
+          if c == "(" { depth += 1 } else if c == ")" { depth -= 1 }
+          if c == "," and depth == 0 { panic(at + ", " + r + ", is two rules; list each") }
+        }
+        if lower(r) in names { panic(at + ", " + r + ", is already in the list") }
+        names.push(lower(r))
+      }
+      let marks = item.at("marks", default: (:))
+      if "marks" in item {
+        _need(item, "marks", dictionary, "a dictionary of asterisks by rule or value", where)
+        if marks.len() == 0 { panic(where + ": marks needs at least one mark") }
+        // The notes explain the asterisks; without them a mark explains nothing.
+        if "notes" not in item { panic(where + ": marks need notes to explain them") }
+        for (k, n) in marks {
+          // A mark on nothing the item prints would point its note at nothing.
+          if k not in rules and k not in sec.values {
+            panic(where + ": marks." + k + " is none of its rules or values ("
+              + (sec.values + rules).join(", ") + ")")
+          }
+          _troop-key(marks, k, "a whole number of at least 1", v => _whole(v, 1),
+            where + ", marks")
+        }
+      }
+      let star(k, cell) = cell + "*" * marks.at(k, default: 0)
+      let notes = if "notes" in item { _weapon-blocks(item.notes, "notes", where) }
+        else { () }
+
+      // The same strings the markup passed, so `rule-lines` and its `cell`
+      // metadata see what they saw.
+      let cells = sec.values.map(k => star(k, printed.at(k)))
+      if key == "close-combat" { cells = ("Combat",) + cells }
+      cells.push(if rules.len() == 0 { "-" } else { rules.map(r => star(r, r)).join(", ") })
+      blocks.push(namecost(item.name, ""))
+      blocks.push(minitable(sec.cols, cells))
+      blocks += notes
+    }
   }
   blocks.join(parbreak())
 }

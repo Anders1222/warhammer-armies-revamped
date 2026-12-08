@@ -113,6 +113,10 @@ SPECIAL_RULES = ROOT / "src" / "special-rules.json"
 MAGIC_ITEMS = ROOT / "src" / "magic-items.json"
 SPELLS = ROOT / "src" / "spells.json"
 TROOP_TYPES = ROOT / "src" / "troop-types.json"
+WEAPONS = ROOT / "src" / "weapons.json"
+# The sections of src/weapons.json, by key, and the heading each prints.
+WEAPON_SECTIONS = {"close-combat": "CLOSE COMBAT WEAPONS", "missile": "MISSILE WEAPONS",
+                   "armour": "ARMOUR"}
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -1013,6 +1017,24 @@ def troop_type_heads_in_src(src: str) -> int:
     return count_src(m.group(1), r"^== ") if m else 0
 
 
+def rulebook_weapons_in_src() -> dict[str, int]:
+    """The rulebook's weapons and armour by section heading, which live in src/weapons.json."""
+    data = json.loads(WEAPONS.read_text(encoding="utf-8"))
+    return {title: len(data[key]["items"]) for key, title in WEAPON_SECTIONS.items()}
+
+
+def weapon_markup_in_src(src: str) -> int:
+    """The section heads under WEAPONS & ARMOUR, and the profiles before ARTILLERY:
+    none, as the sections are in src/weapons.json."""
+    m = re.search(r"^= WEAPONS & ARMOUR\b[^\n]*\n(.*?)(?=^= |\Z)", src, re.S | re.M)
+    if not m:
+        return 0
+    heads = "|".join(re.escape(t) for t in WEAPON_SECTIONS.values())
+    before = re.split(r"^== ARTILLERY\b", m.group(1), maxsplit=1, flags=re.M)[0]
+    return (count_src(m.group(1), rf"^== (?:{heads})[ \t]*$")
+            + count_src(before, r"^#(?:namecost|minitable)\("))
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1086,6 +1108,24 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if sets != (has := rulebook_troop_types_in_src()):
                     fail(f"rulebook: TROOP TYPES sets {sets} troop types, "
                          f"src/{TROOP_TYPES.name} has {has}")
+            # The same for the weapons and armour, section by section.
+            if left := weapon_markup_in_src(src):
+                fail(f"rulebook: rulebook.typ still has weapons and armour markup ({left}); "
+                     f"the weapons and armour are in src/{WEAPONS.name}")
+            if not any(c["level"] == 1 and c["title"].upper() == "WEAPONS & ARMOUR"
+                       for c in book["chapters"]):
+                fail("rulebook: no WEAPONS & ARMOUR chapter in the export")
+            else:
+                for title, has in rulebook_weapons_in_src().items():
+                    sets = sum(w["section"] == title for w in book["weapons"])
+                    if sets != has:
+                        fail(f"rulebook: WEAPONS & ARMOUR sets {sets} {title.lower()}, "
+                             f"src/{WEAPONS.name} has {has}")
+                # A profile left in ARTILLERY's markup as well as in the data prints twice.
+                names = Counter(w["name"].casefold() for w in book["weapons"])
+                for name, n in sorted(names.items()):
+                    if n > 1:
+                        fail(f"rulebook: WEAPONS & ARMOUR sets {name.upper()} {n} times")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()
