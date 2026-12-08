@@ -78,10 +78,10 @@ one self-contained Typst file — front matter, metadata, colophon, every entry 
 importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
-exception is three of the rulebook's chapters: its special rules are
-`src/special-rules.json`, its common magic items `src/magic-items.json` and
-its eight lores `src/spells.json`, which the book reads with `json()`. Those
-files are hand-edited source too, not generated output.
+exception is in the rulebook: its special rules are `src/special-rules.json`,
+its common magic items `src/magic-items.json` and its eight lores
+`src/spells.json`, which the book reads with `json()`. Those files are
+hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -241,7 +241,8 @@ runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it has
 emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
-diagram (`span` optional). Any other key, or a value of the wrong type, is a
+diagram (`span` optional). Two list blocks in a row are an error, since they
+would print as one list. Any other key, or a value of the wrong type, is a
 compile error naming the rule, group, item, section, spell or lore. Text is
 stored as printed, with no Typst escapes: a string is never read as markup, so
 `-1` and an apostrophe need nothing, and the smart-quote and minus traps under

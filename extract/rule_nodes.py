@@ -107,10 +107,11 @@ def load_rules(path):
     The rules live in special-rules.json: the ungrouped ones, then each
     group's. A body block is a paragraph, as a string or as a list of runs
     whose text is joined, or a dictionary: a `head` opens a sub-rule, a `note`
-    is its text, a `chart` a `cell | cell` line per row and a `list` a line
-    per item, each item a paragraph as above; a `diagram` has no text. `line`
-    is the line of the rule's `name` key or the sub-rule's `head` key in the
-    file, which the node cites as its source.
+    is its text, a `chart` a `cell | cell` line per row and a `list` a
+    `- item` line per item, each item a paragraph as above, so Markdown reads
+    it as a list; a `diagram` has no text. `line` is the line of the rule's
+    `name` key or the sub-rule's `head` key in the file, which the node cites
+    as its source.
     """
     def para(b):
         # A run is a string, or an `emph` or `strong` key holding one.
@@ -140,7 +141,7 @@ def load_rules(path):
                 into.extend(" | ".join(" ".join(c.split()) for c in row)
                             for row in b["chart"])
             elif "list" in b:
-                into.extend(para(it) for it in b["list"])
+                into.extend("- " + para(it) for it in b["list"])
         rules.append(cur)
     return rules
 

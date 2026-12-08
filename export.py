@@ -1051,9 +1051,17 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             "rules": len(book["rules"]),
         }
         if slug == "rulebook":
+            # Its items and lores are its JSON alone: a record left in its
+            # markup as well prints twice, and a sum of the two would pass it.
+            for k, call, what, path in (
+                    ("items", "magic-item", "common magic items", MAGIC_ITEMS),
+                    ("spells", "#spell(", "lores", SPELLS)):
+                if want[k]:
+                    fail(f"rulebook: rulebook.typ still has {call} markup ({want[k]}); "
+                         f"the {what} are in src/{path.name}")
             want["rules"] = rulebook_rules_in_src()
-            want["items"] += rulebook_items_in_src()
-            want["spells"] += rulebook_spells_in_src()
+            want["items"] = rulebook_items_in_src()
+            want["spells"] = rulebook_spells_in_src()
             for k in ("units", "upgrades"):
                 want.pop(k); got.pop(k)
         for k in want:
