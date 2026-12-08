@@ -5,11 +5,12 @@ Zero-LLM by design, in the same spirit as jarvis/hooks/memory-graph.py: the
 rulebook already declares every rule, its text, its sub-rules and (via the
 TROOP TYPES chapter) which troop types issue what. So the skeleton is a parse,
 not a reconstruction, and it can be regenerated whenever special-rules.json,
-where the rules live, or rulebook.typ, where the troop types do, changes.
+where the rules live, or troop-types.json, where the troop types do, changes.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
-                    issuing troop types, rider/mount transfer status, and edges
-                    to every other rule the text names.
+                    issuing troop types, rider/mount transfer status, edges
+                    to every other rule the text names, and each troop type's
+                    figures.
 What is hand-written: the `## Traps` section, which the generator reads back out
                     of the existing file and preserves across regeneration.
                     That split is the whole point -- the facts cannot drift from
@@ -26,8 +27,13 @@ import sys
 
 RULEBOOK = "src/rulebook.typ"
 SPECIAL_RULES = "src/special-rules.json"
+TROOP_TYPES = "src/troop-types.json"
+# A troop type's valued sections in printed order, around its body, and its figures.
+SECTIONS_BEFORE_BODY = ("ranks", "supporting-attacks", "special-rules")
+SECTIONS_AFTER_BODY = ("unit-strength", "line-of-sight")
+FIGURES = ("ranks", "fighting-rank", "supporting-attacks", "unit-strength",
+           "line-of-sight", "split-profile")
 TRAPS_RE = re.compile(r"\n## Traps\n(.*?)(?=\n## |\Z)", re.S)
-NAMECOST = re.compile(r'^#namecost\("([^"]+)",\s*""\)\s*$')
 PLACEHOLDER = "_None recorded. Add one the first time this rule surprises you._"
 
 
@@ -101,6 +107,13 @@ def read_json(text, path):
     return data
 
 
+def para(b):
+    """A paragraph block's text: a string, or a list of runs joined, each run a
+    string or an `emph` or `strong` key holding one."""
+    return b if isinstance(b, str) else "".join(
+        run if isinstance(run, str) else next(iter(run.values())) for run in b)
+
+
 def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
@@ -113,11 +126,6 @@ def load_rules(path):
     `name` key or the sub-rule's `head` key in the file, which the node cites
     as its source.
     """
-    def para(b):
-        # A run is a string, or an `emph` or `strong` key holding one.
-        return b if isinstance(b, str) else "".join(
-            run if isinstance(run, str) else next(iter(run.values())) for run in b)
-
     text = open(path, encoding="utf-8").read()
     plain = json.loads(text)
     data = read_json(text, path)
@@ -147,73 +155,159 @@ def load_rules(path):
 
 
 def check_rulebook(path):
-    """Exit if the rulebook's SPECIAL RULES chapter still has a heading.
+    """Exit if the rulebook's SPECIAL RULES or TROOP TYPES chapter still has a
+    heading.
 
-    The rules are read from special-rules.json alone, so one left in the
-    rulebook as a `=== NAME` heading - by a rebase of a branch from before the
-    move, say - would otherwise get no node and no warning.
+    The rules are read from special-rules.json alone and the troop types from
+    troop-types.json alone, so one left in the rulebook as a `=== NAME` or
+    `== NAME` heading - by a rebase of a branch from before the move, say -
+    would otherwise get no node and no warning.
     """
-    inside = False
+    chapter = ""
     for i, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
-        if line.startswith("= SPECIAL RULES"):
-            inside = True
-        elif line.startswith("= TROOP TYPES"):
-            return
-        elif inside and re.match(r"==+ ", line):
+        if line.startswith("= "):
+            chapter = line[2:].strip()
+        elif chapter.startswith("SPECIAL RULES") and re.match(r"==+ ", line):
             sys.exit("%s:%d: %r is a heading in SPECIAL RULES, where there should "
                      "be none: special rules are written in %s"
                      % (path, i, line.strip(), SPECIAL_RULES))
+        elif chapter.startswith("TROOP TYPES") and line.startswith("== "):
+            sys.exit("%s:%d: %r is a heading in TROOP TYPES, where there should "
+                     "be none: troop types are written in %s"
+                     % (path, i, line.strip(), TROOP_TYPES))
+
+
+WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+         "ten")
+
+
+def troop_sentences(t):
+    """The stock sentence of each valued section of a troop type, by key, or None
+    where the page has none."""
+    # src/template.typ's troop-types holds the same formulas; they change together.
+    def word(n):
+        return WORDS[n] if n < len(WORDS) else str(n)
+
+    def attacks(n):
+        return word(n) + " supporting attack" + ("" if n == 1 else "s")
+
+    p = " ".join(w[:1].upper() + w[1:].lower() for w in t["name"].split(" "))
+    s = t.get("singular") or (p[:-1] if p.endswith("s") else p)
+    a = ("An " if s[:1].lower() in ("a", "e", "i", "o", "u") else "A ") + s
+    said = dict.fromkeys(SECTIONS_BEFORE_BODY + SECTIONS_AFTER_BODY)
+    r, f = t["ranks"], t["fighting-rank"]
+    if r is not None:
+        said["ranks"] = (
+            "A unit of %s is required to be %s or more models wide in order to have a"
+            " complete rank." % (p, word(r))
+            + ("" if f == 5 else " In addition, their fighting rank is %s model%s rather"
+               " than five." % (word(f), "" if f == 1 else "s")))
+    sa = t["supporting-attacks"]
+    if isinstance(sa, dict):
+        said["supporting-attacks"] = (
+            "%s model can make %s from the rider." % (a, attacks(sa["rider"]))
+            + (" Mounts are not allowed to make supporting attacks." if sa["mount"] == 0
+               else " Mounts may make up to %s." % attacks(sa["mount"]))
+            + " %s without a split profile can make up to %s."
+            % (p, attacks(sa["without-split-profile"])))
+    elif sa == 0:
+        said["supporting-attacks"] = "%s cannot make supporting attacks." % p
+    elif sa is not None:
+        said["supporting-attacks"] = "%s model may make up to %s." % (a, attacks(sa))
+    if t["special-rules"]:
+        said["special-rules"] = "%s are subject to the following special rules:" % p
+    us = t["unit-strength"]
+    if isinstance(us, dict):
+        if "value" in us:
+            base = "of %d" % us["value"]
+        elif "per-wound" in us:
+            k = us["per-wound"]
+            base = ("equal to their starting number of Wounds" if k == 1
+                    else "of double their original starting number of Wounds" if k == 2
+                    else "of %d times their starting number of Wounds" % k)
+        else:
+            k = us["per-crew"]
+            base = ("equal to their current number of crew" if k == 1
+                    else "of %d times their current number of crew" % k)
+        said["unit-strength"] = (
+            "%s have a Unit Strength %s" % (p, base)
+            + (" (unless specified) and add the number of additional crew and/or mounts"
+               " purchased to their Unit Strength." if us.get("plus-crew") else ".")
+            + (" Ridden %s add the number of riders to their Unit Strength." % p
+               if us.get("plus-riders") else ""))
+    else:
+        said["unit-strength"] = "%s have a Unit Strength of %d." % (p, us)
+    los = t["line-of-sight"]
+    said["line-of-sight"] = (
+        "%s have a Line of Sight value of %d." % (p, los) if not isinstance(los, dict)
+        else "%s have a Line of Sight value of %d. Ridden %s have a Line of Sight value of %d."
+        % (p, los["value"], p, los["ridden"]))
+    return said
 
 
 def load_troop_types(path):
-    """Troop types: prose, the rules each GRANTS, and the rider/mount transfer
-    list.
+    """Troop types: prose, figures, the rules each GRANTS, and the rider/mount
+    transfer list.
 
-    Two bulleted lists live in this chapter and they mean opposite things. A
-    list under "X are subject to the following special rules:" is a GRANT. The
-    list under Cavalry's "if either the rider or the mount has one of the
-    following ... then the whole model has it" is a TRANSFER list -- those
-    rules are not granted to anybody, they merely cross the rider/mount
-    boundary. Conflating the two put Fear on Infantry in the first draft.
+    The types live in troop-types.json, each a `name`, its figures as values,
+    from which the template writes the page's stock sentences, and its blocks.
+    Two lists live in this chapter and they mean opposite things. A type's
+    `special-rules`, printed under "X are subject to the following special
+    rules:", is a GRANT. A `whole-model` block, under Cavalry's "if either the
+    rider or the mount has one of the following ... then the whole model has
+    it", is a TRANSFER list -- those rules are not granted to anybody, they
+    merely cross the rider/mount boundary. Conflating the two put Fear on
+    Infantry in the first draft. The body is the type's text in printed order
+    - `intro`, each valued section's stock sentence and its `notes`, with the
+    `body` prose after SPECIAL RULES - its blocks read as `load_rules` reads
+    them, less the `head`s, and the sentences written by `troop_sentences`.
+    `line` is the line of the type's `name` key in the file, which the node
+    cites as its source.
     """
-    lines = open(path, encoding="utf-8").read().split("\n")
-    start = next(i for i, l in enumerate(lines) if l.startswith("= TROOP TYPES"))
-    types, transfers, cur, mode, pending = [], [], None, None, None
-    for i in range(start, len(lines)):
-        line, l = lines[i], lines[i].strip()
-        if line.startswith("= ") and not line.startswith("= TROOP"):
-            break
-        m = re.match(r"^== ([A-Z][A-Z ]+)$", line)
-        if m:
-            nm = m.group(1).strip()
-            # Headings wrap across two source lines ("== MONSTROUS" then
-            # "== CAVALRY"). Look ahead rather than guessing from the previous
-            # section, which produced "Cavalry Monstrous Cavalry" once.
-            nxt = next((lines[j] for j in range(i + 1, len(lines))
-                        if lines[j].strip()), "")
-            if re.match(r"^== [A-Z]", nxt):
-                pending = nm
-                continue
-            if pending:
-                nm, pending = (pending + " " + nm).strip(), None
-            cur = {"name": nm, "line": i + 1, "body": [], "grants": []}
-            types.append(cur)
-            mode = None
-            continue
-        if re.search(r"subject to the following special rules", l, re.I):
-            mode = "grant"
-        elif re.search(r"then the whole model has it", l, re.I):
-            mode = "transfer"
-        if re.match(r"^- [A-Z]", l):
-            item = re.sub(r"^- ", "", l).strip()
-            if mode == "grant" and cur:
-                cur["grants"].append(item)
-            elif mode == "transfer":
-                transfers.append(item)
-            continue
-        if cur is not None and l and not NAMECOST.match(l):
-            cur["body"].append(l)
+    text = open(path, encoding="utf-8").read()
+    plain = json.loads(text)
+    data = read_json(text, path)
+    assert data == plain, "%s: the line reader disagrees with json.loads" % path
+
+    types, transfers = [], []
+    for t in data["types"]:
+        notes, said = t.get("notes", {}), troop_sentences(t)
+
+        def sections(keys):
+            return [b for k in keys for b in ([said[k]] if said[k] else []) + notes.get(k, [])]
+
+        blocks = (t["intro"] + sections(SECTIONS_BEFORE_BODY) + t.get("body", [])
+                  + sections(SECTIONS_AFTER_BODY))
+        cur = {"name": t["name"], "line": t.lines["name"], "body": [],
+               "grants": list(t["special-rules"]), "figures": {k: t[k] for k in FIGURES}}
+        for b in blocks:
+            if isinstance(b, (str, list)):
+                cur["body"].append(para(b))
+            elif "whole-model" in b:
+                transfers.extend(b["whole-model"])
+            elif "note" in b:
+                cur["body"].append(b["note"])
+            elif "chart" in b:
+                cur["body"].extend(" | ".join(" ".join(c.split()) for c in row)
+                                   for row in b["chart"])
+            elif "list" in b:
+                cur["body"].extend("- " + para(it) for it in b["list"])
+        types.append(cur)
     return types, transfers
+
+
+def figures_line(f):
+    """A troop type's figures as one line; a null is "none", a dict its compact JSON."""
+    def v(x):
+        return ("none" if x is None else json.dumps(x, separators=(", ", ": "))
+                if isinstance(x, dict) else str(x))
+    ranks = ("ranks none" if f["ranks"] is None else "ranks %s wide, fighting rank %s"
+             % (f["ranks"], f["fighting-rank"]))
+    return ("**Figures:** %s · supporting attacks %s · "
+            "Unit Strength %s · Line of Sight %s · split profile %s"
+            % (ranks, v(f["supporting-attacks"]),
+               v(f["unit-strength"]), v(f["line-of-sight"]),
+               {True: "yes", False: "no", "ridden": "when ridden"}[f["split-profile"]]))
 
 
 def one_line(body, limit=240):
@@ -253,7 +347,7 @@ def main():
 
     check_rulebook(RULEBOOK)
     rules = load_rules(SPECIAL_RULES)
-    types, transfers = load_troop_types(RULEBOOK)
+    types, transfers = load_troop_types(TROOP_TYPES)
     names = {r["name"] for r in rules}
 
     def base_of(s):
@@ -358,11 +452,12 @@ def main():
 
     for t in types:
         title = t["name"].title()
-        fields = []
+        fields = [figures_line(t["figures"]), ""]
         if t["grants"]:
             fields += ["**Issues these rules to every model of this type:** "
                        + " · ".join(link_for(g) for g in t["grants"]), ""]
-        if "CAVALRY" in t["name"] or "MONSTER" in t["name"]:
+        # War Machines split machine and crew, and their text applies their rules to both.
+        if t["figures"]["split-profile"] in (True, "ridden") and t["name"] != "WAR MACHINES":
             fields += ["**Split profile:** a listed special rule applies to the "
                        "**rider only** unless it names the mount, or unless it "
                        "is one of the fourteen that transfer: "
@@ -373,7 +468,7 @@ def main():
              "description: Troop type %s — %s" % (title, one_line(t["body"])),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/rulebook.typ:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/troop-types.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n"
             "# Troop type: %s" % (t["line"], title),
             t["body"], fields, a.dry)

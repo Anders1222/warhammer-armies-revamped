@@ -1,0 +1,348 @@
+{
+  "types": [
+    {
+      "name": "INFANTRY",
+      "split-profile": false,
+      "intro": [
+        "The following rules apply to Infantry:"
+      ],
+      "ranks": 5,
+      "fighting-rank": 5,
+      "supporting-attacks": 1,
+      "special-rules": [],
+      "unit-strength": 1,
+      "line-of-sight": 1
+    },
+    {
+      "name": "MONSTROUS INFANTRY",
+      "split-profile": false,
+      "intro": [
+        "The following rules apply to Monstrous Infantry:"
+      ],
+      "ranks": 3,
+      "fighting-rank": 3,
+      "supporting-attacks": 3,
+      "special-rules": [
+        "Fear"
+      ],
+      "unit-strength": 2,
+      "line-of-sight": 2
+    },
+    {
+      "name": "CAVALRY",
+      "split-profile": true,
+      "intro": [
+        "The following rules apply to Cavalry:"
+      ],
+      "ranks": 5,
+      "fighting-rank": 5,
+      "supporting-attacks": {
+        "rider": 1,
+        "mount": 0,
+        "without-split-profile": 1
+      },
+      "special-rules": [],
+      "body": [
+        {
+          "head": "SPLIT PROFILE"
+        },
+        "Although a cavalry model has two sets of characteristics, one for the rider and one for the mount, it is treated in all respects as a single model – the rider cannot dismount. When moving, the cavalry model always uses the Movement characteristic of the mount, and never that of the rider.",
+        "The rider and mount use their own Weapon Skill, Strength, Initiative and Attacks characteristics when they attack. Each can attack any opponent that the cavalry model is in base contact with.",
+        "The mount's Leadership is never used, unless a spell or special rule states otherwise.",
+        "If the rider has a missile weapon, they always use their own Ballistic Skill, rather than that of their mount.",
+        "When attacking a Cavalry model, always use the highest Weapon Skill, Toughness and Wounds value from either the rider or the mount.",
+        "If the rider and the mount both have armour saves or invulnerable saves these may be combined as normal.",
+        "Any equipment or magic items the model might otherwise have only apply to the rider, not the mount (unless specified).",
+        "Unless specified, any effect that would modify the model's characteristics or their dice rolls affect both the rider and mount.",
+        "In some cases, you may find Cavalry models that do not have a split profile. The model counts as mounted for the purpose of using certain weapons, as described in the Weapons and Armour chapter.",
+        {
+          "head": "TERRAIN"
+        },
+        "Cavalry have to take Dangerous Terrain tests if they march, charge, flee or pursue over anything other than open ground or hills – see Battlefield Terrain for more details."
+      ],
+      "unit-strength": 2,
+      "line-of-sight": 2,
+      "notes": {
+        "special-rules": [
+          "Any special rules listed for Cavalry units only apply to the rider, unless they specifically mention the mount. There are, however, a few exceptions. If either the rider or the mount has one of the following special rules, then the whole model has it:",
+          {
+            "whole-model": [
+              "Always Strikes Last",
+              "Ambushers",
+              "Berserk Rage (see Frenzy)",
+              "Ethereal",
+              "Fast Cavalry",
+              "Fear",
+              "Fly (*)",
+              "Immunity (*)",
+              "Regeneration (*)",
+              "Scouts",
+              "Stupidity",
+              "Stubborn",
+              "Terror",
+              "Vanguard"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "MONSTROUS CAVALRY",
+      "split-profile": true,
+      "intro": [
+        "All the Cavalry rules apply to Monstrous Cavalry. In addition, the following rules apply:"
+      ],
+      "ranks": 3,
+      "fighting-rank": 3,
+      "supporting-attacks": {
+        "rider": 1,
+        "mount": 0,
+        "without-split-profile": 3
+      },
+      "special-rules": [
+        "Fear"
+      ],
+      "unit-strength": 3,
+      "line-of-sight": 3
+    },
+    {
+      "name": "SWARMS",
+      "split-profile": false,
+      "intro": [
+        "The following rules apply to Swarms:"
+      ],
+      "ranks": 3,
+      "fighting-rank": 3,
+      "supporting-attacks": 5,
+      "special-rules": [
+        "Expendable",
+        "Independent",
+        "Unstable",
+        "Vanguard"
+      ],
+      "unit-strength": 3,
+      "line-of-sight": 0,
+      "notes": {
+        "special-rules": [
+          "Any Swarm base that is hit by a template attack suffers Multiple Wounds (D6) rather than 1."
+        ]
+      }
+    },
+    {
+      "name": "WAR BEASTS",
+      "split-profile": false,
+      "intro": [
+        "The following rules apply to War Beasts:"
+      ],
+      "ranks": 5,
+      "fighting-rank": 5,
+      "supporting-attacks": 1,
+      "special-rules": [
+        "Expendable",
+        "Independent",
+        "Vanguard"
+      ],
+      "body": [
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some characters can ride War Beasts, in which case the model uses the rules for Cavalry."
+      ],
+      "unit-strength": 1,
+      "line-of-sight": 1
+    },
+    {
+      "name": "MONSTROUS BEASTS",
+      "split-profile": false,
+      "intro": [
+        "The following rules apply to Monstrous Beasts:"
+      ],
+      "ranks": 3,
+      "fighting-rank": 3,
+      "supporting-attacks": 3,
+      "special-rules": [
+        "Fear",
+        "Independent"
+      ],
+      "body": [
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some characters can ride Monstrous Beasts, in which case the model uses the rules for Monstrous Cavalry."
+      ],
+      "unit-strength": 2,
+      "line-of-sight": 2
+    },
+    {
+      "name": "MONSTROUS CREATURES",
+      "split-profile": "ridden",
+      "intro": [
+        "The following rules apply to Monstrous Creatures:"
+      ],
+      "ranks": null,
+      "fighting-rank": null,
+      "supporting-attacks": null,
+      "special-rules": [
+        "Independent",
+        "Stomp (D3)",
+        "Terror"
+      ],
+      "body": [
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some characters can ride Monstrous Creatures. If a character has a ridden Monstrous Creature, the whole model is treated as having the troop type Monstrous Creature and thus follows all the rules for both characters and Monstrous Creature models including the Split Profile rules for Cavalry. A character on a ridden Monstrous Creature cannot join other units."
+      ],
+      "unit-strength": {
+        "value": 4,
+        "plus-riders": true
+      },
+      "line-of-sight": {
+        "value": 3,
+        "ridden": 4
+      }
+    },
+    {
+      "name": "MONSTERS",
+      "split-profile": "ridden",
+      "intro": [
+        "The following rules apply to Monsters:"
+      ],
+      "ranks": null,
+      "fighting-rank": null,
+      "supporting-attacks": null,
+      "special-rules": [
+        "Independent",
+        "Stomp (D6)",
+        "Terror"
+      ],
+      "body": [
+        {
+          "head": "SPLIT PROFILE"
+        },
+        "Ridden Monsters follow all the Split Profile rules for Cavalry. The riders can shoot and cast magic missiles in 360° around them, rather than only firing at targets within their front arc. However; any artillery weapons can only fire in the model's forward arc as normal, unless specified. Any crew member that chooses to fire an artillery weapon cannot fire their own weapon in the same turn.",
+        {
+          "head": "ARMOUR SAVES"
+        },
+        "Many Monsters have an armour save detailed in their army list entry, which is combined with any armour the riders might have.",
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some Characters can ride Monsters. If a character has a ridden Monster, the whole model is treated as having the troop type Monster and thus follows all the rules for both characters and Monster models including the Split Profile rules above. A character on a ridden Monster cannot join other units.",
+        "If the Monster includes any riders in addition to the character, their armour saves are ignored when calculating the overall armour save of the model – only the character's own armour save is used."
+      ],
+      "unit-strength": {
+        "per-wound": 2,
+        "plus-riders": true
+      },
+      "line-of-sight": 5
+    },
+    {
+      "name": "CHARIOTS",
+      "split-profile": true,
+      "intro": [
+        "The following rules apply to Chariots:"
+      ],
+      "ranks": 3,
+      "fighting-rank": 3,
+      "supporting-attacks": 0,
+      "special-rules": [
+        "Impact Hits (D6)"
+      ],
+      "body": [
+        {
+          "head": "SPLIT PROFILE"
+        },
+        "All the Split Profile rules for Cavalry rules apply to Chariots. In addition, the following rules apply:",
+        "When moving, the chariot model always uses its own Movement characteristic. However, it may not pivot on the spot like other lone models without Reforming.",
+        "Unlike cavalry, chariot mounts can only fight enemies to the front.",
+        "The riders can shoot and cast magic missiles in 360° around them, rather than only firing at targets within their front arc. However; any artillery weapons can only fire in the model's forward arc as normal, unless specified. Any crew member that chooses to fire an artillery weapon cannot fire their own weapon in the same turn.",
+        {
+          "head": "ARMOUR SAVES"
+        },
+        "Many chariots have an armour save detailed in their army list entry, which is combined with any armour the crew might have.",
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some characters can ride chariots. If a character has taken a chariot as a mount, the whole model is treated as having the troop type 'Chariot' and follows all the rules for both characters and chariot models. If the chariot includes any crew in addition to the character, their armour saves are ignored when calculating the overall armour save of the model – only the character's own armour save is used.",
+        {
+          "head": "TERRAIN"
+        },
+        "Chariots have to take Dangerous Terrain tests if they march, charge, flee or pursue over anything other than open ground or hills – see Battlefield Terrain for more details."
+      ],
+      "unit-strength": {
+        "per-wound": 1,
+        "plus-crew": true
+      },
+      "line-of-sight": 2,
+      "notes": {
+        "supporting-attacks": [
+          "However, Chariots in the second rank add +D3 Impact Hits to the chariots in the first rank."
+        ],
+        "special-rules": [
+          "Some chariots are equipped with scythes which add +1 Impact Hits. This will be specified in their entry.",
+          "Just as with cavalry, we assume that special rules that apply to the mounts do not normally also apply to the chariot or its crew, and vice versa. Remember though that there are exceptions, as detailed under the rules for cavalry."
+        ]
+      }
+    },
+    {
+      "name": "SHRINES",
+      "split-profile": true,
+      "intro": [
+        "The following rules apply to Shrines:"
+      ],
+      "ranks": null,
+      "fighting-rank": null,
+      "supporting-attacks": null,
+      "special-rules": [],
+      "body": [
+        {
+          "head": "SPLIT PROFILE"
+        },
+        "All the Split Profile rules for Cavalry rules apply to Shrines. In addition, the following rules apply:",
+        "Unlike most other units, a shrine may join other units of Infantry (except Skirmishers) following the rules for Characters and Units in the characters chapter. However, they may choose in which rank they wish to be placed, rather than being required to being in the front rank.",
+        "When moving, the shrine model uses its own Movement characteristic.",
+        "The riders can shoot and cast magic missiles in 360° around them, rather than only firing at targets within their front arc.",
+        {
+          "head": "ARMOUR SAVES"
+        },
+        "Some shrines have an armour save detailed in their army list entry, which is combined with any armour the crew might have.",
+        {
+          "head": "CHARACTER MOUNT"
+        },
+        "Some characters can be mounted upon shrines. If a character has taken a shrine as a mount, the whole model is treated as having the troop type 'Shrine' and follows all the rules for both characters and Shrine models. If the Shrine includes any crew in addition to the character, their armour saves are ignored when calculating the overall armour save of the model – only the character's own armour save is used.",
+        {
+          "head": "TERRAIN"
+        },
+        "Shrines have to take Dangerous Terrain tests if they march, charge, flee or pursue over anything other than open ground or hills."
+      ],
+      "unit-strength": {
+        "per-wound": 1
+      },
+      "line-of-sight": 1
+    },
+    {
+      "name": "WAR MACHINES",
+      "split-profile": true,
+      "intro": [
+        "The following rules apply to War Machines:"
+      ],
+      "ranks": null,
+      "fighting-rank": null,
+      "supporting-attacks": null,
+      "special-rules": [
+        "Cumbersome",
+        "Move or Fire"
+      ],
+      "unit-strength": {
+        "per-crew": 1
+      },
+      "line-of-sight": 1,
+      "notes": {
+        "special-rules": [
+          "Unless specified, any special rules a war machine might have apply to both the war machine and the crew. For further information on war machines, see the War Machines chapter."
+        ]
+      }
+    }
+  ]
+}

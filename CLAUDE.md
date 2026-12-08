@@ -79,9 +79,10 @@ importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
 exception is in the rulebook: its special rules are `src/special-rules.json`,
-its common magic items `src/magic-items.json` and its eight lores
-`src/spells.json`, which the book reads with `json()`. Those files are
-hand-edited source too, not generated output.
+its common magic items `src/magic-items.json`, its eight lores
+`src/spells.json` and its troop types `src/troop-types.json`, which the book
+reads with `json()`. Those files are hand-edited source too, not generated
+output.
 
 Four things read *out* of that, none write back into it:
 
@@ -97,9 +98,9 @@ Four things read *out* of that, none write back into it:
   produces must be committed before it can ship.
 - **`extract/rule_nodes.py` / `item_nodes.py`** write memory-graph nodes for
   an external consumer. `rule_nodes.py` reads the special rules from
-  `src/special-rules.json` and the troop types from `src/rulebook.typ`; the
-  common magic items are in `src/magic-items.json`, which `item_nodes.py` does
-  not read yet. They preserve hand-written `## Traps` sections across
+  `src/special-rules.json` and the troop types from `src/troop-types.json`;
+  the common magic items are in `src/magic-items.json`, which `item_nodes.py`
+  does not read yet. They preserve hand-written `## Traps` sections across
   regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
@@ -157,7 +158,8 @@ There is no test suite, so verification is per-change and must be run, not
 assumed:
 
 - Changed a book, `src/special-rules.json`, `src/magic-items.json`,
-  `src/spells.json` or `template.typ` → `python build.py` and confirm exit 0.
+  `src/spells.json`, `src/troop-types.json` or `template.typ` →
+  `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
 - Changed `#book-meta`, or added/removed/renamed a book → `python emit.py`, and
@@ -224,9 +226,10 @@ still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
 The rulebook's special rules are written in `src/special-rules.json`, its
-common magic items in `src/magic-items.json` and its eight lores in
-`src/spells.json`, not in `rulebook.typ`, which sets them with
-`#special-rules(json(..))`, `#magic-items(json(..))` and `#spells(json(..))`.
+common magic items in `src/magic-items.json`, its eight lores in
+`src/spells.json` and its twelve troop types in `src/troop-types.json`, not in
+`rulebook.typ`, which sets them with `#special-rules(json(..))`,
+`#magic-items(json(..))`, `#spells(json(..))` and `#troop-types(json(..))`.
 A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
 `rules` in `groups`, both required. A magic item, in a section's `items`, is
 `{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
@@ -235,19 +238,36 @@ section, under `sections`, is its `category`, an optional `intro` and its
 `items`, and the first runs on from the chapter's opening rules. A spell, in a
 lore's `spells`, is `{"name": .., "level": .., "body": [..]}` with `cast` where
 it has one, as `spell` takes them; a lore, under `lores`, is its `title` and
-its `spells`, and no two lores share a title. A body or an intro, in any of the
-three files, is a list of blocks: a string is a paragraph, and so is a list of
-runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it has
-emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
+its `spells`, and no two lores share a title. A troop type, under `types`,
+holds its figures as values, and the values write the page's stock sentences,
+in one order whatever order they are written: `name`, and `singular` where a
+model is not the name less one "s"; `intro`, its opening blocks; `ranks` and
+`fighting-rank`, numbers, or both null for no RANKS;
+`supporting-attacks`, a number, `{"rider": .., "mount": ..,
+"without-split-profile": ..}` or null; `special-rules`, the names of the rules
+every model has, possibly empty; then `body`, optional, its prose sections
+each opened by a head; `unit-strength`, a number or one of `{"value": ..}`,
+`{"per-wound": ..}` and `{"per-crew": ..}` with `plus-riders` or `plus-crew`;
+and `line-of-sight`, a number or `{"value": .., "ridden": ..}`. `notes` holds,
+under one of those sections' keys, the blocks its values cannot say, set after
+its sentence; `split-profile`, `true`, `false` or `"ridden"`, is data the page
+does not print. No two types share a name. A body, an intro or a note, in any
+of the four files, is a list of blocks: a string is a paragraph, and so is a
+list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
+has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
-diagram (`span` optional). Two list blocks in a row are an error, since they
-would print as one list. Any other key, or a value of the wrong type, is a
-compile error naming the rule, group, item, section, spell or lore. Text is
-stored as printed, with no Typst escapes: a string is never read as markup, so
-`-1` and an apostrophe need nothing, and the smart-quote and minus traps under
-Invariants do not apply there. `\n` inside a string is a forced line break,
-which the Stupidity chart's cells use.
+diagram (`span` optional). A troop type's `notes` and `body`, and nothing
+else, take one more, `{"whole-model": [..]}`: Cavalry's rules that the whole
+model has if rider or mount does, rule names set as a bulleted list. It prints
+like `special-rules` and means the opposite, so `rule_nodes.py` tells them
+apart by key. Two list blocks in a row, of either kind, are an error, since
+they would print as one list. Any other key, or a value of the wrong type, is
+a compile error naming the rule, group, item, section, spell, lore or troop
+type. Text is stored as printed, with no Typst escapes: a string is never read
+as markup, so `-1` and an apostrophe need nothing, and the smart-quote and
+minus traps under Invariants do not apply there. `\n` inside a string is a
+forced line break, which the Stupidity chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
