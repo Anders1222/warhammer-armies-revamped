@@ -1603,19 +1603,21 @@
 
 // --- the rulebook's data ----------------------------------------------------
 
-// Two of the rulebook's chapters are set from data: its special rules, from
-// `src/special-rules.json`, and its common magic items, from
-// `src/magic-items.json`. Both are source, not generated output: a rule or an
-// item is added or edited there, and nothing writes the files. The book reads
-// each with `json()` and passes it here, so the template does no I/O.
+// Part of the rulebook is set from data: its special rules, from
+// `src/special-rules.json`, its common magic items, from
+// `src/magic-items.json`, and its eight lores, from `src/spells.json`. All
+// three files are source, not generated output: a rule, an item or a spell is
+// added or edited there, and nothing writes the files. The book reads each
+// with `json()` and passes it here, so the template does no I/O.
 //
-// Both write a body as a list of blocks, each one of:
+// All three write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
 //   ("text", (emph: "text"), (strong: ".."))   a paragraph in runs
 //   (head: "Name")                             a run-in head, `namecost`
 //   (diagram: "/assets/..", fraction: 0.463)   a `diagram`; `span` optional
 //   (note: "text")                             a `note`, set in italics
 //   (chart: (("D6", "Result"), ..))            a `chart`
+//   (list: ("text", ("text", (emph: ..))))     a bulleted list, item by item
 // Text is stored as printed. A string is never read as markup, so `-1` stays a
 // hyphen and an apostrophe stays straight with no escape. That is also why a
 // paragraph with emphasis in it is written in runs: in a string, `_Fireball_`
@@ -1623,13 +1625,14 @@
 //
 // The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
 // key, block or run, or a value of the wrong type, is an error naming the
-// rule, group, item or section it is in, where without the checks it would be
-// an error from deep in the template naming none of them.
+// rule, group, item, section, spell or lore it is in, where without the checks
+// it would be an error from deep in the template naming none of them.
 #let _BLOCK_KEYS = (
   head: ("head",),
   diagram: ("diagram", "fraction", "span"),
   note: ("note",),
   chart: ("chart",),
+  list: ("list",),
 )
 #let _RUN_KEYS = ("emph", "strong")
 
@@ -1703,6 +1706,22 @@
     _need(b, "note", str, "a string", where)
     note(emph(b.note))
   }
+  else if kind == "list" {
+    _need(b, "list", array, "an array of items", where)
+    if b.list.len() == 0 { panic(where + ": list needs at least one item") }
+    // Each item a `list.item`, as a markup `- ` line makes one, so the page
+    // groups them into the list it set and `export.py` reads the same items.
+    b.list.enumerate().map(((i, it)) => {
+      let at = where + ": list item " + str(i + 1)
+      if _typeof(it) == str {
+        // A blank item would print as a bare bullet.
+        if it.trim() == "" { panic(at + " is empty") }
+        list.item(it)
+      }
+      else if _typeof(it) == array { list.item(_runs(it, at)) }
+      else { panic(at + " must be a string or an array of runs, not " + repr(_typeof(it))) }
+    }).join()
+  }
   else {
     // `chart` takes its column count from the first row, so a row of another
     // length would shift every cell after it rather than fail.
@@ -1723,6 +1742,19 @@
       }
     }
     chart(b.chart)
+  }
+}
+
+// Two list blocks in a row would print as one list: the page groups list items
+// across the paragraph break between them, and `export.py` reads them so. Every
+// body's blocks are checked here before they are set.
+#let _lists-apart(blocks, where) = {
+  let is-list(b) = _typeof(b) == dictionary and "list" in b
+  for i in range(1, blocks.len()) {
+    if is-list(blocks.at(i - 1)) and is-list(blocks.at(i)) {
+      panic(where + ": two lists in a row print as one; put their items in one"
+        + " list block")
+    }
   }
 }
 
@@ -1755,6 +1787,7 @@
   _closed(r, _SPECIAL_RULE_KEYS, where)
   _need(r, "name", str, "a string", where)
   _need(r, "body", array, "an array of blocks", where)
+  _lists-apart(r.body, where)
   (heading(depth: depth, r.name),) + r.body.map(b => _data-block(b, where))
 }
 
@@ -1817,6 +1850,7 @@
 // block is made content, so a body of one string is content as the markup's
 // was, and the item's metadata carries the same type.
 #let _data-body(blocks, where) = {
+  _lists-apart(blocks, where)
   blocks.map(b => [#_data-block(b, where)]).join(parbreak())
 }
 
@@ -1854,6 +1888,8 @@
   }
   _closed(data, _MAGIC_ITEMS_KEYS, "magic-items")
   _need(data, "sections", array, "an array of sections", "magic-items")
+  // No sections would drop the chapter's items without a word.
+  if data.sections.len() == 0 { panic("magic-items: sections needs at least one section") }
   let seen = ()
   let sections = ()
   for (i, s) in data.sections.enumerate() {
@@ -1889,6 +1925,83 @@
       items.join(parbreak())))
   }
   sections.join(parbreak())
+}
+
+// --- the rulebook's lores ---------------------------------------------------
+
+// The rulebook's eight lores of magic, from `src/spells.json`, each a chapter
+// of its own after the magic items.
+//
+// `lores` are set in the order written, at least one, each its `title`, which
+// heads its chapter, and its `spells`, at least one, each with a body. No two
+// lores share a title, in any case, since the page prints it in capitals. A
+// lore takes no `intro` here: none of the rulebook's has one.
+//
+// A spell is `spell`'s own arguments under their own names: `name`, `level`
+// and `body` always, and `cast` where the spell has one, written in that
+// order. A `cast` left out is left out of the call, so the spell's metadata is
+// the one the markup made. The level vocabulary, and the casting value a
+// numbered spell needs, are left to `spell`, whose errors already name it.
+#let _SPELLS_KEYS = ("lores",)
+#let _LORE_KEYS = ("title", "spells")
+#let _SPELL_KEYS = ("name", "level", "cast", "body")
+
+// `at` is the spell's place in its lore, which names it until its name can.
+#let _spell-data(s, at) = {
+  if _typeof(s) != dictionary {
+    panic(at + ": a spell must be a dictionary, not " + repr(_typeof(s)))
+  }
+  let where = if _typeof(s.at("name", default: none)) == str { "spell " + s.name }
+    else { at }
+  _closed(s, _SPELL_KEYS, where)
+  _need(s, "name", str, "a string", where)
+  if "level" not in s {
+    panic(where + ": needs level, a number or one of " + SPELL_UNNUMBERED.join(", "))
+  }
+  if _typeof(s.level) not in (int, str) {
+    panic(where + ": level must be a whole number or a string, not " + repr(_typeof(s.level)))
+  }
+  if "cast" in s { _need(s, "cast", str, "a string, as the source writes it", where) }
+  _need(s, "body", array, "an array of blocks", where)
+  if s.body.len() == 0 { panic(where + ": body needs at least one block") }
+  let args = if "cast" in s { (cast: s.cast) } else { (:) }
+  spell(s.name, s.level, _data-body(s.body, where), ..args)
+}
+
+#let spells(data) = {
+  if _typeof(data) != dictionary {
+    panic("spells: the data must be a dictionary of lores, not " + repr(_typeof(data)))
+  }
+  _closed(data, _SPELLS_KEYS, "spells")
+  _need(data, "lores", array, "an array of lores", "spells")
+  // No lores would drop all eight chapters without a word.
+  if data.lores.len() == 0 { panic("spells: lores needs at least one lore") }
+  let seen = ()
+  let lores = ()
+  for (i, l) in data.lores.enumerate() {
+    let at = "spells: lore " + str(i + 1)
+    if _typeof(l) != dictionary {
+      panic(at + " must be a dictionary of title and spells, not " + repr(_typeof(l)))
+    }
+    let where = if _typeof(l.at("title", default: none)) == str { "lore " + l.title }
+      else { at }
+    _closed(l, _LORE_KEYS, where)
+    _need(l, "title", str, "a string", where)
+    // A title set twice would print its chapter twice, one lore split in two;
+    // compared as the page prints it, in capitals.
+    let key = upper(l.title.trim())
+    if key in seen {
+      panic(where + ": the title is already a lore, as the page prints it;"
+        + " add its spells there")
+    }
+    seen.push(key)
+    _need(l, "spells", array, "an array of spells", where)
+    if l.spells.len() == 0 { panic(where + ": spells needs at least one spell") }
+    let body = l.spells.enumerate()
+      .map(((j, s)) => _spell-data(s, where + ", spell " + str(j + 1)))
+    lores.push(lore(l.title, body.join(parbreak())))
+  }
+  lores.join(parbreak())
 }
 
 // --- document ---------------------------------------------------------------

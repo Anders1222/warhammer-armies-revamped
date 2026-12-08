@@ -111,6 +111,7 @@ SCHEMA = ROOT / "schema" / "war.schema.json"
 BUILDER_SCHEMA = ROOT / "schema" / "builder.schema.json"
 SPECIAL_RULES = ROOT / "src" / "special-rules.json"
 MAGIC_ITEMS = ROOT / "src" / "magic-items.json"
+SPELLS = ROOT / "src" / "spells.json"
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -994,6 +995,12 @@ def rulebook_items_in_src() -> int:
     return sum(len(s["items"]) for s in data["sections"])
 
 
+def rulebook_spells_in_src() -> int:
+    """The rulebook's lores, which live in src/spells.json, not its markup."""
+    data = json.loads(SPELLS.read_text(encoding="utf-8"))
+    return sum(len(l["spells"]) for l in data["lores"])
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1044,8 +1051,17 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             "rules": len(book["rules"]),
         }
         if slug == "rulebook":
+            # Its items and lores are its JSON alone: a record left in its
+            # markup as well prints twice, and a sum of the two would pass it.
+            for k, call, what, path in (
+                    ("items", "magic-item", "common magic items", MAGIC_ITEMS),
+                    ("spells", "#spell(", "lores", SPELLS)):
+                if want[k]:
+                    fail(f"rulebook: rulebook.typ still has {call} markup ({want[k]}); "
+                         f"the {what} are in src/{path.name}")
             want["rules"] = rulebook_rules_in_src()
-            want["items"] += rulebook_items_in_src()
+            want["items"] = rulebook_items_in_src()
+            want["spells"] = rulebook_spells_in_src()
             for k in ("units", "upgrades"):
                 want.pop(k); got.pop(k)
         for k in want:

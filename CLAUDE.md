@@ -78,10 +78,10 @@ one self-contained Typst file — front matter, metadata, colophon, every entry 
 importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
-exception is two of the rulebook's chapters: its special rules are
-`src/special-rules.json` and its common magic items `src/magic-items.json`,
-which the book reads with `json()`. Those files are hand-edited source too,
-not generated output.
+exception is in the rulebook: its special rules are `src/special-rules.json`,
+its common magic items `src/magic-items.json` and its eight lores
+`src/spells.json`, which the book reads with `json()`. Those files are
+hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -156,10 +156,10 @@ prose as it goes.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book, `src/special-rules.json`, `src/magic-items.json` or
-  `template.typ` → `python build.py` and confirm exit 0. A template change
-  affects all 19 books, and the whole corpus takes seconds, so build all of it
-  rather than the one book you touched.
+- Changed a book, `src/special-rules.json`, `src/magic-items.json`,
+  `src/spells.json` or `template.typ` → `python build.py` and confirm exit 0.
+  A template change affects all 19 books, and the whole corpus takes seconds,
+  so build all of it rather than the one book you touched.
 - Changed `#book-meta`, or added/removed/renamed a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
 - Changed a record's metadata in `template.typ`, `export.py`, anything under
@@ -223,25 +223,31 @@ next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
-The rulebook's special rules are written in `src/special-rules.json` and its
-common magic items in `src/magic-items.json`, not in `rulebook.typ`, which sets
-them with `#special-rules(json(..))` and `#magic-items(json(..))`. A rule is
-`{"name": .., "body": [..]}` under `rules`, or under a group's `rules` in
-`groups`, both required. A magic item, in a section's `items`, is
+The rulebook's special rules are written in `src/special-rules.json`, its
+common magic items in `src/magic-items.json` and its eight lores in
+`src/spells.json`, not in `rulebook.typ`, which sets them with
+`#special-rules(json(..))`, `#magic-items(json(..))` and `#spells(json(..))`.
+A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
+`rules` in `groups`, both required. A magic item, in a section's `items`, is
 `{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
 `one-use` and `common` where it has them, as `magic-item` takes them; a
 section, under `sections`, is its `category`, an optional `intro` and its
-`items`, and the first runs on from the chapter's opening rules. A body or an
-intro, in either file, is a list of blocks: a string is a paragraph, and so is
-a list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
-has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
-`{"chart": [[..], ..]}` a chart, `{"diagram": path, "fraction": ..}` a diagram
-(`span` optional). Any other key, or a value of the wrong type, is a compile
-error naming the rule, group, item or section. Text is stored as printed, with
-no Typst escapes: a string is never read as markup, so `-1` and an apostrophe
-need nothing, and the smart-quote and minus traps under Invariants do not apply
-there. `\n` inside a string is a forced line break, which the Stupidity
-chart's cells use.
+`items`, and the first runs on from the chapter's opening rules. A spell, in a
+lore's `spells`, is `{"name": .., "level": .., "body": [..]}` with `cast` where
+it has one, as `spell` takes them; a lore, under `lores`, is its `title` and
+its `spells`, and no two lores share a title. A body or an intro, in any of the
+three files, is a list of blocks: a string is a paragraph, and so is a list of
+runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it has
+emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
+`{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
+are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
+diagram (`span` optional). Two list blocks in a row are an error, since they
+would print as one list. Any other key, or a value of the wrong type, is a
+compile error naming the rule, group, item, section, spell or lore. Text is
+stored as printed, with no Typst escapes: a string is never read as markup, so
+`-1` and an apostrophe need nothing, and the smart-quote and minus traps under
+Invariants do not apply there. `\n` inside a string is a forced line break,
+which the Stupidity chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
