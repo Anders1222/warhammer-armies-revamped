@@ -240,8 +240,9 @@ lore's `spells`, is `{"name": .., "level": .., "body": [..]}` with `cast` where
 it has one, as `spell` takes them; a lore, under `lores`, is its `title` and
 its `spells`, and no two lores share a title. A troop type, under `types`,
 holds its figures as values, and the values write the page's stock sentences,
-in one order whatever order they are written: `name`; `intro`, its opening
-blocks; `ranks` and `fighting-rank`, numbers, or both null for no RANKS;
+in one order whatever order they are written: `name`, and `singular` where a
+model is not the name less one "s"; `intro`, its opening blocks; `ranks` and
+`fighting-rank`, numbers, or both null for no RANKS;
 `supporting-attacks`, a number, `{"rider": .., "mount": ..,
 "without-split-profile": ..}` or null; `special-rules`, the names of the rules
 every model has, possibly empty; then `body`, optional, its prose sections

@@ -1751,7 +1751,7 @@
 // Two list blocks in a row would print as one list: the page groups list items
 // across the paragraph break between them, and `export.py` reads them so. Every
 // body's blocks are checked here before they are set. `kinds` are the blocks
-// that print as a list: a troop type's body has three.
+// that print as a list: `list`, and `whole-model` in a troop type's.
 #let _lists-apart(blocks, where, kinds: ("list",)) = {
   let is-list(b) = _typeof(b) == dictionary and kinds.any(k => k in b)
   for i in range(1, blocks.len()) {
@@ -2029,6 +2029,9 @@
 //                       (per-crew: 1), with plus-riders or plus-crew: true
 //   line-of-sight       2, or (value: 3, ridden: 4)
 //   split-profile       true, false or "ridden", data the page does not print
+// The sentences name the type by its `name`, each word capitalised - "War
+// Machines" - and a model by its `singular`, if it has one, or that name less
+// one trailing "s": "War Machine". `singular` is printed as written.
 // The sections print in one order whatever order they are written, as a
 // unit's fields do: `intro`, RANKS, SUPPORTING ATTACKS, SPECIAL RULES, then
 // `body`, the type's prose sections, each opened by a head, then UNIT STRENGTH
@@ -2045,8 +2048,9 @@
 // as plain content, as `special-rules` does. The blank line after the call in
 // the book is the break after the last block.
 #let _TROOP_TYPES_KEYS = ("types",)
-#let _TROOP_TYPE_KEYS = ("name", "split-profile", "intro", "ranks", "fighting-rank",
-  "supporting-attacks", "special-rules", "body", "unit-strength", "line-of-sight", "notes")
+#let _TROOP_TYPE_KEYS = ("name", "singular", "split-profile", "intro", "ranks",
+  "fighting-rank", "supporting-attacks", "special-rules", "body", "unit-strength",
+  "line-of-sight", "notes")
 #let _TROOP_NOTE_KEYS = ("ranks", "supporting-attacks", "special-rules", "unit-strength",
   "line-of-sight")
 #let _TROOP_SUPPORT_KEYS = ("rider", "mount", "without-split-profile")
@@ -2096,6 +2100,13 @@
   }
 }
 
+// A name the sentences print, spaced as they would print it.
+#let _troop-spacing(name, key, where) = {
+  if name != name.trim() or name.contains("  ") {
+    panic(where + ": " + key + " must have single spaces and none at either end")
+  }
+}
+
 // A number as the stock sentences write it: "three", and 11 as "11".
 #let _word(n) = if n < _NUMBER_WORDS.len() { _NUMBER_WORDS.at(n) } else { str(n) }
 #let _attacks(n) = _word(n) + " supporting attack" + (if n == 1 { "" } else { "s" })
@@ -2123,6 +2134,12 @@
     _need(t, "name", str, "a string", where)
     // The sentences take their words from the name, which a blank one has none of.
     if t.name.trim() == "" { panic(at + ": name is empty") }
+    _troop-spacing(t.name, "name", where)
+    if "singular" in t {
+      _need(t, "singular", str, "a string", where)
+      if t.singular.trim() == "" { panic(where + ": singular is empty") }
+      _troop-spacing(t.singular, "singular", where)
+    }
     // A name set twice would print its heading twice, one type split in two;
     // compared as the page prints it, in capitals.
     let key = upper(t.name.trim())
@@ -2147,9 +2164,11 @@
     let support = t.at("supporting-attacks")
     if _typeof(support) == dictionary {
       _closed(support, _TROOP_SUPPORT_KEYS, where + ", supporting-attacks")
+      // A rider or a profile that makes none has no sentence that says so.
       for k in _TROOP_SUPPORT_KEYS {
-        _troop-key(support, k, "a whole number", v => _whole(v, 0),
-          where + ", supporting-attacks")
+        let least = if k == "mount" { 0 } else { 1 }
+        _troop-key(support, k, "a whole number of at least " + str(least),
+          v => _whole(v, least), where + ", supporting-attacks")
       }
     }
     _need(t, "special-rules", array, "an array of rule names, empty if there are none", where)
@@ -2189,6 +2208,13 @@
     if "notes" in t {
       _need(t, "notes", dictionary, "a dictionary of blocks by section", where)
       _closed(notes, _TROOP_NOTE_KEYS, where + ", notes")
+      // A note there would print under a head the values say the type has not.
+      for (k, head) in (("ranks", "RANKS"), ("supporting-attacks", "SUPPORTING ATTACKS")) {
+        if k in notes and t.at(k) == none {
+          panic(where + ": notes." + k + " needs " + k + "; a null " + k + " has no " + head
+            + " section")
+        }
+      }
     }
     let notes-of(k) = if k in notes { _troop-blocks(notes.at(k), "notes." + k, where) }
       else { () }
@@ -2208,9 +2234,11 @@
       body
     } else { () }
 
-    // The words the sentences take from the name: "War Machines", "War Machine".
-    let p = lower(t.name).replace(regex("\\b\\w"), m => upper(m.text))
-    let s = if p.ends-with("s") { p.slice(0, -1) } else { p }
+    // `extract/rule_nodes.py` holds the same formulas; the two change together.
+    let p = t.name.split(" ").map(w => upper(w.first()) + lower(w.slice(w.first().len())))
+      .join(" ")
+    let s = if "singular" in t { t.singular } else if p.ends-with("s") { p.slice(0, -1) }
+      else { p }
     let a = if lower(s.first()) in ("a", "e", "i", "o", "u") { "An " + s } else { "A " + s }
     // A section is its head, its sentences and its notes, and is left out if
     // it has none of either.
@@ -2223,7 +2251,8 @@
         + " or more models wide in order to have a complete rank."
         + (if t.at("fighting-rank") == 5 { "" } else {
           (" In addition, their fighting rank is " + _word(t.at("fighting-rank"))
-            + " models rather than five.")
+            + (if t.at("fighting-rank") == 1 { " model" } else { " models" })
+            + " rather than five.")
         }),)
     }
     let support = if support == none { () }

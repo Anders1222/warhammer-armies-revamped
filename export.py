@@ -1002,9 +1002,14 @@ def rulebook_spells_in_src() -> int:
     return sum(len(l["spells"]) for l in data["lores"])
 
 
+def rulebook_troop_types_in_src() -> int:
+    """The rulebook's troop types, which live in src/troop-types.json, not its markup."""
+    return len(json.loads(TROOP_TYPES.read_text(encoding="utf-8"))["types"])
+
+
 def troop_type_heads_in_src(src: str) -> int:
     """The level-2 heads under TROOP TYPES: none, as the types are in src/troop-types.json."""
-    m = re.search(r"^= TROOP TYPES\n(.*?)(?=^= |\Z)", src, re.S | re.M)
+    m = re.search(r"^= TROOP TYPES\b[^\n]*\n(.*?)(?=^= |\Z)", src, re.S | re.M)
     return count_src(m.group(1), r"^== ") if m else 0
 
 
@@ -1066,10 +1071,21 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if want[k]:
                     fail(f"rulebook: rulebook.typ still has {call} markup ({want[k]}); "
                          f"the {what} are in src/{path.name}")
-            # Nothing counts troop types, so a type left as a heading would only print twice.
+            # A type left as a heading prints twice; the count below sees it too,
+            # but this names the cause.
             if heads := troop_type_heads_in_src(src):
                 fail(f"rulebook: rulebook.typ still has troop type headings ({heads}); "
                      f"the troop types are in src/{TROOP_TYPES.name}")
+            # A #troop-types(..) call lost or repeated drops or doubles every type.
+            troop_chapter = next((c for c in book["chapters"] if c["level"] == 1
+                                  and c["title"].upper() == "TROOP TYPES"), None)
+            if troop_chapter is None:
+                fail("rulebook: no TROOP TYPES chapter in the export")
+            else:
+                sets = sum(c["level"] == 2 for c in troop_chapter["children"])
+                if sets != (has := rulebook_troop_types_in_src()):
+                    fail(f"rulebook: TROOP TYPES sets {sets} troop types, "
+                         f"src/{TROOP_TYPES.name} has {has}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()
