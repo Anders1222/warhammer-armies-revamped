@@ -1,0 +1,944 @@
+{
+  "lores": [
+    {
+      "title": "THE LORE OF FIRE",
+      "spells": [
+        {
+          "name": "KINDLEFLAME",
+          "level": "Lore Attribute",
+          "body": [
+            "All of the spells in the Lore of Fire are Flaming Attacks. In addition, if a spell from the Lore of Fire inflicts hits on an enemy unit that has already been hit by a spell from the Lore of Fire in the same Magic phase (even if the spell was cast by a different Wizard) the spell inflicts an additional D3 Strength 4 hits on the unit."
+          ]
+        },
+        {
+          "name": "FIREBALL",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Fireball"}, " is a ", {"strong": "magic missile"}, " with a range of 30\" that causes D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "CASCADING FIRE-CLOAK",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            ["Remains in play. ", {"emph": "Cascading Fire-Cloak"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Each enemy unit in base contact with the target unit suffers 2D6 Strength 4 hits at the end of each Magic phase."]
+          ]
+        },
+        {
+          "name": "BREATHE FIRE",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Breathe Fire"}, " is a ", {"strong": "direct damage"}, " spell. The caster makes a Breath Weapon attack. This may be cast in close combat, following the normal rules for Breath Weapons. All models Hit suffer a Strength 4 hit."]
+          ]
+        },
+        {
+          "name": "FLAMING SWORD OF RHUIN",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Flaming Sword of Rhuin"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit (except mounts) has a +1 bonus when rolling To Wound with all shooting and close combat attacks until the start of the caster's next Magic phase. The target unit also counts as having both the Magical Attacks and Flaming Attacks special rules."]
+          ]
+        },
+        {
+          "name": "FIRES OF U'ZHUL",
+          "level": 2,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Fires of U'Zhul"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" and causes D6 Strength 5 hits."]
+          ]
+        },
+        {
+          "name": "SWELTERING HEAT",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            ["Remains in play. ", {"emph": "Sweltering Heat"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Whenever the target charges, pursues or flees, it rolls an extra D6 and discards the highest result. While the spell is active, it suffers D6 Strength 3 hits at the end of each Magic phase."]
+          ]
+        },
+        {
+          "name": "THE BURNING HEAD",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "The Burning Head"}, " is a ", {"strong": "direct damage area"}, " spell that uses the line template. Place it 12\" in length, with its starting point anywhere within 18\" from the caster's front arc. Each model in the way suffers a Strength 4 hit. A unit that suffers one or more casualties from the spell must take a Panic test."]
+          ]
+        },
+        {
+          "name": "FIERY BLAST",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Fiery Blast"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the small round template. All models under the template suffer a Strength 4 hit."]
+          ]
+        },
+        {
+          "name": "PIERCING BOLTS OF BURNING",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Piercing Bolts of Burning"}, " is a ", {"strong": "magic missile"}, " with a range of 30\" and causes D3 Strength 5 hits. Each hit pierces ranks in the same way as a Bolt Thrower."]
+          ]
+        },
+        {
+          "name": "FULMINATING FLAME CAGE",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Fulminating Flame Cage"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit immediately suffers D6 Strength 4 hits. In addition, if the target unit moves during the Movement phase, flees or pursues, every model in the unit suffers an immediate Strength 4 hit and the spell ends. If the unit does not move during the Movement phase, flees or pursues, Fulminating Flame Cage automatically ceases at the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CONFLAGRATION OF DOOM",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Conflagration of Doom"}, " is a ", {"strong": "direct damage"}, " spell with a range of 30\" that causes D6 Strength 4 hits. Roll a D6, on a 2+ the unit suffers an additional D6 hits and you may roll a D6 again. Every time you roll an additional D6 the requirement increases by +1, so you require to roll a 3+ the second time, a 4+ the third time and so on (a 6 always succeed). Proceed to keep rolling a D6 until you fail, and then resolve all the Hits suffered."]
+          ]
+        },
+        {
+          "name": "FLAME STORM",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Flame Storm"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 18\" that uses the small round template. Once placed, the template moves D6\" in a random direction determined by the scatter dice. All models touched by the template from its starting point to its end point suffer a Strength 4 hit."]
+          ]
+        },
+        {
+          "name": "MAGMA STORM",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Magma Storm"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move suffers a Strength 5 hit with the Multiple Wounds (D3) special rule."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF METAL",
+      "spells": [
+        {
+          "name": "METALLIC ATTRACTION",
+          "level": "Lore Attribute",
+          "body": [
+            "A Wizard casting a spell from the Lore of Metal gains +1 to cast if the majority of the models in the target unit have a close combat armour save of 4+ or better (excluding Natural Armour). Roll a D6 in case of a tie."
+          ]
+        },
+        {
+          "name": "GLITTERING ROBE",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Glittering Robe"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains a 6+ armour save until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SEARING DOOM",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Searing Doom"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes D3 hits with the Ignores Armour Saves and Flaming Attacks special rules. The To Wound score is equal to the unmodified close combat armour save of the target (excluding Natural Armour). Models without an armour save cannot be wounded."]
+          ]
+        },
+        {
+          "name": "LAW OF GOLD",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Law of Gold"}, " is a ", {"strong": "hex"}, " with a range of 24\". The opposing player must reveal all Magic Items in the unit (if any). The casting player may then nominate one of these. Roll a D6; on 1-4 that Magic Item cannot be used until the start of the caster's next Magic phase. On a 5+ that Magic Item cannot be used for the remainder of the game and will counts as a mundane item of its type."]
+          ]
+        },
+        {
+          "name": "PLAGUE OF RUST",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Plague of Rust"}, " is a ", {"strong": "hex"}, " with a range of 24\". The target's armour save (excluding Natural Armour) is lowered by one point for the rest of the game. Plague of Rust can be repeatedly cast on the same target, reducing its armour save by a further -1 each time."]
+          ]
+        },
+        {
+          "name": "COMMANDMENT OF BRASS",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Commandment of Brass"}, " is a ", {"strong": "hex"}, " with a range of 24\". If the target is a War Machine or a Chariot, they cannot move (unless it fails a break test) until the start of the caster's next Magic phase. If the target has an artillery weapon it cannot use this until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SILVER ARROWS OF ARHA",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Silver Arrows of Arha"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" and causes 2D6 Strength 3 hits with the Armour Piercing (1) special rule."]
+          ]
+        },
+        {
+          "name": "ENCHANTED BLADES OF AIBAN",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Enchanted Blades of Aiban"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit (except mounts) gains +1 To Hit, Armour Piercing (1) and the Magical Attacks special rules with all shooting and close combat attacks until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "GEHENNA'S GOLDEN HOUNDS",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Gehenna's Golden Hounds"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\" that targets a single enemy model (even a character in a unit). The target suffers D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "TRANSMUTATION OF LEAD",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Transmutation of Lead"}, " is a ", {"strong": "hex"}, " with a range of 24\". The target suffers -1 To Hit in close combat and with missile weapons, -1 Movement and -1 Initiative until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE GILDED CAGE",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "The Gilded Cage"}, " is a ", {"strong": "hex"}, " with a range of 24\" that can be cast on an unengaged unit. Until the start of the caster's next Magic phase, the target gains the Unbreakable special rule, cannot move and is treated as impassable terrain for the purpose of movement."]
+          ]
+        },
+        {
+          "name": "METEORIC IRONCLAD",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Meteoric Ironclad"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains the Magical Ward (4+) special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "QUICKSILVER SWORDS",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Quicksilver Swords"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains the Ignores Armour Saves and Magical Attacks special rules until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "FINAL TRANSMUTATION",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Final Transmutation"}, " is a ", {"strong": "direct damage"}, " spell with a range of 18\". All models in the unit must roll a D6 per Wound on their profile – for each roll of a 5+ they suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF LIFE",
+      "spells": [
+        {
+          "name": "LIFEBLOOM",
+          "level": "Lore Attribute",
+          "body": [
+            "When a spell from the Lore of Life is successfully cast, the Wizard (or another friendly model within 6\") instantly recovers a single Wound lost earlier in the battle."
+          ]
+        },
+        {
+          "name": "EARTH BLOOD",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Earth Blood"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Regeneration (6+) special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SHIELD OF THORNS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            ["Remains in play. ", {"emph": "Shield of Thorns"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". While the spell is in effect, any enemy model who attempts to strike the target in close combat suffers a Strength 3 hit whenever they fail To Hit. Any Wounds caused count towards Combat Resolution."]
+          ]
+        },
+        {
+          "name": "AWAKENING OF THE WOOD",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Awakening of the Wood"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" and causes D6 Strength 4 hits. If the target is within 6\" of a forest, the number of hits is increased to 2D6."]
+          ]
+        },
+        {
+          "name": "THE CLOAK OF DAIN",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "The Cloak of Dain"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, the first D3 hits that the target suffers each Shooting and Close Combat phase are ignored. Roll to determine how many hits are ignored once the target suffers any hit that phase."]
+          ]
+        },
+        {
+          "name": "FLESH TO STONE",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Flesh to Stone"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains +1 to its Toughness value until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "LEAF FALL",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Leaf Fall"}, " is an ", {"strong": "augment aura"}, " spell with a range of 6\". All missile attacks targeting the affected units suffer a -1 To Hit penalty until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "GIFT OF LIFE",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Gift of Life"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that can be cast on a single model. The target instantly recovers D3 Wounds suffered earlier in the battle."]
+          ]
+        },
+        {
+          "name": "THRONE OF VINES",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            ["Remains in play. ", {"emph": "Throne of Vines"}, " is an ", {"strong": "augment"}, " spell cast upon the Wizard. While the spell is in effect, the Wizard's castings of the following spells have the benefits given below instead of their normal values (it does not change the effects of spells that have already been cast):"],
+            {
+              "list": [
+                "Earth Blood grants Regeneration (5+).",
+                "Shield of Thorns causes Strength 4 hits.",
+                "Awakening of the Wood Hits causes Strength 5 hits.",
+                "Flesh to Stone grants +2 Toughness.",
+                "The Cloak of Dain ignores the first D6 hits.",
+                "Gift of Life restores D3+1 Wounds.",
+                "Barkskin grants Natural Armour (4+).",
+                "Regrowth restores 2D6 Wound's worth of models."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BARKSKIN",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Barkskin"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Flammable and Natural Armour (5+) special rules until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "MISTRESS OF THE MARSH",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Mistress of the Marsh"}, " is a ", {"strong": "hex"}, " with a range of 24\". Any movement by the target unit counts as moving through marshland until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "PARANOTH'S PATHWAY",
+          "level": 4,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Paranoth’s Pathway"}, " is a ", {"strong": "conveyance"}, " spell with a range of 18\". The target is immediately picked up and may be moved to any point on the battlefield within 12\" of its original position, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "REGROWTH",
+          "level": 4,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Regrowth"}, " is an ", {"strong": "augment"}, " spell with a range of 24\". The target unit instantly recovers D6+1 Wounds' worth of models slain earlier in the battle, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "THE DWELLERS BELOW",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "The Dwellers Below"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 18\" that uses the large round template. All models under the template must pass a Strength test per Wound on their profile or suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF BEASTS",
+      "spells": [
+        {
+          "name": "WILDHEART",
+          "level": "Lore Attribute",
+          "body": [
+            "A Wizard casting a spell from the Lore of Beasts gains +1 to cast if the target(s) contains one or more War Beast, Cavalry, Monstrous Beast, Monstrous Cavalry, Monstrous Creature, Monster, Chariot (Chariots that are not drawn are not included), Swarm, or Beastman."
+          ]
+        },
+        {
+          "name": "WYSSAN'S WILDFORM",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Wyssan's Wildform"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit may re-roll failed rolls To Wound in close combat until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE FLOCK OF DOOM",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "The Flock of Doom"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 3D6 Strength 2 hits."]
+          ]
+        },
+        {
+          "name": "THE OX STANDS",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "The Ox Stands"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Immunity (Psychology) and Stubborn special rules until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "PANN'S IMPENETRABLE PELT",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Pann's Impenetrable Pelt"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Natural Armour (6+) special rule until the start of the caster's next Magic phase. This armour save can never be lowered below 6+ from modifiers while the spell is in effect."]
+          ]
+        },
+        {
+          "name": "THE EAGLE'S CRY",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "The Eagle's Cry"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target must take a Panic test. If passed, the unit suffers -2 to their Movement characteristic until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "HUNTER'S MOONS",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            ["Hunter's Moons is an ", {"strong": "augment aura"}, " spell with a range of 12\". All affected units gain the Swiftstride special rule and may re-roll any failed charge or pursuit roll until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE VENGEFUL HOOD",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "The Vengeful Hood"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Magical Ward (6+) special rule in close combat until the start of the caster's next Magic phase. For each successful Magical Ward save roll of 6, the attacking model/unit suffers a Wound themselves which Ignores Armour Saves."]
+          ]
+        },
+        {
+          "name": "THE CURSE OF ANRAHEIR",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "The Curse of Anraheir"}, " is a ", {"strong": "hex"}, " spell with a range of 30\". The target unit suffers a -1 penalty to its To Hit rolls with both missile and close combat attacks until the start of the caster's next Magic phase. In addition, the unit treats all terrain (other than Impassable Terrain) as Dangerous Terrain. Models already in Dangerous Terrain counts it as Deadly Terrain."]
+          ]
+        },
+        {
+          "name": "THE SAVAGE BEAST OF HORROS",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "The Savage Beast of Horros"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that is cast on a Character, Monstrous Creature or Monster, which can be the Wizard itself. The target model gains +3 Strength and +3 Attacks until the start of the caster's next Magic phase. If a Character is mounted, you must choose if the rider or the mount is affected by the spell. For other ridden Monsters, the riders are never affected."]
+          ]
+        },
+        {
+          "name": "THE BEAST COWERS",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "The Beast Cowers"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". If the target contains any models mentioned in Wildheart, those models suffer -1 to their Attack characteristic in close combat (only mounts are affected in the case of ridden models) and cannot voluntarily move until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE AMBER SPEAR",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "The Amber Spear"}, " is a ", {"strong": "magic missile"}, " with a range of 30\". It inflicts a single Strength 7 hit with the Ignores Armour Saves and Multiple Wounds (D6) special rules that penetrates ranks in the same manner as a shot from a bolt thrower."]
+          ]
+        },
+        {
+          "name": "THE WOLF HUNTS",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "The Wolf Hunts"}, " is a ", {"strong": "conveyance"}, " spell with a range of 18\". The target immediately moves towards the nearest enemy unit within Line of Sight using the Random Movement (2D6) special rule – if no enemy units are within Line of Sight, they will move directly forward instead."]
+          ]
+        },
+        {
+          "name": "MERCIW'S MONSTROUS REGIMENT",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Merciw's Monstrous Regiment"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains +1 Strength, Toughness and Attacks until the start of the caster's next Magic phase."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF HEAVENS",
+      "spells": [
+        {
+          "name": "FANTASTIC FORESIGHT",
+          "level": "Lore Attribute",
+          "body": [
+            "When a Lore of Heavens spell is successfully cast, roll a D6; on a 4+ the Wizard can re-roll one dice to either change the casting result (including a miscast) or the number of Hits inflicted by a spell when they are casting further spells for the remainder of this Magic phase."
+          ]
+        },
+        {
+          "name": "HARMONIC CONVERGENCE",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Harmonic Convergence"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, the target unit re-rolls all To Hit, To Wound and armour save rolls of 1."]
+          ]
+        },
+        {
+          "name": "AZURE BLADES",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            ["Remains in play. ", {"emph": "Azure Blades"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Any enemy unit in base contact with the target suffers 3D6 Strength 3 hits at the end of each Magic phase."]
+          ]
+        },
+        {
+          "name": "STAR TIDES EBB",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Star Tides Ebb"}, " is a ", {"strong": "hex area"}, " spell with a range of 24\". Until the start of the caster's next magic phase, all spell casting attempts within this range that are not from the Lore of Heavens suffer a -2 casting penalty."]
+          ]
+        },
+        {
+          "name": "CERULEAN SHIELD",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Cerulean Shield"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Magical Ward (4+) special rule against non-magical missile attacks until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SIGN OF AMUL",
+          "level": 2,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Sign of Amul"}, " is an ", {"strong": "augment"}, " spell that targets the Wizard itself. You may re-roll any one of your dice until the start of the caster's next magic phase. This bonus is lost if the Wizard is slain before the re-roll is used."]
+          ]
+        },
+        {
+          "name": "CRYSTAL PRISON",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            ["Remains in Play. ", {"emph": "Crystal Prison"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Choose a single enemy character, even in a unit. While the spell is in effect, the target cannot be harmed by any means and is Unbreakable. However, they also cannot move, shoot, fight in close combat or cast spells. If they are in a unit, the unit may still break and flee as normal, while the target remains in combat."]
+          ]
+        },
+        {
+          "name": "PORTENT OF DOOM",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Portent of Doom"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target must re-roll all 6's when rolling To Hit, To Wound and armour saves until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE SAPPHIRE ARCH",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "The Sapphire Arch"}, " is a ", {"strong": "conveyance"}, " spell with a range of 24\". The target is immediately picked up and removed from the battlefield. The unit will then emerge anywhere on the table at the start of your next Magic phase, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "STORM OF CRONOS",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Storm of Cronos"}, " is a ", {"strong": "direct damage"}, " spell that targets all enemy units within 18\" of the Wizard's front arc. Each target suffers D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "URANNON'S THUNDERBOLT",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Urannon's Thunderbolt"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes D6 Strength 5 hits with the Lightning Attacks special rule."]
+          ]
+        },
+        {
+          "name": "COMET OF CASANDORA",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Comet of Casandora"}, " is a ", {"strong": "summoning area"}, " spell with a range of 36\". Place a suitable marker over the target. Once cast, the comet cannot be dispelled. For as long as the spell lasts, the player rolls a D6 at the start of each player's following Magic phase. On a score of 1-3 nothing happens, but place another marker on the first. On the score of a 4-6 the comet strikes the spot. All units from either side that are within 2D6\" of the marker take 2D6 Strength 4 Hits. Add the number of markers on the comet to the distance, hits and Strength. After the comet has struck, the markers are removed and the spell ends."]
+          ]
+        },
+        {
+          "name": "CHAIN LIGHTNING",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Chain Lightning"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" that causes D6 Strength 5 hits with the Lightning Attacks special rule. Once the damage has been resolved, roll a D6; on a 2+, another enemy unit within 6\" of the initial target also suffers D6 hits. Keep rolling for further enemies within 6\" of the previous unit. Every time a new unit is struck the requirement increases by +1, so you require to roll a 3+ the second time, a 4+ the third time and so on. Proceed to keep rolling a D6 until you fail (a 6 always succeeds) or there are no more viable targets. A unit can only be the target of Chain Lightning once per Magic phase."]
+          ]
+        },
+        {
+          "name": "THORSEN'S THUNDERSTORM",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Thorsen's Thunderstorm"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move suffer a Strength 4 hit with the Lightning Attacks special rule."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF LIGHT",
+      "spells": [
+        {
+          "name": "FOCUS ENERGY",
+          "level": "Lore Attribute",
+          "body": [
+            "If a Wizard using spells from the Lore of Light is not in close combat and has not moved during this turn, they gain +1 to cast. In addition, any damage caused by spells from this Lore has a +1 bonus To Wound against Daemons, Undead and Vampires."
+          ]
+        },
+        {
+          "name": "SHEM'S BURNING GAZE",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Shem's Burning Gaze"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes D6 Strength 4 hits with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "DAZZLING BRIGHTNESS",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Dazzling Brightness"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, the target's Movement is halved (rounded up), and it suffers -1 to its Weapon Skill and Ballistic Skill."]
+          ]
+        },
+        {
+          "name": "HEALING ENERGY",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Healing Energy"}, " is an ", {"strong": "augment"}, " spell with a range of 36\" that can be cast on a single model. The target instantly recovers 1 Wound suffered earlier in the battle."]
+          ]
+        },
+        {
+          "name": "PHA'S PROTECTION",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Pha's Protection"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". All attacks against the target unit (shooting or close combat) suffer a -1 penalty To Hit until the start of the caster's next Magic phase. Shooting attacks that do not use Ballistic Skill must roll 4+ on a D6 before firing, or the shot(s) is lost."]
+          ]
+        },
+        {
+          "name": "BIRONA'S TIMEWARP",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Birona's Timewarp"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, all of the target unit's Movement value is doubled and it gains the Swiftstride special rule. This can take their Movement value above 10."]
+          ]
+        },
+        {
+          "name": "THE CLAW OF APEK",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "The Claw of Apek"}, " is a ", {"strong": "direct damage"}, " spell with a range of 18\". Choose a single enemy model, even a character in a unit (\"Look Out, Sir!\" cannot be used). The target suffers D6 Attacks with Weapon Skill 4, Strength 4 and the Ignores Armour Saves special rule. These are resolved like close combat attacks."]
+          ]
+        },
+        {
+          "name": "THE SPEED OF LIGHT",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "The Speed of Light"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains the Always Strikes First special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CLEANSING FLARE",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Cleansing Flare"}, " is a ", {"strong": "direct damage"}, " spell that targets all enemy units within 12\" of the Wizard's front arc. Each target suffers D6 Strength 5 hits."]
+          ]
+        },
+        {
+          "name": "LIGHT OF BATTLE",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Light of Battle"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". If fleeing, the target unit rallies immediately. Additionally, the target unit will pass all Leadership tests (including Break tests, regardless of modifiers) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "BANISHMENT",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Banishment"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D6 hits. The Strength of the hits is equal to 4 plus the number of Wizards that know spells from the Lore of Light within 12\" of the caster (not counting the caster themself). Each additional Wizard added adds +2 to the casting difficulty."]
+          ]
+        },
+        {
+          "name": "NET OF AMYNTOK",
+          "level": 4,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Net of Amyntok"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, every time the target attempts to move in the Movement phase, shoot or cast one or more spells the target suffers D6 Strength 4 hits and must then pass a Strength test (using the Strength of the majority of models in the unit). If the test is passed, the target acts normally. If the test is failed, the unit is unable to perform the desired action, remaining in place."]
+          ]
+        },
+        {
+          "name": "TIME AMOK",
+          "level": 4,
+          "cast": "14+",
+          "body": [
+            [{"emph": "Time Amok"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit may perform all their shooting attacks or close combat attacks twice this turn. Resolve the first round of attacks completely before performing the second one."]
+          ]
+        },
+        {
+          "name": "PILLAR OF RADIANCE",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Pillar of Radiance"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the large round template. All models under the template suffer a Strength 4 hit."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF SHADOW",
+      "spells": [
+        {
+          "name": "STEED OF SHADOWS",
+          "level": "Lore Attribute",
+          "body": [
+            "After a spell from the Lore of Shadow is successfully cast and resolved, the caster can choose to immediately make a normal move using the Fly special rule as if it were the Remaining Moves sub-phase. The Fly move is equal to 10 minus the model's Line of Sight value."
+          ]
+        },
+        {
+          "name": "MELKOTH'S MYSTIFYING MIASMA",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Melkoth's Mystifying Miasma"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit's Weapon Skill, Ballistic Skill, Initiative or Movement (you choose which) is reduced by D3 (to a minimum of 1) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CREEPING DARKNESS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Creeping Darkness"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D6 Strength 1 hits with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "THE ENFEEBLING FOE",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            ["Remains in play. ", {"emph": "The Enfeebling Foe"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in effect, all models in the target unit have their Strength reduced by 1 (to a minimum of 1)."]
+          ]
+        },
+        {
+          "name": "CLOAK OF MIDNIGHT",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Cloak of Midnight"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, all missile attacks against the target unit can only hit on a natural 6, and any templates that use scatter dice automatically scatter, even if a Hit is rolled."]
+          ]
+        },
+        {
+          "name": "HORN OF ANDAR",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Horn of Andar"}, " is a ", {"strong": "hex aura"}, " spell with a range of 12\". Each affected unit suffers a -1 penalty to its Leadership until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE WITHERING",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            ["Remains in play. ", {"emph": "The Withering"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in effect, all models in the target unit have their Toughness reduced by 1 (to a minimum of 1)."]
+          ]
+        },
+        {
+          "name": "THE DANCE OF DESPAIR",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            ["Remains in play. ", {"emph": "The Dance of Despair"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in effect, the target must move straight forward using the Random Movement (2D6) special rule."]
+          ]
+        },
+        {
+          "name": "CROWN OF TAIDRON",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Crown of Taidron"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 12\". Each affected unit suffers D6 Strength 4 Hits."]
+          ]
+        },
+        {
+          "name": "UNSEEN LURKER",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Unseen Lurker"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, units can only draw Line of Sight to the target if they are within 8\", though the unit still blocks Line of Sight as normal."]
+          ]
+        },
+        {
+          "name": "BRIDGE OF SHADOWS",
+          "level": 3,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Bridge of Shadows"}, " is a ", {"strong": "conveyance"}, " spell with a range of 12\". The target is immediately picked up and may be moved to any position on the battlefield within 18\" of their original position, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "OKKAM'S MINDRAZOR",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Okkam's Mindrazor"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, the target unit (except mounts) gain the Magical Attacks special rule and use their Leadership instead of Strength when rolling To Wound with all close combat attacks (any Strength bonuses from weapons are ignored). Armour saves are taken and modified by the Attack's actual Strength value."]
+          ]
+        },
+        {
+          "name": "THE PENUMBRAL PENDULUM",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "The Penumbral Pendulum"}, " is a ", {"strong": "direct damage area"}, " spell that uses the line template. Place it 18\" in length, directly away from the caster's front arc. Each model in the way suffers a Strength 10 Hit with the Multiple Wounds (D3) special rule."]
+          ]
+        },
+        {
+          "name": "PIT OF SHADES",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Pit of Shades"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the small round template. All models under the template must roll a D6 per Wound on their profile – for each roll of a 4+ they suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "THE LORE OF DEATH",
+      "spells": [
+        {
+          "name": "LIFE LEECHING",
+          "level": "Lore Attribute",
+          "body": [
+            "When a Lore of Death spell is successfully cast, roll a D6 for each unsaved wound caused by the spell this turn. For each 6+ rolled on these additional dice, the Wizard immediately adds a dice to their army's power pool (to a maximum of +3 dice per spell)."
+          ]
+        },
+        {
+          "name": "DARK HAND OF DEATH",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Dark Hand of Death"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes D6 Strength 3 hits with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "DEATH DEALER",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Death Dealer"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, the target unit gains the Fear special rule. In addition, any model in the target unit that is slain in close combat may immediately make an additional Attack, even if they have already attacked this turn."]
+          ]
+        },
+        {
+          "name": "THE CARESS OF LANIPH",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "The Caress of Laniph"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\" that targets a single enemy model (even a character in a unit). The target must take D6 Strength tests. Each failed Strength test causes a Wound which Ignores Armour Saves."]
+          ]
+        },
+        {
+          "name": "SPIRIT LEECH",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Spirit Leech"}, " is a ", {"strong": "hex"}, " spell with a range of 18\" that targets a single enemy Monstrous Creature, Monster or character (even in a unit). Both caster and target roll a D6 and add their respective Leadership values. For each point the caster scores higher, the target suffers a -1 penalty to their Strength and Toughness (to a minimum of 1) for the remainder of the battle."]
+          ]
+        },
+        {
+          "name": "THE CHOKING FOE",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            ["Remains in play. ", {"emph": "The Choking Foe"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". At the end of each Magic phase, the target must take a Leadership test, suffering a Wound which Ignores Armour Saves for every point by which the test is failed. Each subsequent test has a -1 penalty which is cumulative, so the third test has a -2 penalty, and so on."]
+          ]
+        },
+        {
+          "name": "WIND OF DEATH",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Wind of Death"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes 2D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "DRAIN LIFE",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Drain Life"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 12\". Each affected unit suffers D6 Strength 2 Hits with the Ignores Armour Saves special rule. For every unsaved To Wound roll of 6, the caster may restore 1 Wound lost earlier during the game."]
+          ]
+        },
+        {
+          "name": "SCYTHE OF SHYISH",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Scythe of Shyish"}, " is a ", {"strong": "direct damage"}, " spell with range of 18\". Each model in the unit's front rank suffers a Strength 5 Hit (\"Look Out Sir!\" may still be used)."]
+          ]
+        },
+        {
+          "name": "DOOM AND DARKNESS",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            ["Remains in play. ", {"emph": "Doom and Darkness"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target suffers a -3 penalty to its Leadership."]
+          ]
+        },
+        {
+          "name": "ASHES AND DUST",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Ashes and Dust"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 18\" that uses the small round template. All models under the template must roll a D6 per Wound on their profile – for each roll of a 4+ they suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        },
+        {
+          "name": "THE FATE OF BJUNA",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            ["Remains in Play. ", {"emph": "The Fate of Bjuna"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\" that targets a single enemy model (even a character in a unit). While the spell is in effect, the target suffers a number of hits equal to the model's current number of Wounds at the end of each of Magic phase. Each hit Wound on a 4+ with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "SOULBLIGHT",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Soulblight"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target has -1 Strength and -1 Toughness (to a minimum of 1) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE PURPLE SUN OF XEREUS",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "The Purple Sun of Xereus"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move must roll a D6 per Wound on their profile – on a 4+ they suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        }
+      ]
+    }
+  ]
+}
