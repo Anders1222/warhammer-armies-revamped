@@ -105,11 +105,11 @@ def load_rules(path):
     """Special rules, each with its prose and any named sub-rules.
 
     The rules live in special-rules.json: the ungrouped ones, then each
-    group's. A body block is a paragraph string or a dictionary: a `head`
-    opens a sub-rule, a `note` is its text and a `chart` a `cell | cell` line
-    per row; a `diagram` has no text. `line` is the line of the rule's `name`
-    key or the sub-rule's `head` key in the file, which the node cites as its
-    source.
+    group's. A body block is a paragraph, as a string or as a list of runs
+    whose text is joined, or a dictionary: a `head` opens a sub-rule, a `note`
+    is its text and a `chart` a `cell | cell` line per row; a `diagram` has no
+    text. `line` is the line of the rule's `name` key or the sub-rule's `head`
+    key in the file, which the node cites as its source.
     """
     text = open(path, encoding="utf-8").read()
     plain = json.loads(text)
@@ -125,6 +125,10 @@ def load_rules(path):
             into = (sub if sub is not None else cur)["body"]
             if isinstance(b, str):
                 into.append(b)
+            elif isinstance(b, list):
+                # A run is a string, or an `emph` or `strong` key holding one.
+                into.append("".join(run if isinstance(run, str) else next(iter(run.values()))
+                                    for run in b))
             elif "head" in b:
                 sub = {"name": b["head"], "line": b.lines["head"], "body": []}
                 cur["subs"].append(sub)

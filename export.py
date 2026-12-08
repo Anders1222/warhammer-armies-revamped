@@ -110,6 +110,7 @@ FORMAT_VERSION = 2
 SCHEMA = ROOT / "schema" / "war.schema.json"
 BUILDER_SCHEMA = ROOT / "schema" / "builder.schema.json"
 SPECIAL_RULES = ROOT / "src" / "special-rules.json"
+MAGIC_ITEMS = ROOT / "src" / "magic-items.json"
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -987,6 +988,12 @@ def rulebook_rules_in_src() -> int:
     return len(data["rules"]) + sum(len(g["rules"]) for g in data["groups"])
 
 
+def rulebook_items_in_src() -> int:
+    """The rulebook's common magic items, which live in src/magic-items.json, not its markup."""
+    data = json.loads(MAGIC_ITEMS.read_text(encoding="utf-8"))
+    return sum(len(s["items"]) for s in data["sections"])
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1038,6 +1045,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
         }
         if slug == "rulebook":
             want["rules"] = rulebook_rules_in_src()
+            want["items"] = rulebook_items_in_src()
             for k in ("units", "upgrades"):
                 want.pop(k); got.pop(k)
         for k in want:
