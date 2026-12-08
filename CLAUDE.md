@@ -80,9 +80,9 @@ in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
 exception is in the rulebook: its special rules are `src/special-rules.json`,
 its common magic items `src/magic-items.json`, its eight lores
-`src/spells.json` and its troop types `src/troop-types.json`, which the book
-reads with `json()`. Those files are hand-edited source too, not generated
-output.
+`src/spells.json`, its troop types `src/troop-types.json` and its weapons and
+armour `src/weapons.json`, which the book reads with `json()`. Those files are
+hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -158,7 +158,8 @@ There is no test suite, so verification is per-change and must be run, not
 assumed:
 
 - Changed a book, `src/special-rules.json`, `src/magic-items.json`,
-  `src/spells.json`, `src/troop-types.json` or `template.typ` →
+  `src/spells.json`, `src/troop-types.json`, `src/weapons.json` or
+  `template.typ` →
   `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
@@ -227,9 +228,10 @@ records run on as before.
 
 The rulebook's special rules are written in `src/special-rules.json`, its
 common magic items in `src/magic-items.json`, its eight lores in
-`src/spells.json` and its twelve troop types in `src/troop-types.json`, not in
-`rulebook.typ`, which sets them with `#special-rules(json(..))`,
-`#magic-items(json(..))`, `#spells(json(..))` and `#troop-types(json(..))`.
+`src/spells.json`, its twelve troop types in `src/troop-types.json` and its
+weapons and armour in `src/weapons.json`, not in `rulebook.typ`, which sets
+them with `#special-rules(json(..))`, `#magic-items(json(..))`,
+`#spells(json(..))`, `#troop-types(json(..))` and `#weapons(json(..))`.
 A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
 `rules` in `groups`, both required. A magic item, in a section's `items`, is
 `{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
@@ -251,11 +253,22 @@ each opened by a head; `unit-strength`, a number or one of `{"value": ..}`,
 and `line-of-sight`, a number or `{"value": .., "ridden": ..}`. `notes` holds,
 under one of those sections' keys, the blocks its values cannot say, set after
 its sentence; `split-profile`, `true`, `false` or `"ridden"`, is data the page
-does not print. No two types share a name. A body, an intro or a note, in any
-of the four files, is a list of blocks: a string is a paragraph, and so is a
-list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
-has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
-`{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
+does not print. No two types share a name. The weapons and armour are three
+sections, `close-combat`, `missile` and `armour`, all required, each an
+optional `intro` and its `items`; ARTILLERY stays in the book. An item holds
+its profile as values, and the values write its table's cells: `name`; then
+`strength`, a number or `{"user": n}` for "As user" plus n, on a weapon;
+`range`, `{"short": .., "long": ..}`, on a missile weapon, where a close
+combat weapon prints Combat; `combat` and `missile`, the save modifier from 1
+to 6, on armour, which prints with the basic save it gives; `special-rules`,
+the names, possibly empty; then `marks`, optional, the number of asterisks
+after a value or a rule, by its key or name; and `notes`, optional, its blocks
+after the table. No two items share a name, and a section's intro and an
+item's notes take no head, which would print as one more item. A body, an
+intro or a note, in any of the five files, is a list of blocks: a string is a
+paragraph, and so is a list of runs — each a string, `{"emph": ..}` or
+`{"strong": ..}` — where it has emphasis; `{"head": ..}` is a run-in head,
+`{"note": ..}` an italic note, `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
 diagram (`span` optional). A troop type's `notes` and `body`, and nothing
 else, take one more, `{"whole-model": [..]}`: Cavalry's rules that the whole

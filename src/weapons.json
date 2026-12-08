@@ -1,0 +1,444 @@
+{
+  "close-combat": {
+    "items": [
+      {
+        "name": "HAND WEAPON",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [],
+        "notes": [
+          {
+            "note": "If a model is armed with another close combat weapon besides their hand weapon, they must use this at all times (unless specified)."
+          }
+        ]
+      },
+      {
+        "name": "TWO/ADDITIONAL HAND WEAPONS",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Parry (6+)",
+          "Requires Two Hands"
+        ],
+        "notes": [
+          {
+            "note": "A model with two hand weapons gains +1 Attack."
+          }
+        ]
+      },
+      {
+        "name": "POLEARM",
+        "strength": {
+          "user": 1
+        },
+        "special-rules": [
+          "Requires Two Hands"
+        ],
+        "notes": [
+          {
+            "note": "A model with a polearm gains +1 Initiative in the first round of close combat."
+          }
+        ]
+      },
+      {
+        "name": "GREAT WEAPON",
+        "strength": {
+          "user": 1
+        },
+        "special-rules": [
+          "Mighty Blow (1)",
+          "Requires Two Hands"
+        ],
+        "notes": [
+          {
+            "note": "A model with a great weapon suffers -2 Initiative."
+          }
+        ]
+      },
+      {
+        "name": "FLAIL",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Mighty Blow (2)",
+          "Requires Two Hands"
+        ]
+      },
+      {
+        "name": "SPEAR",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Fight in Extra Ranks (1)",
+          "Mighty Blow (1)",
+          "Requires Two Hands"
+        ],
+        "marks": {
+          "Mighty Blow (1)": 1,
+          "Requires Two Hands": 1
+        },
+        "notes": [
+          {
+            "note": "Model on foot only. A model with a spear gains +1 Initiative in the first round of close combat."
+          },
+          {
+            "note": "*Only applies in turns the model is charged to its front, chose either Hold or Stand & Shoot as a charge reaction and the model chooses to use Requires Two Hands. Mighty Blow does not apply towards Infantry, Swarms and Shrines."
+          }
+        ]
+      },
+      {
+        "name": "PIKE",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Fight in Extra Ranks (3)",
+          "Mighty Blow (1)",
+          "Requires Two Hands"
+        ],
+        "marks": {
+          "Mighty Blow (1)": 1
+        },
+        "notes": [
+          {
+            "note": "Model on foot only. A model with a pike gains +2 Initiative in the first round of close combat."
+          },
+          {
+            "note": "*Only applies in turns the model is charged to its front and chose either Hold or Stand & Shoot as a charge reaction. Mighty Blow does not apply towards Infantry, Swarms and Shrines."
+          }
+        ]
+      },
+      {
+        "name": "LIGHT LANCE",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Mighty Blow (1)"
+        ],
+        "marks": {
+          "Mighty Blow (1)": 1
+        },
+        "notes": [
+          {
+            "note": "*Mounted model only. A model with a light lance gains +1 Initiative and Mighty Blow in turns that the model charges, and only against the unit they charged."
+          }
+        ]
+      },
+      {
+        "name": "HEAVY LANCE",
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Mighty Blow (2)"
+        ],
+        "marks": {
+          "Mighty Blow (2)": 1
+        },
+        "notes": [
+          {
+            "note": "*Mounted model only. A model with a heavy lance gains +2 Initiative and Mighty Blow in turns that the model charges, and only against the unit they charged."
+          }
+        ]
+      }
+    ]
+  },
+  "missile": {
+    "items": [
+      {
+        "name": "SHORTBOW",
+        "range": {
+          "short": 16,
+          "long": 24
+        },
+        "strength": 3,
+        "special-rules": [
+          "March & Shoot",
+          "Multiple Shots (2)",
+          "Volley Fire"
+        ],
+        "marks": {
+          "Multiple Shots (2)": 1
+        },
+        "notes": [
+          [
+            "*",
+            {
+              "emph": "Only applies in turns the model has not marched. Cannot be used as a charge reaction."
+            }
+          ]
+        ]
+      },
+      {
+        "name": "LONGBOW",
+        "range": {
+          "short": 24,
+          "long": 36
+        },
+        "strength": 3,
+        "special-rules": [
+          "Multiple Shots (2)",
+          "Volley Fire"
+        ],
+        "marks": {
+          "Multiple Shots (2)": 1
+        },
+        "notes": [
+          [
+            "*",
+            {
+              "emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."
+            }
+          ]
+        ]
+      },
+      {
+        "name": "GREATBOW",
+        "range": {
+          "short": 28,
+          "long": 42
+        },
+        "strength": {
+          "user": 1
+        },
+        "special-rules": [
+          "Multiple Shots (2)",
+          "Volley Fire"
+        ],
+        "marks": {
+          "Multiple Shots (2)": 1
+        },
+        "notes": [
+          [
+            "*",
+            {
+              "emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."
+            }
+          ]
+        ]
+      },
+      {
+        "name": "CROSSBOW",
+        "range": {
+          "short": 24,
+          "long": 36
+        },
+        "strength": 4,
+        "special-rules": [
+          "Ponderous"
+        ]
+      },
+      {
+        "name": "HANDGUN",
+        "range": {
+          "short": 12,
+          "long": 24
+        },
+        "strength": 5,
+        "special-rules": [
+          "Ponderous"
+        ]
+      },
+      {
+        "name": "SLING",
+        "range": {
+          "short": 15,
+          "long": 30
+        },
+        "strength": 3,
+        "special-rules": [
+          "Armour Piercing (1)",
+          "Volley Fire"
+        ]
+      },
+      {
+        "name": "JAVELINS",
+        "range": {
+          "short": 10,
+          "long": 15
+        },
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "Armour Piercing (1)",
+          "March & Shoot",
+          "Quick Shot"
+        ]
+      },
+      {
+        "name": "BLOWPIPE",
+        "range": {
+          "short": 6,
+          "long": 12
+        },
+        "strength": 2,
+        "special-rules": [
+          "March & Shoot",
+          "Multiple Shots (3)",
+          "Poisoned Attacks"
+        ]
+      },
+      {
+        "name": "PISTOL",
+        "range": {
+          "short": 6,
+          "long": 12
+        },
+        "strength": 5,
+        "special-rules": [
+          "Multiple Shots (2)",
+          "Quick Shot"
+        ],
+        "marks": {
+          "Multiple Shots (2)": 1
+        },
+        "notes": [
+          {
+            "note": "*Requires a brace of pistols."
+          }
+        ]
+      },
+      {
+        "name": "BLUNDERBUSS",
+        "range": {
+          "short": 6,
+          "long": 12
+        },
+        "strength": 4,
+        "special-rules": [
+          "Multiple Shots (3)",
+          "Rapid Fire",
+          "Quick Shot"
+        ],
+        "notes": [
+          {
+            "note": "Blunderbusses do not suffer a penalty To Hit for using Stand & Shoot as a charge reaction."
+          }
+        ]
+      },
+      {
+        "name": "GRENADES",
+        "range": {
+          "short": 6,
+          "long": 9
+        },
+        "strength": 4,
+        "special-rules": [
+          "Armour Piercing (1)",
+          "March & Shoot",
+          "Quick Shot"
+        ],
+        "notes": [
+          {
+            "note": "Each Hit from a grenade is multiplied into D3 Hits."
+          }
+        ]
+      },
+      {
+        "name": "THROWING WEAPONS",
+        "range": {
+          "short": 6,
+          "long": 9
+        },
+        "strength": {
+          "user": 0
+        },
+        "special-rules": [
+          "March & Shoot",
+          "Multiple Shots (2)",
+          "Quick Shot"
+        ]
+      },
+      {
+        "name": "THROWING AXES",
+        "range": {
+          "short": 6,
+          "long": 9
+        },
+        "strength": {
+          "user": 1
+        },
+        "special-rules": [
+          "March & Shoot",
+          "Quick Shot"
+        ]
+      }
+    ]
+  },
+  "armour": {
+    "intro": [
+      "You will notice that there are two values in two categories below. \"Combat\" indicates the armour save the model will receive against close combat attacks, templates and direct damage spells, and \"missile\" indicates the armour save the model will receive against normal shooting attacks and magic missiles. The first value indicates the armour save modifier each piece of armour gives to the model’s total armour save, whereas the second value is the basic armour save given to the model by that particular piece of equipment."
+    ],
+    "items": [
+      {
+        "name": "LIGHT ARMOUR",
+        "combat": 1,
+        "missile": 1,
+        "special-rules": []
+      },
+      {
+        "name": "MEDIUM ARMOUR",
+        "combat": 2,
+        "missile": 2,
+        "special-rules": []
+      },
+      {
+        "name": "HEAVY ARMOUR",
+        "combat": 3,
+        "missile": 3,
+        "special-rules": []
+      },
+      {
+        "name": "SHIELDS",
+        "combat": 1,
+        "missile": 1,
+        "special-rules": [
+          "Parry (6+)"
+        ],
+        "marks": {
+          "missile": 1,
+          "Parry (6+)": 2
+        },
+        "notes": [
+          {
+            "note": "*Models on foot armed with shields get an additional +1 to their armour save against missile attacks to their front. Shields do not add any armour against missile attacks to the rear. **Only applies if used with a hand weapon."
+          }
+        ]
+      },
+      {
+        "name": "BUCKLER",
+        "combat": 1,
+        "missile": 1,
+        "special-rules": [
+          "Parry (6+)"
+        ],
+        "marks": {
+          "missile": 1,
+          "Parry (6+)": 2
+        },
+        "notes": [
+          {
+            "note": "*Only applies to models on foot against missile attacks to the front. **Only applies if used with a hand weapon."
+          }
+        ]
+      },
+      {
+        "name": "BARDING",
+        "combat": 1,
+        "missile": 1,
+        "special-rules": [],
+        "notes": [
+          {
+            "note": "Mounts with barding suffer -1 to their Movement characteristic."
+          }
+        ]
+      }
+    ]
+  }
+}
