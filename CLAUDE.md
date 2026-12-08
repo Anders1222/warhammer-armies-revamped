@@ -277,20 +277,24 @@ left out: `{"base": 4, "toughness": 1, "strength": -1}` is 4 + T - S.
 `to-wound`'s inputs are `strength` and `toughness`, `to-hit-shooting`'s
 `ballistic-skill`, `save-modifier`'s `strength` and `save`'s `modifier`;
 `to-hit-combat` holds `steps` on `attacker` and `target` instead, and its
-score is that of the first step whose `when` formula is 0 or more, the scores
-rising from 2 to 6 and the last step, with no `when`, every other case. A
-score is the roll needed on one open-ended scale, and a modifier is arithmetic
-on it: from 2 to 6 it is rolled as it stands; above 6, `second-roll`,
-`{"to": .., "beyond": ..}`, rolls a 6 and then the score less 5, up to `to`,
-past which the score counts as `to` with `"as-last"` and cannot succeed with
-`"impossible"`; below 2, `re-roll`, `{"to": ..}`, rolls 2+ and re-rolls a miss
-needing the score plus 5, down to `to`. Without them a score above 6 is rolled
-as 6 and one below 2 as 2. `print`, `[from, to]`, is the range of each input
-the page prints, and `at-least` and `at-most` clamp a save modifier or a save.
-`to-hit-shooting` also prints its two ladders, with `ladder: "second-roll"` or
-`"re-roll"`. A body, an intro or a note, in any of the other five files, is a
-list of blocks: a string is a paragraph, and so is a list of runs — each a
-string, `{"emph": ..}` or `{"strong": ..}` — where it has emphasis;
+score is that of the first step whose `when` formula is 0 or more, each step's
+score from 2 to 6 and above the one before, and the last step, with no `when`,
+every other case. A to-hit or to-wound score is the roll needed on one
+open-ended scale, and a modifier is arithmetic on it: from 2 to 6 it is rolled
+as it stands; above 6, `second-roll`, `{"to": .., "beyond": ..}`, rolls a 6
+and then the score less 5, up to `to`, past which the score counts as `to`
+with `"as-last"` and cannot succeed with `"impossible"`; below 2, `re-roll`,
+`{"to": ..}`, rolls 2+ and re-rolls a miss needing the score plus 5, down to
+`to`. Without them a to-hit or to-wound score above 6 is rolled as 6 and one
+below 2 as 2. A grid cell never prints a re-roll, and `to-hit-combat`'s steps
+never reach a second roll, but both keys are taken there all the same, to say
+what a modified score does. `print`, `[from, to]`, is the range of each input
+the page prints, and `at-least` and `at-most` clamp a save modifier or a save;
+every save in `print` must come out from 2+ to 6+. `to-hit-shooting` also
+prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. A body,
+an intro or a note, in any of the other five files, is a list of blocks: a
+string is a paragraph, and so is a list of runs — each a string,
+`{"emph": ..}` or `{"strong": ..}` — where it has emphasis;
 `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a

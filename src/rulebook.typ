@@ -1267,10 +1267,10 @@ Each dice that rolls a number equal to or greater than the value required has sc
 
 #namecost("7+ TO HIT", "")
 
-If the required To Hit score is 7 or more, it is still possible to hit the target. As it is impossible to roll a 7 or better on a D6, you will first need to roll a 6. Then, for each shot scoring a 6, you need to roll a further score as shown on the chart below. So, for example, in order to score an 8, you must first roll a 6 followed by a 5 or better.
+If the required To Hit score is 7 or more, it is still possible to hit the target. As it is impossible to roll a 7 or better on a D6, you will first need to roll a 6. Then, for each shot scoring a 6, you need to roll a further score as shown on the chart below. So, for example, in order to score an 8, you must first roll a 6 followed by a 3 or better.
 
 #roll-chart(json("/src/rolls.json"), "to-hit-shooting", ladder: "second-roll")
-#chartlabel("BALLISTIC SKILL OF 6+")
+#chartlabel("TO HIT SCORE OF 1 OR LESS")
 
 Troops with a high BS have a To Hit score of 1, 0 or even a negative number (as shown above). If shooting modifiers result in a required score of 1 or less, the model has an increased change to hit the target. If the model first fails To Hit, they may re-roll the result as shown on the chart below:
 

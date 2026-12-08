@@ -2499,9 +2499,10 @@
 // coefficient of 0 is left out rather than written.
 // `steps` are to-hit-combat's formula: the score is that of the first step
 // whose `when` formula is 0 or more, and the last step, with no `when`, is
-// every other case.
+// every other case. Each step's score is from 2 to 6 and above the one before.
 // `print`, (1, 10), is the range of each input the page prints, on both axes
-// of a grid alike. `at-least` and `at-most` clamp a save modifier or a save.
+// of a grid alike. `at-least` and `at-most` clamp a save modifier or a save,
+// and every save `print` reaches must come out from 2+ to 6+.
 //
 // A score is the roll needed on one open-ended scale, so "6+/3+" is 8, "n/a"
 // is 12 and a modifier is plain arithmetic on it. The to-hit and to-wound
@@ -2514,6 +2515,10 @@
 //   below 2   with `re-roll`, (to: -3), 2+ and a miss re-rolled needing the
 //             score plus 5 or more, down to `to`; past it the score counts as
 //             `to`. Without, as 2: a natural 1 always fails
+// A grid cell prints one requirement, so a re-roll is never printed in one and
+// to-hit-combat's steps never reach a second roll. The keys are taken on those
+// tables all the same: they say what a modified score does, which the file
+// states for anyone reading it, not for the page.
 //
 // The book calls `roll-chart` with a table's key where its chart goes, and
 // to-hit-shooting's two ladders with `ladder:` "second-roll" and "re-roll".
@@ -2644,14 +2649,6 @@
   }
 }
 
-#let _rolls-check(data) = {
-  if _typeof(data) != dictionary {
-    panic("rolls.json: the data must be a dictionary of tables, not " + repr(_typeof(data)))
-  }
-  _closed(data, _ROLL_TABLES.keys(), "rolls.json")
-  for (key, spec) in _ROLL_TABLES { _roll-table(data, key, spec) }
-}
-
 // A table's score for its inputs in order, clamped.
 #let _roll-score(t, spec, ..vals) = {
   let at = (:)
@@ -2662,6 +2659,24 @@
   if "at-least" in t { s = calc.max(s, t.at("at-least")) }
   if "at-most" in t { s = calc.min(s, t.at("at-most")) }
   s
+}
+
+#let _rolls-check(data) = {
+  if _typeof(data) != dictionary {
+    panic("rolls.json: the data must be a dictionary of tables, not " + repr(_typeof(data)))
+  }
+  _closed(data, _ROLL_TABLES.keys(), "rolls.json")
+  for (key, spec) in _ROLL_TABLES { _roll-table(data, key, spec) }
+  // A save is rolled on one die, and nothing else bounds it: a sign slipped or
+  // an `at-least` left out would print a 0+ or a 12+.
+  let t = data.save
+  for m in range(t.print.first(), t.print.last() + 1) {
+    let s = _roll-score(t, _ROLL_TABLES.save, m)
+    if s < 2 or s > 6 {
+      panic("rolls.json, save: a modifier of +" + str(m) + " gives a save of "
+        + _signed(s) + "+; a save is from 2+ to 6+")
+    }
+  }
 }
 
 // A score as it is rolled: 2 to 6, above 6 for a second roll, below 2 for a
@@ -2725,7 +2740,10 @@
   if "axes" in spec {
     let head = ("",) + span.map(str)
     let rows = span.map(r => (str(r),) + span.map(c => _roll-cell(t, score(r, c))))
-    return [#chartlabel(spec.axes.first()) #chart((head,) + rows) #chartlabel(spec.axes.last())]
+    // One unbreakable block, at the labels' own spacing, so an axis label is
+    // never left at the foot of a page with its grid on the next.
+    return block(breakable: false, above: 0.3em, below: 0.3em,
+      [#chartlabel(spec.axes.first()) #chart((head,) + rows) #chartlabel(spec.axes.last())])
   }
   let rows = if key == "to-hit-shooting" {
     // The score before it is rolled; the two ladders set out how it is rolled.
