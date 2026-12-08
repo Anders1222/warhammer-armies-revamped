@@ -1609,8 +1609,9 @@
 // reads it with `json()` and passes it here, so the template does no I/O.
 //
 // `rules` are the chapter's own rules, in order; `groups` follow them, each a
-// level-2 heading over its `rules`. A rule is its `name`, set as a level-3
-// heading, and its `body`, a list of blocks, each one of:
+// level-2 heading over its `rules`. Both are required, empty if there are
+// none, as the Python readers of the file index them. A rule is its `name`,
+// set as a level-3 heading, and its `body`, a list of blocks, each one of:
 //   "text"                                     a paragraph
 //   (head: "Name")                             a run-in head, `namecost`
 //   (diagram: "/assets/..", fraction: 0.463)   a `diagram`; `span` optional
@@ -1625,8 +1626,10 @@
 // `export.py` reads the rules from the same body. The blank line after the
 // call in the book is the break after the last block.
 //
-// The vocabulary is closed, as `unit`'s is: an unknown key or block is an
-// error naming the rule it is in.
+// The vocabulary is closed, as `unit`'s is, and so is its shape: an unknown
+// key or block, or a value of the wrong type, is an error naming the rule or
+// group it is in, where without the checks it would be an error from deep in
+// the template naming neither.
 #let _SPECIAL_RULES_KEYS = ("rules", "groups")
 #let _SPECIAL_GROUP_KEYS = ("name", "rules")
 #let _SPECIAL_RULE_KEYS = ("name", "body")
@@ -1642,6 +1645,14 @@
   if unknown.len() > 0 {
     panic(where + ": unknown key " + unknown.join(", ")
       + " (known: " + keys.join(", ") + ")")
+  }
+}
+
+// A key the data must hold, of the type it must be; `what` says both.
+#let _need(d, key, kind, what, where) = {
+  if key not in d { panic(where + ": needs " + key + ", " + what) }
+  if _typeof(d.at(key)) != kind {
+    panic(where + ": " + key + " must be " + what + ", not " + repr(_typeof(d.at(key))))
   }
 }
 
@@ -1665,23 +1676,46 @@
   else { chart(b.chart) }
 }
 
-#let _special-rule(r, depth) = {
-  let where = "special rule " + r.at("name", default: "(no name)")
+// `at` is the rule's place in the data, which names it until its name can.
+#let _special-rule(r, depth, at) = {
+  if _typeof(r) != dictionary {
+    panic("special-rules: " + at + " must be a dictionary of name and body, not "
+      + repr(_typeof(r)))
+  }
+  let where = if _typeof(r.at("name", default: none)) == str { "special rule " + r.name }
+    else { "special-rules: " + at }
   _closed(r, _SPECIAL_RULE_KEYS, where)
-  if "name" not in r or "body" not in r { panic(where + ": needs a name and a body") }
+  _need(r, "name", str, "a string", where)
+  _need(r, "body", array, "an array of blocks", where)
   (heading(depth: depth, r.name),) + r.body.map(b => _special-block(b, where))
 }
 
 #let special-rules(data) = {
+  if _typeof(data) != dictionary {
+    panic("special-rules: the data must be a dictionary of rules and groups, not "
+      + repr(_typeof(data)))
+  }
   _closed(data, _SPECIAL_RULES_KEYS, "special-rules")
+  _need(data, "rules", array, "an array of rules, empty if there are none", "special-rules")
+  _need(data, "groups", array, "an array of groups, empty if there are none", "special-rules")
   let blocks = ()
-  for r in data.at("rules", default: ()) { blocks += _special-rule(r, 3) }
-  for g in data.at("groups", default: ()) {
-    let where = "special-rules group " + g.at("name", default: "(no name)")
+  for (i, r) in data.rules.enumerate() {
+    blocks += _special-rule(r, 3, "rule " + str(i + 1) + " of rules")
+  }
+  for (i, g) in data.groups.enumerate() {
+    if _typeof(g) != dictionary {
+      panic("special-rules: group " + str(i + 1) + " must be a dictionary of name and rules, not "
+        + repr(_typeof(g)))
+    }
+    let where = if _typeof(g.at("name", default: none)) == str { "special-rules group " + g.name }
+      else { "special-rules: group " + str(i + 1) }
     _closed(g, _SPECIAL_GROUP_KEYS, where)
-    if "name" not in g or "rules" not in g { panic(where + ": needs a name and rules") }
+    _need(g, "name", str, "a string", where)
+    _need(g, "rules", array, "an array of rules", where)
     blocks.push(heading(depth: 2, g.name))
-    for r in g.rules { blocks += _special-rule(r, 3) }
+    for (j, r) in g.rules.enumerate() {
+      blocks += _special-rule(r, 3, "rule " + str(j + 1) + " of group " + g.name)
+    }
   }
   blocks.join(parbreak())
 }

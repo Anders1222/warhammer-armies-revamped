@@ -153,9 +153,10 @@ prose as it goes.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book or `template.typ` → `python build.py` and confirm exit 0. A
-  template change affects all 19 books, and the whole corpus takes seconds, so
-  build all of it rather than the one book you touched.
+- Changed a book, `src/special-rules.json` or `template.typ` → `python build.py`
+  and confirm exit 0. A template change affects all 19 books, and the whole
+  corpus takes seconds, so build all of it rather than the one book you
+  touched.
 - Changed `#book-meta`, or added/removed/renamed a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
 - Changed a record's metadata in `template.typ`, `export.py`, anything under
@@ -222,13 +223,15 @@ records run on as before.
 The rulebook's special rules are written in `src/special-rules.json`, not in
 `rulebook.typ`, which sets them with `#special-rules(json(..))`. A rule is
 `{"name": .., "body": [..]}` under `rules`, or under a group's `rules` in
-`groups`, and its body is a list of blocks: a string is a paragraph,
-`{"head": ..}` a run-in head, `{"note": ..}` an italic note, `{"chart":
-[[..], ..]}` a chart, `{"diagram": path, "fraction": ..}` a diagram (`span`
-optional). Any other key is a compile error naming the rule. Text is stored
-as printed, with no Typst escapes: a string is never read as markup, so `-1`
-and an apostrophe need nothing, and the smart-quote and minus traps under
-Invariants do not apply there.
+`groups`, both required, and its body is a list of blocks: a string is a
+paragraph, `{"head": ..}` a run-in head, `{"note": ..}` an italic note,
+`{"chart": [[..], ..]}` a chart, `{"diagram": path, "fraction": ..}` a diagram
+(`span` optional). Any other key, or a value of the wrong type, is a compile
+error naming the rule or group. Text is stored as printed, with no Typst
+escapes: a string is never read as markup, so `-1` and an apostrophe need
+nothing, and the smart-quote and minus traps under Invariants do not apply
+there. `\n` inside a string is a forced line break, which the Stupidity
+chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
