@@ -80,9 +80,10 @@ in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
 exception is in the rulebook: its special rules are `src/special-rules.json`,
 its common magic items `src/magic-items.json`, its eight lores
-`src/spells.json`, its troop types `src/troop-types.json` and its weapons and
-armour `src/weapons.json`, which the book reads with `json()`. Those files are
-hand-edited source too, not generated output.
+`src/spells.json`, its troop types `src/troop-types.json`, its weapons and
+armour `src/weapons.json` and its to-hit, to-wound and save charts, as
+formulas, `src/rolls.json`, which the book reads with `json()`. Those files
+are hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -158,8 +159,8 @@ There is no test suite, so verification is per-change and must be run, not
 assumed:
 
 - Changed a book, `src/special-rules.json`, `src/magic-items.json`,
-  `src/spells.json`, `src/troop-types.json`, `src/weapons.json` or
-  `template.typ` →
+  `src/spells.json`, `src/troop-types.json`, `src/weapons.json`,
+  `src/rolls.json` or `template.typ` →
   `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
@@ -228,10 +229,12 @@ records run on as before.
 
 The rulebook's special rules are written in `src/special-rules.json`, its
 common magic items in `src/magic-items.json`, its eight lores in
-`src/spells.json`, its twelve troop types in `src/troop-types.json` and its
-weapons and armour in `src/weapons.json`, not in `rulebook.typ`, which sets
-them with `#special-rules(json(..))`, `#magic-items(json(..))`,
-`#spells(json(..))`, `#troop-types(json(..))` and `#weapons(json(..))`.
+`src/spells.json`, its twelve troop types in `src/troop-types.json`, its
+weapons and armour in `src/weapons.json` and its to-hit, to-wound and save
+charts in `src/rolls.json`, not in `rulebook.typ`, which sets them with
+`#special-rules(json(..))`, `#magic-items(json(..))`, `#spells(json(..))`,
+`#troop-types(json(..))`, `#weapons(json(..))` and, once per chart,
+`#roll-chart(json(..), ..)`.
 A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
 `rules` in `groups`, both required. A magic item, in a section's `items`, is
 `{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
@@ -266,10 +269,33 @@ and no asterisk, possibly empty; then `marks`, optional, the number of
 asterisks after a value or a rule, by its key or name, which needs `notes` to
 explain it; and `notes`, optional otherwise, its blocks after the table. No
 two items share a name, and a section's intro and an item's notes take no
-head, which would print as one more item. A body, an intro or a note, in any
-of the five files, is a list of blocks: a string is a paragraph, and so is a
-list of runs — each a string, `{"emph": ..}` or `{"strong": ..}` — where it
-has emphasis; `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
+head, which would print as one more item. The charts are five tables, all
+required, that hold no cell: each is a formula, and the template computes
+every cell from it. A formula is `base`, 0 if left out, plus a whole-number
+coefficient on each of the table's inputs it names, and a coefficient of 0 is
+left out: `{"base": 4, "toughness": 1, "strength": -1}` is 4 + T - S.
+`to-wound`'s inputs are `strength` and `toughness`, `to-hit-shooting`'s
+`ballistic-skill`, `save-modifier`'s `strength` and `save`'s `modifier`;
+`to-hit-combat` holds `steps` on `attacker` and `target` instead, and its
+score is that of the first step whose `when` formula is 0 or more, each step's
+score from 2 to 6 and above the one before, and the last step, with no `when`,
+every other case. A to-hit or to-wound score is the roll needed on one
+open-ended scale, and a modifier is arithmetic on it: from 2 to 6 it is rolled
+as it stands; above 6, `second-roll`, `{"to": .., "beyond": ..}`, rolls a 6
+and then the score less 5, up to `to`, past which the score counts as `to`
+with `"as-last"` and cannot succeed with `"impossible"`; below 2, `re-roll`,
+`{"to": ..}`, rolls 2+ and re-rolls a miss needing the score plus 5, down to
+`to`. Without them a to-hit or to-wound score above 6 is rolled as 6 and one
+below 2 as 2. A grid cell never prints a re-roll, and `to-hit-combat`'s steps
+never reach a second roll, but both keys are taken there all the same, to say
+what a modified score does. `print`, `[from, to]`, is the range of each input
+the page prints, and `at-least` and `at-most` clamp a save modifier or a save;
+every save in `print` must come out from 2+ to 6+. `to-hit-shooting` also
+prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. A body,
+an intro or a note, in any of the other five files, is a list of blocks: a
+string is a paragraph, and so is a list of runs — each a string,
+`{"emph": ..}` or `{"strong": ..}` — where it has emphasis;
+`{"head": ..}` is a run-in head, `{"note": ..}` an italic note,
 `{"chart": [[..], ..]}` a chart, `{"list": [..]}` a bulleted list whose items
 are each a string or a list of runs, `{"diagram": path, "fraction": ..}` a
 diagram (`span` optional). A troop type's `notes` and `body`, and nothing
@@ -278,11 +304,11 @@ model has if rider or mount does, rule names set as a bulleted list. It prints
 like `special-rules` and means the opposite, so `rule_nodes.py` tells them
 apart by key. Two list blocks in a row, of either kind, are an error, since
 they would print as one list. Any other key, or a value of the wrong type, is
-a compile error naming the rule, group, item, section, spell, lore or troop
-type. Text is stored as printed, with no Typst escapes: a string is never read
-as markup, so `-1` and an apostrophe need nothing, and the smart-quote and
-minus traps under Invariants do not apply there. `\n` inside a string is a
-forced line break, which the Stupidity chart's cells use.
+a compile error naming the rule, group, item, section, spell, lore, troop
+type or table. Text is stored as printed, with no Typst escapes: a string is
+never read as markup, so `-1` and an apostrophe need nothing, and the
+smart-quote and minus traps under Invariants do not apply there. `\n` inside a
+string is a forced line break, which the Stupidity chart's cells use.
 
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the

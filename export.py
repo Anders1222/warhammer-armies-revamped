@@ -117,6 +117,37 @@ WEAPONS = ROOT / "src" / "weapons.json"
 # The sections of src/weapons.json, by key, and the heading each prints.
 WEAPON_SECTIONS = {"close-combat": "CLOSE COMBAT WEAPONS", "missile": "MISSILE WEAPONS",
                    "armour": "ARMOUR"}
+ROLLS = ROOT / "src" / "rolls.json"
+# The charts src/rolls.json sets, by the chapter that sets them, one each.
+ROLL_CHAPTERS = {
+    "SHOOTING": ("to-hit-shooting", "to-hit-shooting second-roll", "to-hit-shooting re-roll",
+                 "to-wound", "save", "save-modifier"),
+    "CLOSE COMBAT": ("to-hit-combat", "to-wound", "save-modifier"),
+}
+# The axis labels the two grids print, which no other chart has.
+ROLL_LABELS = ("TARGET'S WEAPON SKILL", "ATTACKER'S WEAPON SKILL",
+               "TARGET'S TOUGHNESS", "ATTACKER'S STRENGTH")
+
+
+def roll_charts() -> dict[str, tuple[list[str], str | None]]:
+    """The charts src/rolls.json sets in the rulebook, by name: the header row
+    each opens with, and the label after it that tells the two grids apart. A
+    grid's header follows the file's `print`."""
+    rolls = json.loads(ROLLS.read_text(encoding="utf-8"))
+
+    def span(key: str) -> list[str]:
+        first, last = rolls[key]["print"]
+        return [str(n) for n in range(first, last + 1)]
+
+    return {
+        "to-hit-combat": (["", *span("to-hit-combat")], "ATTACKER'S WEAPON SKILL"),
+        "to-wound": (["", *span("to-wound")], "ATTACKER'S STRENGTH"),
+        "save-modifier": (["Strength:", "Save modifier:"], None),
+        "save": (["Save modifier:", "Save:"], None),
+        "to-hit-shooting": (["Ballistic Skill", *span("to-hit-shooting")], None),
+        "to-hit-shooting second-roll": (["To Hit Score", "Requirement to Hit:"], None),
+        "to-hit-shooting re-roll": (["To Hit Score", "Requirement to Hit on re-roll:"], None),
+    }
 
 # Everything the export needs from a book, in document order: the headings,
 # so a record knows the chapter it is in, and every record's metadata.
@@ -1035,6 +1066,46 @@ def weapon_markup_in_src(src: str) -> int:
             + count_src(before, r"^#(?:namecost|minitable)\("))
 
 
+def roll_markup_in_src(src: str) -> int:
+    """What is left of the to-hit, to-wound and save charts in a book's markup:
+    a #chart opening with one of their header rows, or a grid's whatever its
+    range, a grid's axis label, and the two Ballistic Skill paragraphs the
+    import flattened. None, as src/rolls.json sets them."""
+    heads = {tuple(h) for h, _ in roll_charts().values() if h[0]}
+    rows = "|".join(r"\s*,\s*".join(re.escape(json.dumps(c)) for c in h) for h in heads)
+    labels = "|".join(re.escape(json.dumps(name)) for name in ROLL_LABELS)
+    return (count_src(src, rf"^#chart\(\(\(\s*(?:{rows})\s*\)")
+            + count_src(src, r'^#chart\(\(\(\s*""(?:\s*,\s*"\d+")+\s*\)')
+            + count_src(src, rf"^#chartlabel\(\s*(?:{labels})\s*\)")
+            + count_src(src, r"^\*Ballistic Skill(?:\* 1 2 3 | Requirement to Hit on re-roll)"))
+
+
+def roll_charts_in_export(events: list[dict]) -> Counter:
+    """The to-hit, to-wound and save charts among a book's prose tables, by
+    chapter and name. The bundle keeps a table whole only under a head, so they
+    are read from the prose the chapters are built from, in which a chapter's
+    heading comes before its tables."""
+    kinds = roll_charts()
+    found: Counter = Counter()
+    chapter = ""
+    for ev in events:
+        if ev.get("kind") == "heading" and ev["level"] == 1:
+            chapter = text_of(ev["body"])
+        if ev.get("kind") != "prose":
+            continue
+        blocks = blocks_of(ev["body"])
+        for i, b in enumerate(blocks):
+            if b[0] == "heading" and b[1] == 1:
+                chapter = b[2]
+            if b[0] != "table":
+                continue
+            after = blocks[i + 1] if i + 1 < len(blocks) else ("",)
+            for name, (head, label) in kinds.items():
+                if b[1][:1] == [head] and (label is None or after == ("p", label)):
+                    found[(chapter, name)] += 1
+    return found
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1126,6 +1197,19 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 for name, n in sorted(names.items()):
                     if n > 1:
                         fail(f"rulebook: WEAPONS & ARMOUR sets {name.upper()} {n} times")
+            # The to-hit, to-wound and save charts have no record: one left in
+            # markup as well prints twice, and a roll-chart call lost, doubled
+            # or moved to another chapter is a chart missing where it is read.
+            if left := roll_markup_in_src(src):
+                fail(f"rulebook: rulebook.typ still has to-hit, to-wound or save chart markup "
+                     f"({left}); src/{ROLLS.name} sets them")
+            charts = roll_charts_in_export(raw[slug]["events"])
+            expected = Counter((ch, name) for ch, names in ROLL_CHAPTERS.items()
+                               for name in names)
+            for ch, name in sorted(set(charts) | set(expected)):
+                if charts[(ch, name)] != expected[(ch, name)]:
+                    fail(f"rulebook: {ch or 'the front matter'} sets the {name} chart "
+                         f"{charts[(ch, name)]} times, expected {expected[(ch, name)]}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()

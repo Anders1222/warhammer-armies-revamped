@@ -1261,20 +1261,20 @@ Count how many models in your unit are shooting and roll that number of dice. It
 
 Not all shots have the same chance of hitting. Some warriors are simply better at aiming than others, as reflected in a higher Ballistic Skill (BS). The higher the individual's BS, the greater their chance of hitting.
 
-*Ballistic Skill* 1 2 3 4 5 6 7 8 9 10 *To Hit score* 6 5 4 3 2 1 0 \-1 \-2 \-3
+#roll-chart(json("/src/rolls.json"), "to-hit-shooting")
 
 Each dice that rolls a number equal to or greater than the value required has scored a hit. Each dice that rolls less is a miss.
 
 #namecost("7+ TO HIT", "")
 
-If the required To Hit score is 7 or more, it is still possible to hit the target. As it is impossible to roll a 7 or better on a D6, you will first need to roll a 6. Then, for each shot scoring a 6, you need to roll a further score as shown on the chart below. So, for example, in order to score an 8, you must first roll a 6 followed by a 5 or better.
+If the required To Hit score is 7 or more, it is still possible to hit the target. As it is impossible to roll a 7 or better on a D6, you will first need to roll a 6. Then, for each shot scoring a 6, you need to roll a further score as shown on the chart below. So, for example, in order to score an 8, you must first roll a 6 followed by a 3 or better.
 
-#chart((("To Hit Score", "Requirement to Hit:"), ("7", "6 followed by a 2+"), ("8", "6 followed by a 3+"), ("9", "6 followed by a 4+"), ("10+", "6 followed by a 5+")))
-#chartlabel("BALLISTIC SKILL OF 6+")
+#roll-chart(json("/src/rolls.json"), "to-hit-shooting", ladder: "second-roll")
+#chartlabel("TO HIT SCORE OF 1 OR LESS")
 
 Troops with a high BS have a To Hit score of 1, 0 or even a negative number (as shown above). If shooting modifiers result in a required score of 1 or less, the model has an increased change to hit the target. If the model first fails To Hit, they may re-roll the result as shown on the chart below:
 
-*Ballistic Skill Requirement to Hit on re-roll: 6* 6 *7* 5+ *8* 4+ *9* 3+ *10* 2+
+#roll-chart(json("/src/rolls.json"), "to-hit-shooting", ladder: "re-roll")
 
 === SHOOTING MODIFIERS
 
@@ -1340,9 +1340,7 @@ To determine whether a hit causes a wound, compare the weapon's Strength (not th
 
 Pick up all the dice that have hit, and roll them again. Then, consult the To Wound chart, cross-referencing the weapon's Strength (S) with the target's Toughness (T). The number indicated is the minimum score on a D6 needed to convert the hit into a wound. Any dice that equal or beat the score shown on the chart have successfully scored a wound. A To Wound roll of a 1 on a D6 always fails, regardless of any dice modifiers.
 
-#chartlabel("TARGET'S TOUGHNESS")
-#chart((("", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"), ("1", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+", "n/a", "n/a"), ("2", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+", "n/a"), ("3", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+"), ("4", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+"), ("5", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+"), ("6", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+"), ("7", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+"), ("8", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+"), ("9", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+"), ("10", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+")))
-#chartlabel("ATTACKER'S STRENGTH")
+#roll-chart(json("/src/rolls.json"), "to-wound")
 
 == 5. SAVING THROWS
 
@@ -1358,7 +1356,7 @@ For example, a model with a 6+ save (or +1) that adds a piece of equipment that 
 
 Note that a save of any kind can never be better than 2+. This does not prevent a model having items or special rules that would take the save even lower, it simply caps the saving throw at 2+.
 
-#chart((("Save modifier:", "Save:"), ("+1", "6+"), ("+2", "5+"), ("+3", "4+"), ("+4", "3+"), ("+5", "2+")))
+#roll-chart(json("/src/rolls.json"), "save")
 
 === NEGATIVE ARMOUR SAVE MODIFIERS
 
@@ -1368,7 +1366,7 @@ An attack of Strength 4 inflicts a save modifier of \-1, with the modifier growi
 
 For example, a model with a 3+ armour save is hit by a Strength 5 Attack with a resulting \-2 modifier. This means the model now only has a 5+ save left to try and save the Wound.
 
-#chart((("Strength:", "Save modifier:"), ("1", "-"), ("2", "-"), ("3", "-"), ("4", "-1"), ("5", "-2"), ("6", "-3"), ("7", "-4"), ("8", "-5"), ("9", "-6"), ("10", "-7")))
+#roll-chart(json("/src/rolls.json"), "save-modifier")
 
 === INVULNERABLE SAVES
 
@@ -1523,9 +1521,7 @@ If you roll too low, the Attack has missed, and if you equal or beat the require
 
 To determine whether or not hits are scored, roll a D6 for each Attack a model gets to make. The dice roll needed to score a hit on your enemy depends on the relative Weapon Skills of the attacker and the target. Compare the Weapon Skill of the model striking blows with that of the target model and consult the To Hit chart below to find out the minimum score needed to hit.
 
-#chartlabel("TARGET'S WEAPON SKILL")
-#chart((("", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"), ("1", "4+", "4+", "5+", "5+", "6+", "6+", "6+", "6+", "6+", "6+"), ("2", "3+", "4+", "4+", "4+", "5+", "5+", "6+", "6+", "6+", "6+"), ("3", "2+", "3+", "4+", "4+", "4+", "4+", "5+", "5+", "6+", "6+"), ("4", "2+", "3+", "3+", "4+", "4+", "4+", "4+", "4+", "5+", "5+"), ("5", "2+", "2+", "3+", "3+", "4+", "4+", "4+", "4+", "4+", "4+"), ("6", "2+", "2+", "3+", "3+", "3+", "4+", "4+", "4+", "4+", "4+"), ("7", "2+", "2+", "2+", "3+", "3+", "3+", "4+", "4+", "4+", "4+"), ("8", "2+", "2+", "2+", "3+", "3+", "3+", "3+", "4+", "4+", "4+"), ("9", "2+", "2+", "2+", "2+", "3+", "3+", "3+", "3+", "4+", "4+"), ("10", "2+", "2+", "2+", "2+", "3+", "3+", "3+", "3+", "3+", "4+")))
-#chartlabel("ATTACKER'S WEAPON SKILL")
+#roll-chart(json("/src/rolls.json"), "to-hit-combat")
 
 === ROLL TO WOUND
 
@@ -1539,9 +1535,7 @@ Remember to roll dice separately for models with different Strength values. Some
 
 In the boxes where there are two values listed, this means that in order to successfully score a Wound, you must first roll a 6, followed by another D6. In situations where the roll might have a modifier to it, this primarily affects the second roll before the first. For example, a Strength 2 Attack with a +1 modifier treats Toughness 5 as only requiring to roll a 6+ To Wound, rather than a 6+ followed by a 2+.
 
-#chartlabel("TARGET'S TOUGHNESS")
-#chart((("", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"), ("1", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+", "n/a", "n/a"), ("2", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+", "n/a"), ("3", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+", "6+/6+"), ("4", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+", "6+/5+"), ("5", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+", "6+/4+"), ("6", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+", "6+/3+"), ("7", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+", "6+/2+"), ("8", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+", "6+"), ("9", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+", "5+"), ("10", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "2+", "3+", "4+")))
-#chartlabel("ATTACKER'S STRENGTH")
+#roll-chart(json("/src/rolls.json"), "to-wound")
 
 === TAKE SAVING THROWS
 
@@ -1549,7 +1543,7 @@ In the boxes where there are two values listed, this means that in order to succ
 
 As before in the Shooting phase, the enemy player can try to 'save' models that have been wounded by rolling a D6 for each wound suffered by their troops. If they roll equal to or greater than the model's save (after any modifiers have been applied) the wound has been deflected by its armour. See "Saving Throws" of the Shooting Phase if you need a reminder about the different types of save and how they work. Remember that wounds caused by Strength 4 or higher inflict a saving throw modifier on armour saves.
 
-#chart((("Strength:", "Save modifier:"), ("1", "-"), ("2", "-"), ("3", "-"), ("4", "-1"), ("5", "-2"), ("6", "-3"), ("7", "-4"), ("8", "-5"), ("9", "-6"), ("10", "-7")))
+#roll-chart(json("/src/rolls.json"), "save-modifier")
 
 === REMOVE CASUALTIES
 
