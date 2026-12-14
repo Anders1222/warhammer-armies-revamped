@@ -296,7 +296,9 @@ every save in `print` must come out from 2+ to 6+. `to-hit-shooting` also
 prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. The
 composition is six keys, all required, from which the template writes the
 limits' sentences and the chart's cells under CHOOSING YOUR ARMY's heads,
-which stay in the book with the chapter's other prose.
+which stay in the book with the chapter's other prose. So does the example
+under the chart, and the gate holds each figure it gives to the formula: a
+changed formula fails the gate until the example says what the chart says.
 `characters`, `core`, `special` and `rare` are each the share of the army's
 points the category takes, `min` and `max`, both optional, whole percentages
 from 1 to 100, and a category with no `max` prints that it has none; the

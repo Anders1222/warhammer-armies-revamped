@@ -96,7 +96,7 @@ from pathlib import Path
 
 from exporter import builder
 from exporter import schema as war_schema
-from exporter.composition import rulebook_composition, unit_constraints
+from exporter.composition import count_of, heads_under, rulebook_composition, unit_constraints
 from exporter.ids import Ids, slug
 from exporter.options import (Context, choices_of_groups, family_patterns, lines_of, norm_rule,
                               option_groups, raws_of_groups)
@@ -1126,6 +1126,43 @@ def composition_markup_in_src(src: str) -> int:
                              r'\s*"Rare Units:"\s*\)'))
 
 
+def composition_limit(col: dict, b: int) -> int:
+    """A src/composition.json duplicates column's limit at `b` full bands."""
+    f = col["formula"]
+    v = f.get("base", 0) + f["bands"] * b
+    return max(v, col["at-least"]) if "at-least" in col else v
+
+
+def duplicates_example_wrong(rulebook: dict) -> list[str]:
+    """Each figure the example under the DUPLICATE CHOICES chart gives that
+    src/composition.json does not. The example stays prose in the book, so
+    nothing writes it from the file: at every points level it names, it must
+    allow as many of one Special and one Rare unit as the formula does."""
+    dup = json.loads(COMPOSITION.read_text(encoding="utf-8"))["duplicates"]
+    chapter = next((c for c in rulebook.get("chapters", [])
+                    if c["title"].upper() == "CHOOSING YOUR ARMY"), None)
+    head = heads_under(chapter).get("DUPLICATE CHOICES", {}) if chapter else {}
+    wrong = []
+    for line in head.get("text", "").split("\n"):
+        if not re.match(r"Example\b", line.strip()):
+            continue
+        levels = list(re.finditer(r"\b(\d+) points\b", line))
+        for i, m in enumerate(levels):
+            # A level's figures run to the next level the example names.
+            part = line[m.end():levels[i + 1].start() if i + 1 < len(levels) else None]
+            points = int(m.group(1))
+            for col in ("special", "rare"):
+                want = composition_limit(dup[col], points // dup["band"])
+                f = re.search(rf"\b(\w+) of (?:the same|each) {col} unit\b", part, re.I)
+                if not f:
+                    wrong.append(f"names no number of one {col} unit at {points} points, "
+                                 f"where src/{COMPOSITION.name} gives {want}")
+                elif count_of(f.group(1)) != want:
+                    wrong.append(f"allows {f.group(1)} of one {col} unit at {points} points, "
+                                 f"where src/{COMPOSITION.name} gives {want}")
+    return wrong
+
+
 def composition_from_src() -> dict:
     """What exporter/composition.py should read off CHOOSING YOUR ARMY, from
     src/composition.json: each category's percentages, the cost limit, and the
@@ -1140,15 +1177,10 @@ def composition_from_src() -> dict:
         categories[key] = cat
     dup = data["duplicates"]
     band, (first, last) = dup["band"], dup["print"]
-
-    def limit(col: dict, b: int) -> int:
-        f = col["formula"]
-        v = f.get("base", 0) + f["bands"] * b
-        return max(v, col["at-least"]) if "at-least" in col else v
-
     duplicates = {
         key: {"bands": [{"minPoints": b * band, "maxPoints": (b + 1) * band - 1,
-                         "max": limit(dup[key], b)} for b in range(first, last + 1)],
+                         "max": composition_limit(dup[key], b)}
+                        for b in range(first, last + 1)],
               "beyond": {"everyPoints": band, "add": dup[key]["formula"]["bands"]}}
         for key in ("special", "rare")
     }
@@ -1285,6 +1317,8 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if got_v != want_v:
                     fail(f"rulebook: composition {path} reads {got_v!r} on the page, "
                          f"src/{COMPOSITION.name} gives {want_v!r}")
+            for wrong in duplicates_example_wrong(book):
+                fail(f"rulebook: the DUPLICATE CHOICES example {wrong}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()
