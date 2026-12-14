@@ -1,0 +1,13 @@
+{
+  "characters": {"max": 35},
+  "core": {"min": 25},
+  "special": {"max": 50},
+  "rare": {"max": 25},
+  "cost-limit": {"max": 25},
+  "duplicates": {
+    "band": 1000,
+    "print": [0, 4],
+    "special": {"formula": {"base": 1, "bands": 1}},
+    "rare": {"formula": {"base": -1, "bands": 1}, "at-least": 1}
+  }
+}

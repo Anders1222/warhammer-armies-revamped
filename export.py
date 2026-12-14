@@ -96,7 +96,7 @@ from pathlib import Path
 
 from exporter import builder
 from exporter import schema as war_schema
-from exporter.composition import rulebook_composition, unit_constraints
+from exporter.composition import count_of, heads_under, rulebook_composition, unit_constraints
 from exporter.ids import Ids, slug
 from exporter.options import (Context, choices_of_groups, family_patterns, lines_of, norm_rule,
                               option_groups, raws_of_groups)
@@ -127,6 +127,12 @@ ROLL_CHAPTERS = {
 # The axis labels the two grids print, which no other chart has.
 ROLL_LABELS = ("TARGET'S WEAPON SKILL", "ATTACKER'S WEAPON SKILL",
                "TARGET'S TOUGHNESS", "ATTACKER'S STRENGTH")
+COMPOSITION = ROOT / "src" / "composition.json"
+# The points categories src/composition.json sets, and every key the book calls it with.
+COMPOSITION_CATEGORIES = ("characters", "core", "special", "rare")
+COMPOSITION_KEYS = COMPOSITION_CATEGORIES + ("cost-limit", "duplicates")
+# A #composition(..) call in a book's markup, by its key.
+COMPOSITION_CALL = r'^#composition\([^\n]*?,\s*"([a-z-]+)"\s*\)'
 
 
 def roll_charts() -> dict[str, tuple[list[str], str | None]]:
@@ -1106,6 +1112,83 @@ def roll_charts_in_export(events: list[dict]) -> Counter:
     return found
 
 
+def composition_markup_in_src(src: str) -> int:
+    """What is left of the army composition limits in a book's markup: a
+    sentence src/composition.json writes, or a #chart opening with the
+    DUPLICATE CHOICES header row. None, as src/composition.json sets them."""
+    return (count_src(src, r"^You can spend up to \d+% of your points on")
+            + count_src(src, r"^You must spend a minimum of \d+% of your points on")
+            + count_src(src, r"^(?:Unlike other types of units, there|There) is no maximum "
+                             r"to the proportion of your points")
+            + count_src(src, r"^No single character or unit in your army may cost more than")
+            # The whole header row: another chart of the rulebook opens on "Points Level:".
+            + count_src(src, r'^#chart\(\(\(\s*"Points Level:"\s*,\s*"Special Units:"\s*,'
+                             r'\s*"Rare Units:"\s*\)'))
+
+
+def composition_limit(col: dict, b: int) -> int:
+    """A src/composition.json duplicates column's limit at `b` full bands."""
+    f = col["formula"]
+    v = f.get("base", 0) + f["bands"] * b
+    return max(v, col["at-least"]) if "at-least" in col else v
+
+
+def duplicates_example_wrong(rulebook: dict) -> list[str]:
+    """Each figure the example under the DUPLICATE CHOICES chart gives that
+    src/composition.json does not. The example stays prose in the book, so
+    nothing writes it from the file: at every points level it names, it must
+    allow as many of one Special and one Rare unit as the formula does."""
+    dup = json.loads(COMPOSITION.read_text(encoding="utf-8"))["duplicates"]
+    chapter = next((c for c in rulebook.get("chapters", [])
+                    if c["title"].upper() == "CHOOSING YOUR ARMY"), None)
+    head = heads_under(chapter).get("DUPLICATE CHOICES", {}) if chapter else {}
+    wrong = []
+    for line in head.get("text", "").split("\n"):
+        if not re.match(r"Example\b", line.strip()):
+            continue
+        levels = list(re.finditer(r"\b(\d+) points\b", line))
+        for i, m in enumerate(levels):
+            # A level's figures run to the next level the example names.
+            part = line[m.end():levels[i + 1].start() if i + 1 < len(levels) else None]
+            points = int(m.group(1))
+            for col in ("special", "rare"):
+                want = composition_limit(dup[col], points // dup["band"])
+                f = re.search(rf"\b(\w+) of (?:the same|each) {col} unit\b", part, re.I)
+                if not f:
+                    wrong.append(f"names no number of one {col} unit at {points} points, "
+                                 f"where src/{COMPOSITION.name} gives {want}")
+                elif count_of(f.group(1)) != want:
+                    wrong.append(f"allows {f.group(1)} of one {col} unit at {points} points, "
+                                 f"where src/{COMPOSITION.name} gives {want}")
+    return wrong
+
+
+def composition_from_src() -> dict:
+    """What exporter/composition.py should read off CHOOSING YOUR ARMY, from
+    src/composition.json: each category's percentages, the cost limit, and the
+    duplicates chart in the shape duplicates_of gives it."""
+    data = json.loads(COMPOSITION.read_text(encoding="utf-8"))
+    categories = {}
+    for key in COMPOSITION_CATEGORIES:
+        c = data[key]
+        cat = {"minPercent": c["min"] / 100} if "min" in c else {}
+        # The page says there is no maximum, which composition.py reads as None.
+        cat["maxPercent"] = c["max"] / 100 if "max" in c else None
+        categories[key] = cat
+    dup = data["duplicates"]
+    band, (first, last) = dup["band"], dup["print"]
+    duplicates = {
+        key: {"bands": [{"minPoints": b * band, "maxPoints": (b + 1) * band - 1,
+                         "max": composition_limit(dup[key], b)}
+                        for b in range(first, last + 1)],
+              "beyond": {"everyPoints": band, "add": dup[key]["formula"]["bands"]}}
+        for key in ("special", "rare")
+    }
+    return {"pointsCategories": categories,
+            "singleUnitMaxPercent": data["cost-limit"]["max"] / 100,
+            "duplicates": duplicates}
+
+
 TEXT_PARTS = ("rules", "items", "upgrades", "lores", "prose", "units",
               "weapons", "chapters")
 
@@ -1210,6 +1293,32 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if charts[(ch, name)] != expected[(ch, name)]:
                     fail(f"rulebook: {ch or 'the front matter'} sets the {name} chart "
                          f"{charts[(ch, name)]} times, expected {expected[(ch, name)]}")
+            # The army composition limits have no record either: a sentence
+            # left in markup as well prints twice, a call doubled is counted,
+            # and a call lost, moved under another head or swapped with another
+            # reads back off the page as a value src/composition.json does not give.
+            if left := composition_markup_in_src(src):
+                fail(f"rulebook: rulebook.typ still has army composition markup ({left}); "
+                     f"src/{COMPOSITION.name} sets it")
+            calls = Counter(re.findall(COMPOSITION_CALL, src, re.M))
+            for key in COMPOSITION_KEYS:
+                if calls[key] != 1:
+                    fail(f"rulebook: rulebook.typ sets the composition {key} {calls[key]} times, "
+                         f"expected 1")
+            comp_want = composition_from_src()
+            comp_got = data["composition"]
+            pairs = [(f"pointsCategories.{k}",
+                      {f: v for f, v in comp_got.get("pointsCategories", {}).get(k, {}).items()
+                       if f != "expendable"},
+                      comp_want["pointsCategories"][k]) for k in COMPOSITION_CATEGORIES]
+            pairs += [(k, comp_got.get(k), comp_want[k])
+                      for k in ("singleUnitMaxPercent", "duplicates")]
+            for path, got_v, want_v in pairs:
+                if got_v != want_v:
+                    fail(f"rulebook: composition {path} reads {got_v!r} on the page, "
+                         f"src/{COMPOSITION.name} gives {want_v!r}")
+            for wrong in duplicates_example_wrong(book):
+                fail(f"rulebook: the DUPLICATE CHOICES example {wrong}")
             want["rules"] = rulebook_rules_in_src()
             want["items"] = rulebook_items_in_src()
             want["spells"] = rulebook_spells_in_src()
@@ -1303,7 +1412,13 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                     if c["raw"] not in plain_markup:
                         fail(f"{slug}: constraint {c['raw'][:50]!r} not in source")
         else:
+            # src/composition.json writes these sentences, not the markup: they
+            # are held to the file in 1 and to the page in 3.
+            written = {f"pointsCategories.{k}.{p}" for k in COMPOSITION_CATEGORIES
+                       for p in ("minPercent", "maxPercent")} | {"singleUnitMaxPercent"}
             for key, sentence in data["composition"].get("sources", {}).items():
+                if key in written:
+                    continue
                 if sentence not in plain_markup:
                     fail(f"rulebook: composition {key} sentence not in source: {sentence[:50]!r}")
 
