@@ -6,6 +6,8 @@
 // Only the typesetting differs here - see the colophon below.
 
 #import "template.typ": *
+// The rulebook's data, seven sections, each set where its chapter calls for it.
+#let core = core-rules(json("/src/core-rules.json"))
 
 #book-meta(
   slug: "rulebook",
@@ -1261,7 +1263,7 @@ Count how many models in your unit are shooting and roll that number of dice. It
 
 Not all shots have the same chance of hitting. Some warriors are simply better at aiming than others, as reflected in a higher Ballistic Skill (BS). The higher the individual's BS, the greater their chance of hitting.
 
-#roll-chart(json("/src/rolls.json"), "to-hit-shooting")
+#roll-chart(core.rolls, "to-hit-shooting")
 
 Each dice that rolls a number equal to or greater than the value required has scored a hit. Each dice that rolls less is a miss.
 
@@ -1269,12 +1271,12 @@ Each dice that rolls a number equal to or greater than the value required has sc
 
 If the required To Hit score is 7 or more, it is still possible to hit the target. As it is impossible to roll a 7 or better on a D6, you will first need to roll a 6. Then, for each shot scoring a 6, you need to roll a further score as shown on the chart below. So, for example, in order to score an 8, you must first roll a 6 followed by a 3 or better.
 
-#roll-chart(json("/src/rolls.json"), "to-hit-shooting", ladder: "second-roll")
+#roll-chart(core.rolls, "to-hit-shooting", ladder: "second-roll")
 #chartlabel("TO HIT SCORE OF 1 OR LESS")
 
 Troops with a high BS have a To Hit score of 1, 0 or even a negative number (as shown above). If shooting modifiers result in a required score of 1 or less, the model has an increased change to hit the target. If the model first fails To Hit, they may re-roll the result as shown on the chart below:
 
-#roll-chart(json("/src/rolls.json"), "to-hit-shooting", ladder: "re-roll")
+#roll-chart(core.rolls, "to-hit-shooting", ladder: "re-roll")
 
 === SHOOTING MODIFIERS
 
@@ -1340,7 +1342,7 @@ To determine whether a hit causes a wound, compare the weapon's Strength (not th
 
 Pick up all the dice that have hit, and roll them again. Then, consult the To Wound chart, cross-referencing the weapon's Strength (S) with the target's Toughness (T). The number indicated is the minimum score on a D6 needed to convert the hit into a wound. Any dice that equal or beat the score shown on the chart have successfully scored a wound. A To Wound roll of a 1 on a D6 always fails, regardless of any dice modifiers.
 
-#roll-chart(json("/src/rolls.json"), "to-wound")
+#roll-chart(core.rolls, "to-wound")
 
 == 5. SAVING THROWS
 
@@ -1356,7 +1358,7 @@ For example, a model with a 6+ save (or +1) that adds a piece of equipment that 
 
 Note that a save of any kind can never be better than 2+. This does not prevent a model having items or special rules that would take the save even lower, it simply caps the saving throw at 2+.
 
-#roll-chart(json("/src/rolls.json"), "save")
+#roll-chart(core.rolls, "save")
 
 === NEGATIVE ARMOUR SAVE MODIFIERS
 
@@ -1366,7 +1368,7 @@ An attack of Strength 4 inflicts a save modifier of \-1, with the modifier growi
 
 For example, a model with a 3+ armour save is hit by a Strength 5 Attack with a resulting \-2 modifier. This means the model now only has a 5+ save left to try and save the Wound.
 
-#roll-chart(json("/src/rolls.json"), "save-modifier")
+#roll-chart(core.rolls, "save-modifier")
 
 === INVULNERABLE SAVES
 
@@ -1521,7 +1523,7 @@ If you roll too low, the Attack has missed, and if you equal or beat the require
 
 To determine whether or not hits are scored, roll a D6 for each Attack a model gets to make. The dice roll needed to score a hit on your enemy depends on the relative Weapon Skills of the attacker and the target. Compare the Weapon Skill of the model striking blows with that of the target model and consult the To Hit chart below to find out the minimum score needed to hit.
 
-#roll-chart(json("/src/rolls.json"), "to-hit-combat")
+#roll-chart(core.rolls, "to-hit-combat")
 
 === ROLL TO WOUND
 
@@ -1535,7 +1537,7 @@ Remember to roll dice separately for models with different Strength values. Some
 
 In the boxes where there are two values listed, this means that in order to successfully score a Wound, you must first roll a 6, followed by another D6. In situations where the roll might have a modifier to it, this primarily affects the second roll before the first. For example, a Strength 2 Attack with a +1 modifier treats Toughness 5 as only requiring to roll a 6+ To Wound, rather than a 6+ followed by a 2+.
 
-#roll-chart(json("/src/rolls.json"), "to-wound")
+#roll-chart(core.rolls, "to-wound")
 
 === TAKE SAVING THROWS
 
@@ -1543,7 +1545,7 @@ In the boxes where there are two values listed, this means that in order to succ
 
 As before in the Shooting phase, the enemy player can try to 'save' models that have been wounded by rolling a D6 for each wound suffered by their troops. If they roll equal to or greater than the model's save (after any modifiers have been applied) the wound has been deflected by its armour. See "Saving Throws" of the Shooting Phase if you need a reminder about the different types of save and how they work. Remember that wounds caused by Strength 4 or higher inflict a saving throw modifier on armour saves.
 
-#roll-chart(json("/src/rolls.json"), "save-modifier")
+#roll-chart(core.rolls, "save-modifier")
 
 === REMOVE CASUALTIES
 
@@ -1948,7 +1950,7 @@ Some special rules, especially in the Warhammer Armies books, will affect models
 
 Eventually you are likely to come upon situations where two opposing special rules are in play. In these cases, the two special rules will simply cancel each other out either partially or completely, and neither will have an effect.
 
-#special-rules(json("/src/special-rules.json"))
+#special-rules(core.at("special-rules"))
 
 = TROOP TYPES
 
@@ -1972,7 +1974,7 @@ Each model should be mounted on a base to determine the width and depth of the u
 
 In some cases, you might be using a model that requires a larger base than described. This is completely fine, as long as you try to keep it as close as possible to the normal approved base sizes. However, you may never have a base size that is smaller than the approved base sizes listed.
 
-#troop-types(json("/src/troop-types.json"))
+#troop-types(core.at("troop-types"))
 
 = WAR MACHINES
 
@@ -2062,7 +2064,7 @@ Artillery weapons instead often have a minimum range, such as 12\-48". This mean
 
 *Special Rules:* Many weapons confer special abilities on the attacks made by the wielder, which are explained in the weapon profile. Note that any characteristics bonuses or penalties from weapons normally apply when the model actually attacks – they cannot be used for characteristic tests or spell effects etc. When a weapon does not say when the characteristic bonus applies, then it only applies when striking, or being struck, in close combat.
 
-#weapons(json("/src/weapons.json"))
+#weapons(core.weapons)
 
 == ARTILLERY
 
@@ -2945,7 +2947,7 @@ Each army list divides the forces available into several categories. In a standa
 
 #namecost("CHARACTERS", "")
 
-#composition(json("/src/composition.json"), "characters")
+#composition(core.composition, "characters")
 
 #namecost("CHARACTER MOUNTS", "")
 
@@ -2953,17 +2955,17 @@ Many characters can take different mounts as listed in each separate book. Chara
 
 #namecost("CORE UNITS", "")
 
-#composition(json("/src/composition.json"), "core")
+#composition(core.composition, "core")
 
 For every Core unit with the Expendable special rule in your army, you are required to include at least one other Core Unit without the Expendable rule.
 
 #namecost("SPECIAL UNITS", "")
 
-#composition(json("/src/composition.json"), "special")
+#composition(core.composition, "special")
 
 #namecost("RARE UNITS", "")
 
-#composition(json("/src/composition.json"), "rare")
+#composition(core.composition, "rare")
 
 #namecost("WIZARDS AND SPELL LORES", "")
 
@@ -2981,13 +2983,13 @@ Some units are incredibly rare to the point where there is a set limit on the nu
 
 #namecost("COST LIMIT", "")
 
-#composition(json("/src/composition.json"), "cost-limit")
+#composition(core.composition, "cost-limit")
 
 #namecost("DUPLICATE CHOICES", "")
 
 There is a limit on how many duplicates of each Special and Rare unit you can include in your army. This limit does not apply to the total number of Special and Rare units overall. Note that this limit applies to the basic unit type and is not dependent on the size of the unit or optional equipment. If a character has a Monstrous Creature, Monster, Chariot, Shrine or War Machine mount that is available as a Special or Rare choice, then these will also count towards the limit of duplicate choices.
 
-#composition(json("/src/composition.json"), "duplicates")
+#composition(core.composition, "duplicates")
 
 #note[_Example: if you play a 2500 points game; you may choose three of the same special unit in your army, but only one of each rare unit. At 3000 points, you may choose up to four of the same special unit, and two of the same rare unit._]
 
@@ -3178,6 +3180,6 @@ Magic items are considered to be unique – you can only have one of each in you
 
 Each model can normally only carry one of each type of magic item. Magic items are divided into six categories: Magic Weapons, Magic Armour, Talismans, Enchanted Items, Arcane Items and Magic Standards. A model can only ever choose one item from each category, unless specified.
 
-#magic-items(json("/src/magic-items.json"))
+#magic-items(core.at("magic-items"))
 
-#spells(json("/src/spells.json"))
+#spells(core.spells)

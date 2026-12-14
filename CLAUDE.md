@@ -78,13 +78,13 @@ one self-contained Typst file — front matter, metadata, colophon, every entry 
 importing `src/template.typ`. There is no intermediate representation to keep
 in step, no manifest listing the books, and no generator to re-run. Adding a
 unit means copying the entry above it and editing the values. The one
-exception is in the rulebook: its special rules are `src/special-rules.json`,
-its common magic items `src/magic-items.json`, its eight lores
-`src/spells.json`, its troop types `src/troop-types.json`, its weapons and
-armour `src/weapons.json`, its to-hit, to-wound and save charts, as formulas,
-`src/rolls.json` and its army composition limits and duplicate choices
-`src/composition.json`, which the book reads with `json()`. Those files are
-hand-edited source too, not generated output.
+exception is in the rulebook: its data is one file, `src/core-rules.json`, in
+seven sections — its special rules under `special-rules`, its common magic
+items under `magic-items`, its eight lores under `spells`, its troop types
+under `troop-types`, its weapons and armour under `weapons`, its to-hit,
+to-wound and save charts, as formulas, under `rolls` and its army composition
+limits and duplicate choices under `composition` — which the book reads once
+with `json()`. That file is hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -100,10 +100,10 @@ Four things read *out* of that, none write back into it:
   produces must be committed before it can ship.
 - **`extract/rule_nodes.py` / `item_nodes.py`** write memory-graph nodes for
   an external consumer. `rule_nodes.py` reads the special rules from
-  `src/special-rules.json` and the troop types from `src/troop-types.json`;
-  the common magic items are in `src/magic-items.json`, which `item_nodes.py`
-  does not read yet. They preserve hand-written `## Traps` sections across
-  regeneration — don't clobber those.
+  `special-rules` in `src/core-rules.json` and the troop types from its
+  `troop-types`; the common magic items are in its `magic-items`, which
+  `item_nodes.py` does not read yet. They preserve hand-written `## Traps`
+  sections across regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
   builder as the builder's own per-army files. It parses no Typst: every record
@@ -159,9 +159,7 @@ prose as it goes.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book, `src/special-rules.json`, `src/magic-items.json`,
-  `src/spells.json`, `src/troop-types.json`, `src/weapons.json`,
-  `src/rolls.json`, `src/composition.json` or `template.typ` →
+- Changed a book, `src/core-rules.json` or `template.typ` →
   `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
@@ -228,19 +226,23 @@ next column or page rather than splitting. Only a rule taller than a column
 still breaks. A magic-item section or lore is balanced without `whole:` and its
 records run on as before.
 
-The rulebook's special rules are written in `src/special-rules.json`, its
-common magic items in `src/magic-items.json`, its eight lores in
-`src/spells.json`, its twelve troop types in `src/troop-types.json`, its
-weapons and armour in `src/weapons.json`, its to-hit, to-wound and save
-charts in `src/rolls.json` and its army composition limits and duplicate
-choices in `src/composition.json`, not in `rulebook.typ`, which sets them with
-`#special-rules(json(..))`, `#magic-items(json(..))`, `#spells(json(..))`,
-`#troop-types(json(..))`, `#weapons(json(..))`, once per chart,
-`#roll-chart(json(..), ..)` and, once per limit, `#composition(json(..), ..)`.
-A rule is `{"name": .., "body": [..]}` under `rules`, or under a group's
-`rules` in `groups`, both required. A magic item, in a section's `items`, is
-`{"name": .., "cost": .., "body": [..]}` with `type`, `only`, `bound`,
-`one-use` and `common` where it has them, as `magic-item` takes them; a
+The rulebook's data is written in `src/core-rules.json`, not in
+`rulebook.typ`. Its top level holds exactly seven keys, all required, each a
+section: its special rules are `special-rules`, its common magic items
+`magic-items`, its eight lores `spells`, its twelve troop types
+`troop-types`, its weapons and armour `weapons`, its to-hit, to-wound and save
+charts `rolls` and its army composition limits and duplicate choices
+`composition`; an unknown or missing key is a compile error naming
+`core-rules.json`. The book reads the file once, with
+`#let core = core-rules(json(..))`, and sets the sections with
+`#special-rules(core.at("special-rules"))`, `#magic-items(core.at(..))`,
+`#spells(core.spells)`, `#troop-types(core.at(..))`, `#weapons(core.weapons)`,
+once per chart, `#roll-chart(core.rolls, ..)` and, once per limit,
+`#composition(core.composition, ..)`. A rule is `{"name": .., "body": [..]}`
+under `rules`, or under a group's `rules` in `groups`, both required. A magic
+item, in a section's `items`, is `{"name": .., "cost": .., "body": [..]}` with
+`type`, `only`, `bound`, `one-use` and `common` where it has them, as
+`magic-item` takes them; a
 section, under `sections`, is its `category`, an optional `intro` and its
 `items`, and the first runs on from the chapter's opening rules. A spell, in a
 lore's `spells`, is `{"name": .., "level": .., "body": [..]}` with `cast` where
@@ -312,7 +314,7 @@ Rare's `{"base": -1, "bands": 1}` with `at-least` 1 is one of each Rare unit at
 coefficient is 1 or more too, since the chart's last row prints it as what
 each band past it adds; for the same reason `at-least` must no longer raise
 the limit at the last row printed. A body,
-an intro or a note, in any of the other five files, is a list of blocks: a
+an intro or a note, in any of the other five sections, is a list of blocks: a
 string is a paragraph, and so is a list of runs — each a string,
 `{"emph": ..}` or `{"strong": ..}` — where it has emphasis;
 `{"head": ..}` is a run-in head, `{"note": ..}` an italic note,

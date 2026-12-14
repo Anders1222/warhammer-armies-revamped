@@ -1603,17 +1603,18 @@
 
 // --- the rulebook's data ----------------------------------------------------
 
-// Part of the rulebook is set from data: its special rules, from
-// `src/special-rules.json`, its common magic items, from
-// `src/magic-items.json`, its eight lores, from `src/spells.json`, its twelve
-// troop types, from `src/troop-types.json`, its weapons and armour, from
-// `src/weapons.json`, its to-hit, to-wound and save charts, from
-// `src/rolls.json`, and its army composition limits and duplicates chart,
-// from `src/composition.json`. All seven files are source, not generated
-// output: a rule, an item, a spell, a troop type or a weapon is added or
-// edited there, as is a chart's formula or a composition limit, and nothing
-// writes the files. The book reads each with `json()` and passes it here, so
-// the template does no I/O.
+// Part of the rulebook is set from data, one file, `src/core-rules.json`, in
+// seven sections, the keys of its top level: its special rules, in
+// `special-rules`, its common magic items, in `magic-items`, its eight lores,
+// in `spells`, its twelve troop types, in `troop-types`, its weapons and
+// armour, in `weapons`, its to-hit, to-wound and save charts, in `rolls`, and
+// its army composition limits and duplicates chart, in `composition`. The
+// file is source, not generated output: a rule, an item, a spell, a troop
+// type or a weapon is added or edited there, as is a chart's formula or a
+// composition limit, and nothing writes the file. The book reads it once with
+// `json()`, passes it to `core-rules`, which checks that it holds the seven
+// sections and no other, and passes each section here, so the template does
+// no I/O.
 //
 // The first five write a body as a list of blocks, each one of:
 //   "text"                                     a paragraph
@@ -1657,6 +1658,25 @@
   if _typeof(d.at(key)) != kind {
     panic(where + ": " + key + " must be " + what + ", not " + repr(_typeof(d.at(key))))
   }
+}
+
+// The top level of `src/core-rules.json`: the seven sections, all required
+// and no other, each checked by the function that sets it. Returns the data.
+#let _CORE_RULES_KEYS = ("special-rules", "magic-items", "spells", "troop-types",
+  "weapons", "rolls", "composition")
+
+#let core-rules(data) = {
+  if _typeof(data) != dictionary {
+    panic("core-rules.json: the data must be a dictionary of sections, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _CORE_RULES_KEYS, "core-rules.json")
+  for key in _CORE_RULES_KEYS {
+    if key not in data {
+      panic("core-rules.json, " + key + ": the section is missing; all seven are required")
+    }
+  }
+  data
 }
 
 // A paragraph in runs, each set as the markup it stands for set it: `emph` as
@@ -1768,12 +1788,12 @@
 
 // --- the rulebook's special rules -------------------------------------------
 
-// The rules of the rulebook's SPECIAL RULES chapter, from
-// `src/special-rules.json`. `rules` are the chapter's own rules, in order;
+// The rules of the rulebook's SPECIAL RULES chapter, from `special-rules` in
+// `src/core-rules.json`. `rules` are the chapter's own rules, in order;
 // `groups` follow them, each a level-2 heading over its `rules`. Both are
-// required, empty if there are none, as the Python readers of the file index
-// them. A rule is its `name`, set as a level-3 heading, and its `body`, a list
-// of blocks.
+// required, empty if there are none, as the Python readers of the section
+// index them. A rule is its `name`, set as a level-3 heading, and its `body`,
+// a list of blocks.
 //
 // It emits what the markup it replaced did - headings, the same helpers, a
 // paragraph break between blocks as a blank line was - and as plain content,
@@ -1832,9 +1852,9 @@
 // --- the rulebook's common magic items --------------------------------------
 
 // The six category sections of the rulebook's MAGIC ITEMS chapter, from
-// `src/magic-items.json`. The chapter's head and its rules for choosing items
-// stay in the book's markup; the sections, their intros and their items are
-// the data.
+// `magic-items` in `src/core-rules.json`. The chapter's head and its rules for
+// choosing items stay in the book's markup; the sections, their intros and
+// their items are the data.
 //
 // `sections` are set in the order written, one per category, each its
 // `category` - one of `MAGIC_ITEM_KINDS`, which also titles it - an optional
@@ -1937,8 +1957,8 @@
 
 // --- the rulebook's lores ---------------------------------------------------
 
-// The rulebook's eight lores of magic, from `src/spells.json`, each a chapter
-// of its own after the magic items.
+// The rulebook's eight lores of magic, from `spells` in `src/core-rules.json`,
+// each a chapter of its own after the magic items.
 //
 // `lores` are set in the order written, at least one, each its `title`, which
 // heads its chapter, and its `spells`, at least one, each with a body. No two
@@ -2015,8 +2035,9 @@
 // --- the rulebook's troop types ---------------------------------------------
 
 // The twelve troop types of the rulebook's TROOP TYPES chapter, from
-// `src/troop-types.json`. The chapter's head, its opening paragraph and its
-// four opening sections stay in the book's markup; the types are the data.
+// `troop-types` in `src/core-rules.json`. The chapter's head, its opening
+// paragraph and its four opening sections stay in the book's markup; the
+// types are the data.
 //
 // `types` are set in the order written, at least one, each a level-2 heading
 // of its `name`. No two types share a name, in any case, since the page prints
@@ -2316,9 +2337,10 @@
 // --- the rulebook's weapons and armour --------------------------------------
 
 // The close combat weapons, missile weapons and armour of the rulebook's
-// WEAPONS & ARMOUR chapter, from `src/weapons.json`. The chapter's head, its
-// opening paragraphs and WEAPON PROFILES stay in the book's markup, and so
-// does ARTILLERY after them; the three sections are the data.
+// WEAPONS & ARMOUR chapter, from `weapons` in `src/core-rules.json`. The
+// chapter's head, its opening paragraphs and WEAPON PROFILES stay in the
+// book's markup, and so does ARTILLERY after them; the three sections are the
+// data.
 //
 // The sections are `close-combat`, `missile` and `armour`, all three required
 // and set in that order whatever order they are written, each a level-2
@@ -2487,8 +2509,9 @@
 // --- the rulebook's to-hit, to-wound and save charts ------------------------
 
 // The to-hit, to-wound and save charts of the rulebook's SHOOTING and CLOSE
-// COMBAT chapters, from `src/rolls.json`. The file holds each chart as the
-// formula it follows, never its cells: `roll-chart` computes every cell.
+// COMBAT chapters, from `rolls` in `src/core-rules.json`. The section holds
+// each chart as the formula it follows, never its cells: `roll-chart`
+// computes every cell.
 //
 // Five tables, all required, each with its own inputs:
 //   to-hit-combat    attacker and target, each a Weapon Skill, in `steps`
@@ -2524,7 +2547,8 @@
 //
 // The book calls `roll-chart` with a table's key where its chart goes, and
 // to-hit-shooting's two ladders with `ladder:` "second-roll" and "re-roll".
-// Each call checks the whole file, so an error anywhere in it stops the build.
+// Each call checks the whole section, so an error anywhere in it stops the
+// build.
 
 // The die's arithmetic, not data: a 7 is a 6 and then a 2+, and a 1 a re-roll
 // on 6+.
@@ -2584,7 +2608,7 @@
   if k == "base" { c } else { c * at.at(k) }).sum()
 
 #let _roll-table(data, key, spec) = {
-  let where = "rolls.json, " + key
+  let where = "core-rules.json, rolls, " + key
   if key not in data { panic(where + ": the table is missing; all five are required") }
   let t = data.at(key)
   if _typeof(t) != dictionary {
@@ -2665,9 +2689,10 @@
 
 #let _rolls-check(data) = {
   if _typeof(data) != dictionary {
-    panic("rolls.json: the data must be a dictionary of tables, not " + repr(_typeof(data)))
+    panic("core-rules.json, rolls: the data must be a dictionary of tables, not "
+      + repr(_typeof(data)))
   }
-  _closed(data, _ROLL_TABLES.keys(), "rolls.json")
+  _closed(data, _ROLL_TABLES.keys(), "core-rules.json, rolls")
   for (key, spec) in _ROLL_TABLES { _roll-table(data, key, spec) }
   // A save is rolled on one die, and nothing else bounds it: a sign slipped or
   // an `at-least` left out would print a 0+ or a 12+.
@@ -2675,7 +2700,7 @@
   for m in range(t.print.first(), t.print.last() + 1) {
     let s = _roll-score(t, _ROLL_TABLES.save, m)
     if s < 2 or s > 6 {
-      panic("rolls.json, save: a modifier of +" + str(m) + " gives a save of "
+      panic("core-rules.json, rolls, save: a modifier of +" + str(m) + " gives a save of "
         + _signed(s) + "+; a save is from 2+ to 6+")
     }
   }
@@ -2723,7 +2748,7 @@
     }
     if ladder not in t {
       panic("roll-chart, " + key + ": the " + ladder + " ladder needs " + ladder
-        + " in rolls.json")
+        + " in core-rules.json, rolls")
     }
     let r = t.at(ladder)
     let rows = if ladder == "second-roll" {
@@ -2763,9 +2788,10 @@
 // --- the rulebook's army composition ----------------------------------------
 
 // The army composition limits of the rulebook's CHOOSING YOUR ARMY chapter and
-// its DUPLICATE CHOICES chart, from `src/composition.json`. The file holds the
-// limits as values and the chart as the formula it follows, never its cells:
-// `composition` writes every sentence and every cell from them.
+// its DUPLICATE CHOICES chart, from `composition` in `src/core-rules.json`.
+// The section holds the limits as values and the chart as the formula it
+// follows, never its cells: `composition` writes every sentence and every
+// cell from them.
 //
 // Six keys, all required:
 //   characters, core,  the share of the army's points the category takes:
@@ -2777,7 +2803,7 @@
 //                      (from, to), the rows printed, counted in bands from 0;
 //                      and `special` and `rare`, its two columns
 // A column is a `formula` on `bands`, the number of full bands in the game's
-// size, written as rolls.json writes one, and an optional `at-least`: with a
+// size, written as `rolls` writes one, and an optional `at-least`: with a
 // band of 1000, 2500 points is 2 bands, and Rare's (base: -1, bands: 1) with
 // at-least 1 allows one of each Rare unit there. Every limit printed is 1 or
 // more. The chart's last row prints the `bands` coefficient as what each band
@@ -2785,7 +2811,8 @@
 // raises the limit at the last row printed.
 //
 // The book calls `composition` with a key where its sentences or chart go.
-// Each call checks the whole file, so an error anywhere in it stops the build.
+// Each call checks the whole section, so an error anywhere in it stops the
+// build.
 
 // Each category, by key, and the name its sentences print.
 #let _COMPOSITION_CATEGORIES = (
@@ -2798,9 +2825,9 @@
 // The duplicates chart's columns, in the order its header names them.
 #let _COMPOSITION_COLUMNS = ("special", "rare")
 
-// A key of the file, there and a dictionary.
+// A key of the section, there and a dictionary.
 #let _composition-part(data, key, what) = {
-  let where = "composition.json, " + key
+  let where = "core-rules.json, composition, " + key
   if key not in data { panic(where + ": missing; all six keys are required") }
   let d = data.at(key)
   if _typeof(d) != dictionary {
@@ -2821,12 +2848,13 @@
 
 #let _composition-check(data) = {
   if _typeof(data) != dictionary {
-    panic("composition.json: the data must be a dictionary of limits, not " + repr(_typeof(data)))
+    panic("core-rules.json, composition: the data must be a dictionary of limits, not "
+      + repr(_typeof(data)))
   }
-  _closed(data, _COMPOSITION_KEYS, "composition.json")
+  _closed(data, _COMPOSITION_KEYS, "core-rules.json, composition")
   let mins = (:)
   for key in _COMPOSITION_CATEGORIES.keys() {
-    let where = "composition.json, " + key
+    let where = "core-rules.json, composition, " + key
     let c = _composition-part(data, key, "min and max")
     _closed(c, ("min", "max"), where)
     for k in ("min", "max") { if k in c { _roll-int(c, k, 1, 100, where) } }
@@ -2838,15 +2866,15 @@
   // Every minimum has to be met at once, out of the one army.
   let total = mins.values().sum(default: 0)
   if total > 100 {
-    panic("composition.json, " + mins.keys().join(", ") + ": the minimums add up to "
+    panic("core-rules.json, composition, " + mins.keys().join(", ") + ": the minimums add up to "
       + str(total) + "%, more than the army's 100%")
   }
 
   let c = _composition-part(data, "cost-limit", "max")
-  _closed(c, ("max",), "composition.json, cost-limit")
-  _roll-int(c, "max", 1, 100, "composition.json, cost-limit")
+  _closed(c, ("max",), "core-rules.json, composition, cost-limit")
+  _roll-int(c, "max", 1, 100, "core-rules.json, composition, cost-limit")
 
-  let where = "composition.json, duplicates"
+  let where = "core-rules.json, composition, duplicates"
   let d = _composition-part(data, "duplicates", "band, print, special and rare")
   _closed(d, ("band", "print") + _COMPOSITION_COLUMNS, where)
   _troop-key(d, "band", "a whole number of at least 1", v => _whole(v, 1), where)

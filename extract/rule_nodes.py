@@ -4,8 +4,9 @@ one per named sub-rule, and one per troop type.
 Zero-LLM by design, in the same spirit as jarvis/hooks/memory-graph.py: the
 rulebook already declares every rule, its text, its sub-rules and (via the
 TROOP TYPES chapter) which troop types issue what. So the skeleton is a parse,
-not a reconstruction, and it can be regenerated whenever special-rules.json,
-where the rules live, or troop-types.json, where the troop types do, changes.
+not a reconstruction, and it can be regenerated whenever core-rules.json
+changes, where the rules live under `special-rules` and the troop types under
+`troop-types`.
 
 What is generated:  name, one-line effect, full text, source line, sub-rules,
                     issuing troop types, rider/mount transfer status, edges
@@ -26,8 +27,7 @@ import re
 import sys
 
 RULEBOOK = "src/rulebook.typ"
-SPECIAL_RULES = "src/special-rules.json"
-TROOP_TYPES = "src/troop-types.json"
+CORE_RULES = "src/core-rules.json"
 # A troop type's valued sections in printed order, around its body, and its figures.
 SECTIONS_BEFORE_BODY = ("ranks", "supporting-attacks", "special-rules")
 SECTIONS_AFTER_BODY = ("unit-strength", "line-of-sight")
@@ -114,23 +114,28 @@ def para(b):
         run if isinstance(run, str) else next(iter(run.values())) for run in b)
 
 
-def load_rules(path):
-    """Special rules, each with its prose and any named sub-rules.
-
-    The rules live in special-rules.json: the ungrouped ones, then each
-    group's. A body block is a paragraph, as a string or as a list of runs
-    whose text is joined, or a dictionary: a `head` opens a sub-rule, a `note`
-    is its text, a `chart` a `cell | cell` line per row and a `list` a
-    `- item` line per item, each item a paragraph as above, so Markdown reads
-    it as a list; a `diagram` has no text. `line` is the line of the rule's
-    `name` key or the sub-rule's `head` key in the file, which the node cites
-    as its source.
-    """
+def load_core_rules(path):
+    """core-rules.json, every object an `Obj` that knows the lines of its keys,
+    which the nodes cite."""
     text = open(path, encoding="utf-8").read()
     plain = json.loads(text)
     data = read_json(text, path)
     assert data == plain, "%s: the line reader disagrees with json.loads" % path
+    return data
 
+
+def load_rules(data):
+    """Special rules, each with its prose and any named sub-rules.
+
+    The rules live in core-rules.json under `special-rules`, passed here as
+    `data`: the ungrouped ones, then each group's. A body block is a
+    paragraph, as a string or as a list of runs whose text is joined, or a
+    dictionary: a `head` opens a sub-rule, a `note` is its text, a `chart` a
+    `cell | cell` line per row and a `list` a `- item` line per item, each item
+    a paragraph as above, so Markdown reads it as a list; a `diagram` has no
+    text. `line` is the line of the rule's `name` key or the sub-rule's `head`
+    key in the file, which the node cites as its source.
+    """
     rules = []
     for r in data["rules"] + [r for g in data["groups"] for r in g["rules"]]:
         cur = {"name": r["name"], "line": r.lines["name"],
@@ -158,10 +163,10 @@ def check_rulebook(path):
     """Exit if the rulebook's SPECIAL RULES or TROOP TYPES chapter still has a
     heading.
 
-    The rules are read from special-rules.json alone and the troop types from
-    troop-types.json alone, so one left in the rulebook as a `=== NAME` or
-    `== NAME` heading - by a rebase of a branch from before the move, say -
-    would otherwise get no node and no warning.
+    The rules are read from core-rules.json's `special-rules` alone and the
+    troop types from its `troop-types` alone, so one left in the rulebook as a
+    `=== NAME` or `== NAME` heading - by a rebase of a branch from before the
+    move, say - would otherwise get no node and no warning.
     """
     chapter = ""
     for i, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
@@ -169,12 +174,12 @@ def check_rulebook(path):
             chapter = line[2:].strip()
         elif chapter.startswith("SPECIAL RULES") and re.match(r"==+ ", line):
             sys.exit("%s:%d: %r is a heading in SPECIAL RULES, where there should "
-                     "be none: special rules are written in %s"
-                     % (path, i, line.strip(), SPECIAL_RULES))
+                     "be none: special rules are written in %s, special-rules"
+                     % (path, i, line.strip(), CORE_RULES))
         elif chapter.startswith("TROOP TYPES") and line.startswith("== "):
             sys.exit("%s:%d: %r is a heading in TROOP TYPES, where there should "
-                     "be none: troop types are written in %s"
-                     % (path, i, line.strip(), TROOP_TYPES))
+                     "be none: troop types are written in %s, troop-types"
+                     % (path, i, line.strip(), CORE_RULES))
 
 
 WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
@@ -245,13 +250,14 @@ def troop_sentences(t):
     return said
 
 
-def load_troop_types(path):
+def load_troop_types(data):
     """Troop types: prose, figures, the rules each GRANTS, and the rider/mount
     transfer list.
 
-    The types live in troop-types.json, each a `name`, its figures as values,
-    from which the template writes the page's stock sentences, and its blocks.
-    Two lists live in this chapter and they mean opposite things. A type's
+    The types live in core-rules.json under `troop-types`, passed here as
+    `data`, each a `name`, its figures as values, from which the template
+    writes the page's stock sentences, and its blocks. Two lists live in this
+    chapter and they mean opposite things. A type's
     `special-rules`, printed under "X are subject to the following special
     rules:", is a GRANT. A `whole-model` block, under Cavalry's "if either the
     rider or the mount has one of the following ... then the whole model has
@@ -264,11 +270,6 @@ def load_troop_types(path):
     `line` is the line of the type's `name` key in the file, which the node
     cites as its source.
     """
-    text = open(path, encoding="utf-8").read()
-    plain = json.loads(text)
-    data = read_json(text, path)
-    assert data == plain, "%s: the line reader disagrees with json.loads" % path
-
     types, transfers = [], []
     for t in data["types"]:
         notes, said = t.get("notes", {}), troop_sentences(t)
@@ -346,8 +347,9 @@ def main():
     a = ap.parse_args()
 
     check_rulebook(RULEBOOK)
-    rules = load_rules(SPECIAL_RULES)
-    types, transfers = load_troop_types(TROOP_TYPES)
+    core = load_core_rules(CORE_RULES)
+    rules = load_rules(core["special-rules"])
+    types, transfers = load_troop_types(core["troop-types"])
     names = {r["name"] for r in rules}
 
     def base_of(s):
@@ -425,7 +427,7 @@ def main():
                                                        (r["subs"][0]["body"] if r["subs"] else []))),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/core-rules.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n# %s"
             % (r["line"], title),
             body, fields, a.dry)
@@ -444,7 +446,7 @@ def main():
                  % (s["name"], title, one_line(s["body"])),
                  "type: reference"],
                 "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-                "[[wap_rules_gotchas]] · **Source:** `src/special-rules.json:%d` — "
+                "[[wap_rules_gotchas]] · **Source:** `src/core-rules.json:%d` — "
                 "generated, do not hand-edit above the Traps heading.\n\n# %s"
                 % (s["line"], s["name"]),
                 s["body"], sf, a.dry)
@@ -468,7 +470,7 @@ def main():
              "description: Troop type %s — %s" % (title, one_line(t["body"])),
              "type: reference"],
             "> **Bucket:** `references/wap-typst/rules/` · **Hub:** "
-            "[[wap_rules_gotchas]] · **Source:** `src/troop-types.json:%d` — "
+            "[[wap_rules_gotchas]] · **Source:** `src/core-rules.json:%d` — "
             "generated, do not hand-edit above the Traps heading.\n\n"
             "# Troop type: %s" % (t["line"], title),
             t["body"], fields, a.dry)
