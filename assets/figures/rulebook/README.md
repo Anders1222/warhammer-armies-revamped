@@ -36,8 +36,8 @@ does not run this drawing script. The SVG labels use Libertinus Serif, also
 used by the book, with serif fallbacks for browser previews.
 
 When changing a diagram, check its surrounding rule and caption - in
-`src/special-rules.json` for the three in the SPECIAL RULES chapter
-(img-0530, img-0541 and img-0544), in `src/rulebook.typ` for the rest - then
-inspect the compiled page. Base counts, base sizes, facing, contact edges, arc
-boundaries, casualties and measurements carry rules information and must be
-reviewed along with appearance.
+`special-rules` in `src/core-rules.json` for the three in the SPECIAL RULES
+chapter (img-0530, img-0541 and img-0544), in `src/rulebook.typ` for the
+rest - then inspect the compiled page. Base counts, base sizes, facing,
+contact edges, arc boundaries, casualties and measurements carry rules
+information and must be reviewed along with appearance.

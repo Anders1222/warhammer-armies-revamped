@@ -92,6 +92,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 
 from exporter import builder
@@ -109,16 +110,11 @@ TYPST = os.environ.get("TYPST", "typst")
 FORMAT_VERSION = 2
 SCHEMA = ROOT / "schema" / "war.schema.json"
 BUILDER_SCHEMA = ROOT / "schema" / "builder.schema.json"
-SPECIAL_RULES = ROOT / "src" / "special-rules.json"
-MAGIC_ITEMS = ROOT / "src" / "magic-items.json"
-SPELLS = ROOT / "src" / "spells.json"
-TROOP_TYPES = ROOT / "src" / "troop-types.json"
-WEAPONS = ROOT / "src" / "weapons.json"
-# The sections of src/weapons.json, by key, and the heading each prints.
+CORE_RULES = ROOT / "src" / "core-rules.json"
+# The sections of `weapons` in src/core-rules.json, by key, and the heading each prints.
 WEAPON_SECTIONS = {"close-combat": "CLOSE COMBAT WEAPONS", "missile": "MISSILE WEAPONS",
                    "armour": "ARMOUR"}
-ROLLS = ROOT / "src" / "rolls.json"
-# The charts src/rolls.json sets, by the chapter that sets them, one each.
+# The charts `rolls` in src/core-rules.json sets, by the chapter that sets them, one each.
 ROLL_CHAPTERS = {
     "SHOOTING": ("to-hit-shooting", "to-hit-shooting second-roll", "to-hit-shooting re-roll",
                  "to-wound", "save", "save-modifier"),
@@ -127,19 +123,26 @@ ROLL_CHAPTERS = {
 # The axis labels the two grids print, which no other chart has.
 ROLL_LABELS = ("TARGET'S WEAPON SKILL", "ATTACKER'S WEAPON SKILL",
                "TARGET'S TOUGHNESS", "ATTACKER'S STRENGTH")
-COMPOSITION = ROOT / "src" / "composition.json"
-# The points categories src/composition.json sets, and every key the book calls it with.
+# The points categories `composition` in src/core-rules.json sets, and every
+# key the book calls it with.
 COMPOSITION_CATEGORIES = ("characters", "core", "special", "rare")
 COMPOSITION_KEYS = COMPOSITION_CATEGORIES + ("cost-limit", "duplicates")
 # A #composition(..) call in a book's markup, by its key.
 COMPOSITION_CALL = r'^#composition\([^\n]*?,\s*"([a-z-]+)"\s*\)'
 
 
+@cache
+def core_rules(key: str):
+    """The section `key` of src/core-rules.json, the rulebook's data. Cached and
+    shared, so a caller reads it and never changes it."""
+    return json.loads(CORE_RULES.read_text(encoding="utf-8"))[key]
+
+
 def roll_charts() -> dict[str, tuple[list[str], str | None]]:
-    """The charts src/rolls.json sets in the rulebook, by name: the header row
-    each opens with, and the label after it that tells the two grids apart. A
-    grid's header follows the file's `print`."""
-    rolls = json.loads(ROLLS.read_text(encoding="utf-8"))
+    """The charts `rolls` in src/core-rules.json sets in the rulebook, by name:
+    the header row each opens with, and the label after it that tells the two
+    grids apart. A grid's header follows the section's `print`."""
+    rolls = core_rules("rolls")
 
     def span(key: str) -> list[str]:
         first, last = rolls[key]["print"]
@@ -1026,43 +1029,48 @@ def rules_heads_in_src(src: str) -> int:
 
 
 def rulebook_rules_in_src() -> int:
-    """The rulebook's special rules, which live in src/special-rules.json, not its markup."""
-    data = json.loads(SPECIAL_RULES.read_text(encoding="utf-8"))
+    """The rulebook's special rules, which live in `special-rules` in
+    src/core-rules.json, not its markup."""
+    data = core_rules("special-rules")
     return len(data["rules"]) + sum(len(g["rules"]) for g in data["groups"])
 
 
 def rulebook_items_in_src() -> int:
-    """The rulebook's common magic items, which live in src/magic-items.json, not its markup."""
-    data = json.loads(MAGIC_ITEMS.read_text(encoding="utf-8"))
+    """The rulebook's common magic items, which live in `magic-items` in
+    src/core-rules.json, not its markup."""
+    data = core_rules("magic-items")
     return sum(len(s["items"]) for s in data["sections"])
 
 
 def rulebook_spells_in_src() -> int:
-    """The rulebook's lores, which live in src/spells.json, not its markup."""
-    data = json.loads(SPELLS.read_text(encoding="utf-8"))
+    """The rulebook's lores, which live in `spells` in src/core-rules.json, not its markup."""
+    data = core_rules("spells")
     return sum(len(l["spells"]) for l in data["lores"])
 
 
 def rulebook_troop_types_in_src() -> int:
-    """The rulebook's troop types, which live in src/troop-types.json, not its markup."""
-    return len(json.loads(TROOP_TYPES.read_text(encoding="utf-8"))["types"])
+    """The rulebook's troop types, which live in `troop-types` in
+    src/core-rules.json, not its markup."""
+    return len(core_rules("troop-types")["types"])
 
 
 def troop_type_heads_in_src(src: str) -> int:
-    """The level-2 heads under TROOP TYPES: none, as the types are in src/troop-types.json."""
+    """The level-2 heads under TROOP TYPES: none, as the types are in
+    `troop-types` in src/core-rules.json."""
     m = re.search(r"^= TROOP TYPES\b[^\n]*\n(.*?)(?=^= |\Z)", src, re.S | re.M)
     return count_src(m.group(1), r"^== ") if m else 0
 
 
 def rulebook_weapons_in_src() -> dict[str, int]:
-    """The rulebook's weapons and armour by section heading, which live in src/weapons.json."""
-    data = json.loads(WEAPONS.read_text(encoding="utf-8"))
+    """The rulebook's weapons and armour by section heading, which live in
+    `weapons` in src/core-rules.json."""
+    data = core_rules("weapons")
     return {title: len(data[key]["items"]) for key, title in WEAPON_SECTIONS.items()}
 
 
 def weapon_markup_in_src(src: str) -> int:
     """The section heads under WEAPONS & ARMOUR, and the profiles before ARTILLERY:
-    none, as the sections are in src/weapons.json."""
+    none, as the sections are in `weapons` in src/core-rules.json."""
     m = re.search(r"^= WEAPONS & ARMOUR\b[^\n]*\n(.*?)(?=^= |\Z)", src, re.S | re.M)
     if not m:
         return 0
@@ -1076,7 +1084,7 @@ def roll_markup_in_src(src: str) -> int:
     """What is left of the to-hit, to-wound and save charts in a book's markup:
     a #chart opening with one of their header rows, or a grid's whatever its
     range, a grid's axis label, and the two Ballistic Skill paragraphs the
-    import flattened. None, as src/rolls.json sets them."""
+    import flattened. None, as `rolls` in src/core-rules.json sets them."""
     heads = {tuple(h) for h, _ in roll_charts().values() if h[0]}
     rows = "|".join(r"\s*,\s*".join(re.escape(json.dumps(c)) for c in h) for h in heads)
     labels = "|".join(re.escape(json.dumps(name)) for name in ROLL_LABELS)
@@ -1114,8 +1122,8 @@ def roll_charts_in_export(events: list[dict]) -> Counter:
 
 def composition_markup_in_src(src: str) -> int:
     """What is left of the army composition limits in a book's markup: a
-    sentence src/composition.json writes, or a #chart opening with the
-    DUPLICATE CHOICES header row. None, as src/composition.json sets them."""
+    sentence `composition` in src/core-rules.json writes, or a #chart opening
+    with the DUPLICATE CHOICES header row. None, as the section sets them."""
     return (count_src(src, r"^You can spend up to \d+% of your points on")
             + count_src(src, r"^You must spend a minimum of \d+% of your points on")
             + count_src(src, r"^(?:Unlike other types of units, there|There) is no maximum "
@@ -1127,7 +1135,8 @@ def composition_markup_in_src(src: str) -> int:
 
 
 def composition_limit(col: dict, b: int) -> int:
-    """A src/composition.json duplicates column's limit at `b` full bands."""
+    """A duplicates column's limit at `b` full bands, as `composition` in
+    src/core-rules.json writes the column."""
     f = col["formula"]
     v = f.get("base", 0) + f["bands"] * b
     return max(v, col["at-least"]) if "at-least" in col else v
@@ -1135,10 +1144,11 @@ def composition_limit(col: dict, b: int) -> int:
 
 def duplicates_example_wrong(rulebook: dict) -> list[str]:
     """Each figure the example under the DUPLICATE CHOICES chart gives that
-    src/composition.json does not. The example stays prose in the book, so
-    nothing writes it from the file: at every points level it names, it must
-    allow as many of one Special and one Rare unit as the formula does."""
-    dup = json.loads(COMPOSITION.read_text(encoding="utf-8"))["duplicates"]
+    `composition` in src/core-rules.json does not. The example stays prose in
+    the book, so nothing writes it from the data: at every points level it
+    names, it must allow as many of one Special and one Rare unit as the
+    formula does."""
+    dup = core_rules("composition")["duplicates"]
     chapter = next((c for c in rulebook.get("chapters", [])
                     if c["title"].upper() == "CHOOSING YOUR ARMY"), None)
     head = heads_under(chapter).get("DUPLICATE CHOICES", {}) if chapter else {}
@@ -1156,18 +1166,18 @@ def duplicates_example_wrong(rulebook: dict) -> list[str]:
                 f = re.search(rf"\b(\w+) of (?:the same|each) {col} unit\b", part, re.I)
                 if not f:
                     wrong.append(f"names no number of one {col} unit at {points} points, "
-                                 f"where src/{COMPOSITION.name} gives {want}")
+                                 f"where src/{CORE_RULES.name}'s composition gives {want}")
                 elif count_of(f.group(1)) != want:
                     wrong.append(f"allows {f.group(1)} of one {col} unit at {points} points, "
-                                 f"where src/{COMPOSITION.name} gives {want}")
+                                 f"where src/{CORE_RULES.name}'s composition gives {want}")
     return wrong
 
 
 def composition_from_src() -> dict:
     """What exporter/composition.py should read off CHOOSING YOUR ARMY, from
-    src/composition.json: each category's percentages, the cost limit, and the
-    duplicates chart in the shape duplicates_of gives it."""
-    data = json.loads(COMPOSITION.read_text(encoding="utf-8"))
+    `composition` in src/core-rules.json: each category's percentages, the cost
+    limit, and the duplicates chart in the shape duplicates_of gives it."""
+    data = core_rules("composition")
     categories = {}
     for key in COMPOSITION_CATEGORIES:
         c = data[key]
@@ -1241,17 +1251,17 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
         if slug == "rulebook":
             # Its items and lores are its JSON alone: a record left in its
             # markup as well prints twice, and a sum of the two would pass it.
-            for k, call, what, path in (
-                    ("items", "magic-item", "common magic items", MAGIC_ITEMS),
-                    ("spells", "#spell(", "lores", SPELLS)):
+            for k, call, what, key in (
+                    ("items", "magic-item", "common magic items", "magic-items"),
+                    ("spells", "#spell(", "lores", "spells")):
                 if want[k]:
                     fail(f"rulebook: rulebook.typ still has {call} markup ({want[k]}); "
-                         f"the {what} are in src/{path.name}")
+                         f"the {what} are in src/{CORE_RULES.name}'s {key}")
             # A type left as a heading prints twice; the count below sees it too,
             # but this names the cause.
             if heads := troop_type_heads_in_src(src):
                 fail(f"rulebook: rulebook.typ still has troop type headings ({heads}); "
-                     f"the troop types are in src/{TROOP_TYPES.name}")
+                     f"the troop types are in src/{CORE_RULES.name}'s troop-types")
             # A #troop-types(..) call lost or repeated drops or doubles every type.
             troop_chapter = next((c for c in book["chapters"] if c["level"] == 1
                                   and c["title"].upper() == "TROOP TYPES"), None)
@@ -1261,11 +1271,11 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 sets = sum(c["level"] == 2 for c in troop_chapter["children"])
                 if sets != (has := rulebook_troop_types_in_src()):
                     fail(f"rulebook: TROOP TYPES sets {sets} troop types, "
-                         f"src/{TROOP_TYPES.name} has {has}")
+                         f"src/{CORE_RULES.name}'s troop-types has {has}")
             # The same for the weapons and armour, section by section.
             if left := weapon_markup_in_src(src):
                 fail(f"rulebook: rulebook.typ still has weapons and armour markup ({left}); "
-                     f"the weapons and armour are in src/{WEAPONS.name}")
+                     f"the weapons and armour are in src/{CORE_RULES.name}'s weapons")
             if not any(c["level"] == 1 and c["title"].upper() == "WEAPONS & ARMOUR"
                        for c in book["chapters"]):
                 fail("rulebook: no WEAPONS & ARMOUR chapter in the export")
@@ -1274,7 +1284,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                     sets = sum(w["section"] == title for w in book["weapons"])
                     if sets != has:
                         fail(f"rulebook: WEAPONS & ARMOUR sets {sets} {title.lower()}, "
-                             f"src/{WEAPONS.name} has {has}")
+                             f"src/{CORE_RULES.name}'s weapons has {has}")
                 # A profile left in ARTILLERY's markup as well as in the data prints twice.
                 names = Counter(w["name"].casefold() for w in book["weapons"])
                 for name, n in sorted(names.items()):
@@ -1285,7 +1295,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             # or moved to another chapter is a chart missing where it is read.
             if left := roll_markup_in_src(src):
                 fail(f"rulebook: rulebook.typ still has to-hit, to-wound or save chart markup "
-                     f"({left}); src/{ROLLS.name} sets them")
+                     f"({left}); src/{CORE_RULES.name}'s rolls sets them")
             charts = roll_charts_in_export(raw[slug]["events"])
             expected = Counter((ch, name) for ch, names in ROLL_CHAPTERS.items()
                                for name in names)
@@ -1296,10 +1306,11 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             # The army composition limits have no record either: a sentence
             # left in markup as well prints twice, a call doubled is counted,
             # and a call lost, moved under another head or swapped with another
-            # reads back off the page as a value src/composition.json does not give.
+            # reads back off the page as a value src/core-rules.json's composition
+            # does not give.
             if left := composition_markup_in_src(src):
                 fail(f"rulebook: rulebook.typ still has army composition markup ({left}); "
-                     f"src/{COMPOSITION.name} sets it")
+                     f"src/{CORE_RULES.name}'s composition sets it")
             calls = Counter(re.findall(COMPOSITION_CALL, src, re.M))
             for key in COMPOSITION_KEYS:
                 if calls[key] != 1:
@@ -1316,7 +1327,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             for path, got_v, want_v in pairs:
                 if got_v != want_v:
                     fail(f"rulebook: composition {path} reads {got_v!r} on the page, "
-                         f"src/{COMPOSITION.name} gives {want_v!r}")
+                         f"src/{CORE_RULES.name}'s composition gives {want_v!r}")
             for wrong in duplicates_example_wrong(book):
                 fail(f"rulebook: the DUPLICATE CHOICES example {wrong}")
             want["rules"] = rulebook_rules_in_src()
@@ -1412,8 +1423,8 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                     if c["raw"] not in plain_markup:
                         fail(f"{slug}: constraint {c['raw'][:50]!r} not in source")
         else:
-            # src/composition.json writes these sentences, not the markup: they
-            # are held to the file in 1 and to the page in 3.
+            # `composition` in src/core-rules.json writes these sentences, not the
+            # markup: they are held to the data in 1 and to the page in 3.
             written = {f"pointsCategories.{k}.{p}" for k in COMPOSITION_CATEGORIES
                        for p in ("minPercent", "maxPercent")} | {"singleUnitMaxPercent"}
             for key, sentence in data["composition"].get("sources", {}).items():

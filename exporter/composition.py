@@ -6,8 +6,8 @@ from the export's own records - the chapter's heads and the unit's notes -
 never from Typst, and every number carries the sentence it was read from, so
 the gate can hold it to the page like any other text. A value the chapter
 does not state is left out rather than guessed. The rulebook sets the limits
-and the DUPLICATE CHOICES chart from src/composition.json, and the gate holds
-the values read back here to that file.
+and the DUPLICATE CHOICES chart from `composition` in src/core-rules.json, and
+the gate holds the values read back here to that section.
 
 Top level, from the rulebook:
 
