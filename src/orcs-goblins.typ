@@ -374,7 +374,7 @@ Remains in Play. _Curse of da Bad Moon_ is a *magical vortex* that uses the smal
 
 #magic-weapon("METALRIPPA'S KLAW", 10, type: "Additional hand weapon")[The wielder gains the Armour Piercing (1) special rule.]
 
-#magic-weapon("MOONHONED SHIV", 10, only: "Night Goblin")[The wielder gains +1 Attack. In addition, they gain the Feigned Flight ability from the Skirmishers special rule. Each time they use this ability, they gain +1 Attack for the duration of the battle.]
+#magic-weapon("MOONHONED SHIV", 10, only: "Night Goblin")[The wielder gains +1 Attack. In addition, they gain the Feigned Flight special rule. Each time they use this special rule, they gain +1 Attack for the duration of the battle.]
 
 #magic-weapon("STABBY'S RUSTY STIKKA", 10, only: "Goblins")[The wielder will automatically Wound on a To Hit roll of a natural 6.]
 
