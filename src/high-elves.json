@@ -1739,7 +1739,7 @@
           "equipment": ["Light lance", "Elven shortbow", "medium armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "One Tiranoc Chariot may be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
+            {"text": "One Tiranoc Chariot may be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {

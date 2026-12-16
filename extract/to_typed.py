@@ -138,7 +138,7 @@ def unit_rules(unit: dict) -> dict[str, str]:
 
 
 def link_mount(name: str, units: dict[str, str]) -> str | None:
-    """The unit of the book a mount choice names, as the export linked it."""
+    """The unit of the book a mount choice names: the name, an article off, or a bracket."""
     name = re.sub(r"^(?:a|an|the)\s+", "", name, flags=re.I).casefold()
     m = re.match(r"^(.+?)\s*\((.+)\)$", name)
     for cand in (name, m.group(1) if m else None, m.group(2) if m else None):
@@ -196,7 +196,7 @@ class Typed:
         self.by_name = {u["name"].casefold(): u["name"] for u in self.units}
         self.unclassified: list[str] = []
 
-    def choice_keys(self, ch: dict, mount: bool, single: bool, head_replaces: str | None) -> dict:
+    def choice_keys(self, ch: dict, single: bool, head_replaces: str | None) -> dict:
         keys: dict = {}
         if "rule" in ch:
             keys["rule"] = ch["rule"]
@@ -268,7 +268,7 @@ class Typed:
                 keys["max"] = g["max"]
             choices = []
             for c, ch in zip(line["choices"], g["choices"], strict=True):
-                ck = self.choice_keys(ch, mount, False, head_replaces)
+                ck = self.choice_keys(ch, False, head_replaces)
                 if option_name({**c, **ck}, None) != ch["name"]:
                     ck["name"] = ch["name"]
                 if mount:
@@ -279,7 +279,7 @@ class Typed:
             ch = g["choices"][0]
             if g["min"] != 0:
                 keys["min"] = g["min"]
-            keys.update(self.choice_keys(ch, mount, True, None))
+            keys.update(self.choice_keys(ch, True, None))
             if option_name({**line, **keys}, kind) != ch["name"]:
                 keys["name"] = ch["name"]
             if mount:
@@ -363,6 +363,19 @@ def bare(book: dict) -> dict:
     return book
 
 
+def unfinished(book: dict) -> list[str]:
+    """Each line the book cannot compile with as written: a magic standard or allowance
+    whose limit the wording did not give."""
+    def walk(lines, unit):
+        for o in lines:
+            if o.get("kind") in ("magic-standard", "magic-items") and "limit" not in o:
+                yield f"{unit}: {o['text']}"
+            for k in ("choices", "options"):
+                yield from walk(o.get(k, []), unit)
+    return [ln for c in book["chapters"] if c["kind"] == "units" for u in c["units"]
+            for ln in walk(u.get("options", []), u["name"])]
+
+
 def typed(book: dict, core: dict, artillery: list[str]) -> tuple[dict, list[str]]:
     """The book with its typed keys and limits, and the lines left unclassified."""
     t = Typed(book, core, artillery)
@@ -423,6 +436,8 @@ def main() -> None:
     print(f"to_typed: wrote src/{args.slug}.json; the classifier's reading, read it through")
     for u in unclassified:
         print(f"  unclassified, stored as upgrade: {u}")
+    for u in unfinished(out):
+        print(f"  no limit, which the line needs before the book compiles: {u}")
 
 
 if __name__ == "__main__":

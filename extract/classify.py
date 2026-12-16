@@ -33,7 +33,7 @@ PRICE = re.compile(
 # The dotted line's other endings: a price of nothing, and a limit of nothing.
 FREE = re.compile(r"(?:^|\s)free\s*\.?$", re.I)
 NO_LIMIT = re.compile(r"\s+no points limit\s*\.?$", re.I)
-LIMIT = re.compile(r"(?:up to|worth up to|of up to|up to a total of)\s+(\d+)\s*points", re.I)
+LIMIT = re.compile(r"(?:up to|worth up to|worth up|of up to|up to a total of)\s+(\d+)\s*points", re.I)
 # A trailing parenthetical that conditions the line - "(General only)",
 # "(if armed with heavy lances)", "(see notes)" - as against one that is part
 # of a name, "Magical Ward (6+)" or "Fly (8)".
@@ -549,10 +549,9 @@ def note_count(s: str) -> int | None:
 
 
 def unit_constraints(unit: dict, units: list[dict], notes: list[str]) -> list[dict]:
-    """The composition constraints a unit's NOTES state, the note kept in `raw`.
-    `unit` and `units` are {name, profiles}; a unit or profile is named, not id'd."""
+    """The composition constraints a unit's NOTES state. `unit` and `units` are
+    {name, profiles}; a unit or profile is named, not id'd."""
     out: list[dict] = []
-    uid = unit["name"]
     profiles = sorted(unit.get("profiles", []), key=lambda r: -len(r["name"]))
 
     def profile_named(text: str) -> str | None:
@@ -577,7 +576,7 @@ def unit_constraints(unit: dict, units: list[dict], notes: list[str]) -> list[di
         m = re.search(r"^you may not (?:have|field|include|take) more than (\w+) (.+?) in your army",
                       s, re.I)
         if m and note_count(m.group(1)) is not None:
-            c: dict = {"type": "max", "unitIds": [uid], "max": note_count(m.group(1)), "raw": raw}
+            c: dict = {"type": "max", "max": note_count(m.group(1))}
             who = profile_named(m.group(2))
             if who:
                 c["profileId"] = who
@@ -588,7 +587,7 @@ def unit_constraints(unit: dict, units: list[dict], notes: list[str]) -> list[di
         if m:
             # One X per Y: the limit is 1 per required unit, stated so a
             # builder can apply it as any other max.
-            c = {"type": "ratio", "unitIds": [uid], "max": 1, "perUnit": True, "raw": raw}
+            c = {"type": "ratio"}
             other = re.sub(r"\s+in your army$", "", m.group(2), flags=re.I)
             r = re.match(r"^the (.+?) special rule$", other, re.I)
             if r:
@@ -605,32 +604,31 @@ def unit_constraints(unit: dict, units: list[dict], notes: list[str]) -> list[di
             continue
         m = re.search(r"^you may take (\d+)\s*-\s*(\d+) (.+?) (?:as )?a single (\w+) choice", s, re.I)
         if m:
-            out.append({"type": "perSlot", "unitIds": [uid],
+            out.append({"type": "perSlot",
                         "perSlot": {"min": int(m.group(1)), "max": int(m.group(2))},
-                        "section": m.group(4).lower(), "raw": raw})
+                        "section": m.group(4).lower()})
             continue
         m = re.search(r"^0\s*-\s*(\d+)(?:\s+per\s+(?:(\d[\d,]*)\s+points|army))?", s, re.I)
         if m:
-            c = {"type": "limited", "unitIds": [uid], "min": 0, "max": int(m.group(1)), "raw": raw}
+            c = {"type": "limited", "min": 0, "max": int(m.group(1))}
             if m.group(2):
                 c["perPoints"] = int(m.group(2).replace(",", ""))
             out.append(c)
             continue
         m = re.search(r"^(.+?) must be the army general\.?$", s, re.I)
         if m:
-            out.append({"type": "general", "unitIds": [uid], "mustBeGeneral": True, "raw": raw})
+            out.append({"type": "general", "mustBeGeneral": True})
             continue
         m = re.search(r"^(.+?) may never be the army general\.?$", s, re.I)
         if m:
-            out.append({"type": "general", "unitIds": [uid], "mayBeGeneral": False, "raw": raw})
+            out.append({"type": "general", "mayBeGeneral": False})
             continue
         m = re.search(r"^(?:one|1) (.+?) must be included for every (\w+) (.+?) in the unit"
                       r"|^you must include (?:one|1) (.+?) for every (\w+) (.+?) in the unit", s, re.I)
         if m:
             name, per = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(5))
             if note_count(per):
-                c = {"type": "handlers", "unitIds": [uid],
-                     "handlers": {"name": name, "per": note_count(per)}, "raw": raw}
+                c = {"type": "handlers", "handlers": {"name": name, "per": note_count(per)}}
                 who = profile_named(name)
                 if who:
                     c["profileId"] = who

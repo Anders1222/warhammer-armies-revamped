@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implement one specified change in this repository from a self-contained brief — edit, build, run the checks the brief names — and return ONLY a compact report: verdict, diff stat, per-file changes, result lines, deviations from the brief, open questions. Never commits, never re-imports a book, never exports into the builder repo. Use after a plan or spec exists (the delegate-implementation skill); runs on Opus so the implement-and-check loop stays off the orchestrating session's model and context.
+description: Implement one specified change in this repository from a self-contained brief — edit, build, run the checks the brief names — and return ONLY a compact report: verdict, diff stat, per-file changes, result lines, deviations from the brief, open questions. Never commits, never re-imports a book. Use after a plan or spec exists (the delegate-implementation skill); runs on Opus so the implement-and-check loop stays off the orchestrating session's model and context.
 tools: Bash, Read, Edit, Write, Grep, Glob
 model: opus
 ---
@@ -59,9 +59,9 @@ Then:
 - `Repo/branch: <path> <branch>`, then `git diff --stat` verbatim.
 - Per changed file, one line: what changed and which brief item it
   serves.
-- Builds/checks: each command run, its result line verbatim (`check:
-  ok`, `EXIT=n`, the build report's new-id or `unclassified` lines) and
-  the log path. Never trim an `error`/`FAILED` line.
+- Builds/checks: each command run, its result line verbatim (`check_books:
+  .. ok`, `EXIT=n`, `to_typed.py`'s unclassified lines) and the log path.
+  Never trim an `error`/`FAIL` line.
 - Deviations from the brief, each with its reason.
 - Open questions and brief-vs-code conflicts.
 - Last line: `No commit made.`

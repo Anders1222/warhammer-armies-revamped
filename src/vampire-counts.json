@@ -1746,7 +1746,7 @@
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May be mounted on a Mortis Engine replacing the (Corpsemaster)", "cost": 200, "kind": "mount", "name": "Mortis Engine", "replaces": "Corpsemaster"},
+            {"text": "May be mounted on a Mortis Engine replacing the (Corpsemaster)", "cost": 200, "kind": "mount", "name": "Mortis Engine", "condition": "replacing the Corpsemaster"},
             {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ],
           "order": ["troop-type", "base-size", "magic", "equipment", "special-rules", "options"]

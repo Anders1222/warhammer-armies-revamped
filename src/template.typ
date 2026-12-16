@@ -2976,10 +2976,15 @@
   _composition-check(data)
   let d = data.duplicates
   let text = _plain(body)
-  let levels = text.matches(regex("\\b(\\d+) points\\b"))
+  // A points level as the example writes it, "2500 points" or "2,500 points".
+  let levels = text.matches(regex("\\b(\\d[\\d,]*) points\\b"))
+  if levels.len() == 0 {
+    panic("rulebook, the DUPLICATE CHOICES example: it names no points level to hold to "
+      + "core-rules.json's composition")
+  }
   for (i, m) in levels.enumerate() {
     let part = text.slice(m.end, if i + 1 < levels.len() { levels.at(i + 1).start } else { text.len() })
-    let points = int(m.captures.first())
+    let points = int(m.captures.first().replace(",", ""))
     for key in _COMPOSITION_COLUMNS {
       let want = _composition-limit(d.at(key), calc.quo(points, d.band))
       let f = part.match(regex("(?i)\\b(\\w+) of (?:the same|each) " + key + " unit\\b"))
@@ -3164,6 +3169,9 @@
   rule: ("special-rule", "upgrade"),
 )
 #let _OPTION_ROLES = ("champion", "musician", "standard-bearer")
+// Text as a regex that matches it literally.
+#let _regex-escape(t) = t.clusters().map(c => if c in "\\.^$|?*+()[]{}" { "\\" + c } else { c }).join()
+
 // A rule's name as a reference to it: a bracketed parameter, case and a leading "The" aside.
 #let _rule-key(name) = {
   lower(name.replace(regex("\\s*\\([^)]*\\)"), "").trim()).replace(regex("^the\\s+"), "")
@@ -3357,6 +3365,27 @@
   // A standard's or an allowance's limit is always stated, if only as none.
   if place != "choice" and kind in ("magic-standard", "magic-items") and "limit" not in o {
     panic(at + ": needs limit, the points limit, or null for a line that prints no points limit")
+  }
+  // A limit is the one the line prints: N in "up to N points", "worth up N points" or "total
+  // of N points", the first of them; null where it prints "no points limit"; else none.
+  if place != "choice" and kind in _OPTION_KIND_KEYS.limit {
+    let printed = o.text.match(regex("\\b(?:up to|worth up|total of)\\s+(\\d+)\\s+points?\\b"))
+    let want = if printed != none { int(printed.captures.first()) }
+      else if o.text.contains("no points limit") { none } else { "absent" }
+    let got = o.at("limit", default: "absent")
+    if got != want {
+      panic(at + ": limit must be what the line prints, " + (if want == "absent" { "none, so leave it out" }
+        else { repr(want) }) + ", not " + (if got == "absent" { "left out" } else { repr(got) }))
+    }
+  }
+  // A line that prices Magic Items is an allowance of them, or of a family beside them.
+  if (o.text.match(regex("(?i)magic items.*?\\d+\\s*points")) != none
+      and kind not in ("magic-items", "faction-upgrade")) {
+    panic(at + ": a line that prices Magic Items is a magic-items or faction-upgrade line, not " + kind)
+  }
+  // A name is whole words of the line, as written there.
+  if "name" in o and o.text.match(regex("(?:^|[^\\w])" + _regex-escape(o.name) + "(?:$|[^\\w])")) == none {
+    panic(at + ": name " + repr(o.name) + " is not whole words of the line")
   }
   if "item-types" in o {
     let ts = _names(o.at("item-types"), "item-types", at)

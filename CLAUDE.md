@@ -37,10 +37,11 @@ typst compile --ignore-system-fonts --root . src/lizardmen.typ out/lizardmen.pdf
 # that is not in it.
 python emit.py
 
-# What a build cannot check, run after one: every string an army book's JSON
-# and core-rules.json print is on its page in out/, and the rulebook's data
-# sections are each set once, in their chapter, none left in rulebook.typ's
-# markup to print twice. Needs pymupdf.
+# What a build cannot check, run after every one: every string an army book's
+# JSON and core-rules.json print is on its page in out/, digits and prices
+# included, and the rulebook's data sections are each set once, under their
+# head, none left in rulebook.typ's markup to print twice. It fails on a book
+# with no PDF or one older than its sources. Needs pymupdf.
 python check_books.py
 
 # Import a new book (one-off, needs the source PDF; see "Never re-import").
@@ -98,7 +99,7 @@ with `json()`. Those files are hand-edited source too, not generated output.
 
 The army builder (dkma26709/Warhammer_Calculator_Edition, its own repository)
 reads `src/<slug>.json` and `src/core-rules.json` as they are and converts
-them there; nothing here exports. Three things read *out* of `src/` here, none
+them there; nothing here exports. Four things read *out* of `src/` here, none
 write back into it:
 
 - **`emit.py`** runs `typst eval` against every `src/*.typ`, querying each
@@ -120,7 +121,8 @@ write back into it:
   it finds none. They preserve hand-written `## Traps` sections across
   regeneration — don't clobber those.
 - **`check_books.py`**, after a build, holds every string the JSON prints to
-  the PDF in `out/`, and the rulebook's data sections to `rulebook.typ`'s
+  the PDF in `out/`, prices, unit sizes, troop types and profile rows as the
+  template prints them, and the rulebook's data sections to `rulebook.typ`'s
   markup. Every record still drops an invisible `<meta>` metadata element as
   it renders, which nothing here reads; a `typst query` on them answers a
   structural question, and a template change must keep them invisible —
@@ -166,14 +168,12 @@ kinds and limits in.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book's `src/<slug>.json`, `src/core-rules.json` or `template.typ` →
-  `python build.py` and confirm exit 0. For a book's JSON, its option keys
-  and `limits` included, that is the whole check: the template refuses a key,
-  a reference or a rule name that does not resolve.
-  A template change affects all 19 books, and the whole corpus takes seconds,
-  so build all of it rather than the one book you touched.
-- Changed `template.typ`, `src/rulebook.typ` or `src/core-rules.json` → also
-  `python check_books.py` after the build, and confirm `check_books: ok`.
+- Changed a book's `src/<slug>.json`, `template.typ`, `src/rulebook.typ` or
+  `src/core-rules.json` → `python build.py`, confirm exit 0, then
+  `python check_books.py` and confirm `check_books: 19 books, ok`. Both take
+  seconds, so run both, on the whole corpus, after every such change: the
+  build refuses a key, a reference, a rule name or a limit the line does not
+  print; the check, a string or a price the page does not show.
 - Changed a book's `meta` (the rulebook's `#book-meta`), or added/removed/renamed
   a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
@@ -395,8 +395,8 @@ words had to change". No conventional-commit prefixes, no bullet lists.
   delegated change is delivered as a PR into `main`: committing and
   pushing on its feature branch to open that PR is the one exception;
   merging is the user's.
-- Build: `python build.py`. Checks: `python check_books.py` after the
-  build when the template, the rulebook or core-rules.json changed,
+- Build: `python build.py`, then `python check_books.py` after every
+  change to a book, the template, the rulebook or core-rules.json;
   `python emit.py` when a book's meta changed. Never unattended:
   `to_book.py` against an existing slug, `to_faction.py --force` or
   `to_typed.py --force` against a book that has them.

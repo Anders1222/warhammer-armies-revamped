@@ -1507,7 +1507,7 @@
             {
               "text": "Must choose one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "min": 1,
               "choices": [
                 {"text": "Bazuka", "cost": 0},

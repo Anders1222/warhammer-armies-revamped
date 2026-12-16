@@ -1313,8 +1313,8 @@
                 {"text": "Pegasus", "cost": 25},
                 {"text": "Luminark of Hysh (Light Battle Wizard Lord only, replacing one of the crew)", "cost": 120, "applies-to": "Battle Wizard Lord", "condition": "Light Battle Wizard Lord only, replacing one of the crew"},
                 {"text": "Celestial Hurricanum (Heavens Battle Wizard Lord only, replacing one of the crew)", "cost": 125, "applies-to": "Battle Wizard Lord", "condition": "Heavens Battle Wizard Lord only, replacing one of the crew"},
-                {"text": "Griffon (Beast Battle Wizard Lord only)", "cost": 125, "applies-to": "Battle Wizard Lord"},
-                {"text": "Imperial Griffon (Beast Battle Wizard Lord only)", "cost": 175, "applies-to": "Battle Wizard Lord"}
+                {"text": "Griffon (Beast Battle Wizard Lord only)", "cost": 125, "applies-to": "Battle Wizard Lord", "condition": "Beast Battle Wizard Lord only"},
+                {"text": "Imperial Griffon (Beast Battle Wizard Lord only)", "cost": 175, "applies-to": "Battle Wizard Lord", "condition": "Beast Battle Wizard Lord only"}
               ]
             },
             {"text": "A Battle Wizard may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Battle Wizard", "limit": 50},

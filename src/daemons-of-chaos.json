@@ -3193,7 +3193,7 @@
             {
               "text": "May replace the Harvester Cannon with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "Harvester Cannon",
               "choices": [
                 {"text": "Warp Gaze", "cost": 15},

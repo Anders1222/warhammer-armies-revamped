@@ -2175,7 +2175,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Great Cave Squig (replacing the Gnasha-Squig)", "cost": 30, "kind": "mount", "name": "Great Cave Squig", "applies-to": "Gnasha-Squig", "condition": "replacing the Gnasha-Squig"},
+            {"text": "May be mounted on a Great Cave Squig (replacing the Gnasha-Squig)", "cost": 30, "kind": "mount", "name": "Great Cave Squig", "condition": "replacing the Gnasha-Squig"},
             {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
@@ -2400,7 +2400,7 @@
               "kind": "equipment",
               "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Orcs only)", "cost": 0.5, "per": "model", "applies-to": "Orc"}
+                {"text": "Light armour (Common Orcs only)", "cost": 0.5, "per": "model", "applies-to": "Orc", "condition": "Common Orcs only"}
               ]
             },
             {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba", "kind": "upgrade", "name": "Big Stabba", "every-models": 10, "applies-to": "Orc"},
@@ -2445,7 +2445,7 @@
               "kind": "equipment",
               "slot": "melee-weapon",
               "choices": [
-                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc"},
+                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc", "condition": "Savage Orcs only"},
                 {"text": "Light lances", "cost": 1.5, "per": "model"}
               ]
             },
@@ -2455,7 +2455,7 @@
               "kind": "equipment",
               "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc"}
+                {"text": "Light armour (Common Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc", "condition": "Common Orcs only"}
               ]
             },
             {"text": "May upgrade one Boar Boy to a Leader", "cost": 5, "kind": "command", "role": "champion"},
@@ -2492,7 +2492,7 @@
           ],
           "options": [
             {"text": "May be upgraded to Savage Orcs", "cost": 2, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
-            {"text": "May take light armour (Common Orcs only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Orc"},
+            {"text": "May take light armour (Common Orcs only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Orc", "condition": "Common Orcs only"},
             {"text": "May upgrade one Arrer Boy to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {"text": "May upgrade one Arrer Boy to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
@@ -2563,11 +2563,11 @@
               ]
             },
             {"text": "May take shields (unless armed with great weapons, bows or shortbows)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons, bows or shortbows"},
-            {"text": "May take light armour (Common and Night Goblins only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Goblin"},
-            {"text": "May include one Nasty Skulker for every 10 models in the unit (Common Goblins only)", "cost": 6, "per": "model", "kind": "upgrade", "name": "Nasty Skulker", "every-models": 10, "applies-to": "Goblin"},
-            {"text": "May upgrade one Goblin Git to a Jester (Common Goblins only)", "cost": 20, "kind": "upgrade", "name": "Jester", "applies-to": "Goblin"},
-            {"text": "May upgrade one Goblin Git to a Netter for every 5 models in the unit (Night Goblins only)", "cost": 2, "per": "Netter", "kind": "upgrade", "name": "Netter", "every-models": 5, "applies-to": "Goblin"},
-            {"text": "May include one Fanatic for every 10 models in the unit (Night Goblins only)", "cost": 25, "per": "model", "kind": "upgrade", "name": "Fanatic", "every-models": 10, "applies-to": "Goblin"},
+            {"text": "May take light armour (Common and Night Goblins only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Goblin", "condition": "Common and Night Goblins only"},
+            {"text": "May include one Nasty Skulker for every 10 models in the unit (Common Goblins only)", "cost": 6, "per": "model", "kind": "upgrade", "name": "Nasty Skulker", "every-models": 10, "applies-to": "Goblin", "condition": "Common Goblins only"},
+            {"text": "May upgrade one Goblin Git to a Jester (Common Goblins only)", "cost": 20, "kind": "upgrade", "name": "Jester", "applies-to": "Goblin", "condition": "Common Goblins only"},
+            {"text": "May upgrade one Goblin Git to a Netter for every 5 models in the unit (Night Goblins only)", "cost": 2, "per": "Netter", "kind": "upgrade", "name": "Netter", "every-models": 5, "applies-to": "Goblin", "condition": "Night Goblins only"},
+            {"text": "May include one Fanatic for every 10 models in the unit (Night Goblins only)", "cost": 25, "per": "model", "kind": "upgrade", "name": "Fanatic", "every-models": 10, "applies-to": "Goblin", "condition": "Night Goblins only"},
             {"text": "May upgrade one Goblin Git to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {"text": "May upgrade one Goblin Git to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
@@ -2816,7 +2816,7 @@
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Spears", "cost": 1, "per": "model"},
-                {"text": "Polearms (Common Big 'Uns only)", "cost": 2, "per": "model", "applies-to": "Big 'Un"},
+                {"text": "Polearms (Common Big 'Uns only)", "cost": 2, "per": "model", "applies-to": "Big 'Un", "condition": "Common Big 'Uns only"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
@@ -2826,8 +2826,8 @@
               "kind": "equipment",
               "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Big 'Uns only)", "cost": 0.5, "per": "model", "applies-to": "Big 'Un"},
-                {"text": "Medium armour (Common Big 'Uns only)", "cost": 1.5, "per": "model", "applies-to": "Big 'Un"}
+                {"text": "Light armour (Common Big 'Uns only)", "cost": 0.5, "per": "model", "applies-to": "Big 'Un", "condition": "Common Big 'Uns only"},
+                {"text": "Medium armour (Common Big 'Uns only)", "cost": 1.5, "per": "model", "applies-to": "Big 'Un", "condition": "Common Big 'Uns only"}
               ]
             },
             {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba", "kind": "upgrade", "name": "Big Stabba", "every-models": 10},

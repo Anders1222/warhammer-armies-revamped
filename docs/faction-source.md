@@ -332,7 +332,7 @@ every default is structural: none reads the line's wording.
 | `name` | a line on its own, a choice | the thing offered, without the verb phrase or the price | below |
 | `applies-to` | any line | the profile it is restricted to, its `name` in the unit's `profiles`; on a `command` group, `null` for none | a `command` group the unit's first profile, any other line none |
 | `condition` | any line | a bracketed qualifier that names no profile, as printed | none |
-| `replaces` | any line | what the choice replaces; on a menu's head, what each choice replaces that names nothing else | none |
+| `replaces` | any line | the equipment or rule the choice swaps out ("May replace shields with .."); on a menu's head, what each choice replaces that names nothing else. A mount's "(replacing the X)" is its `condition`, not this | none |
 | `role` | a `command` group | `champion`, `musician`, `standard-bearer` | required |
 | `slot` | an `equipment` menu | `melee-weapon`, `missile-weapon`, `armour`, `shields`, `equipment`: what it offers | `equipment` |
 | `limit` | a `magic-standard`, `magic-items` or `faction-upgrade` group | the points limit, a whole number, or `null` for a line that prints "no points limit" | required on `magic-standard` and `magic-items`; on `faction-upgrade`, left out when the line states none |
@@ -397,24 +397,34 @@ names one. The counts must agree: `min` no more than `max` (a menu's own or
 its default, 1 on a line on its own unless it says `every-models`), `max` 1
 on a menu that selects one and no more than its choices; a `wizard-level`
 line or choice writes `level`, from 1 to 4, or `level-delta`; and a menu's
-choice takes no `choices` of its own. A `magic-standard` or `magic-items`
-line writes its `limit`. And `rule` names a rule the rulebook, the book's
-ARMY SPECIAL RULES or the unit's own field bodies define, case, a bracketed
-parameter, a leading "The" and a plural aside: "Ambushers" is AMBUSHERS,
-"Crusader's Vow" The Crusader's Vow, "Savage Orc" Savage Orcs.
+choice takes no `choices` of its own. And `rule` names a rule the rulebook,
+the book's ARMY SPECIAL RULES or the unit's own field bodies define, case, a
+bracketed parameter, a leading "The" and a plural aside: "Ambushers" is
+AMBUSHERS, "Crusader's Vow" The Crusader's Vow, "Savage Orc" Savage Orcs. The
+bracket is dropped whatever it holds, so "Poisoned Attacks (anything at all)"
+passes as Poisoned Attacks.
 
-Nothing holds the keys to the wording any more: they are what the book says
-the line is, and a correction is an edit like any other. A line
-`to_typed.py` cannot place it stores as `upgrade` and lists, to read
-through.
+Three keys are held to the line's own text. On a `magic-standard`,
+`magic-items` or `faction-upgrade` group, `limit` is the number N of the
+first "up to N points", "worth up N points" or "total of N points" in the
+text; `null` if the text says "no points limit"; and left out if it says
+neither, which a `magic-standard` or `magic-items` line may not. A written
+`name` is whole words of the text, case as written. And a line whose text
+prices Magic Items ("Magic Items .. N points") is a `magic-items` or
+`faction-upgrade` line.
 
-As written: 2,415 groups, 182 of them with `kind` alone, and 1,453 choices,
+Nothing else holds a key to the wording any more: a `kind` is what the book
+says the line is, not what its words read as, and a correction is an edit
+like any other. A line `to_typed.py` cannot place it stores as `upgrade` and
+lists, to read through.
+
+As written: 2,415 groups, 183 of them with `kind` alone, and 1,453 choices,
 1,169 with no key. Besides `kind` on every group: `role` 677, `name` 660,
-`limit` 433 (20 of them `null`), `rule` 299, `applies-to` 255 (7 of them
-`null`, on chariots' command lines), `slot` 239, `condition` 153, `replaces`
-99, `families` 94, `family` 42, `level` 38, `unit` 31 (22 of them `null`),
+`limit` 433 (20 of them `null`), `rule` 299, `applies-to` 255 (8 of them
+`null`, on chariots' command lines), `slot` 238, `condition` 168, `replaces`
+98, `families` 94, `family` 42, `level` 38, `unit` 31 (22 of them `null`),
 `level-delta` 27, `select` 19, `min` 15, `max` 12, `every-models` 5;
-`item-types` none. Of the 677 command lines, 670 apply to the first profile
+`item-types` none. Of the 677 command lines, 669 apply to the first profile
 and say nothing; of the 301 mounts, 270 are named as their unit is and say
 nothing.
 
@@ -459,7 +469,9 @@ carry one each: 25 `general`, 11 `per-slot`, 7 `ratio`, 6 each `max` and
   sizes and prices off printed lines, splits `equipment` and `special-rules`
   on commas or cuts army special rules out of prose, and nothing mints ids.
   What its gate held in the source, the template now checks, and
-  `check_books.py` what only the rendered page shows.
+  `check_books.py` what only the rendered page shows; but two ties went
+  with it and nothing holds them now: a unit's `limits` to the NOTES they
+  were read from, and a line's `kind` to its wording.
 - The wording classifier, but for importing: its reading of a line and of
   NOTES is the option lines' typed keys and the units' `limits`, written by
   `extract/to_typed.py` into a newly converted book.
@@ -480,9 +492,14 @@ Then `extract/to_typed.py <slug>`, also a one-off: it reads the new
 `src/rulebook.typ` still writes as markup, as text, classifies each option
 line by its wording (`extract/classify.py`), reads each unit's NOTES for its
 limits, and writes the typed keys and `limits` in, every default left out.
-It runs no Typst. What it writes is a reading, to read through by hand; it
-refuses a book whose lines already have a `kind`, or whose units have
-`limits`, unless `--force`, which overwrites every correction since.
+It runs no Typst. What it writes is a reading, to read through by hand: it
+lists the lines it could not place and those it left without a key the
+template requires. Run on the 18 books as they stood before any hand
+correction, it wrote every key back byte for byte; on them as they stand now,
+it differs on 127 lines and limits, each one a hand correction, and agrees on
+the 20 "no points limit" lines, whose `null` it now writes too. It refuses a
+book whose lines already have a `kind`, or whose units have `limits`, unless
+`--force`, which overwrites every correction since.
 
 `render_glyphs.py` against the books before the move shows what moved, and
 `render_text.py` that no word did, but for the changed lines:

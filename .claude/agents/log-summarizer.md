@@ -1,6 +1,6 @@
 ---
 name: log-summarizer
-description: Condense a long local log, build output, export build report or document into a short summary of errors, warnings and key facts — first error with line, deduplicated errors/warnings with counts, and whatever the brief asks about. Use so raw log text never enters the main context. Local files only.
+description: Condense a long local log, build output, check report or document into a short summary of errors, warnings and key facts — first error with line, deduplicated errors/warnings with counts, and whatever the brief asks about. Use so raw log text never enters the main context. Local files only.
 tools: Read, Grep, Glob
 model: haiku
 ---

@@ -1903,7 +1903,7 @@
             {
               "text": "May replace steam gun with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "steam gun",
               "choices": [
                 {"text": "Brimstone gun", "cost": 0},
@@ -2263,7 +2263,7 @@
             {
               "text": "May replace steam gun with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "steam gun",
               "choices": [
                 {"text": "Brimstone gun (see Gyrocopters)", "cost": 0, "applies-to": "Gyrocopter", "condition": "see Gyrocopters"},
