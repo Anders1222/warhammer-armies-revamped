@@ -2991,7 +2991,7 @@ There is a limit on how many duplicates of each Special and Rare unit you can in
 
 #composition(core.composition, "duplicates")
 
-#note[_Example: if you play a 2500 points game; you may choose three of the same special unit in your army, but only one of each rare unit. At 3000 points, you may choose up to four of the same special unit, and two of the same rare unit._]
+#duplicates-example(core.composition)[_Example: if you play a 2500 points game; you may choose three of the same special unit in your army, but only one of each rare unit. At 3000 points, you may choose up to four of the same special unit, and two of the same rare unit._]
 
 #namecost("UNIT SIZES", "")
 

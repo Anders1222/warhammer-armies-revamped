@@ -2648,14 +2648,13 @@
           "special-rules": ["Daemon of Slaanesh", "Fast Cavalry", "Poisoned Attacks (Steed of Slaanesh only)"],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 3, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Seeker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Seeker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Seeker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2837,14 +2836,13 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Khorne", "Killing Blow", "Natural Armour (5+)"],
           "options": [
-            {"text": "May upgrade one Bloodcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Bloodcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Bloodcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bloodcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bloodcrusher to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2899,14 +2897,13 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Nurgle", "Marsh Strider"],
           "options": [
-            {"text": "May upgrade one Pox Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Pox Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Pox Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Pox Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Pox Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2974,14 +2971,13 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Slaanesh", "Poisoned Attacks (Serpent of Slaanesh only)"],
           "options": [
-            {"text": "May upgrade one Pleasureseeker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Pleasureseeker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Pleasureseeker to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Pleasureseeker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Pleasureseeker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -3197,7 +3193,7 @@
             {
               "text": "May replace the Harvester Cannon with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "Harvester Cannon",
               "choices": [
                 {"text": "Warp Gaze", "cost": 15},
@@ -3405,7 +3401,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Changebringer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null}
+            {"text": "May upgrade one Changebringer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
         },

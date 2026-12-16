@@ -1532,7 +1532,7 @@
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
             {"text": "May upgrade one Flinger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null}
+            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         }
       ]

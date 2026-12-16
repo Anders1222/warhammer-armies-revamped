@@ -1,5 +1,51 @@
 # Changelog
 
+## The export leaves for the army builder — 2026-12-16
+
+The army builder reads `src/<slug>.json` and `src/core-rules.json` itself and
+converts them in its own repository, so this one exports nothing: no
+formatVersion 2 bundle, no `build/war/`. Most of what the export's gate held
+in the source is held still, by the template where a build can see it and by
+`check_books.py` where only the rendered page can. Two ties are not: a unit's
+`limits` to the NOTES they were read from, and a line's `kind` to its
+wording, are now only what the book says.
+
+Added:
+
+- `extract/to_typed.py`, the step after `to_faction.py`: it classifies a
+  newly converted book's option lines by their wording and reads its units'
+  NOTES, from the JSON alone, and writes the typed keys and `limits` in. Its
+  classifier, `extract/classify.py`, is the export's, moved, and now reads
+  "worth up N points" too. On the 18 books as they stood before any hand
+  correction it wrote every key back byte for byte; against the books as
+  they stand it differs only on the 127 lines and limits corrected by hand,
+  and writes the `limit: null` of the 20 "no points limit" lines as they do.
+- `check_books.py`: every string an army book's JSON and `core-rules.json`
+  print is on the rendered page, digits and prices included, and the
+  rulebook's data sections are each set once, under their head, with none
+  left in its markup. It fails on a missing or stale PDF.
+- Compile errors for a stored rule name that no rule answers to, a `limit`
+  other than the one the line prints, a `name` that is not words of its
+  line, a line pricing Magic Items that is no allowance, a field's line
+  wrapped into its body, a special rule whose bracket does not close, and a
+  DUPLICATE CHOICES example that allows what the formula does not or names
+  no points level.
+
+Changed:
+
+- `limit` is a number, or `null` for a line that prints "no points limit",
+  and a magic standard or allowance always states one.
+- The option keys and limits the classifier misread are corrected by hand:
+  riders' command lines, the Spites, "at least one" menus, names, four
+  generals, two Skeleton ratios and a handler; brackets that name a variant
+  kept as the condition, the slots of five equipment menus, a mount's
+  "(replacing the X)" as its condition, and the Tiranoc Chariot's standard.
+
+Removed:
+
+- `export.py`, `exporter/`, `schema/`, `docs/format.md` and
+  `docs/faction-files.md`.
+
 ## Twelve armies leave the edition — 2026-11-14
 
 The edition supports eighteen armies and the rulebook, not thirty. Albion,

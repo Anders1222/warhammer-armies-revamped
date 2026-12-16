@@ -1794,9 +1794,6 @@
                 "You may not have more units of any single Core Unit type than you have units of Clanrats."
               ]
             }
-          ],
-          "limits": [
-            {"type": "ratio", "requires": ["CLANRATS"]}
           ]
         },
         {
@@ -1909,7 +1906,7 @@
             }
           ],
           "options": [
-            {"text": "May be upgrades to Plague Rats", "cost": 5, "per": "model", "kind": "upgrade", "name": "upgrades to Plague Rats"}
+            {"text": "May be upgrades to Plague Rats", "cost": 5, "per": "model", "kind": "upgrade", "name": "Plague Rats"}
           ]
         },
         {
@@ -3107,7 +3104,7 @@
             "At the beginning of any Close Combat phase all models in base contact (friend or foe) with Boneripper Mk II must pass a Toughness test or suffer a single wound with the Ignores Armour Saves and Magical Attacks special rules. All Clan Pestilens models gain a +1 bonus for these tests. Because Boneripper Mk II has four Warpfire Braziers, he may re-roll all failed rolls To Wound with them."
           ],
           "options": [
-            {"text": "May exchange Warpfire Thrower for Warpfire Braziers (Boneripper Mk II only)", "cost": 0, "kind": "equipment", "name": "exchange Warpfire Thrower for Warpfire Braziers", "applies-to": "Boneripper Mk II"}
+            {"text": "May exchange Warpfire Thrower for Warpfire Braziers (Boneripper Mk II only)", "cost": 0, "kind": "equipment", "name": "Warpfire Braziers", "applies-to": "Boneripper Mk II", "replaces": "Warpfire Thrower"}
           ],
           "notes": [
             {

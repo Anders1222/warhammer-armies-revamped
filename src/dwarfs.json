@@ -1364,6 +1364,7 @@
             {
               "text": "Must choose at least one of the following:",
               "kind": "equipment",
+              "select": "any",
               "min": 1,
               "choices": [
                 {"text": "Shields", "cost": 1, "per": "model"},
@@ -1584,6 +1585,7 @@
             {
               "text": "Must choose at least one of the following:",
               "kind": "equipment",
+              "select": "any",
               "min": 1,
               "choices": [
                 {"text": "Shields", "cost": 1.5, "per": "model"},
@@ -1800,7 +1802,7 @@
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
-            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1816,7 +1818,7 @@
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
-            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1832,7 +1834,7 @@
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
-            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1901,7 +1903,7 @@
             {
               "text": "May replace steam gun with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "steam gun",
               "choices": [
                 {"text": "Brimstone gun", "cost": 0},
@@ -2181,7 +2183,7 @@
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
-            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -2211,7 +2213,7 @@
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
-            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -2261,7 +2263,7 @@
             {
               "text": "May replace steam gun with one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
+              "slot": "missile-weapon",
               "replaces": "steam gun",
               "choices": [
                 {"text": "Brimstone gun (see Gyrocopters)", "cost": 0, "applies-to": "Gyrocopter", "condition": "see Gyrocopters"},

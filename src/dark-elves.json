@@ -1135,7 +1135,6 @@
             {
               "text": "May choose one of the following:",
               "kind": "equipment",
-              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Repeater handbow", "cost": 5}
@@ -1692,7 +1691,7 @@
             }
           ],
           "limits": [
-            {"type": "handlers", "handlers": {"name": "Slave Master", "per": 20}, "profile": "Slave"}
+            {"type": "handlers", "handlers": {"name": "Slave Master", "per": 20}, "profile": "Slavemaster"}
           ]
         },
         {

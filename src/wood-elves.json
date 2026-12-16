@@ -1086,8 +1086,8 @@
               ]
             },
             {"text": "One Glade Captain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Glade Captain"},
-            {"text": "A Glade Captain may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Glade Captain", "limit": 50},
-            {"text": "A Glade Lord may take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Glade Lord", "limit": 100}
+            {"text": "A Glade Captain may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Glade Captain", "limit": 50, "families": ["FOREST SPITES"]},
+            {"text": "A Glade Lord may take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Glade Lord", "limit": 100, "families": ["FOREST SPITES"]}
           ],
           "notes": [
             {
@@ -1135,8 +1135,8 @@
                 {"text": "Great Eagle", "cost": 40}
               ]
             },
-            {"text": "A Spellsinger may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Spellsinger", "limit": 50},
-            {"text": "A Spellweaver take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Spellweaver", "limit": 100}
+            {"text": "A Spellsinger may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Spellsinger", "limit": 50, "families": ["FOREST SPITES"]},
+            {"text": "A Spellweaver take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Spellweaver", "limit": 100, "families": ["FOREST SPITES"]}
           ]
         },
         {
@@ -1164,7 +1164,7 @@
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["FOREST SPITES"]}
           ],
           "order": ["troop-type", "base-size", "equipment", "magic", "options", "special-rules"]
         },
@@ -1194,7 +1194,7 @@
                 {"text": "Great Stag", "cost": 25}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["FOREST SPITES"]}
           ],
           "order": ["troop-type", "base-size", "mount", "equipment", "special-rules", "options"]
         },
@@ -1225,7 +1225,7 @@
                 {"text": "Trueflight Arrows", "cost": 2}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["FOREST SPITES"]}
           ]
         },
         {
@@ -1248,7 +1248,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["FOREST SPITES"]}]
         },
         {
           "name": "WARSONG REVENANT",
@@ -1279,7 +1279,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["FOREST SPITES"]}]
         },
         {
           "name": "TREELORD ANCIENT",
@@ -1319,7 +1319,7 @@
           "options": [
             {"text": "May be upgraded to a Level 2 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 2 Wizard", "level": 2},
             {"text": "May take Strangleroots", "cost": 10, "kind": "upgrade", "name": "Strangleroots"},
-            {"text": "May take Spites up to a total of 100 points", "kind": "upgrade", "name": "Spites up to a total of 100 points"}
+            {"text": "May take Spites up to a total of 100 points", "kind": "faction-upgrade", "name": "Spites", "limit": 100, "family": "FOREST SPITES"}
           ]
         },
         {
@@ -1348,7 +1348,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Spites up to a total of 100 points", "kind": "upgrade", "name": "Spites up to a total of 100 points"}]
+          "options": [{"text": "May take Spites up to a total of 100 points", "kind": "faction-upgrade", "name": "Spites", "limit": 100, "family": "FOREST SPITES"}]
         },
         {
           "name": "BRANCHWRAITH",
@@ -1374,7 +1374,7 @@
           "options": [
             {"text": "May be upgraded to a Level 1 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 1 Wizard", "level": 1},
             {"text": "May take a great weapon", "cost": 15, "kind": "equipment", "name": "great weapon"},
-            {"text": "May take Spites up to a total of 50 points", "kind": "upgrade", "name": "Spites up to a total of 50 points"}
+            {"text": "May take Spites up to a total of 50 points", "kind": "faction-upgrade", "name": "Spites", "limit": 50, "family": "FOREST SPITES"}
           ]
         }
       ]
@@ -1474,7 +1474,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1511,7 +1511,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1549,7 +1549,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1610,7 +1610,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1682,7 +1682,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "notes": [
@@ -1722,7 +1722,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1743,6 +1743,7 @@
             {
               "text": "Must choose at least one of the following:",
               "kind": "upgrade",
+              "select": "any",
               "min": 1,
               "choices": [
                 {"text": "Saeraths", "cost": 0.5, "per": "model"},
@@ -1756,7 +1757,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1818,7 +1819,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1906,7 +1907,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2069,7 +2070,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2091,15 +2092,14 @@
           "options": [
             {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take shields", "cost": 3, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Great Stag Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Great Stag"},
-            {"text": "May upgrade one Great Stag Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Great Stag"},
+            {"text": "May upgrade one Great Stag Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Great Stag Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Great Stag Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Great Stag",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2189,7 +2189,7 @@
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2519,7 +2519,7 @@
             },
             "Rather than rolling to Hit using Ballistic Skill, the target must pass a Weapon Skill test to avoid being Hit. If the Wound is unsaved, and the To Wound roll was a 6, the model suffers a -5 penalty to Weapon Skill, Ballistics Skill, and Initiative (to a minimum of 1) for the rest of the game. A model can only suffer this penalty once."
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75}],
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75, "families": ["FOREST SPITES"]}],
           "notes": [
             {
               "list": [
@@ -2562,7 +2562,7 @@
                 {"text": "Trueflight Arrows", "cost": 2}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
+            {"text": "May take one Spite and/or Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25, "families": ["FOREST SPITES"]}
           ]
         },
         {
@@ -2749,7 +2749,7 @@
             },
             "Any enemy units that suffer Wounds from any of these attacks suffer -1 To Hit and To Wound as well as -1 to their armour saves until the start of your next turn."
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["FOREST SPITES"]}]
         },
         {
           "name": "BELTHANOS",
@@ -2852,7 +2852,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Spites up to a total of 50 points", "kind": "upgrade", "name": "Spites up to a total of 50 points"}]
+          "options": [{"text": "May take Spites up to a total of 50 points", "kind": "faction-upgrade", "name": "Spites", "limit": 50, "family": "FOREST SPITES"}]
         }
       ]
     }
