@@ -1012,6 +1012,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
@@ -1019,6 +1021,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Dwarfen pistol", "cost": 5},
                 {"text": "Dwarfen crossbow", "cost": 7},
@@ -1027,22 +1031,25 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Medium armour", "cost": 18},
                 {"text": "Heavy armour", "cost": 27}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Oathstone", "cost": 25},
-                {"text": "Shieldbearers (King only)", "cost": 25}
+                {"text": "Oathstone", "cost": 25, "unit": null},
+                {"text": "Shieldbearers (King only)", "cost": 25, "applies-to": "King"}
               ]
             },
-            {"text": "One Thane may carry the Battle Standard", "cost": 25},
-            {"text": "A Thane may take Magic Items and/or Runic Items up to a total of 50 points"},
-            {"text": "A King may take Magic Items and/or Runic Items up to a total of 100 points"}
+            {"text": "One Thane may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Thane"},
+            {"text": "A Thane may take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Thane", "limit": 50, "families": ["RUNIC ITEMS"]},
+            {"text": "A King may take Magic Items and/or Runic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "King", "limit": 100, "families": ["RUNIC ITEMS"]}
           ]
         },
         {
@@ -1068,19 +1075,21 @@
             ["In addition, a model with this special rule has the four Runes listed below. Unless fleeing, they may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the Rune is struck and takes immediate effect. A unit can only be under the effect of one Rune at a time. - ", {"strong": "Rune of Haste & Urgency:"}, " The model and their unit gain +1 Movement and the Swiftstride special rule until the start of your next turn. - ", {"strong": "Rune of Hearth & Hold:"}, " The model and their unit gain the Stubborn special rule until the start of your next turn. - ", {"strong": "Rune of Stone & Steel:"}, " The model and their unit gain a 6+ armour until the start of your next turn. - ", {"strong": "Rune of Wrath & Ruin:"}, " All enemy units in base contact with the model suffer 2D6 Strength 4 hits."]
           ],
           "options": [
-            {"text": "May take a great weapon", "cost": 10},
+            {"text": "May take a great weapon", "cost": 10, "kind": "equipment", "name": "great weapon"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 9},
                 {"text": "Medium armour", "cost": 18},
                 {"text": "Heavy armour", "cost": 27}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May be mounted on an Anvil of Doom (Runelord only)", "cost": 120},
-            {"text": "A Runesmith may take Magic Items and/or Runic Items up to a total of 50 points"},
-            {"text": "A Runelord may take Magic Items and/or Runic Items up to a total of 100 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May be mounted on an Anvil of Doom (Runelord only)", "cost": 120, "kind": "mount", "name": "Anvil of Doom", "applies-to": "Runelord"},
+            {"text": "A Runesmith may take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Runesmith", "limit": 50, "families": ["RUNIC ITEMS"]},
+            {"text": "A Runelord may take Magic Items and/or Runic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Runelord", "limit": 100, "families": ["RUNIC ITEMS"]}
           ]
         },
         {
@@ -1125,6 +1134,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
@@ -1132,16 +1143,17 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Killing Blow", "cost": 15},
-                {"text": "Vampire Slayer", "cost": 15},
-                {"text": "Beast Slayer", "cost": 25},
-                {"text": "Skaven Slayer", "cost": 25}
+                {"text": "Vampire Slayer", "cost": 15, "rule": "Vampire Slayer"},
+                {"text": "Beast Slayer", "cost": 25, "rule": "Beast Slayer"},
+                {"text": "Skaven Slayer", "cost": 25, "rule": "Skaven Slayer"}
               ]
             },
-            {"text": "May have Wards of Grimnir", "cost": 20},
-            {"text": "A Dragon Slayer may take Magic Items and/or Runic Items up to a total of 50 points"},
-            {"text": "A Daemon Slayer may take Magic Items and/or Runic Items up to a total of 100 points"}
+            {"text": "May have Wards of Grimnir", "cost": 20, "kind": "special-rule", "rule": "Wards of Grimnir"},
+            {"text": "A Dragon Slayer may take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Dragon Slayer", "limit": 50, "families": ["RUNIC ITEMS"]},
+            {"text": "A Daemon Slayer may take Magic Items and/or Runic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Daemon Slayer", "limit": 100, "families": ["RUNIC ITEMS"]}
           ],
           "notes": [
             {
@@ -1178,16 +1190,18 @@
             }
           ],
           "options": [
-            {"text": "May take a great weapon", "cost": 10},
+            {"text": "May take a great weapon", "cost": 10, "kind": "equipment", "name": "great weapon"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May be mounted on a Beer Cart", "cost": 25},
-            {"text": "May take Magic Items and/or Runic Items up to a total of 50 points"}
+            {"text": "May be mounted on a Beer Cart", "cost": 25, "kind": "mount", "name": "Beer Cart"},
+            {"text": "May take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["RUNIC ITEMS"]}
           ]
         },
         {
@@ -1212,9 +1226,12 @@
             }
           ],
           "options": [
-            {"text": "May take a great weapon", "cost": 10},
+            {"text": "May take a great weapon", "cost": 10, "kind": "equipment", "name": "great weapon"},
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
+              "select": "any",
               "choices": [
                 {"text": "Dwarfen pistol", "cost": 5},
                 {"text": "Dwarfen brace of pistols", "cost": 7},
@@ -1223,12 +1240,14 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take Magic Items and/or Runic Items up to a total of 50 points"}
+            {"text": "May take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["RUNIC ITEMS"]}
           ]
         }
       ]
@@ -1251,7 +1270,7 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Ancestral Grudge", "Inspiring Presence (6)", "Relentless", "Resolute"],
           "options": [
-            {"text": "May take an additional shieldbearer", "cost": 3}
+            {"text": "May take an additional shieldbearer", "cost": 3, "kind": "upgrade", "name": "additional shieldbearer"}
           ],
           "notes": [
             {
@@ -1344,17 +1363,21 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Shields", "cost": 1, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Warrior to a Leader", "cost": 5},
-            {"text": "May upgrade one Warrior to a Musician", "cost": 5},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warrior to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1372,21 +1395,25 @@
           "equipment": ["Hand weapon", "Dwarfen crossbow", "light armour"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Relentless", "Resolute"],
           "options": [
-            {"text": "May take great weapons", "cost": 3, "per": "model"},
+            {"text": "May take great weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "great weapons"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "shields",
               "choices": [
                 {"text": "Bucklers", "cost": 0.5, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Quarreller to a Leader", "cost": 5},
-            {"text": "May upgrade one Quarreller to a Musician", "cost": 5},
+            {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May upgrade one Quarreller to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Quarreller to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Quarreller to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1406,24 +1433,30 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "shields",
               "choices": [
                 {"text": "Bucklers", "cost": 0.5, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
             {
               "text": "May upgrade one Thunderer to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
               "options": [
-                {"text": "May replace Dwarfen handgun with brace of Dwarfen pistols", "cost": 0}
+                {"text": "May replace Dwarfen handgun with brace of Dwarfen pistols", "cost": 0, "kind": "equipment", "name": "brace of Dwarfen pistols", "replaces": "Dwarfen handgun"}
               ]
             },
-            {"text": "May upgrade one Thunderer to a Musician", "cost": 5},
+            {"text": "May upgrade one Thunderer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Thunderer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1494,22 +1527,28 @@
             {
               "text": "May take blasting charges",
               "cost": 15,
+              "kind": "upgrade",
+              "name": "blasting charges",
               "options": [
-                {"text": "May take a Miner's Cart", "cost": 20}
+                {"text": "May take a Miner's Cart", "cost": 20, "kind": "upgrade", "rule": "Miner's Cart"}
               ]
             },
             {
               "text": "May upgrade one Miner to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
               "options": [
-                {"text": "May replace great weapon with steam drill", "cost": 10}
+                {"text": "May replace great weapon with steam drill", "cost": 10, "kind": "equipment", "name": "steam drill", "replaces": "great weapon"}
               ]
             },
-            {"text": "May upgrade one Miner to a Musician", "cost": 5},
+            {"text": "May upgrade one Miner to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Miner to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         }
@@ -1544,17 +1583,21 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Shields", "cost": 1.5, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Longbeard to a Leader", "cost": 5},
-            {"text": "May upgrade one Longbeard to a Musician", "cost": 5},
+            {"text": "May upgrade one Longbeard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Longbeard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Longbeard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1598,15 +1641,19 @@
             {
               "text": "May upgrade one Ironbreaker to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
               "options": [
-                {"text": "May take cinderblast bombs", "cost": 5}
+                {"text": "May take cinderblast bombs", "cost": 5, "kind": "equipment", "name": "cinderblast bombs"}
               ]
             },
-            {"text": "May upgrade one Ironbreaker to a Musician", "cost": 5},
+            {"text": "May upgrade one Ironbreaker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ironbreaker to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1626,18 +1673,23 @@
           "options": [
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "select": "any",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Troll Slayer to a Leader", "cost": 5},
-            {"text": "May upgrade one Troll Slayer to a Musician", "cost": 5},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Troll Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Troll Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Troll Slayer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1657,21 +1709,25 @@
           "options": [
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "select": "any",
               "choices": [
                 {"text": "Throwing axes", "cost": 2, "per": "model"},
                 {"text": "Dwarfen crossbows", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take medium armour", "cost": 1, "per": "model"},
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Ranger to a Leader", "cost": 5},
-            {"text": "May upgrade one Ranger to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ranger to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1721,7 +1777,7 @@
           "equipment": ["Hand weapon", "fire thrower", "light armour"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Relentless", "Resolute", "Weapon Team"],
           "options": [
-            {"text": "May take medium armour", "cost": 2}
+            {"text": "May take medium armour", "cost": 2, "kind": "equipment", "name": "medium armour"}
           ],
           "notes": [
             {
@@ -1743,8 +1799,8 @@
           "equipment": ["Hand weapon", "bolt thrower"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
-            {"text": "May take light armour", "cost": 1, "per": "crew"},
-            {"text": "May take engineering runes up to 50 points"}
+            {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1759,8 +1815,8 @@
           "equipment": ["Hand weapon", "stone thrower"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
-            {"text": "May take light armour", "cost": 1, "per": "crew"},
-            {"text": "May take engineering runes up to 50 points"}
+            {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1775,8 +1831,8 @@
           "equipment": ["Hand weapon", "cannon"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
-            {"text": "May take light armour", "cost": 1, "per": "crew"},
-            {"text": "May take engineering runes up to 50 points"}
+            {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -1844,6 +1900,9 @@
           "options": [
             {
               "text": "May replace steam gun with one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "replaces": "steam gun",
               "choices": [
                 {"text": "Brimstone gun", "cost": 0},
                 {"text": "Clattergun", "cost": 0}
@@ -1880,13 +1939,15 @@
             }
           ],
           "options": [
-            {"text": "May take shields", "cost": 1.5, "per": "model"},
-            {"text": "May upgrade one Hammerer to a Leader", "cost": 5},
-            {"text": "May upgrade one Hammerer to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 1.5, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Hammerer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hammerer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hammerer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
         },
@@ -1945,10 +2006,14 @@
             {
               "text": "May upgrade one Irondrake to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
               "options": [
-                {"text": "May take cinderblast bombs (see Ironbreakers)", "cost": 5},
+                {"text": "May take cinderblast bombs (see Ironbreakers)", "cost": 5, "kind": "equipment", "name": "cinderblast bombs", "condition": "see Ironbreakers"},
                 {
                   "text": "May replace drakegun with one of the following:",
+                  "kind": "equipment",
+                  "replaces": "drakegun",
                   "choices": [
                     {"text": "Brace of drakefire pistols", "cost": 0},
                     {"text": "Trollhammer torpedo", "cost": 15}
@@ -1956,11 +2021,13 @@
                 }
               ]
             },
-            {"text": "May upgrade one Irondrake to a Musician", "cost": 5},
+            {"text": "May upgrade one Irondrake to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Irondrake to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1980,18 +2047,23 @@
           "options": [
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "select": "any",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Giant Slayer to a Leader", "cost": 5},
-            {"text": "May upgrade one Giant Slayer to a Musician", "cost": 5},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Giant Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Giant Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Giant Slayer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2072,6 +2144,9 @@
           "options": [
             {
               "text": "Must choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "min": 1,
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 9, "per": "model"}
@@ -2079,6 +2154,10 @@
             },
             {
               "text": "May choose up to two of the following:",
+              "kind": "faction-upgrade",
+              "select": "any",
+              "max": 2,
+              "family": "RUNIC ITEMS",
               "choices": [
                 {"text": "Rune of Cleaving", "cost": 3, "per": "model"},
                 {"text": "Rune of Warding", "cost": 3, "per": "model"},
@@ -2101,8 +2180,8 @@
           "equipment": ["Hand weapon", "organ gun"],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
-            {"text": "May take light armour", "cost": 1, "per": "crew"},
-            {"text": "May take engineering runes up to 50 points"}
+            {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -2131,8 +2210,8 @@
           ],
           "special-rules": ["Ancestral Grudge", "Magic Resistance (1)", "Resolute"],
           "options": [
-            {"text": "May take light armour", "cost": 1, "per": "crew"},
-            {"text": "May take engineering runes up to 50 points"}
+            {"text": "May take light armour", "cost": 1, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take engineering runes up to 50 points", "kind": "faction-upgrade", "name": "engineering runes up to 50 points", "limit": 50, "family": "RUNIC ITEMS"}
           ]
         },
         {
@@ -2181,9 +2260,12 @@
           "options": [
             {
               "text": "May replace steam gun with one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "replaces": "steam gun",
               "choices": [
-                {"text": "Brimstone gun (see Gyrocopters)", "cost": 0},
-                {"text": "Clattergun (see Gyrocopters)", "cost": 0}
+                {"text": "Brimstone gun (see Gyrocopters)", "cost": 0, "applies-to": "Gyrocopter", "condition": "see Gyrocopters"},
+                {"text": "Clattergun (see Gyrocopters)", "cost": 0, "applies-to": "Gyrocopter", "condition": "see Gyrocopters"}
               ]
             }
           ]
@@ -2668,7 +2750,7 @@
             }
           ],
           "options": [
-            {"text": "May take a Dwarfen crossbow", "cost": 7}
+            {"text": "May take a Dwarfen crossbow", "cost": 7, "kind": "equipment", "name": "Dwarfen crossbow"}
           ]
         },
         {
@@ -2716,6 +2798,8 @@
           "options": [
             {
               "text": "Must take one of the following:",
+              "kind": "upgrade",
+              "min": 1,
               "choices": [
                 {"text": "Burlok's Ingenious Offensive New-matic Integrated Constrictor Arm", "cost": 0},
                 {"text": "Range Finding Optics & Rivet Gun", "cost": 5}

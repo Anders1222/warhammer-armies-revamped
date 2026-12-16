@@ -1154,12 +1154,13 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "War-litter", "cost": 30},
                 {"text": "Screaming Bell", "cost": 200}
               ]
             },
-            {"text": "May take Magic Items up to a total of 100 points"}
+            {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ]
         },
         {
@@ -1186,6 +1187,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Polearm", "cost": 10},
@@ -1194,6 +1197,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Warplock pistol", "cost": 7},
                 {"text": "Ratling pistol", "cost": 7}
@@ -1201,28 +1206,31 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take a tail weapon", "cost": 5},
-            {"text": "May take a Rat Hound Bodyguard", "cost": 3},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take a tail weapon", "cost": 5, "kind": "equipment", "name": "tail weapon"},
+            {"text": "May take a Rat Hound Bodyguard", "cost": 3, "kind": "special-rule", "rule": "Rat Hound Bodyguard"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Great Pox Rat", "cost": 20},
                 {"text": "War-litter", "cost": 25},
                 {"text": "Gnaw-beast", "cost": 35},
                 {"text": "Rat Ogre Bonebreaker", "cost": 75},
-                {"text": "Brood Horror (Clawlord only)", "cost": 150}
+                {"text": "Brood Horror (Clawlord only)", "cost": 150, "applies-to": "Clawlord"}
               ]
             },
-            {"text": "One Clawleader may carry the Battle Standard", "cost": 25},
-            {"text": "A Clawleader may take Magic Items up to a total of 50 points"},
-            {"text": "A Clawlord may take Magic Items up to a total of 100 points"}
+            {"text": "One Clawleader may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Clawleader"},
+            {"text": "A Clawleader may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Clawleader", "limit": 50},
+            {"text": "A Clawlord may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Clawlord", "limit": 100}
           ],
           "notes": [
             {
@@ -1320,6 +1328,7 @@
           "options": [
             {
               "text": "May be upgraded to one of the following",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Corruptor", "cost": 5},
                 {"text": "Deceiver", "cost": 25},
@@ -1334,6 +1343,9 @@
                 "A Verminlord may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ],
           "order": ["troop-type", "base-size", "magic-items", "magic", "special-rules", "upgrades", "options", "notes"]
         },
@@ -1361,15 +1373,17 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Blowpipe", "cost": 6},
                 {"text": "Sling", "cost": 7}
               ]
             },
-            {"text": "May take a tail weapon", "cost": 5},
-            {"text": "May take smoke bombs", "cost": 5},
-            {"text": "An Assassin may take Magic Items up to a total of 50 points"},
-            {"text": "A Master Assassin may take Magic Items up to a total of 100 points"}
+            {"text": "May take a tail weapon", "cost": 5, "kind": "equipment", "name": "tail weapon"},
+            {"text": "May take smoke bombs", "cost": 5, "kind": "equipment", "name": "smoke bombs"},
+            {"text": "An Assassin may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Assassin", "limit": 50},
+            {"text": "A Master Assassin may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Master Assassin", "limit": 100}
           ]
         },
         {
@@ -1387,9 +1401,9 @@
           "magic": "A Sorcerer is a Level 1 Wizard. A Sorcerer Lord is a Level 3 Wizard. They use the Lore of Stealth.",
           "special-rules": ["Poisoned Attacks", "Scurry Away", "Strength in Numbers", "Verminous Valour"],
           "options": [
-            {"text": "A Sorcerer may take an additional Wizard Level", "cost": 35},
-            {"text": "A Sorcerer may take Magic Items up to a total of 50 points"},
-            {"text": "A Sorcerer Lord may take Magic Items up to a total of 100 points"}
+            {"text": "A Sorcerer may take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "applies-to": "Sorcerer", "level-delta": 1},
+            {"text": "A Sorcerer may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Sorcerer", "limit": 50},
+            {"text": "A Sorcerer Lord may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Sorcerer Lord", "limit": 100}
           ]
         },
         {
@@ -1430,6 +1444,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Whip", "cost": 10},
@@ -1438,19 +1454,20 @@
                 {"text": "Shock-prod", "cost": 25}
               ]
             },
-            {"text": "May take a tail weapon", "cost": 5},
-            {"text": "May take a Rat Hound Bodyguard", "cost": 3},
+            {"text": "May take a tail weapon", "cost": 5, "kind": "equipment", "name": "tail weapon"},
+            {"text": "May take a Rat Hound Bodyguard", "cost": 3, "kind": "special-rule", "rule": "Rat Hound Bodyguard"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Great Pox Rat", "cost": 20},
                 {"text": "Gnaw-beast", "cost": 36},
                 {"text": "Rat Ogre Bonebreaker", "cost": 75},
-                {"text": "Brood Horror (Master Mutator only)", "cost": 150}
+                {"text": "Brood Horror (Master Mutator only)", "cost": 150, "applies-to": "Master Mutator"}
               ]
             },
-            {"text": "A Master Moulder may take Magic Items up to a total of 50 points"},
-            {"text": "A Master Mutator may take Magic Items up to a total of 100 points"}
+            {"text": "A Master Moulder may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Master Moulder", "limit": 50},
+            {"text": "A Master Mutator may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Master Mutator", "limit": 100}
           ]
         },
         {
@@ -1470,6 +1487,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Flail", "cost": 10},
@@ -1479,13 +1498,14 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Great Pox Rat", "cost": 20},
-                {"text": "Plague Furnace (Plaguelord only)", "cost": 150}
+                {"text": "Plague Furnace (Plaguelord only)", "cost": 150, "applies-to": "Plaguelord"}
               ]
             },
-            {"text": "A Plague Priest may take Magic Items up to a total of 50 points"},
-            {"text": "A Plaguelord may take Magic Items up to a total of 100 points"}
+            {"text": "A Plague Priest may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Plague Priest", "limit": 50},
+            {"text": "A Plaguelord may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Plaguelord", "limit": 100}
           ]
         },
         {
@@ -1555,9 +1575,10 @@
             }
           ],
           "options": [
-            {"text": "May take a polearm", "cost": 5},
+            {"text": "May take a polearm", "cost": 5, "kind": "equipment", "name": "polearm"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Warplock Pistol", "cost": 6},
                 {"text": "Ratling Pistol", "cost": 6},
@@ -1567,22 +1588,24 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "special-rule",
               "choices": [
-                {"text": "Gas Mask", "cost": 5},
+                {"text": "Gas Mask", "cost": 5, "rule": "Gas Mask"},
                 {"text": "Warlock Optics", "cost": 15}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Warp-Blades", "cost": 5},
-                {"text": "Supercharged Warp-Power Accumulator", "cost": 10},
-                {"text": "Upgraded Warp-Energy Condenser", "cost": 15}
+                {"text": "Supercharged Warp-Power Accumulator", "cost": 10, "rule": "Supercharged Warp-Power Accumulator"},
+                {"text": "Upgraded Warp-Energy Condenser", "cost": 15, "rule": "Upgraded Warp-Energy Condenser"}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "A Warlock Engineer may take Magic Items up to a total of 50 points"},
-            {"text": "A Warlock Master may take Magic Items up to a total of 100 points"}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "A Warlock Engineer may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Warlock Engineer", "limit": 50},
+            {"text": "A Warlock Master may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Warlock Master", "limit": 100}
           ]
         }
       ]
@@ -1754,13 +1777,15 @@
           "equipment": ["Hand weapon", "light armour", "shield"],
           "special-rules": ["Scurry Away", "Strength in Numbers"],
           "options": [
-            {"text": "May take spears", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Clanrat to a Leader", "cost": 5},
-            {"text": "May upgrade one Clanrat to a Musician", "cost": 5},
+            {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
+            {"text": "May upgrade one Clanrat to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Clanrat to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Clanrat to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1769,6 +1794,9 @@
                 "You may not have more units of any single Core Unit type than you have units of Clanrats."
               ]
             }
+          ],
+          "limits": [
+            {"type": "ratio", "requires": ["CLANRATS"]}
           ]
         },
         {
@@ -1787,24 +1815,30 @@
           "options": [
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {
               "text": "May upgrade one Stormvermin to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
               "options": [
-                {"text": "May take a Warplock Pistol", "cost": 5}
+                {"text": "May take a Warplock Pistol", "cost": 5, "kind": "equipment", "name": "Warplock Pistol"}
               ]
             },
-            {"text": "May upgrade one Stormvermin to a Musician", "cost": 5},
+            {"text": "May upgrade one Stormvermin to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Stormvermin to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1834,6 +1868,7 @@
           "options": [
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"},
@@ -1841,7 +1876,7 @@
                 {"text": "Slings", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skavenslave to a Musician", "cost": 5}
+            {"text": "May upgrade one Skavenslave to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ],
           "notes": [
             {
@@ -1849,6 +1884,9 @@
                 "You must include 1 Pawleader for every 20 Skavenslaves in the unit."
               ]
             }
+          ],
+          "limits": [
+            {"type": "handlers", "handlers": {"name": "Pawleader", "per": 20}, "profile": "Pawleader"}
           ]
         },
         {
@@ -1871,7 +1909,7 @@
             }
           ],
           "options": [
-            {"text": "May be upgrades to Plague Rats", "cost": 5, "per": "model"}
+            {"text": "May be upgrades to Plague Rats", "cost": 5, "per": "model", "kind": "upgrade", "name": "upgrades to Plague Rats"}
           ]
         },
         {
@@ -1888,16 +1926,18 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Scurry Away", "Skirmishers", "Strength in Numbers"],
           "options": [
-            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Throwing weapons", "cost": 1, "per": "model"},
                 {"text": "Slings", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Night Runner to a Leader", "cost": 5}
+            {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "does not affect slings", "rule": "Poisoned Attacks"},
+            {"text": "May upgrade one Night Runner to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -1929,6 +1969,9 @@
                 "If your Army General is a Clan Moulder Character, the requirement to take Clanrats does not apply."
               ]
             }
+          ],
+          "limits": [
+            {"type": "handlers", "handlers": {"name": "Packmaster", "per": 5}, "profile": "Packmaster"}
           ]
         },
         {
@@ -1945,12 +1988,14 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Frenzy", "Scurry Away", "Strength in Numbers"],
           "options": [
-            {"text": "May upgrade one Plague Monk to a Leader", "cost": 5},
-            {"text": "May upgrade one Plague Monk to a Musician", "cost": 5},
+            {"text": "May upgrade one Plague Monk to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Plague Monk to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Plague Monk to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1990,18 +2035,20 @@
           ],
           "special-rules": ["Ambushers", "Dodge (6+)", "Scurry Away", "Strength in Numbers", "Scouts", "Skirmishers"],
           "options": [
-            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Throwing weapons", "cost": 1, "per": "model"},
                 {"text": "Slings", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take snare-nets", "cost": 2, "per": "model"},
-            {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model"},
-            {"text": "May replace throwing weapons with slings", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Gutter Runner to a Leader", "cost": 5}
+            {"text": "May take snare-nets", "cost": 2, "per": "model", "kind": "equipment", "name": "snare-nets"},
+            {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "does not affect slings", "rule": "Poisoned Attacks"},
+            {"text": "May replace throwing weapons with slings", "cost": 1, "per": "model", "kind": "equipment", "name": "slings", "replaces": "throwing weapons"},
+            {"text": "May upgrade one Gutter Runner to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2039,10 +2086,11 @@
           "options": [
             {
               "text": "May take one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Pox Feeders", "cost": 1, "per": "model"},
-                {"text": "Warpstone Shard Teeth", "cost": 1, "per": "model"},
-                {"text": "Bloated Mutants", "cost": 1, "per": "model"}
+                {"text": "Pox Feeders", "cost": 1, "per": "model", "rule": "Pox Feeders"},
+                {"text": "Warpstone Shard Teeth", "cost": 1, "per": "model", "rule": "Warpstone Shard Teeth"},
+                {"text": "Bloated Mutants", "cost": 1, "per": "model", "rule": "Bloated Mutants"}
               ]
             }
           ]
@@ -2103,13 +2151,16 @@
           "options": [
             {
               "text": "May choose up to two of the following:",
+              "kind": "upgrade",
+              "select": "any",
+              "max": 2,
               "choices": [
-                {"text": "Brain Transplant", "cost": 3, "per": "model"},
-                {"text": "Extra Extremities", "cost": 3, "per": "model"},
-                {"text": "Quadrupedal", "cost": 3, "per": "model"},
-                {"text": "Armoured", "cost": 5, "per": "model"},
-                {"text": "Resilient", "cost": 6, "per": "model"},
-                {"text": "Troll-blooded", "cost": 6, "per": "model"}
+                {"text": "Brain Transplant", "cost": 3, "per": "model", "rule": "Brain Transplant"},
+                {"text": "Extra Extremities", "cost": 3, "per": "model", "rule": "Extra Extremities"},
+                {"text": "Quadrupedal", "cost": 3, "per": "model", "rule": "Quadrupedal"},
+                {"text": "Armoured", "cost": 5, "per": "model", "rule": "Armoured"},
+                {"text": "Resilient", "cost": 6, "per": "model", "rule": "Resilient"},
+                {"text": "Troll-blooded", "cost": 6, "per": "model", "rule": "Troll-blooded"}
               ]
             }
           ],
@@ -2119,6 +2170,9 @@
                 "You must include 1 Packmaster for every 3 Rat Ogres in the unit."
               ]
             }
+          ],
+          "limits": [
+            {"type": "handlers", "handlers": {"name": "Packmaster", "per": 3}, "profile": "Packmaster"}
           ]
         },
         {
@@ -2143,7 +2197,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Plague Censer Bearer to a Leader", "cost": 5}
+            {"text": "May upgrade one Plague Censer Bearer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2179,7 +2233,7 @@
           ],
           "special-rules": ["Scurry Away", "Strength in Numbers"],
           "options": [
-            {"text": "May upgrade one Warplock Jezzail to a Leader", "cost": 5}
+            {"text": "May upgrade one Warplock Jezzail to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2211,8 +2265,8 @@
           ],
           "special-rules": ["Scurry Away", "Skirmishers", "Strength in Numbers"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Poisoned Wind Globadier to a Leader", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Poisoned Wind Globadier to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
         },
@@ -2466,7 +2520,7 @@
             }
           ],
           "options": [
-            {"text": "May take an additional crew", "cost": 5}
+            {"text": "May take an additional crew", "cost": 5, "kind": "upgrade", "name": "additional crew"}
           ]
         }
       ]
@@ -2490,8 +2544,8 @@
           "equipment": ["Two hand weapons", "throwing weapons"],
           "special-rules": ["Ambushers", "Dodge (5+)", "Scurry Away", "Poisoned Attacks", "Scouts", "Skirmishers"],
           "options": [
-            {"text": "May take tail weapons", "cost": 2, "per": "model"},
-            {"text": "May take Smoke Bombs", "cost": 5, "per": "model"}
+            {"text": "May take tail weapons", "cost": 2, "per": "model", "kind": "equipment", "name": "tail weapons"},
+            {"text": "May take Smoke Bombs", "cost": 5, "per": "model", "kind": "equipment", "name": "Smoke Bombs"}
           ]
         },
         {
@@ -2592,6 +2646,8 @@
           "options": [
             {
               "text": "Must pick one of the following:",
+              "kind": "upgrade",
+              "min": 1,
               "choices": [
                 {"text": "Doom-flayer Gauntlets", "cost": 15},
                 {"text": "Grinderfists", "cost": 20},
@@ -2601,7 +2657,7 @@
                 {"text": "Windlaunchers", "cost": 50}
               ]
             },
-            {"text": "May take medium armour (if armed with Doom-flayer Gauntlets, Shock Gauntlets or Grinderfists)", "cost": 4}
+            {"text": "May take medium armour (if armed with Doom-flayer Gauntlets, Shock Gauntlets or Grinderfists)", "cost": 4, "kind": "equipment", "name": "medium armour", "condition": "if armed with Doom-flayer Gauntlets, Shock Gauntlets or Grinderfists"}
           ],
           "notes": [
             {
@@ -2609,6 +2665,9 @@
                 "You may take 1-2 Stormfiends as a single Rare choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "rare"}
           ]
         },
         {
@@ -2659,11 +2718,12 @@
           "options": [
             {
               "text": "May take one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Skryre Claws", "cost": 5},
+                {"text": "Skryre Claws", "cost": 5, "rule": "Skryre Claws"},
                 {"text": "Rusted Armour", "cost": 10},
-                {"text": "Lash Tail", "cost": 15},
-                {"text": "Pestilent Breath", "cost": 25}
+                {"text": "Lash Tail", "cost": 15, "rule": "Lash Tail"},
+                {"text": "Pestilent Breath", "cost": 25, "rule": "Pestilent Breath"}
               ]
             }
           ]
@@ -2768,7 +2828,7 @@
             }
           ],
           "options": [
-            {"text": "May take Warpstone Spikes", "cost": 10}
+            {"text": "May take Warpstone Spikes", "cost": 10, "kind": "upgrade", "rule": "Warpstone Spikes"}
           ]
         },
         {
@@ -2994,7 +3054,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "BONERIPPER",
@@ -3047,7 +3107,7 @@
             "At the beginning of any Close Combat phase all models in base contact (friend or foe) with Boneripper Mk II must pass a Toughness test or suffer a single wound with the Ignores Armour Saves and Magical Attacks special rules. All Clan Pestilens models gain a +1 bonus for these tests. Because Boneripper Mk II has four Warpfire Braziers, he may re-roll all failed rolls To Wound with them."
           ],
           "options": [
-            {"text": "May exchange Warpfire Thrower for Warpfire Braziers (Boneripper Mk II only)", "cost": 0}
+            {"text": "May exchange Warpfire Thrower for Warpfire Braziers (Boneripper Mk II only)", "cost": 0, "kind": "equipment", "name": "exchange Warpfire Thrower for Warpfire Braziers", "applies-to": "Boneripper Mk II"}
           ],
           "notes": [
             {
@@ -3055,6 +3115,9 @@
                 "Boneripper (either version) may not be taken unless Thanquol is in your army. Thanquol may be mounted on Boneripper Mk II. Boneripper may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -3139,7 +3202,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "SPINETAIL",
@@ -3176,7 +3239,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "TRETCH CRAVENTAIL",
@@ -3271,6 +3334,9 @@
                 "Skreech Verminking may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -3329,6 +3395,9 @@
                 "Vizzik Skour may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ],
           "order": ["troop-type", "base-size", "magic", "equipment", "special-rules", "notes"]
         },

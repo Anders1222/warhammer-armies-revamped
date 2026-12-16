@@ -2015,6 +2015,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 10},
                 {"text": "Mark of Khorne", "cost": 15},
@@ -2024,6 +2025,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Light lance", "cost": 5},
@@ -2035,34 +2038,37 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Warsteed", "cost": 20},
-                {"text": "Steed of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 45},
-                {"text": "Daemonic Steed (Warlord & Exalted Champion only)", "cost": 55},
-                {"text": "Rot Fly of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 55},
-                {"text": "Disc of Tzeentch (Warlord & Exalted Champion with Mark of Tzeentch only)", "cost": 55},
-                {"text": "Palanquin of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 65},
-                {"text": "Serpent of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 65},
-                {"text": "Juggernaut of Khorne (Warlord & Exalted Champion with Mark of Khorne only)", "cost": 70},
-                {"text": "Rot Beast of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 70},
-                {"text": "War Chariot (replacing one of the crew)", "cost": 100},
-                {"text": "Karkadrak (Warlord only)", "cost": 150},
-                {"text": "Manticore (Warlord only)", "cost": 150},
-                {"text": "Chaos Dragon (Warlord only)", "cost": 330}
+                {"text": "Steed of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 45, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only"},
+                {"text": "Daemonic Steed (Warlord & Exalted Champion only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion only"},
+                {"text": "Rot Fly of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "Disc of Tzeentch (Warlord & Exalted Champion with Mark of Tzeentch only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Tzeentch only"},
+                {"text": "Palanquin of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "Serpent of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only"},
+                {"text": "Juggernaut of Khorne (Warlord & Exalted Champion with Mark of Khorne only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Khorne only"},
+                {"text": "Rot Beast of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
+                {"text": "Karkadrak (Warlord only)", "cost": 150, "applies-to": "Warlord"},
+                {"text": "Manticore (Warlord only)", "cost": 150, "applies-to": "Warlord"},
+                {"text": "Chaos Dragon (Warlord only)", "cost": 330, "applies-to": "Warlord"}
               ]
             },
-            {"text": "One Aspiring Champion may carry the Battle Standard", "cost": 25},
-            {"text": "An Aspiring Champion may take Gifts of the Gods and/or Magic Items up to a total of 50 points"},
-            {"text": "An Exalted Champion may take Gifts of the Gods and/or Magic Items up to a total of 75 points"},
-            {"text": "A Warlord may take Gifts of the Gods and/or Magic Items up to a total of 100 points"}
+            {"text": "One Aspiring Champion may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Aspiring Champion"},
+            {"text": "An Aspiring Champion may take Gifts of the Gods and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Aspiring Champion", "limit": 50, "families": ["GIFTS OF THE GODS"]},
+            {"text": "An Exalted Champion may take Gifts of the Gods and/or Magic Items up to a total of 75 points", "kind": "magic-items", "applies-to": "Exalted Champion", "limit": 75, "families": ["GIFTS OF THE GODS"]},
+            {"text": "A Warlord may take Gifts of the Gods and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Warlord", "limit": 100, "families": ["GIFTS OF THE GODS"]}
           ],
           "notes": [
             {
@@ -2108,9 +2114,10 @@
           ],
           "special-rules": ["Chaos Armour", "Eye of the Gods", "Will of Chaos"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 5},
                 {"text": "Mark of Nurgle", "cost": 20},
@@ -2119,6 +2126,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 9},
                 {"text": "Medium armour", "cost": 18},
@@ -2127,18 +2136,19 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Warsteed", "cost": 20},
-                {"text": "Steed of Slaanesh (Mark of Slaanesh only)", "cost": 45},
+                {"text": "Steed of Slaanesh (Mark of Slaanesh only)", "cost": 45, "condition": "Mark of Slaanesh only"},
                 {"text": "Daemonic Steed", "cost": 55},
-                {"text": "Disc of Tzeentch (Mark of Tzeentch only)", "cost": 55},
-                {"text": "Palanquin of Nurgle (Mark of Nurgle only)", "cost": 65},
-                {"text": "War Chariot (replacing one of the crew)", "cost": 100},
-                {"text": "Manticore (Soulflayer only)", "cost": 150},
-                {"text": "Chaos Dragon (Soulflayer only)", "cost": 330}
+                {"text": "Disc of Tzeentch (Mark of Tzeentch only)", "cost": 55, "condition": "Mark of Tzeentch only"},
+                {"text": "Palanquin of Nurgle (Mark of Nurgle only)", "cost": 65, "condition": "Mark of Nurgle only"},
+                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
+                {"text": "Manticore (Soulflayer only)", "cost": 150, "applies-to": "Soulflayer"},
+                {"text": "Chaos Dragon (Soulflayer only)", "cost": 330, "applies-to": "Soulflayer"}
               ]
             },
-            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 100 points"}
+            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["GIFTS OF THE GODS"]}
           ]
         },
         {
@@ -2179,15 +2189,19 @@
           "options": [
             {
               "text": "May be upgraded to one of the following (except Daemon Princes of Khorne):",
+              "kind": "wizard-level",
+              "applies-to": "Daemon Prince",
+              "condition": "except Daemon Princes of Khorne",
               "choices": [
-                {"text": "Level 1 Wizard", "cost": 35},
-                {"text": "Level 2 Wizard", "cost": 70},
-                {"text": "Level 3 Wizard", "cost": 105},
-                {"text": "Level 4 Wizard", "cost": 140}
+                {"text": "Level 1 Wizard", "cost": 35, "level": 1},
+                {"text": "Level 2 Wizard", "cost": 70, "level": 2},
+                {"text": "Level 3 Wizard", "cost": 105, "level": 3},
+                {"text": "Level 4 Wizard", "cost": 140, "level": 4}
               ]
             },
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Daemon of Khorne", "cost": 15},
                 {"text": "Daemon of Nurgle", "cost": 15},
@@ -2197,13 +2211,15 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 5},
                 {"text": "Medium armour", "cost": 15}
               ]
             },
-            {"text": "May have the Fly (8) special rule", "cost": 25},
-            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 100 points"}
+            {"text": "May have the Fly (8) special rule", "cost": 25, "kind": "special-rule", "rule": "Fly (8)"},
+            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["GIFTS OF THE GODS"]}
           ]
         },
         {
@@ -2221,6 +2237,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 10},
                 {"text": "Mark of Khorne", "cost": 15},
@@ -2230,6 +2247,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -2241,6 +2260,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbow", "cost": 4},
                 {"text": "Throwing axes", "cost": 4},
@@ -2249,21 +2270,24 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Warhorse", "cost": 15},
-                {"text": "Marauder Chariot (replacing one of the crew)", "cost": 70}
+                {"text": "Marauder Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"}
               ]
             },
-            {"text": "One Marauder Chieftain may carry the Battle Standard", "cost": 25},
-            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 50 points"}
+            {"text": "One Marauder Chieftain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Marauder Chieftain"},
+            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["GIFTS OF THE GODS"]}
           ],
           "notes": [
             {
@@ -2303,7 +2327,7 @@
           },
           "base-size": "25x50 or 30x60",
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2318,7 +2342,7 @@
           "base-size": "50x50 or 50x75",
           "special-rules": ["Daemonic"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2333,7 +2357,7 @@
           "base-size": "50x100 or 60x100",
           "special-rules": ["Impact Hits (D3)", "Natural Armour (5+)"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ],
           "order": ["troop-type", "base-size", "options", "special-rules"]
         },
@@ -2375,10 +2399,10 @@
             }
           ],
           "options": [
-            {"text": "May take Rending Fangs", "cost": 5},
-            {"text": "May take Bloodrage", "cost": 15},
-            {"text": "May take Iron-hard Skin", "cost": 15},
-            {"text": "May take Venom Tail", "cost": 15}
+            {"text": "May take Rending Fangs", "cost": 5, "kind": "upgrade", "rule": "Rending Fangs"},
+            {"text": "May take Bloodrage", "cost": 15, "kind": "upgrade", "rule": "Bloodrage"},
+            {"text": "May take Iron-hard Skin", "cost": 15, "kind": "upgrade", "rule": "Iron-hard Skin"},
+            {"text": "May take Venom Tail", "cost": 15, "kind": "upgrade", "rule": "Venom Tail"}
           ]
         },
         {
@@ -2430,6 +2454,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 1.5, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 1.5, "per": "model"},
@@ -2439,6 +2464,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Flails", "cost": 2, "per": "model"},
@@ -2446,13 +2473,15 @@
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Warrior to a Leader", "cost": 5},
-            {"text": "May upgrade one Warrior to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with flails or great weapons"},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warrior to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2473,6 +2502,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 1, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 1.5, "per": "model"},
@@ -2480,29 +2510,35 @@
                 {"text": "Mark of Nurgle", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May be upgraded to Marauder Champions", "cost": 2, "per": "model"},
+            {"text": "May be upgraded to Marauder Champions", "cost": 2, "per": "model", "kind": "upgrade", "name": "Marauder Champions"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
-                {"text": "Replace shields with additional hand weapons", "cost": 0},
+                {"text": "Replace shields with additional hand weapons", "cost": 0, "name": "additional hand weapons", "replaces": "shields"},
                 {"text": "Spears", "cost": 0.5, "per": "model"},
-                {"text": "Replace shields with flails", "cost": 1, "per": "model"},
-                {"text": "Replace shields with great weapons", "cost": 2, "per": "model"}
+                {"text": "Replace shields with flails", "cost": 1, "per": "model", "name": "flails", "replaces": "shields"},
+                {"text": "Replace shields with great weapons", "cost": 2, "per": "model", "name": "great weapons", "replaces": "shields"}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
-                {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model"}
+                {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model", "applies-to": "Marauder Champion"}
               ]
             },
-            {"text": "May upgrade one Marauder to a Leader", "cost": 5},
-            {"text": "May upgrade one Marauder to a Musician", "cost": 5},
+            {"text": "May upgrade one Marauder to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Marauder to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -2529,6 +2565,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 1, "per": "model"},
                 {"text": "Mark of Slaanesh", "cost": 1.5, "per": "model"},
@@ -2538,15 +2575,18 @@
             },
             {
               "text": "May replace throwing axes with one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
+              "replaces": "throwing axes",
               "choices": [
                 {"text": "Javelins", "cost": 0},
                 {"text": "Shortbows", "cost": 0}
               ]
             },
-            {"text": "May take shields (if armed with javelins)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Marauder Hunter to a Leader", "cost": 5},
-            {"text": "May upgrade one Marauder Hunter to a Musician", "cost": 5},
-            {"text": "May upgrade one Marauder Hunter to a Standard Bearer", "cost": 10}
+            {"text": "May take shields (if armed with javelins)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with javelins"},
+            {"text": "May upgrade one Marauder Hunter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder Hunter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Marauder Hunter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -2568,6 +2608,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 1, "per": "model"},
                 {"text": "Mark of Slaanesh", "cost": 1.5, "per": "model"},
@@ -2575,16 +2616,20 @@
                 {"text": "Mark of Nurgle", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May be upgraded to Marauder Champions", "cost": 2, "per": "model"},
+            {"text": "May be upgraded to Marauder Champions", "cost": 2, "per": "model", "kind": "upgrade", "name": "Marauder Champions"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Light lances", "cost": 1, "per": "model"},
-                {"text": "Replace shields with flails", "cost": 1, "per": "model"}
+                {"text": "Replace shields with flails", "cost": 1, "per": "model", "name": "flails", "replaces": "shields"}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbows", "cost": 1, "per": "model"},
                 {"text": "Javelins", "cost": 2, "per": "model"},
@@ -2593,17 +2638,21 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
-                {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model"}
+                {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model", "applies-to": "Marauder Champion"}
               ]
             },
-            {"text": "May upgrade one Marauder Horseman to a Leader", "cost": 5},
-            {"text": "May upgrade one Marauder Horseman to a Musician", "cost": 5},
+            {"text": "May upgrade one Marauder Horseman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder Horseman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Marauder Horseman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -2626,8 +2675,8 @@
           },
           "base-size": "25x50",
           "options": [
-            {"text": "May have Natural Armour (6+)", "cost": 0.5, "per": "model"},
-            {"text": "May have Poisoned Attacks", "cost": 1, "per": "model"}
+            {"text": "May have Natural Armour (6+)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "Natural Armour (6+)"},
+            {"text": "May have Poisoned Attacks", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Poisoned Attacks"}
           ]
         },
         {
@@ -2646,14 +2695,15 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Cultist to a Leader", "cost": 5},
-            {"text": "May upgrade one Cultist to a Musician", "cost": 5},
-            {"text": "May upgrade one Cultist to a Standard Bearer", "cost": 10}
+            {"text": "May upgrade one Cultist to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Cultist to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Cultist to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         }
       ]
@@ -2687,6 +2737,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 1.5, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 1.5, "per": "model"},
@@ -2696,6 +2747,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1.5, "per": "model"},
                 {"text": "Ensorcelled Weapons", "cost": 1.5, "per": "model"},
@@ -2704,13 +2757,15 @@
                 {"text": "Great weapons", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Chosen to a Leader", "cost": 5},
-            {"text": "May upgrade one Chosen to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with flails or great weapons"},
+            {"text": "May upgrade one Chosen to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Chosen to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Chosen to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2748,6 +2803,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 1, "per": "model"},
                 {"text": "Mark of Slaanesh", "cost": 1, "per": "model"},
@@ -2775,6 +2831,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 1.5, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 1.5, "per": "model"},
@@ -2784,19 +2841,23 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Ensorcelled Weapons", "cost": 1, "per": "model"},
                 {"text": "Light lances", "cost": 1, "per": "model"},
                 {"text": "Heavy lances", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take Chaos Armour", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Knight to a Musician", "cost": 5},
+            {"text": "May take Chaos Armour", "cost": 1, "per": "model", "kind": "equipment", "name": "Chaos Armour"},
+            {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2820,6 +2881,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 5},
                 {"text": "Mark of Slaanesh", "cost": 20},
@@ -2827,8 +2889,8 @@
                 {"text": "Mark of Nurgle", "cost": 25}
               ]
             },
-            {"text": "May take light armour", "cost": 5, "per": "model"},
-            {"text": "May upgrade one Marauder Chariot to a Standard Bearer", "cost": 10}
+            {"text": "May take light armour", "cost": 5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Marauder Chariot to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -2859,6 +2921,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 5},
                 {"text": "Mark of Slaanesh", "cost": 20},
@@ -2868,14 +2931,17 @@
             },
             {
               "text": "May replace polearms with one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "replaces": "polearms",
               "choices": [
                 {"text": "Flails", "cost": 0},
                 {"text": "Great weapons", "cost": 0}
               ]
             },
-            {"text": "May take Chaos Armour", "cost": 3},
-            {"text": "May replace Warsteeds with Gorebeast", "cost": 5},
-            {"text": "May be upgraded to a Standard Bearer", "cost": 10}
+            {"text": "May take Chaos Armour", "cost": 3, "kind": "equipment", "name": "Chaos Armour"},
+            {"text": "May replace Warsteeds with Gorebeast", "cost": 5, "kind": "equipment", "name": "Gorebeast", "replaces": "Warsteeds"},
+            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -2900,7 +2966,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Flayerkin to a Leader", "cost": 5}
+            {"text": "May upgrade one Flayerkin to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2918,6 +2984,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 3, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 4.5, "per": "model"},
@@ -2925,7 +2992,7 @@
                 {"text": "Mark of Nurgle", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skin Wolf to a Leader", "cost": 5}
+            {"text": "May upgrade one Skin Wolf to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2952,6 +3019,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 4.5, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 4.5, "per": "model"},
@@ -2961,19 +3029,22 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Bucklers", "cost": 3, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 9, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {"text": "May take medium armour", "cost": 3, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -3001,6 +3072,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Tzeentch", "cost": 1, "per": "model"},
                 {"text": "Mark of Khorne", "cost": 4.5, "per": "model"},
@@ -3010,12 +3082,14 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 3, "per": "model"}
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"}
           ]
         },
         {
@@ -3059,11 +3133,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Spawn of Nurgle", "cost": 10},
-                {"text": "Spawn of Slaanesh", "cost": 10},
-                {"text": "Spawn of Khorne", "cost": 15},
-                {"text": "Spawn of Tzeentch", "cost": 20}
+                {"text": "Spawn of Nurgle", "cost": 10, "rule": "Spawn of Nurgle"},
+                {"text": "Spawn of Slaanesh", "cost": 10, "rule": "Spawn of Slaanesh"},
+                {"text": "Spawn of Khorne", "cost": 15, "rule": "Spawn of Khorne"},
+                {"text": "Spawn of Tzeentch", "cost": 20, "rule": "Spawn of Tzeentch"}
               ]
             }
           ],
@@ -3073,6 +3148,9 @@
                 "You may take 1-2 lone Spawn as a single Special choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "special"}
           ]
         },
         {
@@ -3156,6 +3234,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 3, "per": "model"},
                 {"text": "Mark of Slaanesh", "cost": 4.5, "per": "model"},
@@ -3165,17 +3244,21 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Light lances", "cost": 0},
                 {"text": "Heavy lances", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Varanguard to a Leader", "cost": 5},
-            {"text": "May upgrade one Varanguard to a Musician", "cost": 5},
+            {"text": "May upgrade one Varanguard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Varanguard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Varanguard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
         },
@@ -3215,6 +3298,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 5},
                 {"text": "Mark of Slaanesh", "cost": 15},
@@ -3255,14 +3339,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 4, "per": "model"},
                 {"text": "Polearm", "cost": 6, "per": "model"},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 8, "per": "model"},
-            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5}
+            {"text": "May take medium armour", "cost": 8, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -3295,12 +3381,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 5},
                 {"text": "Great weapons", "cost": 10}
               ]
             },
-            {"text": "May take medium armour", "cost": 12}
+            {"text": "May take medium armour", "cost": 12, "kind": "equipment", "name": "medium armour"}
           ]
         },
         {
@@ -3343,11 +3431,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Beast of Slaanesh", "cost": 5},
-                {"text": "Beast of Nurgle", "cost": 10},
-                {"text": "Beast of Khorne", "cost": 15},
-                {"text": "Beast of Tzeentch", "cost": 20}
+                {"text": "Beast of Slaanesh", "cost": 5, "rule": "Beast of Slaanesh"},
+                {"text": "Beast of Nurgle", "cost": 10, "rule": "Beast of Nurgle"},
+                {"text": "Beast of Khorne", "cost": 15, "rule": "Beast of Khorne"},
+                {"text": "Beast of Tzeentch", "cost": 20, "rule": "Beast of Tzeentch"}
               ]
             }
           ]
@@ -3392,11 +3481,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Spawn of Nurgle", "cost": 10},
-                {"text": "Spawn of Slaanesh", "cost": 15},
-                {"text": "Spawn of Khorne", "cost": 15},
-                {"text": "Spawn of Tzeentch", "cost": 20}
+                {"text": "Spawn of Nurgle", "cost": 10, "rule": "Spawn of Nurgle"},
+                {"text": "Spawn of Slaanesh", "cost": 15, "rule": "Spawn of Slaanesh"},
+                {"text": "Spawn of Khorne", "cost": 15, "rule": "Spawn of Khorne"},
+                {"text": "Spawn of Tzeentch", "cost": 20, "rule": "Spawn of Tzeentch"}
               ]
             }
           ]
@@ -3445,11 +3535,11 @@
             }
           ],
           "options": [
-            {"text": "May take Venomous Ooze", "cost": 10},
-            {"text": "May take Fiend Tail", "cost": 15},
-            {"text": "May take Iron-hard Skin", "cost": 25},
-            {"text": "May take Flaming Breath", "cost": 30},
-            {"text": "May take Regenerating Flesh", "cost": 40}
+            {"text": "May take Venomous Ooze", "cost": 10, "kind": "upgrade", "rule": "Venomous Ooze"},
+            {"text": "May take Fiend Tail", "cost": 15, "kind": "upgrade", "rule": "Fiend Tail"},
+            {"text": "May take Iron-hard Skin", "cost": 25, "kind": "upgrade", "rule": "Iron-hard Skin"},
+            {"text": "May take Flaming Breath", "cost": 30, "kind": "upgrade", "rule": "Flaming Breath"},
+            {"text": "May take Regenerating Flesh", "cost": 40, "kind": "upgrade", "rule": "Regenerating Flesh"}
           ],
           "order": ["troop-type", "base-size", "options", "special-rules", "upgrades"]
         },
@@ -3541,7 +3631,7 @@
             }
           ],
           "options": [
-            {"text": "May take medium armour (Handlers only)", "cost": 3}
+            {"text": "May take medium armour (Handlers only)", "cost": 3, "kind": "equipment", "name": "medium armour", "condition": "Handlers only"}
           ]
         },
         {
@@ -3637,11 +3727,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Giant of Khorne", "cost": 15},
-                {"text": "Giant of Slaanesh", "cost": 20},
-                {"text": "Giant of Nurgle", "cost": 20},
-                {"text": "Giant of Tzeentch", "cost": 20}
+                {"text": "Giant of Khorne", "cost": 15, "rule": "Giant of Khorne"},
+                {"text": "Giant of Slaanesh", "cost": 20, "rule": "Giant of Slaanesh"},
+                {"text": "Giant of Nurgle", "cost": 20, "rule": "Giant of Nurgle"},
+                {"text": "Giant of Tzeentch", "cost": 20, "rule": "Giant of Tzeentch"}
               ]
             }
           ]
@@ -3688,7 +3779,7 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 30}
+            {"text": "May take light armour", "cost": 30, "kind": "equipment", "name": "light armour"}
           ],
           "notes": [
             {
@@ -3735,14 +3826,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 2},
                 {"text": "Great weapon", "cost": 9}
               ]
             },
-            {"text": "May take medium armour", "cost": 6},
-            {"text": "May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster)", "cost": 95},
-            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 50 points"}
+            {"text": "May take medium armour", "cost": 6, "kind": "equipment", "name": "medium armour"},
+            {"text": "May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster)", "cost": 95, "kind": "mount", "name": "Chaos Warshrine of Khorne", "condition": "replacing the Shrinemaster", "unit": null},
+            {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["GIFTS OF THE GODS"]}
           ]
         }
       ]
@@ -3864,12 +3957,14 @@
           "equipment": ["Two hand weapons", "medium armour"],
           "special-rules": ["Chaos Armour", "Mark of Khorne", "Will of Chaos"],
           "options": [
-            {"text": "May take Ensorcelled Weapons", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Skullreaper to a Leader", "cost": 5},
+            {"text": "May take Ensorcelled Weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "Ensorcelled Weapons"},
+            {"text": "May upgrade one Skullreaper to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {
               "text": "May upgrade one Skullreaper to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -3895,12 +3990,14 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Putrid Blightking to a Leader", "cost": 5},
-            {"text": "May upgrade one Putrid Blightking to a Musician", "cost": 5},
+            {"text": "May upgrade one Putrid Blightking to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Putrid Blightking to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Putrid Blightking to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -3949,13 +4046,15 @@
             }
           ],
           "options": [
-            {"text": "May replace light lances with hellscourges", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Hellstrider to a Leader", "cost": 5},
-            {"text": "May upgrade one Hellstrider to a Musician", "cost": 5},
+            {"text": "May replace light lances with hellscourges", "cost": 1, "per": "model", "kind": "equipment", "name": "hellscourges", "replaces": "light lances"},
+            {"text": "May upgrade one Hellstrider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hellstrider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hellstrider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -4014,11 +4113,13 @@
           ],
           "special-rules": ["Chaos Armour", "Mark of Khorne", "Will of Chaos"],
           "options": [
-            {"text": "May upgrade one Wrathmonger to a Leader", "cost": 5},
+            {"text": "May upgrade one Wrathmonger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {
               "text": "May upgrade one Wrathmonger to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -4040,18 +4141,22 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Ensorcelled Weapons", "cost": 2, "per": "model"},
                 {"text": "Light lances", "cost": 2, "per": "model"},
                 {"text": "Heavy lances", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skullcrusher to a Leader", "cost": 5},
-            {"text": "May upgrade one Skullcrusher to a Musician", "cost": 5},
+            {"text": "May upgrade one Skullcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skullcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Skullcrusher to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -4084,7 +4189,7 @@
             }
           ],
           "options": [
-            {"text": "May take Extra Claws", "cost": 20}
+            {"text": "May take Extra Claws", "cost": 20, "kind": "upgrade", "rule": "Extra Claws"}
           ]
         },
         {
@@ -4105,19 +4210,23 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Ensorcelled weapons", "cost": 2, "per": "model"},
                 {"text": "Light lances", "cost": 2, "per": "model"},
                 {"text": "Heavy lances", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 6, "per": "model"},
-            {"text": "May upgrade one Rot Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Rot Knight to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 6, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Rot Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Rot Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Rot Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -4152,8 +4261,8 @@
           ],
           "special-rules": ["Chaos Armour", "Daemon of Nurgle (Rot Fly only)", "Fly (6)", "Mark of Nurgle (included in profile)", "Poisoned Attacks (Rot Fly only)", "Will of Chaos"],
           "options": [
-            {"text": "May take Death Heads", "cost": 5, "per": "model"},
-            {"text": "May upgrade one Pusgoyle Blightlord to a Leader", "cost": 5}
+            {"text": "May take Death Heads", "cost": 5, "per": "model", "kind": "upgrade", "name": "Death Heads"},
+            {"text": "May upgrade one Pusgoyle Blightlord to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -4204,8 +4313,8 @@
           "equipment": ["Polearms", "light armour", "barding"],
           "special-rules": ["Daemon of Slaanesh (Steed of Slaanesh only)", "Fast Cavalry", "Killing Blow", "Mark of Slaanesh", "Poisoned Attacks (Steed of Slaanesh only)"],
           "options": [
-            {"text": "May replace polearms & Killing Blow with shortbows & Poisoned Attacks", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Seeker to a Leader", "cost": 5}
+            {"text": "May replace polearms & Killing Blow with shortbows & Poisoned Attacks", "cost": 1, "per": "model", "kind": "equipment", "name": "shortbows & Poisoned Attacks", "replaces": "polearms & Killing Blow"},
+            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -4241,7 +4350,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Fatemaster to a Leader", "cost": 5}
+            {"text": "May upgrade one Fatemaster to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -4343,7 +4452,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Dorghar", "cost": 50}
+            {"text": "May be mounted on Dorghar", "cost": 50, "kind": "mount", "name": "Dorghar", "unit": null}
           ]
         },
         {
@@ -4379,7 +4488,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "ABRAXIA",
@@ -4499,7 +4608,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}],
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}],
           "order": ["troop-type", "mount", "base-size", "equipment", "options", "special-rules"]
         },
         {
@@ -4726,7 +4835,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "LOKJAR BJOERGIR",
@@ -5183,7 +5292,7 @@
             "If no eligible model is available or the possession attack fails, Tamurkhan is killed outright. Also, Tamurkhan's power cannot save him if he is destroyed by an attack which causes a model to be slain outright rather than causing wounds."
           ],
           "options": [
-            {"text": "May be mounted on Bubebolos", "cost": 375}
+            {"text": "May be mounted on Bubebolos", "cost": 375, "kind": "mount", "name": "Bubebolos", "unit": null}
           ]
         },
         {
@@ -5327,7 +5436,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "KAYZK THE BEFOULED",
@@ -5434,7 +5543,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Gathoblyt", "cost": 40}
+            {"text": "May be mounted on Gathoblyt", "cost": 40, "kind": "mount", "name": "Gathoblyt", "unit": null}
           ]
         },
         {
@@ -5682,6 +5791,7 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Steed of Slaanesh", "cost": 16},
                 {"text": "Serpent of Slaanesh", "cost": 32}

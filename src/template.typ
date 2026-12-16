@@ -3106,11 +3106,43 @@
 #let _NAME_FIELDS = ("equipment", "special-rules")
 #let _BODY_FIELDS = ("magic-items", "upgrades", "notes")
 #let _UNIT_DATA_KEYS = (("name", "subtitle", "compact", "profiles") + _UNIT_KEYS
-  + _UNIT_KEYS.map(k => k + "-body") + ("order", "labels"))
-#let _OPTION_KEYS = ("text", "cost", "per", "choices", "options", "kind")
-// The `optionGroups` kinds of docs/format.md, which `kind` may name.
-#let OPTION_KINDS = ("equipment", "mount", "command", "magicStandard", "magicItems",
-  "battleStandard", "wizardLevel", "factionUpgrade", "specialRule", "upgrade")
+  + _UNIT_KEYS.map(k => k + "-body") + ("limits", "order", "labels"))
+// A line as printed, then its typed keys (docs/faction-source.md), which print nothing.
+#let _OPTION_KEYS = ("text", "cost", "per", "choices", "options", "kind", "name", "role",
+  "slot", "select", "min", "max", "every-models", "applies-to", "condition", "replaces",
+  "rule", "unit", "level", "level-delta", "limit", "item-types", "families", "family")
+// The `optionGroups` kinds of docs/format.md in kebab-case, one on every group line.
+#let OPTION_KINDS = ("equipment", "mount", "command", "magic-standard", "magic-items",
+  "battle-standard", "wizard-level", "faction-upgrade", "special-rule", "upgrade")
+// The keys a menu's head, a line on its own and a menu's choice each may not take.
+#let _OPTION_NOT_ON = (
+  head: ("name", "every-models", "rule", "unit", "level", "level-delta"),
+  single: ("select", "slot"),
+  choice: ("kind", "role", "slot", "select", "min", "limit", "item-types", "families", "family"),
+)
+#let _OPTION_PLACES = (head: "a menu's head", single: "a line with no choices",
+  choice: "a menu's choice")
+// The keys only the lines of some kinds take, a menu's choices taking its kind.
+#let _OPTION_KIND_KEYS = (
+  role: ("command",), slot: ("equipment",),
+  limit: ("magic-standard", "magic-items", "faction-upgrade"),
+  item-types: ("magic-items",), families: ("magic-items",), family: ("faction-upgrade",),
+  unit: ("mount",), level: ("wizard-level",), level-delta: ("wizard-level",),
+  rule: ("special-rule", "upgrade"),
+)
+#let _OPTION_ROLES = ("champion", "musician", "standard-bearer")
+// The kinds whose line on its own has a name by default, its kind's or its role's.
+#let _OPTION_NAMED = ("battle-standard", "magic-standard", "magic-items", "command")
+#let _OPTION_SLOTS = ("melee-weapon", "missile-weapon", "armour", "shields", "equipment")
+// A unit's limits, each type and the keys it takes (docs/faction-source.md).
+#let _LIMIT_KEYS = (
+  max: ("type", "max", "profile"),
+  limited: ("type", "min", "max", "per-points"),
+  per-slot: ("type", "per-slot", "section"),
+  ratio: ("type", "requires", "requires-names", "requires-any", "requires-rule"),
+  general: ("type", "must-be-general", "may-be-general"),
+  handlers: ("type", "handlers", "profile"),
+)
 
 #let _is-block(b, key) = _typeof(b) == dictionary and key in b
 
@@ -3235,8 +3267,112 @@
     + (if per != none { "/" + per } else { "" }))
 }
 
+// An option line's typed keys; `ctx` holds the names they refer to, `menu` the kind of
+// the menu a choice is under.
+#let _f-option-keys(o, ctx, menu, at) = {
+  let place = if menu != none { "choice" } else if "choices" in o { "head" } else { "single" }
+  let kind = if menu != none { menu } else {
+    _need(o, "kind", str, "one of " + OPTION_KINDS.join(", "), at)
+    if o.kind not in OPTION_KINDS {
+      panic(at + ": kind must be one of " + OPTION_KINDS.join(", ") + ", not " + repr(o.kind))
+    }
+    o.kind
+  }
+  for k in _OPTION_NOT_ON.at(place).filter(k => k in o) {
+    panic(at + ": " + k + " is not for " + _OPTION_PLACES.at(place))
+  }
+  for (k, kinds) in _OPTION_KIND_KEYS {
+    if k in o and kind not in kinds {
+      panic(at + ": " + k + " is for a " + kinds.join(" or ") + " line, not " + kind)
+    }
+  }
+  if place != "choice" and kind == "command" { _need(o, "role", str, _OPTION_ROLES.join(", "), at) }
+  if place != "choice" and kind == "faction-upgrade" {
+    _need(o, "family", str, "the title of an upgrades chapter", at)
+  }
+  for k in ("name", "condition", "replaces", "rule").filter(k => k in o) {
+    _need(o, k, str, "a string", at)
+    if o.at(k).trim() == "" { panic(at + ": " + k + " is empty") }
+  }
+  for (k, vs) in (("role", _OPTION_ROLES), ("slot", _OPTION_SLOTS), ("select", ("one", "any"))) {
+    if k in o and o.at(k) not in vs {
+      panic(at + ": " + k + " must be one of " + vs.join(", ") + ", not " + repr(o.at(k)))
+    }
+  }
+  for (k, least) in (("min", 0), ("max", 1), ("every-models", 1), ("level", 1), ("level-delta", 1)) {
+    if k in o and not _whole(o.at(k), least) {
+      panic(at + ": " + k + " must be a whole number of at least " + str(least) + ", not "
+        + repr(o.at(k)))
+    }
+  }
+  if "level" in o and "level-delta" in o { panic(at + ": level or level-delta, not both") }
+  if "limit" in o and not (o.limit == none or _whole(o.limit, 0)) {
+    panic(at + ": limit must be a whole number of points, or null for no points limit, not "
+      + repr(o.limit))
+  }
+  if "item-types" in o {
+    let ts = _names(o.at("item-types"), "item-types", at)
+    if ts.len() == 0 or ts.any(t => t not in MAGIC_ITEM_KINDS) {
+      panic(at + ": item-types must name one or more of " + MAGIC_ITEM_KINDS.join(", "))
+    }
+  }
+  // Null overrides a default: a command line that applies to no profile, a mount that is no unit.
+  if o.at("applies-to", default: "") == none and (kind != "command" or place == "choice") {
+    panic(at + ": applies-to is null only on a command line, where it says the line applies to "
+      + "no profile; elsewhere leave it out")
+  }
+  // A reference is a printed name: a profile of the unit, a unit or an upgrades chapter of the book.
+  for (k, names, what) in (("applies-to", ctx.profiles, "profile of the unit"),
+      ("unit", ctx.units, "unit of the book"), ("family", ctx.families, "upgrades chapter of the book")) {
+    if k in o and not (k in ("applies-to", "unit") and o.at(k) == none) {
+      _need(o, k, str, "the name of a " + what, at)
+      if o.at(k) not in names {
+        panic(at + ": " + k + " " + repr(o.at(k)) + " names no " + what + " (" + names.join(", ") + ")")
+      }
+    }
+  }
+  if "families" in o {
+    let fs = _names(o.families, "families", at)
+    if fs.len() == 0 or fs.any(f => f not in ctx.families) {
+      panic(at + ": families must name upgrades chapters of the book (" + ctx.families.join(", ") + ")")
+    }
+  }
+  if "level" in o and o.level > 4 { panic(at + ": level must be from 1 to 4, not " + repr(o.level)) }
+  if kind == "wizard-level" and place != "head" and "level" not in o and "level-delta" not in o {
+    panic(at + ": a wizard-level line needs level, the level reached, or level-delta, the levels added")
+  }
+  // Only these kinds name a line on its own; any other writes its name, or its rule as its name.
+  if place == "single" and kind not in _OPTION_NAMED and "name" not in o and "rule" not in o {
+    panic(at + ": needs name, the thing offered, or rule; " + kind + " lines have no name of their own")
+  }
+  if place == "choice" and "choices" in o { panic(at + ": a menu's choice takes no choices of its own") }
+  // The counts: a menu's head against its choices, a line on its own against itself.
+  let n = if place == "head" { o.choices.len() } else { 1 }
+  let select = o.at("select", default: "one")
+  let most = o.at("max", default: if place == "single" or select == "one" { 1 } else { n })
+  if place == "head" and select == "one" and most != 1 {
+    panic(at + ": max must be 1 on a menu that selects one, not " + repr(most))
+  }
+  if place == "head" and most > n {
+    panic(at + ": max " + repr(most) + " is more than the menu's " + str(n) + " choices")
+  }
+  if place != "choice" and "every-models" not in o and o.at("min", default: 0) > most {
+    panic(at + ": min " + repr(o.min) + " is more than max " + repr(most))
+  }
+  // A mount is the unit of the book its name names, case aside, unless `unit` names one or is null.
+  if kind == "mount" and place != "head" and "unit" not in o {
+    let name = if "name" in o { o.name } else if "condition" in o or "applies-to" in o {
+      o.text.replace(regex("\\s*\\([^()]*\\)\\s*$"), "") } else { o.text }
+    if lower(name) not in ctx.units.map(lower) {
+      panic(at + ": mount " + repr(name) + " names no unit of the book; write unit, the name of "
+        + "the unit it is, or unit: null for none")
+    }
+  }
+  kind
+}
+
 // OPTIONS as the markup list it was: each line, its price, then its `choices` or `options`.
-#let _f-options(opts, where) = {
+#let _f-options(opts, where, ctx, menu: none) = {
   if _typeof(opts) != array or opts.len() == 0 {
     panic(where + ": must be an array of options, at least one")
   }
@@ -3259,18 +3395,83 @@
     if "choices" in o and "options" in o {
       panic(at + ": choices or options, not both")
     }
-    if "kind" in o and o.kind not in OPTION_KINDS {
-      panic(at + ": kind must be one of " + OPTION_KINDS.join(", ") + ", not " + repr(o.kind))
-    }
+    let kind = _f-option-keys(o, ctx, menu, at)
     let line = if "cost" in o { o.text + " " + _price(o.cost, o.at("per", default: none)) }
       else { o.text }
-    let subs = o.at("choices", default: o.at("options", default: none))
-    list.item(if subs == none { line } else { [#line#_f-options(subs, at)] })
+    let subs = if "choices" in o { _f-options(o.choices, at, ctx, menu: kind) }
+      else if "options" in o { _f-options(o.options, at, ctx) }
+    list.item(if subs == none { line } else { [#line#subs] })
   }).join()
 }
 
-// One unit as `unit`'s call, its values printed as the strings the markup passed.
-#let _f-unit(u, first, solo, singulars, at) = {
+// A unit's limits: data the export reads, printed nowhere; the NOTES line says each.
+#let _f-limits(ls, profiles, units, where) = {
+  if _typeof(ls) != array or ls.len() == 0 {
+    panic(where + ": limits must be an array of limits, at least one")
+  }
+  for (i, l) in ls.enumerate() {
+    let at = where + ", limit " + str(i + 1)
+    if _typeof(l) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(l))) }
+    _need(l, "type", str, "one of " + _LIMIT_KEYS.keys().join(", "), at)
+    if l.type not in _LIMIT_KEYS {
+      panic(at + ": type must be one of " + _LIMIT_KEYS.keys().join(", ") + ", not " + repr(l.type))
+    }
+    let at = at + " (" + l.type + ")"
+    _closed(l, _LIMIT_KEYS.at(l.type), at)
+    let whole(d, k, least, at) = _troop-key(d, k, "a whole number of at least " + str(least),
+      n => _whole(n, least), at)
+    if l.type in ("max", "limited") { whole(l, "max", 1, at) }
+    if "min" in l and not (_whole(l.min, 0) and l.min <= l.max) {
+      panic(at + ": min must be a whole number no more than max, not " + repr(l.min))
+    }
+    if "per-points" in l { whole(l, "per-points", 1, at) }
+    if l.type == "per-slot" {
+      _need(l, "per-slot", dictionary, "(min: .., max: ..)", at)
+      let s = l.at("per-slot")
+      _closed(s, ("min", "max"), at + ", per-slot")
+      whole(s, "min", 1, at + ", per-slot")
+      whole(s, "max", s.min, at + ", per-slot")
+      _troop-key(l, "section", "core, special or rare", v => v in ("core", "special", "rare"), at)
+    }
+    if l.type == "ratio" {
+      if "requires-rule" in l {
+        _need(l, "requires-rule", str, "a rule's name", at)
+        for k in ("requires", "requires-names", "requires-any").filter(k => k in l) {
+          panic(at + ": requires-rule or " + k + ", not both")
+        }
+      } else if l.at("requires", default: ()) == () {
+        panic(at + ": needs requires, one or more units of the book, or requires-rule")
+      }
+      for n in _names(l.at("requires", default: ()), "requires", at).filter(n => n not in units) {
+        panic(at + ": requires " + repr(n) + " names no unit of the book")
+      }
+      if "requires-names" in l { let _ = _names(l.at("requires-names"), "requires-names", at) }
+      if "requires-any" in l { _need(l, "requires-any", bool, "true or false", at) }
+    }
+    if l.type == "general" and (("must-be-general" in l) == ("may-be-general" in l)
+        or l.at("must-be-general", default: true) != true
+        or l.at("may-be-general", default: false) != false) {
+      panic(at + ": needs must-be-general: true or may-be-general: false, one of the two")
+    }
+    if l.type == "handlers" {
+      _need(l, "handlers", dictionary, "(name: .., per: ..)", at)
+      _closed(l.handlers, ("name", "per"), at + ", handlers")
+      _need(l.handlers, "name", str, "the handler's name, as printed", at + ", handlers")
+      whole(l.handlers, "per", 1, at + ", handlers")
+    }
+    if "profile" in l {
+      _need(l, "profile", str, "the name of a profile of the unit", at)
+      if l.profile not in profiles {
+        panic(at + ": profile " + repr(l.profile) + " names no profile of the unit ("
+          + profiles.join(", ") + ")")
+      }
+    }
+  }
+}
+
+// One unit as `unit`'s call, its values printed as the strings the markup passed;
+// `known` holds the troop types' singulars and the names a unit's typed keys refer to.
+#let _f-unit(u, first, solo, known, at) = {
   if _typeof(u) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(u))) }
   let where = if _typeof(u.at("name", default: none)) == str { "unit " + u.name } else { at }
   _closed(u, _UNIT_DATA_KEYS, where)
@@ -3291,6 +3492,8 @@
     }
     let _ = profile-row(r, where)
   }
+  let profiles = u.profiles.map(r => r.name)
+  if "limits" in u { _f-limits(u.limits, profiles, known.units, where + ", limits") }
   let compact = u.at("compact", default: false)
   if "compact" in u { _need(u, "compact", bool, "true or false", where) }
   let args = (:)
@@ -3325,8 +3528,8 @@
         _need(u, key, dictionary, "(type: .., keywords: (..)) or a string", where)
         _closed(v, ("type", "keywords"), at)
         _need(v, "type", str, "a core troop type in the singular", at)
-        if v.type not in singulars {
-          panic(at + ": type must be one of " + singulars.join(", ") + ", not " + repr(v.type))
+        if v.type not in known.singulars {
+          panic(at + ": type must be one of " + known.singulars.join(", ") + ", not " + repr(v.type))
         }
         if "keywords" in v {
           let words = _names(v.keywords, "keywords", at)
@@ -3348,7 +3551,7 @@
     } else if key in _BODY_FIELDS {
       _f-field-body(v, at)
     } else if key == "options" {
-      _f-options(v, at)
+      _f-options(v, at, (profiles: profiles, units: known.units, families: known.families))
     } else {
       _need(u, key, str, "a string, as printed", where)
       v
@@ -3398,7 +3601,7 @@
   ups.enumerate().map(((i, up)) => _f-upgrade(up, at + ", upgrade " + str(i + 1)))
 }
 
-#let _f-chapter(c, i, singulars) = {
+#let _f-chapter(c, i, known) = {
   let at = "chapter " + str(i + 1)
   if _typeof(c) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(c))) }
   let where = if _typeof(c.at("title", default: none)) == str { "chapter " + c.title } else { at }
@@ -3507,7 +3710,7 @@
     heading(level: 1, c.title)
     parbreak()
     c.units.enumerate().map(((j, u)) =>
-      _f-unit(u, j == 0, solo, singulars, where + ", unit " + str(j + 1))).join(parbreak())
+      _f-unit(u, j == 0, solo, known, where + ", unit " + str(j + 1))).join(parbreak())
   }
 }
 
@@ -3551,6 +3754,13 @@
     let p = t.name.split(" ").map(w => upper(w.first()) + lower(w.slice(w.first().len()))).join(" ")
     if "singular" in t { t.singular } else if p.ends-with("s") { p.slice(0, -1) } else { p }
   })
+  // The book's units and upgrades chapters by name, which option lines and limits name.
+  let of-kind(k) = data.chapters.filter(c => _typeof(c) == dictionary
+    and c.at("kind", default: none) == k)
+  let known = (singulars: singulars,
+    units: of-kind("units").map(c => c.at("units", default: ())).filter(us => _typeof(us) == array)
+      .flatten().filter(u => _typeof(u) == dictionary).map(u => u.at("name", default: none)),
+    families: of-kind("upgrades").map(c => c.at("title", default: none)))
   let army = m.army
   [#book-meta(slug: m.slug, army: army, version: m.version, layout: "army",
     ..(if "cover" in m { (cover: m.cover) } else { (:) }),
@@ -3575,7 +3785,7 @@
     outline(title: [Contents], depth: 2)
     for (i, c) in data.chapters.enumerate() {
       parbreak()
-      _f-chapter(c, i, singulars)
+      _f-chapter(c, i, known)
     }
     if data.credits.len() > 0 {
       parbreak()

@@ -987,6 +987,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -998,6 +1000,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Elven shortbow", "cost": 7},
                 {"text": "Elven longbow", "cost": 8}
@@ -1005,27 +1009,30 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Elven Steed", "cost": 15},
                 {"text": "Pegasus", "cost": 25},
                 {"text": "Great Eagle", "cost": 40},
-                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70},
-                {"text": "Griffon (Prince only)", "cost": 125},
-                {"text": "Moon Dragon (Prince only)", "cost": 300}
+                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"},
+                {"text": "Griffon (Prince only)", "cost": 125, "applies-to": "Prince"},
+                {"text": "Moon Dragon (Prince only)", "cost": 300, "applies-to": "Prince"}
               ]
             },
-            {"text": "One Noble may carry the Battle Standard", "cost": 25},
-            {"text": "A Noble may take one Elven Honour and Magic Items up to a total of 50 points"},
-            {"text": "A Prince may take one Elven Honour and Magic Items up to a total of 100 points"}
+            {"text": "One Noble may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Noble"},
+            {"text": "A Noble may take one Elven Honour and Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Noble", "limit": 50, "families": ["ELVEN HONOURS"]},
+            {"text": "A Prince may take one Elven Honour and Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Prince", "limit": 100, "families": ["ELVEN HONOURS"]}
           ],
           "notes": [
             {
@@ -1065,20 +1072,21 @@
           ],
           "special-rules": ["Elven Grace", "Lileath's Blessing", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May take light armour", "cost": 3},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
                 {"text": "Elven Steed", "cost": 15},
                 {"text": "Unicorn", "cost": 25},
                 {"text": "Great Eagle", "cost": 40},
-                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70},
-                {"text": "Moon Dragon (Arch Mage only)", "cost": 300}
+                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"},
+                {"text": "Moon Dragon (Arch Mage only)", "cost": 300, "applies-to": "Arch Mage"}
               ]
             },
-            {"text": "A Mage may take Magic Items up to a total of 50 points"},
-            {"text": "An Arch Mage may take Magic Items up to a total of 100 points"}
+            {"text": "A Mage may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Mage", "limit": 50},
+            {"text": "An Arch Mage may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Arch Mage", "limit": 100}
           ]
         },
         {
@@ -1110,6 +1118,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1121,15 +1131,17 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May be mounted on an Elven Steed", "cost": 15},
-            {"text": "May take Magic Items up to a total of 100 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May be mounted on an Elven Steed", "cost": 15, "kind": "mount", "name": "Elven Steed"},
+            {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ]
         },
         {
@@ -1148,13 +1160,15 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take Magic Items up to a total of 100 points"}
+            {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ]
         },
         {
@@ -1185,7 +1199,7 @@
               ]
             }
           ],
-          "options": [{"text": "A Mist Weaver may take Magic Items up to a total of 50 points"}, {"text": "A Storm Weaver may take Magic Items up to a total of 100 points"}]
+          "options": [{"text": "A Mist Weaver may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Mist Weaver", "limit": 50}, {"text": "A Storm Weaver may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Storm Weaver", "limit": 100}]
         },
         {
           "name": "DRAGON MAGES OF CALEDOR",
@@ -1218,9 +1232,9 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May take light armour", "cost": 25},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May take light armour", "cost": 25, "kind": "equipment", "name": "light armour"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1244,9 +1258,9 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 3},
-            {"text": "One Handmaiden may carry the Battle Standard", "cost": 25},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "One Handmaiden may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Handmaiden"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -1274,7 +1288,7 @@
           },
           "base-size": "25x50 or 30x60",
           "options": [
-            {"text": "May take Ithilmar barding", "cost": 10}
+            {"text": "May take Ithilmar barding", "cost": 10, "kind": "equipment", "name": "Ithilmar barding"}
           ]
         },
         {
@@ -1328,8 +1342,8 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Swiftsense", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Swiftsense", "cost": 5, "kind": "upgrade", "rule": "Swiftsense"}
           ]
         },
         {
@@ -1358,8 +1372,8 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Swooping Strike", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Swooping Strike", "cost": 5, "kind": "upgrade", "rule": "Swooping Strike"}
           ]
         },
         {
@@ -1422,12 +1436,14 @@
           "equipment": ["Spear", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one Sentinel to a Leader", "cost": 5},
-            {"text": "May upgrade one Sentinel to a Musician", "cost": 5},
+            {"text": "May upgrade one Sentinel to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sentinel to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sentinel to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1447,17 +1463,21 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Hawkeye to a Leader", "cost": 5},
-            {"text": "May upgrade one Hawkeye to a Musician", "cost": 5},
+            {"text": "May upgrade one Hawkeye to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hawkeye to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hawkeye to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1475,12 +1495,14 @@
           "equipment": ["Hand weapon", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one Warden to a Leader", "cost": 5},
-            {"text": "May upgrade one Warden to a Musician", "cost": 5},
+            {"text": "May upgrade one Warden to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warden to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warden to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1498,12 +1520,14 @@
           "equipment": ["Spear", "Elven shortbow", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one Sea Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Sea Guard to a Musician", "cost": 5},
+            {"text": "May upgrade one Sea Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sea Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sea Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1521,14 +1545,16 @@
           "equipment": ["Two hand weapons", "light armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Skirmishers", "Valour of Ages"],
           "options": [
-            {"text": "May replace two hand weapons with great weapons", "cost": 2, "per": "model"},
-            {"text": "May take Elven shortbows", "cost": 4, "per": "model"},
-            {"text": "May upgrade one Ranger to a Leader", "cost": 5},
-            {"text": "May upgrade one Ranger to a Musician", "cost": 5},
+            {"text": "May replace two hand weapons with great weapons", "cost": 2, "per": "model", "kind": "equipment", "name": "great weapons", "replaces": "two hand weapons"},
+            {"text": "May take Elven shortbows", "cost": 4, "per": "model", "kind": "equipment", "name": "Elven shortbows"},
+            {"text": "May upgrade one Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ranger to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1548,14 +1574,16 @@
           "equipment": ["Heavy lance", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May take heavy armour", "cost": 2.5, "per": "model"},
-            {"text": "May take ithilmar barding", "cost": 2.5, "per": "model"},
-            {"text": "May upgrade one Silver Helm to a Leader", "cost": 5},
-            {"text": "May upgrade one Silver Helm to a Musician", "cost": 5},
+            {"text": "May take heavy armour", "cost": 2.5, "per": "model", "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take ithilmar barding", "cost": 2.5, "per": "model", "kind": "equipment", "name": "ithilmar barding"},
+            {"text": "May upgrade one Silver Helm to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Silver Helm to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Silver Helm to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1575,16 +1603,18 @@
           "equipment": ["Light lance", "light armour"],
           "special-rules": ["Elven Grace", "Fast Cavalry", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May take Elven shortbows", "cost": 3, "per": "model"},
-            {"text": "May take medium armour", "cost": 1.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take ithilmar barding", "cost": 1.5, "per": "model"},
-            {"text": "May upgrade one Reaver to a Leader", "cost": 5},
-            {"text": "May upgrade one Reaver to a Musician", "cost": 5},
+            {"text": "May take Elven shortbows", "cost": 3, "per": "model", "kind": "equipment", "name": "Elven shortbows"},
+            {"text": "May take medium armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take ithilmar barding", "cost": 1.5, "per": "model", "kind": "equipment", "name": "ithilmar barding"},
+            {"text": "May upgrade one Reaver to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Reaver to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Reaver to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         }
@@ -1609,12 +1639,14 @@
           "equipment": ["Great weapon", "heavy armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Swordmaster", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one Swordmaster to a Leader", "cost": 5},
-            {"text": "May upgrade one Swordmaster to a Musician", "cost": 5},
+            {"text": "May upgrade one Swordmaster to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Swordmaster to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Swordmaster to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1632,12 +1664,14 @@
           "equipment": ["Great weapon", "lion cloak", "medium armour"],
           "special-rules": ["Elven Grace", "Forest Strider", "Martial Prowess", "Multiple Wounds (2)", "Stubborn", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one White Lion to a Leader", "cost": 5},
-            {"text": "May upgrade one White Lion to a Musician", "cost": 5},
+            {"text": "May upgrade one White Lion to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one White Lion to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one White Lion to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1655,9 +1689,9 @@
           "equipment": ["Hand weapon", "Elven shortbow", "light armour"],
           "special-rules": ["Elven Grace", "Hatred (Dark Elves)", "Independent", "Martial Prowess", "Scouts", "Skirmishers", "Valour of Ages"],
           "options": [
-            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
-            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Shadow Warrior to a Leader", "cost": 5}
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model", "kind": "equipment", "name": "Elven longbows", "replaces": "Elven shortbows"},
+            {"text": "May upgrade one Shadow Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1676,12 +1710,14 @@
           "equipment": ["Heavy lance", "dragon armour", "shield", "ithilmar barding"],
           "special-rules": ["Devastating Charge", "Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May upgrade one Dragon Prince to a Leader", "cost": 5},
-            {"text": "May upgrade one Dragon Prince to a Musician", "cost": 5},
+            {"text": "May upgrade one Dragon Prince to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Dragon Prince to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Dragon Prince to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1703,7 +1739,7 @@
           "equipment": ["Light lance", "Elven shortbow", "medium armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "One Tiranoc Chariot may be upgraded to a standard bearer", "cost": 10}
+            {"text": "One Tiranoc Chariot may be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
           ]
         },
         {
@@ -1723,7 +1759,7 @@
           "equipment": ["Great weapon", "lion cloak", "medium armour"],
           "special-rules": ["Elven Grace", "Fear", "Martial Prowess", "Mighty Blow (1) (War Lion only)", "Multiple Wounds (2)", "Stubborn", "Valour of Ages"],
           "options": [
-            {"text": "May be upgraded to a standard bearer", "cost": 10}
+            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -1759,8 +1795,8 @@
           "equipment": ["Hand weapon", "repeater bolt thrower", "light armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May take medium armour", "cost": 1, "per": "Crew"},
-            {"text": "May take an additional Crew", "cost": 10}
+            {"text": "May take medium armour", "cost": 1, "per": "Crew", "kind": "equipment", "name": "medium armour"},
+            {"text": "May take an additional Crew", "cost": 10, "kind": "upgrade", "name": "additional Crew"}
           ]
         }
       ]
@@ -1792,12 +1828,14 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Phoenix Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Phoenix Guard to a Musician", "cost": 5},
+            {"text": "May upgrade one Phoenix Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Phoenix Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Phoenix Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
         },
@@ -1815,13 +1853,15 @@
           "equipment": ["Hand weapon", "Bow of Avelorn", "light armour"],
           "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
           "options": [
-            {"text": "May take spears", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Sister of Avelorn to a Leader", "cost": 5},
-            {"text": "May upgrade one Sister of Avelorn to a Musician", "cost": 5},
+            {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
+            {"text": "May upgrade one Sister of Avelorn to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sister of Avelorn to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sister of Avelorn to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1856,7 +1896,7 @@
             }
           ],
           "options": [
-            {"text": "May replace one Sea Guard crew with an Eagle Eye Bolt Thrower", "cost": 25}
+            {"text": "May replace one Sea Guard crew with an Eagle Eye Bolt Thrower", "cost": 25, "kind": "equipment", "name": "Eagle Eye Bolt Thrower", "replaces": "one Sea Guard crew"}
           ]
         },
         {
@@ -1886,8 +1926,8 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Swiftsense", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Swiftsense", "cost": 5, "kind": "upgrade", "rule": "Swiftsense"}
           ]
         },
         {
@@ -2008,11 +2048,11 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to a Frostheart Phoenix", "cost": 5},
-            {"text": "May take Cleansing Flames (Flamespyre Phoenix only)", "cost": 15},
-            {"text": "May take Blessings of Asuryan", "cost": 25},
-            {"text": "May take Omen of Hope", "cost": 25},
-            {"text": "May take Omen of Sacrifice", "cost": 25}
+            {"text": "May be upgraded to a Frostheart Phoenix", "cost": 5, "kind": "upgrade", "rule": "Frostheart Phoenix"},
+            {"text": "May take Cleansing Flames (Flamespyre Phoenix only)", "cost": 15, "kind": "upgrade", "applies-to": "Flamespyre Phoenix", "rule": "Cleansing Flames"},
+            {"text": "May take Blessings of Asuryan", "cost": 25, "kind": "upgrade", "rule": "Blessings of Asuryan"},
+            {"text": "May take Omen of Hope", "cost": 25, "kind": "upgrade", "rule": "Omen of Hope"},
+            {"text": "May take Omen of Sacrifice", "cost": 25, "kind": "upgrade", "rule": "Omen of Sacrifice"}
           ]
         }
       ]
@@ -2251,7 +2291,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Stormwing", "cost": 115}
+            {"text": "May be mounted on Stormwing", "cost": 115, "kind": "mount", "name": "Stormwing", "unit": null}
           ],
           "labels": {"options": "MAGIC ITEMS"}
         },
@@ -2419,8 +2459,8 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Lothern Skycutter (replacing one of the crew)", "cost": 65},
-            {"text": "May take Magic Items up to a total of 75 points"}
+            {"text": "May be mounted on a Lothern Skycutter (replacing one of the crew)", "cost": 65, "kind": "mount", "name": "Lothern Skycutter", "condition": "replacing one of the crew"},
+            {"text": "May take Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75}
           ]
         },
         {
@@ -2460,8 +2500,8 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Sharpclaw", "cost": 125},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May be mounted on Sharpclaw", "cost": 125, "kind": "mount", "name": "Sharpclaw", "unit": null},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -2503,7 +2543,7 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 3}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"}
           ]
         },
         {
@@ -2550,7 +2590,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Lion Chariot of Chrace (replacing one of the crew)", "cost": 95}
+            {"text": "May be mounted on a Lion Chariot of Chrace (replacing one of the crew)", "cost": 95, "kind": "mount", "name": "Lion Chariot of Chrace", "condition": "replacing one of the crew"}
           ]
         },
         {
@@ -2584,7 +2624,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Ashtari", "cost": 260}
+            {"text": "May be mounted on Ashtari", "cost": 260, "kind": "mount", "name": "Ashtari", "unit": null}
           ]
         },
         {

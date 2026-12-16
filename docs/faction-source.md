@@ -6,7 +6,9 @@ The source format of an army book, the counterpart of
 it and writes every page from it through the record functions the books
 used to call, so a page's `<meta>` records are the ones the markup made.
 `export.py` still exports from those records; its gate holds them to this
-file. Exporting from the file itself is a later change.
+file. Exporting from the file itself is a later change. The file also holds,
+as data the page does not print, what each option line is and the limits a
+unit's NOTES state (Options and Limits, below).
 
 ```typst
 #import "template.typ": *
@@ -171,12 +173,17 @@ unit of a chapter is first, unless it is `compact`.
   "equipment": ["Hand weapon", "shield"],
   "special-rules": ["Cold-blooded", "Predatory Fighter", "Natural Armour (5+)"],
   "options": [
-    { "text": "May take spears", "cost": 1, "per": "model" },
-    { "text": "May take a Blessed Spawning", "cost": 1, "per": "model" },
-    { "text": "May upgrade one Saurus Warrior to a Leader", "cost": 5 },
+    { "text": "May take spears", "cost": 1, "per": "model", "kind": "equipment",
+      "name": "spears" },
+    { "text": "May take a Blessed Spawning", "cost": 1, "per": "model",
+      "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS" },
+    { "text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command",
+      "role": "champion" },
     { "text": "May upgrade one Saurus Warrior to a Standard Bearer", "cost": 10,
+      "kind": "command", "role": "standard-bearer",
       "options": [
-        { "text": "May take a Magic Standard worth up to 50 points" }
+        { "text": "May take a Magic Standard worth up to 50 points",
+          "kind": "magic-standard", "limit": 50 }
       ] }
   ]
 }
@@ -186,9 +193,10 @@ unit of a chapter is first, unless it is `compact`.
 line under a special character's name; `compact`, `true` on a character
 mount that shares a page; `order`, a list of field keys for the 49 entries
 that deviate from the canonical order, naming exactly the fields set;
-`labels`, `{field: label}` for the 6 reproduced misprints. Keys are written
-`name`, `subtitle`, `compact`, `profiles`, the fields in order with each
-`<field>-body` after its field, then `order` and `labels`.
+`labels`, `{field: label}` for the 6 reproduced misprints. `limits` is data
+the page does not print (below). Keys are written `name`, `subtitle`,
+`compact`, `profiles`, the fields in order with each `<field>-body` after its
+field, then `limits`, `order` and `labels`.
 
 ### Profiles
 
@@ -251,9 +259,11 @@ And these, for every body here:
 
 ### Options
 
-OPTIONS is a tree of priced lines, 3,868 of them, written as markup in 17
-books and as `opt(..)` records in Bretonnia, and classified by
-`exporter/options.py` from their wording.
+OPTIONS is a tree of priced lines, 3,868 of them, which the markup books
+wrote as nested bullets and Bretonnia as `opt(..)` records before the
+conversion; here every book writes them alike. Each line holds what it prints
+and, under the typed keys below, what kind of thing it offers, which the page
+does not print.
 
 An option is:
 
@@ -264,7 +274,6 @@ An option is:
 | `per` | what the price is per: `"model"` prints `/model`; any other word as given (`"Crew"`) |
 | `choices` | a menu: the options to choose among. `text` then ends "of the following:" (451 of the 462); four lack the colon, and seven end on a bracket, "one of the following (if armed with Ghal Maraz):" |
 | `options` | options that open only when this one is taken: a Standard Bearer's magic standard, a mount's barding (191) |
-| `kind` | optional, one of the `optionGroups` kinds in `docs/format.md`, to settle a line the classifier cannot place |
 
 A line takes `choices` or `options`, not both. The two print alike, as a
 nested list.
@@ -278,11 +287,152 @@ Gnoblar 5 points"), which the export now prices. Every line prints as the
 17 markup books printed it, the price after the text; Bretonnia's records
 used to set a dotted leader to a price flush right, and now print the same.
 
-`kind`, `select`, `appliesTo` and the rest of `optionGroups` stay derived.
-The classifier works, and writing 3,868 kinds by hand would only move its
-mistakes into source. `kind` on a line is the override for what it reports
-as `unclassified`; the template checks it against the kinds, and it takes
-effect once the export reads this file.
+#### Typed keys
+
+What `exporter/options.py` reads off a line's wording is stored on the line:
+written in once from its output, owned here since. They are the
+`optionGroups` fields of `docs/format.md` in kebab-case, less what the line
+already says: `raw`, `points`, `perModel` and `per` are its `text`, `cost`
+and `per`, and the ids are minted from the names, as every id is.
+
+A **group** is a top-level line or a line under `options`; a **choice** is a
+line under `choices`. A group with `choices` is a menu, its lines its
+choices; a group without is a line on its own, a group of one choice,
+itself, and takes a group's keys and a choice's both. Every group names its
+`kind`, one of `equipment`, `mount`, `command`, `magic-standard`,
+`magic-items`, `battle-standard`, `wizard-level`, `faction-upgrade`,
+`special-rule`, `upgrade`; a choice names none and is of its menu's kind.
+Every other key is written only where its value is not the default, and
+every default is structural: none reads the line's wording.
+
+| key | on | value | default |
+|---|---|---|---|
+| `kind` | a group | one of the ten | required |
+| `select` | a menu | `"one"` or `"any"` | `"one"` |
+| `min` | a group | how many must be taken | 0 |
+| `max` | a menu | how many of its choices may be taken | 1 for `one`, all of them for `any` |
+| `max` | a line on its own, a choice | how many times it may be taken, "up to 7 additional Crew"; on a line on its own, and only there, it makes the group `count` | once |
+| `every-models` | a line on its own, a choice | taken once per so many models in the unit; on a line on its own, and only there, it makes the group `count` | |
+| `name` | a line on its own, a choice | the thing offered, without the verb phrase or the price | below |
+| `applies-to` | any line | the profile it is restricted to, its `name` in the unit's `profiles`; on a `command` group, `null` for none | a `command` group the unit's first profile, any other line none |
+| `condition` | any line | a bracketed qualifier that names no profile, as printed | none |
+| `replaces` | any line | what the choice replaces; on a menu's head, what each choice replaces that names nothing else | none |
+| `role` | a `command` group | `champion`, `musician`, `standard-bearer` | required |
+| `slot` | an `equipment` menu | `melee-weapon`, `missile-weapon`, `armour`, `shields`, `equipment`: what it offers, which its id is | `equipment` |
+| `limit` | a `magic-standard`, `magic-items` or `faction-upgrade` group | the points limit, `null` for "no points limit" | none stated |
+| `item-types` | a `magic-items` group | the magic item categories it admits | any |
+| `families` | a `magic-items` group | the titles of the book's `upgrades` chapters it also admits | none |
+| `family` | a `faction-upgrade` group | the title of the book's `upgrades` chapter | required |
+| `rule` | a `special-rule` or `upgrade` line or choice | the rule it gives, by name, as the rulebook, the book or the unit defines it | none |
+| `unit` | a `mount` line or choice | the `name` of the book's unit it is mounted on; `null` for none | the book's unit whose `name` is the choice's, case aside |
+| `level` | a `wizard-level` line or choice | the Wizard level reached | |
+| `level-delta` | a `wizard-level` line or choice | the levels added, "an additional Wizard Level"; not with `level` | |
+
+A choice's `name` defaults to its `rule`; on a line on its own, a
+`battle-standard`, `magic-standard` or `magic-items` line to "Battle
+Standard", "Magic Standard" and "Magic Items", and a `command` line to its
+role's word, "Leader", "Musician" or "Standard Bearer"; otherwise to its
+`text`, less any closing bracket when the line has a `condition` or an
+`applies-to`, whichever bracket it is. So a choice given either whose name
+ends in a bracket of its own, "Magical Ward (5+)" with an `applies-to` and no
+bracket for it, must write `name`, or it is named "Magical Ward". A line
+on its own of any other kind than those four writes `name`, or `rule` as its
+name: the template refuses one with neither (837 lines, all of which do).
+On a line on its own, `applies-to` and `condition` are its group's, and the
+condition its choice's too. A mount's default `unit` compares the choice's
+`name`, its own or its default, with every unit's `name` in the book,
+ignoring case and nothing else: "Cold One" is COLD ONE, but "Deathclaw
+(Imperial Griffon)" and "The War Altar of Sigmar" write theirs.
+`applies-to: null` says a command line applies to no profile, and `unit:
+null` that a mount is no unit of the book. A mount line or choice whose name
+is no unit of the book writes `unit`, naming its unit, or `unit: null`;
+without either it is a compile error, so renaming a unit that a mount names
+by default fails the build rather than dropping the link. The 23 mounts that
+are no unit, Beaquis or Stormwing, write `null`. A `special-rule`
+group's rule is its one choice's,
+none on a menu of several; a `battle-standard` group's points are its `cost`.
+
+```json
+"options": [
+  { "text": "May choose one of the following:", "kind": "equipment", "slot": "melee-weapon",
+    "choices": [ {"text": "Spear", "cost": 5}, {"text": "Great weapon", "cost": 10} ] },
+  {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+  {"text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command",
+   "role": "champion"},
+  { "text": "May be mounted on one of the following:", "kind": "mount",
+    "choices": [ {"text": "Carnosaur (Oldblood only)", "cost": 175, "applies-to": "Oldblood"},
+                 {"text": "Deathclaw (Imperial Griffon)", "cost": 210,
+                  "unit": "IMPERIAL GRIFFON"} ] },
+  {"text": "A Scar-Veteran may take Blessed Spawnings and/or Magic Items up to a total of 50 points",
+   "kind": "magic-items", "applies-to": "Scar-Veteran", "limit": 50,
+   "families": ["BLESSED SPAWNINGS"]}
+]
+```
+
+A reference is a printed name, never an id: `applies-to` a profile's name,
+`unit` a unit's, `family` and `families` chapter titles, `rule` a rule's. The
+template checks the keys: `kind` on every group and none on a choice, every
+key from the closed set, of its type and on the lines it belongs to (`role`
+only on `command`, `slot` only on an `equipment` menu, `unit` only under
+`mount`, `applies-to: null` only on a `command` group), and every name naming
+a profile of the unit, a unit of the book or an `upgrades` chapter of the
+book. A unit has at least one profile, so a command line's default always
+names one. The counts must agree: `min` no more than `max` (a menu's own or
+its default, 1 on a line on its own unless it says `every-models`), `max` 1
+on a menu that selects one and no more than its choices; a `wizard-level`
+line or choice writes `level`, from 1 to 4, or `level-delta`; and a menu's
+choice takes no `choices` of its own. `rule` is held by the export gate, to a
+rule the rulebook, the book's ARMY SPECIAL RULES or the unit's own field
+bodies define, case, a bracketed value, a leading "The" and a plural aside.
+
+`exporter/options.py` still makes the bundle, and the gate holds the two
+together: the groups the stored keys rebuild, with no wording read, must be
+the ones it classifies, field for field. So a stored key changes only with
+the classifier, until the export reads this file and the classifier goes. A
+line it cannot place it would report `unclassified` and store as
+`upgrade`; today it places all of them.
+
+As written: 2,415 groups, 194 of them with `kind` alone, and 1,453 choices,
+1,169 with no key. Besides `kind` on every group: `role` 677, `name` 660,
+`limit` 397, `applies-to` 317 (47 of them `null`, on command lines), `rule`
+299, `slot` 239,
+`condition` 154, `replaces` 96, `families` 82, `family` 38, `level` 38,
+`level-delta` 27, `unit` 32 (23 of them `null`), `min` 15, `max` 12,
+`select` 12, `every-models` 5; `item-types` none, and no `limit` is `null`.
+Of the 677 command lines, 607 apply to the first profile and say nothing; of
+the 301 mounts, 269 are named as their unit is and say nothing.
+
+### Limits
+
+`limits`, on a unit, is the army composition its NOTES state, as data:
+what `exporter/composition.py` reads out of the notes, written in once like
+the typed keys. It prints nothing, the NOTES line staying as printed, and is
+not a field. Each limit is a `type` and that type's keys, the
+`unitConstraints` of `docs/format.md` in kebab-case, a reference a printed
+name, and applies to the unit it is on:
+
+| type | keys | for |
+|---|---|---|
+| `max` | `max`; `profile`, when it counts one profile | "You may not have more than 2 Arch Lectors in your army" |
+| `limited` | `max`, `min` (0 by default), `per-points` | "0-1", "0-1 per 1000 points"; no book has one |
+| `per-slot` | `per-slot`, `{"min": .., "max": ..}`, and `section`, `core`, `special` or `rare` | "You may take 1-2 Ballistas as a single Rare choice" |
+| `ratio` | `requires`, one or more unit names; `requires-names`, the names as printed where one is no unit; `requires-any`, `true` when any one will do; or `requires-rule`, a rule's name, alone | "You may not have more units of X than you have units of Y": one X per Y |
+| `general` | `must-be-general: true` or `may-be-general: false`, one, never both | "X must be the Army General", "X may never be the Army General" |
+| `handlers` | `handlers`, `{"name": .., "per": ..}`; `profile` | "One Hunt Master must be included for every 10 Hunting Hounds in the unit" |
+
+```json
+"limits": [
+  {"type": "max", "max": 2, "profile": "Arch Lector"}
+]
+```
+
+The template checks each limit closed and typed, and its `profile` and
+`requires` naming a profile of the unit and units of the book: a `ratio`
+needs a unit in `requires` or a `requires-rule`, `requires-names` alone not
+sufficing, and a `general` exactly one of its two keys; the gate holds
+the limits to what `exporter/composition.py` reads, as it holds the option
+keys. 50 units carry one each: 21 `general`, 11 `per-slot`, 6 each `max`,
+`ratio` and `handlers`.
 
 ## What this retires
 
@@ -294,9 +444,12 @@ effect once the export reads this file.
 - Once the export proper reads this file: reading a chapter's category from
   its title, parsing unit sizes and prices off printed lines, splitting
   `equipment` and `special-rules` on commas, cutting army special rules out
-  of prose.
-- Not retired: `exporter/options.py` (kinds), `exporter/composition.py` (unit
-  constraints from NOTES), `exporter/ids.py`.
+  of prose, and with them `exporter/options.py`, whose kinds are now the
+  option lines' typed keys, and `exporter/composition.py`'s reading of
+  NOTES, now each unit's `limits`.
+- Not retired yet: those two make the bundle still, and the gate holds the
+  typed keys and `limits` to them. `exporter/ids.py` stays: ids are minted
+  from the names in this file.
 
 ## Converting
 
@@ -336,4 +489,9 @@ CREDITS print as they did.
    chain" is one name.
 2. A special character's `magic-items` are rules whose body opens "Magic
    Weapon.", and stay rules.
-3. Unit-level composition (0-1, "one per 1000 points") stays in NOTES prose.
+3. Unit-level composition (0-1, "one per 1000 points") is printed in NOTES
+   prose, as it was, and stored beside it as the unit's `limits`.
+4. What each option line is, its kind and the rest of `optionGroups`, is
+   stored on the line, written once from `exporter/options.py`'s output
+   (the typed keys, above); a key is written only off its default, and the
+   defaults read no wording. References are printed names, not ids.

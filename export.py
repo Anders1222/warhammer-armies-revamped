@@ -73,8 +73,10 @@ by " | ".
 source declares is in the bundle, every string field is byte-identical to the
 source and none is cut short (its line wrapped into its body, a special
 rule's bracket left open), every printed option line is in `optionGroups`
-exactly once and is in the source, every word of exported text is a word on
-the rendered page, and the bundle conforms to schema/war.schema.json. An
+exactly once and is in the source, the typed keys an army book stores on its
+option lines and units (`typed_faction`) rebuild exactly the `optionGroups`
+and unit constraints the classifier derives, every word of exported text is a
+word on the rendered page, and the bundle conforms to schema/war.schema.json. An
 army book's source is its `src/<slug>.json`, its values printed as the
 template prints them; the rulebook's is its markup and src/core-rules.json. Then
 the builder's files: each conforms to schema/builder.schema.json, every
@@ -102,7 +104,7 @@ from exporter import schema as war_schema
 from exporter.composition import count_of, heads_under, rulebook_composition, unit_constraints
 from exporter.ids import Ids, slug
 from exporter.options import (Context, choices_of_groups, family_patterns, lines_of, norm_rule,
-                              option_groups, raws_of_groups)
+                              option_groups, raws_of_groups, singular)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -649,6 +651,251 @@ def link_mounts(groups: list[dict], by_name: dict[str, str]) -> None:
                         ch["unitId"] = by_name[cand]
                         break
             link_mounts(ch.get("options", []), by_name)
+
+
+# --- formatVersion 2 from the source's typed keys ---------------------------------
+
+# The source's kebab-case kinds and roles, as the bundle spells them.
+KINDS = {"equipment": "equipment", "mount": "mount", "command": "command",
+         "magic-standard": "magicStandard", "magic-items": "magicItems",
+         "battle-standard": "battleStandard", "wizard-level": "wizardLevel",
+         "faction-upgrade": "factionUpgrade", "special-rule": "specialRule",
+         "upgrade": "upgrade"}
+ROLES = {"champion": "champion", "musician": "musician", "standard-bearer": "standardBearer"}
+# A single line's name where its kind or role says it (docs/faction-source.md).
+KIND_NAMES = {"battle-standard": "Battle Standard", "magic-standard": "Magic Standard",
+              "magic-items": "Magic Items"}
+ROLE_NAMES = {"champion": "Leader", "musician": "Musician", "standard-bearer": "Standard Bearer"}
+LIMIT_TYPES = {"max": "max", "limited": "limited", "per-slot": "perSlot", "ratio": "ratio",
+               "general": "general", "handlers": "handlers"}
+
+
+def option_name(o: dict, kind: str | None) -> str:
+    """A choice's name: `name`, else `rule`, else what a single line's kind or role
+    says, else the text less the bracket that `condition` or `applies-to` came from."""
+    if "name" in o:
+        return o["name"]
+    if "rule" in o:
+        return o["rule"]
+    if kind in KIND_NAMES:
+        return KIND_NAMES[kind]
+    if kind == "command":
+        return ROLE_NAMES[o["role"]]
+    if "condition" in o or "applies-to" in o:
+        return re.sub(r"\s*\([^()]*\)\s*$", "", o["text"])
+    return o["text"]
+
+
+def typed_faction(src: dict) -> tuple[list[list[dict]], list[dict]]:
+    """Each unit's optionGroups and the book's unitConstraints from the typed keys
+    src/<slug>.json stores, the ids minted as `enrich_unit` mints them. It reads no
+    wording: the gate holds it to the classifier's, which still makes the bundle."""
+    ids = Ids()
+    units = faction_units(src)
+    unit_ids = {u["name"]: ids.assign(("units",), u["name"]) for u in units}
+    # A mount's unit by default: the book's unit named as the choice is, case aside.
+    unit_named = {u["name"].casefold(): unit_ids[u["name"]] for u in units}
+    all_groups: list[list[dict]] = []
+    constraints: list[dict] = []
+    for u in units:
+        uname, seen, profile_ids = u["name"], Counter(), {}
+        for row in u["profiles"]:
+            seen[row["name"]] += 1
+            n = seen[row["name"]]
+            key = row["name"] if n == 1 else f"{row['name']} #{n}"
+            profile_ids.setdefault(row["name"], ids.assign(("profiles", uname), key))
+        keys: Counter = Counter()
+
+        def choice_of(o: dict, kind: str | None, replaces: str | None, mount: bool) -> dict:
+            per = o.get("per")
+            ch: dict = {"id": None, "name": option_name(o, kind), "points": o.get("cost"),
+                        "perModel": per == "model", "raw": printed_options([o])[0]}
+            if per and per != "model":
+                ch["per"] = per
+            if "replaces" in o or replaces:
+                ch["replaces"] = o.get("replaces", replaces)
+            if "level" in o:
+                ch["level"] = o["level"]
+            if "level-delta" in o:
+                ch["level"], ch["levelDelta"] = None, o["level-delta"]
+            if "rule" in o:
+                ch["rule"] = o["rule"]
+            if kind is None and "applies-to" in o:
+                ch["appliesTo"] = profile_ids[o["applies-to"]]
+            if "condition" in o:
+                ch["condition"] = o["condition"]
+            if "max" in o:
+                ch["min"], ch["max"] = 0, o["max"]
+            if "every-models" in o:
+                ch["everyModels"] = o["every-models"]
+            if mount and "unit" in o:
+                if o["unit"] is not None:
+                    ch["unitId"] = unit_ids[o["unit"]]
+            elif mount and ch["name"].casefold() in unit_named:
+                ch["unitId"] = unit_named[ch["name"].casefold()]
+            return ch
+
+        def group_of(o: dict, path: str) -> dict:
+            kind = KINDS[o["kind"]]
+            menu = "choices" in o
+            replaces = o.get("replaces") if menu else None
+            if menu:
+                choices = [choice_of(c, None, replaces, kind == "mount") for c in o["choices"]]
+                select = o.get("select", "one")
+                mn = o.get("min", 0)
+                mx = o.get("max", 1 if select == "one" else len(choices))
+            else:
+                choices = [choice_of(o, o["kind"], None, kind == "mount")]
+                count = "max" in o or "every-models" in o
+                select, mn, mx = ("count" if count else "any"), o.get("min", 0), (None if count else 1)
+            # A command line applies to the unit's first profile unless it names another or none.
+            who = o.get("applies-to", u["profiles"][0]["name"] if kind == "command" else None)
+            applies = profile_ids[who] if who is not None else None
+            # The id's base, as exporter/options.py's `group_base` derives it.
+            if kind == "equipment":
+                base = o.get("slot", "equipment") if menu else slug(choices[0]["name"])
+            elif kind == "command":
+                base = o["role"]
+            elif kind == "magicItems":
+                base = "magic-items" + (f"-{applies}" if applies else "")
+            elif kind == "factionUpgrade":
+                base = slug(o["family"])
+            elif kind in ("mount", "magicStandard", "battleStandard", "wizardLevel"):
+                base = {"mount": "mount", "magicStandard": "magic-standard",
+                        "battleStandard": "battle-standard", "wizardLevel": "wizard-level"}[kind]
+            elif kind == "specialRule" and (rule := choices[0].get("rule") if len(choices) == 1
+                                            else None):
+                base = slug(norm_rule(rule))
+            elif menu:
+                base = slug(replaces) if replaces else "upgrade"
+            else:
+                base = slug(" ".join(choices[0]["name"].split()[:5])) if choices[0]["name"] \
+                    else "upgrade"
+            keys[path + o["text"]] += 1
+            n = keys[path + o["text"]]
+            key = path + o["text"] + ("" if n == 1 else f" #{n}")
+            gid = ids.assign(("groups", uname), key, base)
+            g: dict = {"id": gid, "kind": kind, "select": select, "min": mn, "max": mx,
+                       "appliesTo": applies, "raw": printed_options([o])[0]}
+            if kind == "command":
+                g["role"] = ROLES[o["role"]]
+            elif kind == "magicStandard":
+                g["pointsLimit"] = o.get("limit")
+            elif kind == "magicItems":
+                g["pointsLimit"] = o.get("limit")
+                g["itemTypes"] = o.get("item-types")
+                if "families" in o:
+                    g["families"] = [slug(t) for t in o["families"]]
+            elif kind == "battleStandard":
+                g["points"] = o.get("cost")
+            elif kind == "factionUpgrade":
+                g["family"] = slug(o["family"])
+                if "limit" in o:
+                    g["pointsLimit"] = o["limit"]
+            elif kind == "specialRule":
+                g["rule"] = choices[0].get("rule") if len(choices) == 1 else None
+            if "condition" in o:
+                g["condition"] = o["condition"]
+            for ch, c in zip(choices, o["choices"] if menu else [o]):
+                ch["id"] = ids.assign(("choices", uname, gid), ch["name"])
+                nested = c.get("options") or []
+                if nested:
+                    ch["options"] = [group_of(s, path + o["text"] + " > " + ch["name"] + " > ")
+                                     for s in nested]
+            g["choices"] = choices
+            return g
+
+        all_groups.append([group_of(o, "") for o in u.get("options") or []])
+        for lim in u.get("limits") or []:
+            t = lim["type"]
+            c: dict = {"type": LIMIT_TYPES[t], "unitIds": [unit_ids[uname]]}
+            if t in ("max", "limited"):
+                if t == "limited":
+                    c["min"] = lim.get("min", 0)
+                c["max"] = lim["max"]
+                if "per-points" in lim:
+                    c["perPoints"] = lim["per-points"]
+            elif t == "ratio":
+                c["max"], c["perUnit"] = 1, True
+                if "requires-rule" in lim:
+                    c["requiresRule"] = lim["requires-rule"]
+                else:
+                    c["requires"] = [unit_ids[n] for n in lim.get("requires", [])]
+                    if "requires-names" in lim:
+                        c["requiresNames"] = lim["requires-names"]
+                    c["requiresAny"] = lim.get("requires-any", False)
+            elif t == "per-slot":
+                c["perSlot"] = dict(lim["per-slot"])
+                c["section"] = lim["section"]
+            elif t == "general":
+                if "must-be-general" in lim:
+                    c["mustBeGeneral"] = lim["must-be-general"]
+                if "may-be-general" in lim:
+                    c["mayBeGeneral"] = lim["may-be-general"]
+            elif t == "handlers":
+                c["handlers"] = dict(lim["handlers"])
+            if "profile" in lim:
+                c["profileId"] = profile_ids[lim["profile"]]
+            constraints.append(c)
+    return all_groups, constraints
+
+
+def typed_difference(want, got, at: str) -> str | None:
+    """Where the stored keys' groups first differ from the classifier's, or None."""
+    if isinstance(want, dict) and isinstance(got, dict):
+        for k in sorted(set(want) | set(got)):
+            if k not in want or k not in got:
+                return f"{at}: {k} is {got.get(k, 'absent')!r} from the stored keys, " \
+                       f"{want.get(k, 'absent')!r} classified"
+            if (d := typed_difference(want[k], got[k], at + "." + k)) is not None:
+                return d
+        return None
+    if isinstance(want, list) and isinstance(got, list) and len(want) == len(got):
+        for i, (w, g) in enumerate(zip(want, got)):
+            label = w.get("raw", str(i)) if isinstance(w, dict) else str(i)
+            if (d := typed_difference(w, g, f"{at} > {label!r}")) is not None:
+                return d
+        return None
+    return None if want == got else f"{at}: {got!r} from the stored keys, {want!r} classified"
+
+
+def typed_lines(unit: dict):
+    """A unit's option lines at every depth, then its limits."""
+    def walk(lines):
+        for o in lines or []:
+            yield o
+            yield from walk(o.get("choices") or o.get("options"))
+    yield from walk(unit.get("options"))
+    yield from unit.get("limits") or []
+
+
+def unpriced_lines(groups: list[dict]) -> set[str]:
+    """The lines whose price the classifier could not read off them."""
+    return {ch["raw"] for ch in choices_of_groups(groups)
+            if ch["points"] is None and re.search(r"\+\d+(?:\.\d+)? points?(?:/.+)?$", ch["raw"])}
+
+
+def comparable(groups: list[dict], unpriced: set[str]) -> list[dict]:
+    """Groups as the stored keys say them: no `unclassified`, a single line's
+    appliesTo once, on its group, and no price on a line in `unpriced`."""
+    out = []
+    for g in groups:
+        g = {k: v for k, v in g.items() if k != "unclassified"}
+        single = len(g["choices"]) == 1 and g["choices"][0]["raw"] == g["raw"]
+        choices = []
+        for ch in g["choices"]:
+            ch = dict(ch)
+            if single and ch.get("appliesTo") == g["appliesTo"]:
+                ch.pop("appliesTo", None)
+            if ch["raw"] in unpriced:
+                for k in ("points", "perModel", "per"):
+                    ch.pop(k, None)
+            if "options" in ch:
+                ch["options"] = comparable(ch["options"], unpriced)
+            choices.append(ch)
+        g["choices"] = choices
+        out.append(g)
+    return out
 
 
 # --- books --------------------------------------------------------------------
@@ -1284,6 +1531,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
           f"formatVersion {data['formatVersion']}")
     totals = Counter()
     unresolved: Counter = Counter()
+    unpriced_all: list[str] = []
     rulebook_rules = {k.casefold() for k in data["rulebook"]["rules"]}
 
     # 0. The file conforms to the schema.
@@ -1428,7 +1676,7 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 fail(f"{slug}: unit order differs at {ev['name']!r} / {unit['name']!r} / "
                      f"{ju['name']!r}")
             for key in ju:
-                if key in ("name", "profiles", "order", "labels", "compact"):
+                if key in ("name", "profiles", "limits", "order", "labels", "compact"):
                     continue
                 # A field with no names takes the block under it as its value.
                 into_field = key.endswith("-body") and ju.get(key[:-5]) == []
@@ -1519,6 +1767,45 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if sentence not in plain_markup:
                     fail(f"rulebook: composition {key} sentence not in source: {sentence[:50]!r}")
 
+        # 2d. The typed keys an army book stores rebuild, with no wording read, every
+        # unit's optionGroups and the book's unitConstraints the classifier derives,
+        # and each rule they name is one the rulebook, the book or the unit defines.
+        if fsrc is not None:
+            groups, constraints = typed_faction(fsrc)
+            defined = {norm_rule(n) for n in data["rulebook"]["rules"]} \
+                | {norm_rule(r["name"]) for r in book["rules"]}
+            for unit, ju, got in zip(book["units"], faction_units(fsrc), groups, strict=True):
+                unpriced = unpriced_lines(unit["optionGroups"])
+                unpriced_all.extend(f"{slug}/{unit['name']}: {r}" for r in sorted(unpriced))
+                d = typed_difference(comparable(unit["optionGroups"], unpriced),
+                                     comparable(got, unpriced), "")
+                if d:
+                    fail(f"{slug}: {unit['name']} option keys rebuild a different group{d}")
+                own = defined | set(rule_names_of(unit))
+                for o in typed_lines(ju):
+                    name = o.get("rule") or o.get("requires-rule")
+                    if name and not {norm_rule(name), singular(norm_rule(name)),
+                                     norm_rule(name) + "s"} & own:
+                        fail(f"{slug}: {unit['name']} {o.get('text', 'limits')[:50]!r} names "
+                             f"rule {name!r}, which nothing defines")
+            want_c: dict[str, list] = defaultdict(list)
+            got_c: dict[str, list] = defaultdict(list)
+            for c in book.get("composition", {}).get("unitConstraints", []):
+                want_c[c["unitIds"][0]].append(c)
+            for c in constraints:
+                got_c[c["unitIds"][0]].append(c)
+            names = {u["id"]: u["name"] for u in book["units"]}
+            for uid in [u for u in names if u in want_c or u in got_c]:
+                w, g = want_c[uid], got_c[uid]
+                for i in range(max(len(w), len(g))):
+                    wc = {k: v for k, v in w[i].items() if k != "raw"} if i < len(w) else None
+                    gc = g[i] if i < len(g) else None
+                    if wc != gc:
+                        line = w[i]["raw"][:60] if i < len(w) else "no NOTES line"
+                        fail(f"{slug}: {names[uid]} limit {i + 1} ({line!r}) is {gc!r} from the "
+                             f"stored keys, {wc!r} classified")
+                        break
+
         # 3. Every line of exported text is on the rendered page.
         pdf = ROOT / "out" / f"{slug}.pdf"
         if pdf.exists():
@@ -1555,6 +1842,9 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
     if unparsed:
         print(f"note: {len(unparsed)} units have OPTIONS that are not a plain list and "
               f"arrive as text: " + ", ".join(unparsed[:6]))
+    if unpriced_all:
+        print(f"note: {len(unpriced_all)} option lines whose price the classifier cannot read, "
+              f"held to the stored keys without it: " + "; ".join(unpriced_all[:3]))
     if unresolved:
         print(f"note: {sum(unresolved.values())} special-rule citations name no defined rule "
               f"({len(unresolved)} distinct); most common: "
