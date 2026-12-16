@@ -520,11 +520,7 @@
           {
             "name": "FAST CAVALRY",
             "body": [
-              "Fast Cavalry have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:",
-              {
-                "head": "Vanguard"
-              },
-              "Fast Cavalry automatically have the Vanguard deployment special rule.",
+              "Fast Cavalry have the Vanguard, Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described in this chapter), and the following rules:",
               {
                 "head": "Characters"
               },
@@ -538,7 +534,7 @@
           {
             "name": "SKIRMISHERS",
             "body": [
-              "Skirmishers have the Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described later in this chapter), and the following rules:",
+              "Skirmishers have the Vanguard, Swift Manoeuvre, Fire & Flee and Feigned Flight special rules (described in this chapter), and the following rules:",
               {
                 "head": "Loose Formation"
               },
@@ -562,10 +558,6 @@
               {
                 "note": "1. Skirmishers form up to make or receive a charge as soon as they get into base contact with the enemy. 2. After ranking up, resolve the combat as normal."
               },
-              {
-                "head": "Vanguard"
-              },
-              "Skirmishers have the Vanguard deployment special rule.",
               {
                 "head": "Characters"
               },
