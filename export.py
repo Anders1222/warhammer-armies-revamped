@@ -74,7 +74,9 @@ source declares is in the bundle, every string field is byte-identical to the
 source and none is cut short (its line wrapped into its body, a special
 rule's bracket left open), every printed option line is in `optionGroups`
 exactly once and is in the source, every word of exported text is a word on
-the rendered page, and the bundle conforms to schema/war.schema.json. Then
+the rendered page, and the bundle conforms to schema/war.schema.json. An
+army book's source is its `src/<slug>.json`, its values printed as the
+template prints them; the rulebook's is its markup and src/core-rules.json. Then
 the builder's files: each conforms to schema/builder.schema.json, every
 record and option line of the bundle is in them, and they pass the builder's
 own data tests. It then prints the build report: groups and choices per
@@ -924,11 +926,6 @@ def export() -> tuple[dict, dict[str, dict], dict]:
 
 # --- the gate -----------------------------------------------------------------
 
-def unescape(typst_src: str) -> str:
-    """Typst string-literal escapes undone, so a field can be found in the source."""
-    return typst_src.replace('\\"', '"').replace("\\\\", "\\")
-
-
 def words(text: str) -> list[str]:
     return re.findall(r"[a-z]+", text.lower())
 
@@ -962,21 +959,98 @@ def unescape_markup(typst_src: str) -> str:
     return re.sub(r"\\([^A-Za-z0-9\s])", r"\1", typst_src)
 
 
-def option_records(value) -> dict[str, tuple[str, str]]:
-    """The lines an opt()/optgroup() list prints, each with the two strings it joins."""
-    out: dict[str, tuple[str, str]] = {}
-    if not isinstance(value, list):
-        return out
-    for r in value:
-        if not isinstance(r, dict):
-            continue
-        if r.get("kind") == "opt":
-            out[f"{r['desc']} {r['cost']}".strip()] = (r["desc"], r["cost"])
-        elif r.get("kind") == "group":
-            cost = r.get("cost") or ""
-            out[f"{r['head']} {cost}".strip()] = (r["head"], cost)
-            out.update(option_records(r.get("subs")))
+# --- the gate: an army book's source, src/<slug>.json ---------------------------
+
+def faction_source(slug: str) -> dict:
+    """An army book as its source holds it (docs/faction-source.md)."""
+    return json.loads((ROOT / "src" / f"{slug}.json").read_text(encoding="utf-8"))
+
+
+def faction_units(src: dict) -> list[dict]:
+    """The book's units in page order; CREDITS are not units."""
+    return [u for c in src["chapters"] if c["kind"] == "units" for u in c["units"]]
+
+
+def spell_blocks(value) -> int:
+    """The `spell` blocks anywhere in a value: a special character's own spell."""
+    if isinstance(value, dict):
+        return ("spell" in value) + sum(spell_blocks(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(spell_blocks(v) for v in value)
+    return 0
+
+
+def faction_counts(src: dict) -> dict[str, int]:
+    """Every record the source declares, by the bundle's tables."""
+    chapters = src["chapters"]
+    units = faction_units(src)
+    return {
+        "units": len(units),
+        "items": sum(len(s["items"]) for c in chapters if c["kind"] == "magic-items"
+                     for s in c["sections"]),
+        "spells": (sum(len(c["spells"]) for c in chapters if c["kind"] == "lore")
+                   + spell_blocks(units)),
+        "upgrades": sum(len(c["upgrades"]) + sum(len(g["upgrades"]) for g in c.get("groups", []))
+                        for c in chapters if c["kind"] == "upgrades"),
+        "rules": sum(len(c["rules"]) for c in chapters
+                     if c["kind"] == "special-rules" and c["title"].upper() == "ARMY SPECIAL RULES"),
+    }
+
+
+def printed_price(cost, per) -> str:
+    """An option's price as src/template.typ's `_price` prints it."""
+    if cost == 0:
+        return "free"
+    # Typst prints a whole-number float without its ".0".
+    n = int(cost) if float(cost).is_integer() else cost
+    return f"+{n} {'point' if cost <= 1 else 'points'}" + (f"/{per}" if per else "")
+
+
+def printed_options(options) -> list[str]:
+    """Every option line the source prints, its price in the stock wording."""
+    out: list[str] = []
+    for o in options or []:
+        out.append(f"{o['text']} {printed_price(o['cost'], o.get('per'))}" if "cost" in o
+                   else o["text"])
+        out.extend(printed_options(o.get("choices") or o.get("options")))
     return out
+
+
+def printed_field(unit: dict, key: str) -> str | None:
+    """A unit field the source holds as a value, as the page prints it."""
+    if key == "subtitle":
+        return unit.get("subtitle")
+    v = unit.get(key)
+    if key == "unit-size" and isinstance(v, dict):
+        if v["max"] == v["min"]:
+            return str(v["min"])
+        return f"{v['min']}+" if v["max"] is None else f"{v['min']}-{v['max']}"
+    if key == "troop-type" and isinstance(v, dict):
+        return v["type"] + (f" ({', '.join(v['keywords'])})" if "keywords" in v else "")
+    if key in ("equipment", "special-rules") and isinstance(v, list):
+        # No names over a block: the block is the field's value, not a string.
+        return None if not v and key + "-body" in unit else ", ".join(v)
+    return v if isinstance(v, str) else None
+
+
+def block_texts(value) -> list[str]:
+    """The words of a body: each paragraph and list item a string, runs joined."""
+    def line(p) -> str:
+        return p if isinstance(p, str) else "".join(
+            r if isinstance(r, str) else next(iter(r.values())) for r in p)
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        if value and all(isinstance(r, str) or (isinstance(r, dict) and len(r) == 1
+                                                and set(r) <= {"emph", "strong", "runin"})
+                         for r in value) and not all(isinstance(r, str) for r in value):
+            return [line(value)]
+        return [t for v in value for t in block_texts(v)]
+    if isinstance(value, dict):
+        if "text" in value and "items" in value:
+            return [line(value["text"])] + block_texts(value["items"])
+        return [t for k, v in value.items() if k not in ("rule", "head") for t in block_texts(v)]
+    return []
 
 
 def letters(text: str) -> str:
@@ -1018,14 +1092,6 @@ class Page:
 
 def count_src(src: str, pattern: str) -> int:
     return len(re.findall(pattern, src, re.M))
-
-
-def rules_heads_in_src(src: str) -> int:
-    """The heads under ARMY SPECIAL RULES, to the chapter that follows it."""
-    m = re.search(r"^= ARMY SPECIAL RULES\n(.*?)"
-                  r"(?=^= |^#lore\(|^#upgrade-chapter\(|^#magic-item-chapter)",
-                  src, re.S | re.M)
-    return count_src(m.group(1), r'^#namecost\(') if m else 0
 
 
 def rulebook_rules_in_src() -> int:
@@ -1229,18 +1295,29 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
         fail(f"schema: {SCHEMA.relative_to(ROOT)} is missing")
 
     for slug in slugs + ["rulebook"]:
-        src_path = ROOT / "src" / f"{slug}.typ"
-        src = src_path.read_text(encoding="utf-8")
         book = data["rulebook"] if slug == "rulebook" else data["factions"][slug]
+        # An army book's source is its JSON; the rulebook's its markup and core-rules.json.
+        if slug == "rulebook":
+            src = (ROOT / "src" / "rulebook.typ").read_text(encoding="utf-8")
+            fsrc = None
+        else:
+            src = None
+            if not (ROOT / "src" / f"{slug}.json").exists():
+                fail(f"{slug}: no src/{slug}.json - the book is still Typst; convert it with "
+                     f"`python extract/to_faction.py {slug}`")
+                continue
+            fsrc = faction_source(slug)
 
         # 1. Every record the source declares is in the file.
-        want = {
-            "units": count_src(src.split("\n= CREDITS\n")[0], r'^#unit\('),
-            "items": count_src(src, r'^#(?:magic-weapon|magic-armour|talisman|arcane-item|enchanted-item|magic-standard)\('),
-            "spells": count_src(src, r'^#spell\('),
-            "upgrades": count_src(src, r'^#upgrade\('),
-            "rules": rules_heads_in_src(src),
-        }
+        if fsrc is not None:
+            want = faction_counts(fsrc)
+        else:
+            want = {
+                "units": count_src(src.split("\n= CREDITS\n")[0], r'^#unit\('),
+                "items": count_src(src, r'^#(?:magic-weapon|magic-armour|talisman|arcane-item|enchanted-item|magic-standard)\('),
+                "spells": count_src(src, r'^#spell\('),
+                "upgrades": count_src(src, r'^#upgrade\('),
+            }
         got = {
             "units": len(book.get("units", [])),
             "items": len(book["items"]),
@@ -1342,15 +1419,28 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
 
         # 2. Every field written as a string is byte-identical to the source
         # and not cut short, and every profile row is the row the source wrote.
-        plain = unescape(src)
-        plain_markup = unescape_markup(src)
+        # The source's value counts as printed, as the template prints it.
+        plain_markup = unescape_markup(src) if src is not None else None
         units = [e for e in raw[slug]["events"] if e.get("kind") == "unit"]
-        for ev, unit in zip(units, book.get("units", []), strict=False):
-            if ev["name"] != unit["name"]:
-                fail(f"{slug}: unit order differs at {ev['name']!r} / {unit['name']!r}")
+        written = faction_units(fsrc) if fsrc is not None else []
+        for ev, unit, ju in zip(units, book.get("units", []), written, strict=False):
+            if not (ev["name"] == unit["name"] == ju["name"]):
+                fail(f"{slug}: unit order differs at {ev['name']!r} / {unit['name']!r} / "
+                     f"{ju['name']!r}")
+            for key in ju:
+                if key in ("name", "profiles", "order", "labels", "compact"):
+                    continue
+                # A field with no names takes the block under it as its value.
+                into_field = key.endswith("-body") and ju.get(key[:-5]) == []
+                if key not in ev["args"] and not into_field:
+                    fail(f"{slug}: {unit['name']} {key} is in the source and not set")
+                want_value = printed_field(ju, key)
+                if want_value is not None and ev["args"].get(key) != want_value:
+                    fail(f"{slug}: {unit['name']} {key} is not the source's {want_value[:60]!r}: "
+                         f"{str(ev['args'].get(key))[:60]!r}")
             for key, value in ev["args"].items():
                 if isinstance(value, str) and key not in SETTINGS:
-                    if value not in plain:
+                    if value != printed_field(ju, key):
                         fail(f"{slug}: {unit['name']} {key} not in source: {value[:60]!r}")
                     out = unit.get("subtitle") if key == "subtitle" else unit.get(camel(key))
                     if out != value:
@@ -1375,13 +1465,12 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             rows = [{k: v for k, v in r.items() if k != "id"} for r in unit["profiles"]]
             if [profile_row(r) for r in ev["args"].get("profiles", [])] != rows:
                 fail(f"{slug}: {unit['name']} profiles differ from source")
-            for row in unit["profiles"]:
-                if row["name"] not in plain:
-                    fail(f"{slug}: profile row {row['name']!r} not in source")
+            if [profile_row(r) for r in ju["profiles"]] != rows:
+                fail(f"{slug}: {unit['name']} profiles are not the rows the source wrote")
 
             # 2b. formatVersion 2: the typed view holds every printed option
-            # line exactly once, and each line is in the source - whole, as a
-            # markup list item, or as the two strings an opt(..) record joins.
+            # line exactly once, and the lines are the ones the source prints,
+            # each price in the stock wording, as many times as it prints them.
             v1 = Counter(lines_of(unit.get("options")))
             v2 = Counter(raws_of_groups(unit.get("optionGroups", [])))
             if v1 != v2:
@@ -1395,23 +1484,19 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                 if name and not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", raw_line, re.I):
                     fail(f"{slug}: {unit['name']} option name {name!r} is not in its line "
                          f"{raw_line[:60]!r}")
-            # OPTIONS that arrived as text (two entries) are rendered prose and
-            # table rows, held to the page below, not to the source here.
-            records = option_records(ev["args"].get("options"))
-            for line in v1 if not isinstance(unit.get("options"), str) else []:
-                if line in plain_markup:
-                    continue
-                parts = records.get(line)
-                if parts and all(p in plain for p in parts):
-                    continue
-                fail(f"{slug}: {unit['name']} option line not in source: {line[:60]!r}")
+            src_lines = Counter(printed_options(ju.get("options")))
+            if v1 != src_lines:
+                lost = list((src_lines - v1).elements())[:3]
+                extra = list((v1 - src_lines).elements())[:3]
+                fail(f"{slug}: {unit['name']} option lines differ from source: "
+                     f"lost {lost!r}, not in source {extra!r}")
 
         # 2c. formatVersion 2: every unit constraint is a note the unit prints.
         if slug != "rulebook":
-            by_id = {u["id"]: u for u in book["units"]}
+            by_id = {u["id"]: (u, ju) for u, ju in zip(book["units"], faction_units(fsrc))}
             for c in book.get("composition", {}).get("unitConstraints", []):
                 for uid in c["unitIds"]:
-                    unit = by_id.get(uid)
+                    unit, ju = by_id.get(uid, (None, None))
                     if unit is None:
                         fail(f"{slug}: constraint names no unit {uid!r}")
                         continue
@@ -1420,8 +1505,9 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
                         n if isinstance(n, str) else n.get("text", "") for n in notes or [])
                     if c["raw"] not in notes:
                         fail(f"{slug}: constraint {c['raw'][:50]!r} is not a note of {unit['name']}")
-                    if c["raw"] not in plain_markup:
-                        fail(f"{slug}: constraint {c['raw'][:50]!r} not in source")
+                    if not any(c["raw"] in t for t in block_texts(ju.get("notes"))):
+                        fail(f"{slug}: constraint {c['raw'][:50]!r} not in the source's NOTES "
+                             f"of {unit['name']}")
         else:
             # `composition` in src/core-rules.json writes these sentences, not the
             # markup: they are held to the data in 1 and to the page in 3.

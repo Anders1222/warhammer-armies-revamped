@@ -1,0 +1,2403 @@
+{
+  "meta": {
+    "slug": "bretonnia",
+    "army": "Bretonnia",
+    "version": "1.0",
+    "align": "order",
+    "cover": "covers/bretonnia.png",
+    "based-on": "3.0"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in a Bretonnian army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Bretonnian units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "THE LANCE FORMATION",
+          "body": [
+            "Any Cavalry unit with this special rule may deploy in the Lance Formation and/or reform into it during the game. A unit in Lance Formation follow the rules for Ranks that apply to Monstrous Cavalry. In effect, if by any means a unit of Bretonnian Knights is formed into a unit three models wide, it is treated as being in Lance Formation. Note that if a unit is ever wider than three models, it no longer counts as being in Lance Formation. In addition to this, the unit may form a unit up to 5 ranks deep.",
+            "A Wizard may be placed in the centre of the second rank of the Lance Formation rather than the front rank. Note that she remains fully in play even if she is not in the front rank (so the unit may use her Leadership, she may cast magic, etc.). If a second Wizard joins the unit, she may be placed in the centre of the third rank. If the rank in front of the Wizard ever falls below three models, she will move forward to take up the empty space. A Wizard in the second rank still counts as having line of sight for the purpose of casting spells. When casting a direct damage or magical vortex spell that originates from the Wizard's base, draw this spell from the base of the model in front of the Wizard instead.",
+            "On a turn that a unit in Lance Formation makes a successful charge, all models with this special rule gain the Fight in Extra Ranks (1) special rule, and every rider that gets to fight can make up to 2 Supporting Attacks rather than 1. In addition, they count each of their ranks as double for the purpose of determining whether they are Steadfast in turns that they charge."
+          ]
+        },
+        {
+          "name": "THE BLESSING OF THE LADY",
+          "body": [
+            "Models with this special rule have the Magical Ward (6+) special rule. This is increased to Magical Ward (5+) against missile attacks. Models with the Grail Vow always have a Magical Ward (5+). Models with the Blessing of the Lady will lose it if they flee for any reason or refuse a challenge."
+          ]
+        },
+        {
+          "name": "CHIVALROUS VOWS",
+          "body": [
+            "Many units in the Bretonnian army have one of the following Vows:"
+          ]
+        },
+        {
+          "name": "The Knight's Vow",
+          "body": [
+            "Models with the Knight's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow. In addition, they may only join units with the Knight's Vow."
+          ]
+        },
+        {
+          "name": "The Crusader's Vow",
+          "body": [
+            "Models with the Crusader's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Panic tests. In addition, they may only join units with the Knight's Vow or the Crusader's Vow. Furthermore, a character with the Crusader Vow allows any unit they join to roll an additional D6 for their charge distance roll and discard the lowest result."
+          ]
+        },
+        {
+          "name": "The Questing Vow",
+          "body": [
+            "Models with the Questing's Vow have Immunity (Panic) caused by friendly models without a Chivalrous Vow and may re-roll failed Psychology tests. In addition, they may only join units with the Knight's Vow, the Crusader's Vow or the Questing Vow. Furthermore, they ignore Initiative penalties from using great weapons in any turn that they charge, but they may not use a heavy lance (unless specified)."
+          ]
+        },
+        {
+          "name": "The Grail Vow",
+          "body": [
+            "Models with the Grail Vow gain +1 Weapon Skill and Attacks (if taken as an upgrade), as well as the Immunity (Psychology) and Magical Attacks special rules. In addition, they may only join units with the Knight's Vow, the Crusader's Vow, the Questing Vow or the Grail Vow. Furthermore, characters with the Grail Vow add +1 to their Leadership."
+          ]
+        },
+        {
+          "name": "THE PEASANT'S DUTY",
+          "body": [
+            "Models with the Peasant's Duty treat all friendly models with a Chivalrous Vow as having the Inspiring Presence (6) special rule. In addition, unit standards in units with the Peasant’s Duty do not confer any additional victory points if captured. Characters with the Peasant's Duty may not join units that have a Chivalrous Vow."
+          ]
+        },
+        {
+          "name": "PUREBRED WARHORSE",
+          "body": [
+            "Models with this special rule do not suffer any movement penalties for being barded."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF THE LADY",
+      "spells": [
+        {
+          "name": "FAVOUR OF THE LADY",
+          "level": "Lore Attribute",
+          "body": [
+            "If a spell from the Lore of the Lady is successfully cast on a friendly unit that has the Blessing of the Lady, it may re-roll Magical Ward rolls of 1 until the start of the next Bretonnian Magic phase."
+          ]
+        },
+        {
+          "name": "THE LADY'S GIFT",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            ["Remains in Play. ", {"emph": "The Lady's Gift"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that targets a unit with a Chivalrous Vow. While this spell is in effect, the target unit has the Regeneration (6+) special rule."]
+          ]
+        },
+        {
+          "name": "MIST OF CHALONS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Mist of Châlons"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". All missile attacks targeting the unit suffer a -1 To Hit penalty until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "BEGUILEMENT OF BLONDEL",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            ["Remains in Play. ", {"emph": "Beguilement of Blondel"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in effect, the target is subject to the Stupidity special rule."]
+          ]
+        },
+        {
+          "name": "DOOM OF DOL",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            ["Remains in play. ", {"emph": "Doom of Dol"}, " is a ", {"strong": "hex"}, " spell with a range of 24\" that targets a single enemy Character (even a character in a unit) or Lone Model. Choose one friendly character with any Chivalrous Vow in your army. While the spell is active, the chosen Knight will Hit and Wound that enemy model on a 2+ with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "STEED OF THE LADY",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Steed of the Lady"}, " is a ", {"strong": "conveyance"}, " spell with a range of 18\" that targets Cavalry or Monstrous Cavalry with a Chivalrous Vow. The target may immediately make a normal move as if it were the Remaining Moves sub- phase."]
+          ]
+        },
+        {
+          "name": "THE LADY'S WRATH",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "The Lady's Wrath"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that targets a unit with a Chivalrous Vow. The target unit gains +1 Strength (excluding mounts) and the Armour Piercing (1) special rule until the start of your next Magic phase."]
+          ]
+        },
+        {
+          "name": "SHIELD OF THE LADY",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Shield of the Lady"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that targets a unit with a Chivalrous Vow. The target unit may re-roll failed armour saves until the start of your next Magic phase."]
+          ]
+        },
+        {
+          "name": "THE CURSE OF THE LADY",
+          "level": 4,
+          "cast": "11+",
+          "body": [
+            [{"emph": "The Curse of the Lady"}, " is a ", {"strong": "hex"}, " spell with a range of 12\" that targets a single model (even a character in a unit). If the spell is successfully cast, the enemy is turned into a frog. Replace the model with a frog familiar or similar marker. This marker cannot be damaged and does not interfere with other units, simply move it so it is 1\" away from all units and impassable terrain in a random direction if needed."],
+            "At the start of each enemy turn, the transformed model must take a Leadership test; if successful it is transformed back into its original shape, facing in a random direction. If the test is failed, move the marker D6\" in a random direction, stopping within 1\" of other units or impassable terrain. If the model is still in its frog form at the end of the game, it is treated as a casualty."
+          ]
+        },
+        {
+          "name": "CHIVALRIC ONSLAUGHT",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Chivalric Onslaught"}, " is an ", {"strong": "augment"}, " spell with a range of 18\" that targets a unit with a Chivalrous Vow. Until the start of the caster's next Magic phase, all models in the unit (excluding mounts) gain +1 To Hit and the Devastating Charge special rule."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "VIRTUES OF THE CHIVALRIC KNIGHT",
+      "intro": [
+        [{"strong": "This section contains the rules for different Virtues used by the Bretonnians. More than one character can have the same Virtue, but to represent the rarity of this, any character that takes a Virtue another character already has must pay double the points listed below. If a third character takes the same Virtue they must pay triple, and so on."}]
+      ],
+      "upgrades": [
+        {
+          "name": "VIRTUE OF HEROISM",
+          "cost": 35,
+          "body": [
+            "The Knight has the Heroic Killing Blow special rule."
+          ]
+        },
+        {
+          "name": "VIRTUE OF STOICISM",
+          "cost": 35,
+          "body": [
+            "The Knight (and any unit he has joined) gains the Cold-Blooded special rule."
+          ]
+        },
+        {
+          "name": "VIRTUE OF THE IDEAL",
+          "cost": 30,
+          "body": [
+            "The Knight gains the following bonuses to his profile: +2 Weapon Skill, +1 Initiative, +1 Attack. He may not be the army's General and any friendly unit (including other Knightly characters, or units using a Knight's Leadership) taking any form of Leadership test within 6\" of this model suffers a -1 penalty to their Leadership."
+          ]
+        },
+        {
+          "name": "VIRTUE OF THE IMPETUOUS KNIGHT",
+          "cost": 30,
+          "body": [
+            "The Knight, and any mounted unit he is with, adds +D3\" to their charge distance."
+          ]
+        },
+        {
+          "name": "VIRTUE OF AUDACITY",
+          "cost": 30,
+          "body": [
+            "Against enemies with a higher Strength than himself (before modifications from weapons etc), the Knight may re-roll any failed rolls to hit and to wound."
+          ]
+        },
+        {
+          "name": "VIRTUE OF CONFIDENCE",
+          "cost": 25,
+          "body": [
+            "The Knight must always issue challenges, and will always accept them if possible. In challenges, the Knight may re-roll all failed rolls to hit and to wound."
+          ]
+        },
+        {
+          "name": "VIRTUE OF KNIGHTLY TEMPER",
+          "cost": 25,
+          "body": [
+            "For each attack that the Knight hits and wounds with on the charge (after Saves), he may make an additional attack. Extra attacks are not generated if these additional attacks also hit and wound."
+          ]
+        },
+        {
+          "name": "VIRTUE OF DEVOTION",
+          "cost": 20,
+          "body": [
+            "The Knight is completely immune to the effects of all enemy spells."
+          ]
+        },
+        {
+          "name": "VIRTUE OF DUTY",
+          "cost": 20,
+          "body": [
+            "For as long as the General is alive, the model with this Virtue adds +1 to the combat resolution of any fight of which he is a part. May not be taken by the General."
+          ]
+        },
+        {
+          "name": "VIRTUE OF THE PENITENT",
+          "cost": 20,
+          "body": [
+            "The Knight has the Stubborn special rule, though he may never join any friendly units."
+          ]
+        },
+        {
+          "name": "VIRTUE OF THE JOUST",
+          "cost": 20,
+          "body": [
+            "The Knight may re-roll failed rolls to hit when charging and/or using a lance (including magical lances)."
+          ]
+        },
+        {
+          "name": "VIRTUE OF DISCIPLINE",
+          "cost": 15,
+          "body": [
+            "Enemies can never claim the Outnumber bonus against the Knight and any unit he is with."
+          ]
+        },
+        {
+          "name": "VIRTUE OF KNIGHTLY ARDOUR",
+          "cost": 15,
+          "body": [
+            "The Knight and unit he is with may choose to Counter- charge as long they distance between them and the enemy is less than the Movement value of the enemy unit, and even if they failed their charge the previous turn."
+          ]
+        },
+        {
+          "name": "VIRTUE OF NOBLE DISDAIN",
+          "cost": 15,
+          "body": [
+            "The Knight Hates all enemies using missile weapons including war machine crews. In addition, any unit the Knight has joined never takes Panic tests caused by suffering 25% casualties from Shooting or Magic."
+          ]
+        },
+        {
+          "name": "VIRTUE OF PURITY",
+          "cost": 15,
+          "body": [
+            "The Knight gains a +1 bonus to their Magical Ward save from the Blessing of the Lady."
+          ]
+        },
+        {
+          "name": "VIRTUE OF EMPATHY",
+          "cost": 10,
+          "body": [
+            "If the Knight is not the army's General, models with the Peasant's Duty within 12\" of him treat him as having the Inspiring Presence rule. If he is the army’s General, his Inspiring Presence rule is instead increased to 18\" for models with the Peasant's Duty. In addition, he may join units with the Peasant's Duty."
+          ]
+        },
+        {
+          "name": "VIRTUE OF UTTER SERENTIY",
+          "cost": 15,
+          "body": [
+            "All enemy Wizards within 12\" of this Knight suffer -1 casting penalty."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Bretonnians. These may be used in addition to the magic items found in the Warhammer rulebook. Bretonnian characters equipped with a normal lance and a magic weapon may use their lance when charging and then use the magic weapon in the second and subsequent turns of a close combat."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "SILVER LANCE OF THE BLESSED",
+              "cost": 70,
+              "type": "Heavy lance",
+              "body": [
+                "If the model has the Blessing of the Lady, then all attacks with the Silver Lance of the Blessed automatically hit. In addition, all successful enemy armour saves and Magical Wards must be re-rolled. However, if the model wielding the lance flees for any reason, he suffers D6 Flaming Strength 4 hits with the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "name": "DRAGON SLAYING SWORD",
+              "cost": 45,
+              "type": "Great weapon",
+              "body": [
+                "The wielder gains the Multiple Wounds (D6) special rule against Draconids."
+              ]
+            },
+            {
+              "name": "CRUSADER'S LANCE",
+              "cost": 30,
+              "type": "Heavy lance",
+              "body": [
+                "This weapon gives the wielder the Devastating Charge and Hatred special rules."
+              ]
+            },
+            {
+              "name": "SWORD OF HEROES",
+              "cost": 30,
+              "body": [
+                "Against enemies that have Toughness 5 or greater, the bearer gets +2 Strength and the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "WYRMLANCE",
+              "cost": 30,
+              "type": "Heavy lance",
+              "body": [
+                "The wielder of the Wyrmlance gains a Strength 3 Breath Weapon with the Flaming Attacks special rule. In addition, all attacks made with the Wyrmlance have the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "name": "BIRTH-SWORD OF CARCASSONNE",
+              "cost": 25,
+              "body": [
+                "The Birth-sword of Carcassonne gives +1 Strength to the wielder. Enemies wounded by the sword must re- roll successful armour saves."
+              ]
+            },
+            {
+              "name": "SWORD OF THE QUEST",
+              "cost": 25,
+              "only": "Questing Vow",
+              "body": [
+                "The Sword of the Quest may be used as either a hand weapon or a great weapon, decided at the start of each round combat. All attacks made by the Sword of the Quest have the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "name": "HEARTWOOD LANCE",
+              "cost": 25,
+              "type": "Heavy lance",
+              "body": [
+                "The Heartwood Lance allows the bearer to re-roll all failed rolls to wound."
+              ]
+            },
+            {
+              "name": "FRONTIER AXE",
+              "cost": 25,
+              "type": "Great weapon",
+              "body": [
+                "All attacks made with this weapon have the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "name": "THE VIRTUOUS LANCE",
+              "cost": 25,
+              "type": "Heavy lance",
+              "body": [
+                "This lance gives the wielder the Mighty Blow (1) and Multiple Wounds (D3) special rules when charging. When fighting Monstrous Creatures and Monsters, once you have established how many wounds have been inflicted, roll a D6 and add the number of wounds caused to the score. If the total is equal to 6 or more, remove the model as a casualty. Note that the wielder must cause at least one unsaved Wound for this rule to take effect."
+              ]
+            },
+            {
+              "name": "FOEBREAKER",
+              "cost": 20,
+              "body": [
+                "This weapon gives the wielder +1 Strength. Any enemy Character or Lone Model that suffers one or more unsaved wounds from the Foebreaker suffer a -1 penalty Weapon Skill and Attacks (to a minimum of 1) until the end of the next round of Close Combat."
+              ]
+            },
+            {
+              "name": "LANCE OF ARTOIS",
+              "cost": 15,
+              "type": "Heavy lance",
+              "body": [
+                "The Lance of Artois gives the wielder the Killing Blow special rule on turns in which the character charges."
+              ]
+            },
+            {
+              "name": "SWORD OF THE LADY'S CHAMPION",
+              "cost": 15,
+              "only": "Character with the Grail Vow",
+              "body": [
+                "The character always counts their Strength as one higher than their target's Toughness, unless their Strength would normally be more than this."
+              ]
+            },
+            {
+              "name": "SWORD OF THE STOUT HEARTED",
+              "cost": 10,
+              "type": "Great weapon",
+              "body": [
+                "This weapon gives the wielder the Immunity (Psychology) special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "ARMOUR OF THE MIDSUMMER SUN",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                "Opponents suffer a -1 penalty To Hit the wearer of the Armour of the Midsummer Sun with both missile and close combat attacks."
+              ]
+            },
+            {
+              "name": "ARMOUR OF AGILULF",
+              "cost": 40,
+              "type": ["Heavy armour", "Shield"],
+              "body": [
+                "The wearer of the Armour of Agilulf gains Weapon Skill 10, but may not use a weapon that Requires Two Hands."
+              ]
+            },
+            {
+              "name": "CUIRASS OF FORTUNE",
+              "cost": 40,
+              "type": "Heavy armour",
+              "body": [
+                "The Knight may re-roll 1's when rolling To Hit, To Wound and when making armour saves."
+              ]
+            },
+            {
+              "name": "ANOINTED ARMOUR",
+              "cost": 35,
+              "type": "Heavy armour",
+              "only": "Infantry or Cavalry",
+              "body": [
+                "The wearer of this armour may re-roll failed Magical Ward saves as long as they have the Blessing of the Lady."
+              ]
+            },
+            {
+              "name": "GROMRIL GREAT HELM",
+              "cost": 35,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "The Gromril Great Helm gives the wearer a 6+ armour save and allows them to re-roll failed armour saves."
+              ]
+            },
+            {
+              "name": "GILDED CUIRASS",
+              "cost": 30,
+              "type": "Heavy armour",
+              "only": "Grail Vow",
+              "body": [
+                "The wearer of the Gilded Cuirass gains the Regeneration (6+) special rule."
+              ]
+            },
+            {
+              "name": "HELM OF THE DRAGON SLAYER",
+              "cost": 20,
+              "body": [
+                "This armour gives the wearer a 6+ armour save. In addition, the Ward Save from the Blessing of the Lady is increased to 5+ against close combat attacks and the wearer gains the Immunity (Flaming Attacks) special rule."
+              ]
+            },
+            {
+              "name": "THE GRAIL SHIELD",
+              "cost": 15,
+              "type": "Shield",
+              "only": "Grail Vow",
+              "body": [
+                "The wearer gains +1 to the Magical Ward save gained from the Blessing of the Lady."
+              ]
+            },
+            {
+              "name": "ORCBANE SHIELD",
+              "cost": 15,
+              "type": "Shield",
+              "body": [
+                "Any Orc or Goblin unit within 12\" of the model with the Orcbane Shield that must take an Animosity test fails it on a 1-2 instead of a 1."
+              ]
+            },
+            {
+              "name": "IRONSPIKE SHIELD",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                "Whenever an enemy model rolls a natural 1 To Hit against the bearer of this shield, they immediately suffer a Strength 3 Hit with the Armour Piercing (1) special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "SIRIENNE'S LOCKET",
+              "cost": 65,
+              "only": "Baron",
+              "body": [
+                "A model with Sirienne's Locket has Immunity (Killing Blow, Multiple Wounds) and can never suffer more than one wound in any one phase. After the first wound in that phase is suffered, all subsequent wounds suffered during that phase are ignored. The bearer can still be run down by pursuing enemies as normal, and may still be affected as normal by other \"instant kill\" attacks."
+              ]
+            },
+            {
+              "name": "HOLY ICON",
+              "cost": 50,
+              "body": [
+                "The Holy Icon gives the bearer and any unit they are with the Immunity (Psychology) and Magic Resistance (3) special rules."
+              ]
+            },
+            {
+              "name": "INSIGNIA OF THE QUEST",
+              "cost": 25,
+              "only": "Questing Vow",
+              "body": [
+                "If the bearer of the Insignia of the Quest is ever reduced to 1 Wound, then the Knight instantly gains a Magical Ward Save (3+) as long as they remain at 1 Wound. If the character suffers an attack that would kill him before he has gained this Ward save (such as Killing Blow or Multiple Wounds), he will be reduced to 1 Wound, then may attempt his Magical Ward (3+) save to stay alive and nullify any further wounds caused by the same hit."
+              ]
+            },
+            {
+              "name": "TOKEN OF THE DAMSEL",
+              "cost": 20,
+              "only": "Baron or Paladin",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The wearer of the Token of the Damsel ignores the first wounding Hit (after saves) suffered during the game."
+              ]
+            },
+            {
+              "name": "LUCKY HEIRLOOM",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "Once per Close Combat phase, the bearer of the Lucky Heirloom can re-roll a single failed roll To Hit or To Wound, or re-roll a failed armour save or Magical Ward save roll."
+              ]
+            },
+            {
+              "name": "MANTLE OF THE DAMSEL ELENA",
+              "cost": 10,
+              "body": [
+                "The wearer of the Mantle of the Damsel Elena gains the Immunity (Killing Blow, Poisoned Attacks) special rule."
+              ]
+            },
+            {
+              "name": "GRAIL PENDANT",
+              "cost": 10,
+              "only": "Models with the Grail Vow",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "When the wearer of the Grail Pendant loses their last Wound, roll a D6. On a roll of 2+, the Wound is not lost."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "SACRAMENT OF THE LADY",
+              "cost": 50,
+              "type": "Relic",
+              "body": [
+                "The bearer may use the Sacrament of the Lady at the start of any Bretonnian Magic phase. The model adds 2D3 Power Dice to your power pool, but may not cast any spells that turn."
+              ]
+            },
+            {
+              "name": "THE SILVER MIRROR",
+              "cost": 45,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "When used, the bearer of the Silver Mirror deflects a spell cast at them or the unit they are with back at the enemy caster. The enemy can try to dispel their own spell as normal using any remaining Power dice or Dispel dice. This item has no effect on spells that do not specifically target the bearer or the unit they are with."
+              ]
+            },
+            {
+              "name": "PRAYER ICON OF QUENELLES",
+              "cost": 45,
+              "type": "Relic",
+              "body": [
+                "The bearer of Prayer Icon of Quenelles and the unit they are with gain a +1 bonus to the Magical Ward save from the Blessing of the Lady."
+              ]
+            },
+            {
+              "name": "THE VERDANT HEART",
+              "cost": 40,
+              "type": "Relic",
+              "body": [
+                "The Verdant Heart gives the bearer a +D3 casting bonus when using the Lore of Life. Roll for each spell casting attempt."
+              ]
+            },
+            {
+              "name": "FLAMESTRIKE WAND",
+              "cost": 35,
+              "type": "Relic",
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Fires of U'Zhul"}, " spell from the Lore of Fire."]
+              ]
+            },
+            {
+              "name": "HEART OF THE WILDS",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains a +2 casting bonus if they are wholly within a forest or water terrain feature."
+              ]
+            },
+            {
+              "name": "CHALICE OF MALFLEUR",
+              "cost": 15,
+              "type": "Relic",
+              "body": [
+                "At the start of the opponent's Magic phase, the bearer may drink from the Chalice. If they do so, on the roll of a 1 she suffers a wound with no saves allowed, including invulnerable saves. On a roll of 2-6, an extra Dispel dice is added to the player's pool."
+              ]
+            },
+            {
+              "name": "POTION SACRE",
+              "cost": 10,
+              "type": "Charm",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The Potion Sacre can be used before rolling the dice to cast or dispel a spell. After the dice are rolled, the player may add +1 to the result of one dice. This may cause Ultimate Power or prevent a Miscast."
+              ]
+            },
+            {
+              "name": "DIADEM OF POWER",
+              "cost": 10,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains a +1 casting bonus when casting magical missiles, direct damage or magical vortex spells."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "THE MANE OF THE PUREBREED",
+              "cost": 30,
+              "only": "Model on Warhorse",
+              "body": [
+                "The Mane of the Purebreed gives +1 Strength to all Warhorses in the unit the model is with."
+              ]
+            },
+            {
+              "name": "THE RUBY GOBLET",
+              "cost": 25,
+              "body": [
+                "This magic item will start to take effect at the end of the first phase during which the bearer or their unit suffers an unsaved wound. From that moment on, the bearer and any unit they are with cannot be wounded on better than a 3+ from any non-magical source."
+              ]
+            },
+            {
+              "name": "FALCON-HORN OF FREDEMUND",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "The Horn may be sounded at the start of any Bretonnian turn. Until the start of your next turn, no enemy unit may use the Fly special rule."
+              ]
+            },
+            {
+              "name": "THE SEAL OF PARRAVON",
+              "cost": 20,
+              "body": [
+                "The bearer of the Seal of Parravon will always Hit on a 2+ in close combat."
+              ]
+            },
+            {
+              "name": "WYRMBREATH VIAL",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "The bearer gains a Breath Weapon attack with Strength 4 and Flaming Attacks and Magical Attacks special rules."
+              ]
+            },
+            {
+              "name": "BATTLE STONE OF THE MARQUIS",
+              "cost": 15,
+              "one-use": true,
+              "body": [
+                "The Battle Stone may be used at the start of any close combat phase. The bearer (but not any mount) gains +3 Attacks for this round of close combat."
+              ]
+            },
+            {
+              "name": "CRUSADER'S CLARION",
+              "cost": 15,
+              "only": "Cavalry with the Crusader's Vow",
+              "body": [
+                "On a turn in which the bearer of the Crusader's Clarion charge, their mount and all mounts in the unit they have joined may re-roll failed rolls To Wound (including Impact Hits)"
+              ]
+            },
+            {
+              "name": "ANTLERS OF THE GREAT HUNT",
+              "cost": 10,
+              "only": "Baron or Paladin",
+              "common": true,
+              "body": [
+                "The model wearing the Antlers of the Great Hunt and any unit they are with roll an additional dice when pursuing and discard the lowest result."
+              ]
+            },
+            {
+              "name": "CLAW OF MALGRIMACE",
+              "cost": 10,
+              "body": [
+                "When fighting Monstrous Creatures and Monsters, the bearer may deduct D3 Attacks from his opponent (not including any rider), to a minimum of 1."
+              ]
+            },
+            {
+              "name": "GAUNTLET OF THE DUEL",
+              "cost": 10,
+              "only": "Baron or Paladin",
+              "body": [
+                "Any challenge issued by the bearer of the Gauntlet of the Duel cannot be refused."
+              ]
+            },
+            {
+              "name": "TRESS OF ISOULDE",
+              "cost": 10,
+              "one-use": true,
+              "body": [
+                "Nominate one enemy Character, Monstrous Creature or Monster in base contact at the beginning of any Close Combat phase (after challenges). The bearer automatically hits that model that Close Combat round, regardless of other modifiers."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "BANNER OF THE LADY'S GRACE",
+              "cost": 50,
+              "body": [
+                "The unit carrying the Banner of the Lady’s Grace ignores all negative modifiers to its Leadership characteristic."
+              ]
+            },
+            {
+              "name": "THE GRAIL BANNER",
+              "cost": 50,
+              "body": [
+                "All friendly units within 12\" of this standard gain +1 Leadership."
+              ]
+            },
+            {
+              "name": "BANNER OF THE LADY",
+              "cost": 40,
+              "body": [
+                "All enemy units in base contact with the bearer of the Banner of the Lady get no combat resolution bonus for ranks."
+              ]
+            },
+            {
+              "name": "CRUSADER'S TAPESTRY",
+              "cost": 40,
+              "only": "Crusader's Vow",
+              "body": [
+                "The unit carrying the Crusader’s Tapestry gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF DEFENCE",
+              "cost": 25,
+              "body": [
+                "The unit carrying this standard may re-roll failed Magical Ward saves from the Blessing of the Lady against missile attacks."
+              ]
+            },
+            {
+              "name": "CONQUEROR'S TAPESTRY",
+              "cost": 25,
+              "body": [
+                "The unit carrying the Conqueror's Tapestry gains +1 Combat Resolution Bonus for the remainder of the game for every enemy unit destroyed in close combat or through pursuit."
+              ]
+            },
+            {
+              "name": "ERRANTRY BANNER",
+              "cost": 25,
+              "only": "Knights Errant",
+              "body": [
+                "All Knights Errant in the unit get a +1 Strength bonus on any turn they charge. However, a unit with this banner suffers -2 to its Ld for any Impetuous tests."
+              ]
+            },
+            {
+              "name": "TWILIGHT BANNER",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "The Twilight Banner can be used at the start of any of your Movement phases. For the remainder of the Movement phase, the unit gains the Ethereal special rule."
+              ]
+            },
+            {
+              "name": "VALOROUS STANDARD",
+              "cost": 25,
+              "body": [
+                "A unit carrying the Valorous Standard gains the Cold- Blooded special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF HONOURABLE WARFARE",
+              "cost": 15,
+              "body": [
+                "A unit carrying the Banner of Honourable Warfare may re-roll any failed rolls To Hit during the first round of close combat when engaged with an enemy equipped with any missile weapons."
+              ]
+            },
+            {
+              "name": "BANNER OF THE ZEALOUS KNIGHT",
+              "cost": 15,
+              "body": [
+                "The unit carrying the Banner of the Zealous Knight gains the Vanguard special rule."
+              ]
+            },
+            {
+              "name": "BANNERS OF CHALONS",
+              "cost": 10,
+              "body": [
+                "Enemy units cannot choose Stand & Shoot as a charge reaction against the unit carrying the Banner of Chalons."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "LORDS",
+          "profiles": [
+            {"name": "Baron", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 100},
+            {"name": "Paladin", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow", "Lance Formation"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm (on foot only)", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take heavy armour", "cost": 18},
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Royal Pegasus", "cost": 40},
+                {"text": "Royal Hippogryph (Baron only)", "cost": 150}
+              ]
+            },
+            {
+              "text": "May replace the Knights Vow with one of the following:",
+              "choices": [
+                {"text": "The Crusader's Vow", "cost": 15},
+                {"text": "The Questing Vow", "cost": 15},
+                {"text": "The Grail Vow", "cost": 45}
+              ]
+            },
+            {"text": "One Paladin may carry the Battle Standard", "cost": 25},
+            {"text": "A Paladin may take one Virtue and/or Magic Items up to a total of 50 points"},
+            {"text": "A Baron may take one Virtue and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HANDMAIDENS OF THE LADY",
+          "profiles": [
+            {"name": "Prophetess", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 170},
+            {"name": "Grail Damsel", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 75}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Grail Damsel is a Level 1 Wizard. A Prophetess is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Heavens",
+                "Lady",
+                "Light",
+                "Life"
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "Magic Resistance (1)"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Unicorn (Prophetess only)", "cost": 25}
+              ]
+            },
+            {"text": "A Grail Damsel may take Magic Items up to a total of 50 points"},
+            {"text": "A Prophetess may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "SERGEANTS-AT-ARMS",
+          "profiles": [
+            {"name": "Sergeant-at-Arms", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 7, "points": 40}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["The Peasant's Duty"],
+          "special-rules-body": [
+            {
+              "rule": "Yeomen Guard",
+              "body": [
+                "You may upgrade one unit of Men-at-Arms with medium armour for +1 point/model for each Sergeant-At-Arms in your army."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light lance", "cost": 5},
+                {"text": "Polearm (on foot only)", "cost": 5},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbow", "cost": 3},
+                {"text": "Longbow", "cost": 5},
+                {"text": "Crossbow", "cost": 6}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 5},
+                {"text": "Medium armour", "cost": 10}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be mounted on a Horse", "cost": 15}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Sergeant-at-Arms may never be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FACELESS",
+          "profiles": [
+            {"name": "Faceless", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 7, "points": 40}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["Independent", "Scouts", "Sniper"],
+          "options": [
+            {"text": "May take an additional hand weapon", "cost": 5},
+            {"text": "May take light armour", "cost": 5}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Faceless may never be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PRIESTESSES OF SHALLYA",
+          "profiles": [
+            {"name": "Priestess of Shallya", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 2, "i": 3, "a": 0, "ld": 7, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "special-rules": ["Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Healing Hands:"}, " A Priestess of Shallya may only join units with the Peasant's Duty special rule. She may be placed in the second rank of any Infantry unit she joins, rather than the first. In addition, any unit the Priestess is with (but not herself) gains the Regeneration (6+) special rule."],
+                {
+                  "text": [{"strong": "Prayers of Shallya:"}, " A Priestess of Shallya knows the three Prayers listed below. They may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the prayer is answered and take immediate effect. Each prayer lasts until the start of your next turn. A friendly unit can only be under the effect of one Prayer at a time."],
+                  "items": [
+                    [{"strong": "Shallya's Endurance:"}, " The Priestess' unit (but not herself) gains +1 to its Toughness."],
+                    [{"strong": "Compassionate Mind:"}, " The Priestess' unit (but not herself) gains the Immunity (Psychology) special rule."],
+                    [{"strong": "Purify:"}, " All Hex spells effecting friendly units within 12\" are automatically dispelled. In addition, any units with the Daemonic, Vampiric or Undead special rules in base contact with the Priestess or the unit she is with suffer D6 Strength 4 hits."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 50 points"}],
+          "notes": [
+            {
+              "list": [
+                "A Priestess of Shallya may never be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "HORSE",
+          "compact": true,
+          "profiles": [
+            {"name": "Horse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50"
+        },
+        {
+          "name": "WARHORSE",
+          "profiles": [
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Purebred Warhorse"],
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "UNICORN",
+          "profiles": [
+            {"name": "Unicorn", "m": 10, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 50x50",
+          "special-rules": ["Impale", "Magical Attacks", "Magic Resistance (2)"]
+        },
+        {
+          "name": "PEGASUS",
+          "profiles": [
+            {"name": "Pegasus", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fly (9)"],
+          "upgrades": [
+            {
+              "rule": "Iron-hard Hooves",
+              "body": [
+                "A Pegasus with this upgrade re-roils failed To Wound rolls."
+              ]
+            },
+            {
+              "rule": "Swift as the Wind",
+              "body": [
+                "A Pegasus with this upgrade re-rolls any dice results of a 1 when determining its charge range."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Iron-hard Hooves", "cost": 5},
+            {"text": "May take Swift as the Wind", "cost": 5},
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "ROYAL PEGASUS",
+          "profiles": [
+            {"name": "Royal Pegasus", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Fly (9)"],
+          "upgrades": [
+            {
+              "rule": "Iron-hard Hooves",
+              "body": [
+                "A Pegasus with this upgrade re-roils failed To Wound rolls."
+              ]
+            },
+            {
+              "rule": "Swift as the Wind",
+              "body": [
+                "A Pegasus with this upgrade re-rolls any dice results of a 1 when determining its charge range."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Iron-hard Hooves", "cost": 5},
+            {"text": "May take Swift as the Wind", "cost": 5},
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "ROYAL HIPPOGRYPH",
+          "profiles": [
+            {"name": "Royal Hippogryph", "m": 8, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Avian-Equine"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Fly (8)"],
+          "upgrades": [
+            {
+              "rule": "Bloodrage",
+              "body": [
+                "The Hippogryph is subject to Frenzy and Hatred."
+              ]
+            },
+            {
+              "rule": "Serrated Maw",
+              "body": [
+                "The Hippogryph gains the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "Shredding Talons",
+              "body": [
+                "The Hippogryph gains the Armour Piercing (1) rule."
+              ]
+            },
+            {
+              "rule": "Swooping Strike",
+              "body": [
+                "The Hippogryph gains the Devastating Charge and Mighty Blow (1) special rules when charging."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Shredding Talons", "cost": 5},
+            {"text": "May take Serrated Maw", "cost": 15},
+            {"text": "May take Swooping Strike", "cost": 15},
+            {"text": "May take Bloodrage", "cost": 30},
+            {"text": "May take barding", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "KNIGHTS ERRANT",
+          "profiles": [
+            {"name": "Knight Errant", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 21},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow", "Lance Formation", "Purebred Warhorse"],
+          "special-rules-body": [
+            {
+              "rule": "Impetuous",
+              "body": [
+                "A unit containing one or more models with this special rule follow the rules for Berserk Rage from Frenzy. If the test is passed, it may move normally. In addition, whenever a unit of Knights Errant charge, they have Immunity (Psychology) and may re-roll one of their charge distance dice."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Knight Errant to a Leader", "cost": 5},
+            {"text": "May upgrade one Knight Errant to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Knight Errant to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "KNIGHT OF THE REALM",
+          "profiles": [
+            {"name": "Knight of the Realm", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 25},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow", "Lance Formation", "Purebred Warhorse"],
+          "options": [
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Knight of the Realm to a Leader", "cost": 5},
+            {"text": "May upgrade one Knight of the Realm to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Knight of the Realm to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "MEN-AT-ARMS",
+          "profiles": [
+            {"name": "Man-at-Arms", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 3}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["The Peasant's Duty"],
+          "upgrades": [
+            {
+              "rule": "Grail Monk",
+              "body": [
+                "A Grail Monk counts as being part of the unit's Command Group. A unit with a Grail Monk counts as having one more rank than they actually do for the purpose of determining if the unit is Steadfast."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Man-at-Arms to a Grail Monk", "cost": 5},
+            {"text": "May upgrade one Man-at-Arms to a Leader", "cost": 5},
+            {"text": "May upgrade one Man-at-Arms to a Musician", "cost": 5},
+            {"text": "May upgrade one Man-at-Arms to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "LONGBOWMEN",
+          "profiles": [
+            {"name": "Longbowman", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 6}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["The Peasant's Duty"],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Braziers:"}, " A unit with this upgrade gains the Flaming Attack special rule for their longbows."],
+                [{"strong": "Defensive Stakes:"}, " Set up the stakes at the start of the game when the unit is deployed. Every model in the front rank has a stake base placed in front of it (these stakes must also be set up within the army's deployment zone)."]
+              ]
+            },
+            "Defensive Stakes are treated as Defended Obstacles and remain on the table during the game. All Troop Types apart from Infantry and Swarms suffer D6 Strength 4 hits on the turn that they charge a unit behind Defensive stakes. In addition, enemy models in base contact with the Defensive Stakes suffer -1 to Hit in the first round of close combat. These rules only apply when fighting the unit’s front."
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
+            {"text": "May take braziers", "cost": 0.5, "per": "model"},
+            {"text": "May take defensive stakes", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Longbowman to a Leader", "cost": 5},
+            {"text": "May upgrade one Longbowman to a Musician", "cost": 5},
+            {"text": "May upgrade one Longbowman to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "PEASANT MOB",
+          "profiles": [
+            {"name": "Peasant", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 4, "points": 2}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["The Peasant's Duty"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Flails", "cost": 2, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (if armed with spears)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Peasant to a Leader", "cost": 5},
+            {"text": "May upgrade one Peasant to a Musician", "cost": 5},
+            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "BIDOWERS",
+          "profiles": [
+            {"name": "Bidower", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "javelin"],
+          "special-rules": ["The Peasant's Duty", "Skirmishers"],
+          "options": [
+            {"text": "May replace javelins with slings", "cost": 0},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Bidower to a Leader", "cost": 5},
+            {"text": "May upgrade one Bidower to a Musician", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "QUESTING KNIGHTS",
+          "profiles": [
+            {"name": "Questing Knight", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 26},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Great weapon", "heavy armour", "shield", "barding"],
+          "special-rules": ["Blessing of the Lady", "The Questing Vow", "Lance Formation", "Purebred Warhorse"],
+          "options": [
+            {"text": "May upgrade one Questing Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Questing Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Questing Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "PEGASUS KNIGHTS",
+          "profiles": [
+            {"name": "Pegasus Knight", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 50},
+            {"name": "Pegasus", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Pegasus (Equine)",
+          "base-size": "40x40 or 40x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
+          "special-rules": ["Blessing of the Lady", "Fly (9)", "The Knight's Vow"],
+          "options": [
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Pegasus Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Pegasus Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Pegasus Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "FOOT KNIGHTS",
+          "profiles": [
+            {"name": "Foot Knight", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow"],
+          "options": [
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Foot Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Foot Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Foot Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SQUIRES",
+          "profiles": [
+            {"name": "Squire", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 7},
+            {"name": "Hunting Hound", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 7}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25 (Squire), 20x20, 25x25 (Hunting Hound)",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["The Peasant's Duty", "Skirmishers"],
+          "special-rules-body": [
+            {
+              "rule": "Hunting Hounds",
+              "body": [
+                "Hunting Hounds are War Beasts (Canine). A unit of Squires with Hunting Hounds follows the rules for Mixed Units, with the Squires being the handlers. You may include up to two Hunting Hounds per Squire in the unit."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Squire to a Leader", "cost": 5},
+            {"text": "May upgrade one Squire to a Musician", "cost": 5},
+            {"text": "May upgrade one Squire to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "YEOMEN",
+          "profiles": [
+            {"name": "Yeoman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 10},
+            {"name": "Horse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Horse (Equine)",
+          "base-size": "25x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Fast Cavalry", "The Peasant's Duty"],
+          "options": [
+            {"text": "May take light lances", "cost": 1, "per": "model"},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbows", "cost": 1, "per": "model"},
+                {"text": "Crossbows", "cost": 2, "per": "model"}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Yeoman to a Leader", "cost": 5},
+            {"text": "May upgrade one Yeoman to a Musician", "cost": 5},
+            {"text": "May upgrade one Yeoman to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "BATTLE PILGRIMS",
+          "profiles": [
+            {"name": "Battle Pilgrim", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 7},
+            {"name": "Grail Reliquae", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 6, "i": 3, "a": 4, "ld": 8, "points": ""}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Hatred", "Loner", "The Peasant's Duty", "Stubborn"],
+          "upgrades": [
+            {
+              "rule": "Grail Reliquae",
+              "body": [
+                "Grail Reliquae follow all the rules for Shrines. Only once all the Grail Pilgrims in the unit (except the Command Group) are removed does the Reliquae itself start taking wounds. In addition, the presence of the Grail Reliquae means that the entire unit will be affected by the Blessing of the Lady."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Battle Pilgrim to a Leader", "cost": 5},
+            {"text": "May upgrade one Battle Pilgrim to a Musician", "cost": 5},
+            {"text": "May upgrade one Battle Pilgrim to a Standard Bearer", "cost": 10},
+            {"text": "May upgrade six Battle Pilgrim to a Grail Reliquae", "cost": 30}
+          ]
+        },
+        {
+          "name": "HERRIMAULTS",
+          "profiles": [
+            {"name": "Herrimault", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 7}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["Independent", "Scouts", "Skirmishers"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Herrimault to a Leader", "cost": 5},
+            {"text": "May upgrade one Herrimault to a Musician", "cost": 5}
+          ]
+        },
+        {
+          "name": "BRIGANDS",
+          "profiles": [
+            {"name": "Brigand", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "light armour"],
+          "special-rules": ["Independent"],
+          "options": [
+            {"text": "May be upgraded to Ambushers (unless armed with missile weapons)", "cost": 1, "per": "model"},
+            {
+              "text": "May replace great weapons with one of the following:",
+              "choices": [
+                {"text": "Crossbows", "cost": 2, "per": "model"},
+                {"text": "Handguns", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Brigand to a Leader", "cost": 5},
+            {"text": "May upgrade one Brigand to a Musician", "cost": 5},
+            {"text": "May upgrade one Brigand to a Standard Bearer", "cost": 10}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "GRAIL KNIGHTS",
+          "profiles": [
+            {"name": "Grail Knight", "m": 4, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 9, "points": 38},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
+          "special-rules": ["Blessing of the Lady", "The Grail Vow", "Lance Formation", "Purebred Warhorse"],
+          "options": [
+            {"text": "May upgrade one Grail Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Grail Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Grail Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HIPPOGRYPH KNIGHTS",
+          "profiles": [
+            {"name": "Hippogryph Knight", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 75},
+            {"name": "Hippogryph", "m": 8, "ws": 4, "bs": 0, "s": 5, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Hippogryph (Avian-Equine)",
+          "base-size": "50x50 or 50x75",
+          "equipment": ["Heavy lance", "heavy armour", "shield"],
+          "special-rules": ["Blessing of the Lady", "Fly (8)", "The Knight's Vow"],
+          "options": [
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 3, "per": "model"},
+            {"text": "May take barding", "cost": 3, "per": "model"},
+            {"text": "May upgrade one Hippogryph Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Hippogryph Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Hippogryph Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BALLISTA",
+          "profiles": [
+            {"name": "Ballista", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 30},
+            {"name": "Peasant Crew", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""},
+            {"name": "Wall Warden", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Peasant Crew (Human)",
+          "base-size": "50x50 (Ballista), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "bolt thrower"],
+          "special-rules": ["The Peasant's Duty"],
+          "upgrades": [
+            {
+              "rule": "Wall Warden",
+              "body": [
+                "A Ballista with a Wall Warden may re-roll one failed To Hit roll once per game."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Peasant Crew", "cost": 5},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may take 1-2 Ballistas as a single Rare choice."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FIELD TREBUCHET",
+          "profiles": [
+            {"name": "Field Trebuchet", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Peasant Crew", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""},
+            {"name": "Wall Warden", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Peasant Crew (Human)",
+          "base-size": "50x100 (Field Trebuchet), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "field trebuchet"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Field Trebuchet:"}, " A field trebuchet is a stone thrower with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-60\"",
+                "strength": "5(10)",
+                "special-rules": ["Multiple Wounds (D6)"]
+              }
+            }
+          ],
+          "special-rules": ["The Peasant's Duty"],
+          "upgrades": [
+            {
+              "rule": "Wall Warden",
+              "body": [
+                "A Field Trebuchet with a Wall Warden may re-roll one Artillery dice once per game."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Peasant Crew", "cost": 5},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+          ]
+        },
+        {
+          "name": "BOMBARD",
+          "profiles": [
+            {"name": "Bombard", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 90},
+            {"name": "Peasant Crew", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""},
+            {"name": "Wall Warden", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Peasant Crew (Human)",
+          "base-size": "50x75 (Bombard), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Bombard:"}, " A Bombard is a cannon with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-48\"",
+                "strength": "10",
+                "special-rules": ["Multiple Wounds (D6)"]
+              }
+            },
+            "If a misfire is rolled, roll on the Black Powder Misfire Chart as normal, but subtract 1 from the result."
+          ],
+          "special-rules": ["The Peasant's Duty"],
+          "upgrades": [
+            {
+              "rule": "Wall Warden",
+              "body": [
+                "A Bombard with a Wall Warden may re-roll one Artillery dice once per game."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Peasant Crew", "cost": 5},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "LOUEN LEONCOEUR",
+          "subtitle": "King of Bretonnia",
+          "profiles": [
+            {"name": "Louen Leoncoeur", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 385},
+            {"name": "Beaquis (Royal Hippogryph)", "m": 8, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 6, "a": 4, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "Sword of Couronne",
+              "body": [
+                "Magic Weapon. The sword allows Louen to re-roll failed rolls to Hit. In addition, any enemy models in base contact with Louen at the beginning of any Close Combat phase must take an Initiative test. If this is failed, that model may make no attacks this round and will be hit automatically."
+              ]
+            },
+            {
+              "rule": "The Lion Lance",
+              "body": [
+                "Magic Weapon. Lance. Each successful Hit with the Lion Lance is multiplied into 2 Hits. The lance can only be used when charging; in other rounds of combat, Louen will use the Sword of Couronne."
+              ]
+            },
+            {
+              "rule": "Armour of Brilliance",
+              "body": [
+                "Magic Armour. Heavy armour. Opponents suffer a -1 penalty to all rolls To Hit the wearer with missile weapons and in close combat."
+              ]
+            },
+            {
+              "rule": "The Lion's Shield",
+              "body": [
+                "Magic Armour. Shield. The Lion’s Shield gives Louen a Magic Resistance equal to the total number of dice used in the casting of the enemy spell, to a maximum of 3."
+              ]
+            },
+            {
+              "rule": "The Tabard of Kings",
+              "body": [
+                "Talisman. Any enemy spell that targets Louen or the unit he is with and is successfully cast inflicts D3 Strength 4 Hits on the Wizard that cast the spell."
+              ]
+            },
+            {
+              "rule": "The Crown of Bretonnia",
+              "body": [
+                "Enchanted Item. This item gives Louen the Inspiring Presence (6) special rule. In addition, all friendly units that may use Louen’s Leadership have Immunity (Panic)."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Grail Vow", "Lance Formation"],
+          "special-rules-body": [
+            {
+              "rule": "The Virtue of the Lionheart",
+              "body": [
+                "Roll a D3 in the beginning of each close combat phase and add the score to Louen's Strength for the duration of that phase."
+              ]
+            },
+            {
+              "rule": "The Lady’s Champion",
+              "body": [
+                "Louen gains a Magical Ward (4+) from the Blessing of the Lady. However, if he loses the Blessing, he will immediately lose a Wound with no saves allowed."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 18},
+                {"text": "Pegasus", "cost": 30},
+                {"text": "Royal Pegasus", "cost": 45},
+                {"text": "Beaquis", "cost": 155}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Louen Leoncoeur must be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BOHEMUND THE BEASTSLAYER",
+          "subtitle": "Duke of Bastonne",
+          "profiles": [
+            {"name": "Bohemond the Beastslayer", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 5, "ld": 10, "points": 300},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "barding"],
+          "magic-items": [
+            {
+              "rule": "The Beast Mace of Bastonne",
+              "body": [
+                "Magic Weapon. The Beast Mace adds +2 to Bohemond’s Strength and has the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "Bohemond's Shield",
+              "body": [
+                "Magic Armour. Shield. Should an enemy strike Bohemond with a Magic Weapon, roll a D6 for each hit. On a roll of 6, the enemy weapon is destroyed. Resolve enemy hits that are not destroyed by the shield in the normal way but once the weapon is broken all further hits from that weapon are ignored."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Grail Vow", "Hatred (Beastmen, Goblins, Orcs, Skaven)", "Lance Formation", "Purebred Warhorse", "Virtue of Heroism"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Beastslayers of Bastonne:"}, " If Bohemond the Beastslayer is included in your army, you may upgrade one unit of Foot Knights to the Beastslayers of Bastonne for a cost of +1 point per model. This unit gains the Multiple Wounds (2) special rule. The unit must be equipped with polearms."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TANCRED II",
+          "subtitle": "Duke of Quenelles",
+          "profiles": [
+            {"name": "Tancred II", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 5, "ld": 10, "points": 250},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "barding"],
+          "magic-items": [
+            {
+              "rule": "The Blade of Banishment",
+              "body": [
+                "Magic Weapon. This Sword automatically Wounds models with the Undead special rule, with the Ignores Armour Saves special rule. In addition, the bearer and any unit he is leading have Immunity (Terror) caused by Undead."
+              ]
+            },
+            {
+              "rule": "The Grail Shield",
+              "body": [
+                "Magic Armour. Shield. Models from the Forces of Destruction in base contact with Tancred suffer a -1 To Hit penalty in close combat."
+              ]
+            },
+            {
+              "rule": "Blessed Draught",
+              "body": [
+                "Enchanted Item. One use only. Tancred may drink the potion at the beginning of any player's turn. For the duration of that turn, the potion increases Tancred's Strength by D6."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Grail Vow", "Lance Formation", "Purebred Warhorse", "Virtue of Purity"],
+          "special-rules-body": [
+            {
+              "rule": "The Companions of Quenelles",
+              "body": [
+                "If Tancred II is included in your army, you may upgrade one unit of Knights of the Realm to the Companions of Quenelles for a cost of +1 point per model. This unit gains the Immunity (Psychology) special rule and a Magical Ward (6+) against Flaming Attacks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ALBERIC OF BORDELEAUX",
+          "subtitle": "Duke of Bordeleaux",
+          "profiles": [
+            {"name": "Alberic of Bordeleaux", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 175},
+            {"name": "Tempete (Royal Hippogryph)", "m": 8, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Trident of Manann",
+              "body": [
+                ["Magic Weapon. Polearm. The Trident of Manann contains a Bound Spell (Level 1, cast on 5+). This is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D6 Strength 3 hits."]
+              ]
+            },
+            {
+              "rule": "Braid of Bordeleaux",
+              "body": [
+                "Enchanted Item. The bearer of the Braid of Bordeleaux and any unit they are with gain the Aquatic special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow", "Lance Formation", "Purebred Warhorse", "Virtue of Discipline"],
+          "special-rules-body": [
+            {
+              "rule": "Spirit of the Tempest",
+              "body": [
+                "Alberic, and any models in the same unit, may re-roll 1's to Hit in close combat."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 18},
+                {"text": "Tempete", "cost": 150}
+              ]
+            },
+            {"text": "May take Magic Items up to a total of 25 points"}
+          ]
+        },
+        {
+          "name": "CECIL GASTONNE",
+          "subtitle": "The Wyrm Slayer",
+          "profiles": [
+            {"name": "Cecil Gastonne", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 5, "a": 4, "ld": 9, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Sorrow's End",
+              "body": [
+                "Magic Weapon. This weapon gives the wielder the +1 Strength and the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "Dragonhide Cloak",
+              "body": [
+                "This item gives the wearer the Immunity (Flaming Attacks, Killing Blow/Multiple Wounds) and Natural Armour (5+) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Knight's Vow"],
+          "special-rules-body": [
+            {
+              "rule": "The Wyrm Slayer",
+              "body": [
+                "If Cecil Gastonne kills an enemy Monstrous Infantry, Monstrous Cavalry, Monstrous Beast, Monstrous Creature or Monster model in close combat, he gains the Terror special rule for the remainder of the game."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "REPANSE OF LYONESSE",
+          "subtitle": "Damsel of War",
+          "profiles": [
+            {"name": "Repanse of Lyonesse", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 185}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Sword of Lyonesse",
+              "body": [
+                "Magic Weapon. All magic items belonging to enemy models in base contact with Repanse lose their magical properties and will count as mundane items of their type."
+              ]
+            },
+            {
+              "rule": "The Fleur de Lys Banner",
+              "body": [
+                "Magic Standard. This is the army's Battle Standard. In the magic phase, the Bretonnian player may remove one Power Dice from the enemy and add it to their Dispel Pool."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "Lance Formation", "Magic Resistance (3)", "The Knight’s Vow", "Purebred Warhorse", "Terror"],
+          "options": [
+            {"text": "May take a heavy lance", "cost": 4},
+            {"text": "May take a shield", "cost": 2},
+            {"text": "May be mounted on a Warhorse", "cost": 12}
+          ],
+          "order": ["troop-type", "base-size", "equipment", "magic-items", "options", "special-rules"]
+        },
+        {
+          "name": "TRISTAN THE TROBADOUR",
+          "profiles": [
+            {"name": "Tristan the Trobadour", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 145},
+            {"name": "Jules the Jester", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 6, "points": 30},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60 (Tristan), 20x20 or 25x25 (Jules)",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding (Tristan)"],
+          "special-rules": ["Blessing of the Lady", "Lance Formation", "The Questing Vow", "Purebred Warhorse", "Virtue of Noble Disdain"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Jules the Jester:"}, " Jules is an Infantry model armed with a hand weapon. Jules must deploy within 6\" of Tristan at the start of the game but may move freely after this. He has the Dodge (2+) and The Peasant’s Duty special rule. In addition, all enemy units within 6\" of Jules suffer a -1 penalty to Hit rolls in close combat."],
+                {
+                  "text": [{"strong": "Valorous Ballads:"}, " Tristan knows the three songs listed below. He may choose to use one of them at the start of each round of close combat."],
+                  "items": [
+                    [{"strong": "The Anthem of the Uniter:"}, " Tristan and any unit he has joined have the Stubborn special rule this turn."],
+                    [{"strong": "The Battle-hymn of Quenelles:"}, " Tristan gains +D3 Combat Resolution bonus this turn."],
+                    [{"strong": "The Grail Chorale:"}, " The Magical Ward save from the Blessing of the Lady is increased by +1 for Tristan and any unit he has joined this turn."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 25 points"}],
+          "notes": [
+            {
+              "list": [
+                "Tristan the Trobadour may use a heavy lance despite having the Questing Vow."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ODO OF OUTREMER",
+          "subtitle": "Hero of the Crusades",
+          "profiles": [
+            {"name": "Odo of Outremer", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 130},
+            {"name": "Suliman the Saracen", "m": 5, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 85},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy armour", "shield", "barding"],
+          "magic-items": [
+            {
+              "rule": "Morning Star of Fracasse",
+              "body": [
+                "Magic Weapon. This morning star gives the bearer the Mighty Blow (2) special rule. For each Hit he scores on an enemy model with a Magic Weapon, roll a D6. On a 4+, the enemy's weapon is destroyed."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "Lance Formation", "The Crusader's Vow", "Purebred Warhorse", "Virtue of Confidence"],
+          "special-rules-body": [
+            {
+              "rule": "Warrior of the Sands",
+              "body": [
+                "Odo of Outremer is included in your army then Suliman the Saracen may also be included. Suliman is a Cavalry model and is armed with a great weapon, light armour and shield. Suliman causes Fear in any turn in which he charges. Odo and Suliman always move and fight together as a unit and may join a unit if you wish. Suliman may never be the Army General."
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+        },
+        {
+          "name": "THE HERMIT KNIGHT OF MALMONT",
+          "profiles": [
+            {"name": "The Hermit Knight", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 6, "a": 4, "ld": 9, "points": 170}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Sword of Virtue",
+              "body": [
+                "Magic Weapon. Great weapon. The Sword of Virtue allows the Hermit Knight to re-roll failed rolls of 1 To Hit and to Wound. In addition, it has the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "rule": "Flask of Sangdragon",
+              "body": [
+                "Enchanted Item. One use only. The Hermit Knight may use this item at the beginning of any round of Close Combat. When used, his Strength is then increased by D3 for the duration of this turn."
+              ]
+            }
+          ],
+          "special-rules": ["Blessing of the Lady", "The Grail Vow (included in profile)", "Virtue of the Penitent"]
+        },
+        {
+          "name": "MORGIANA THE FAY",
+          "subtitle": "The Fay Enchantress",
+          "profiles": [
+            {"name": "Morgiana the Fay", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 5, "a": 2, "ld": 9, "points": 420},
+            {"name": "Silvaron (Unicorn)", "m": 10, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "Morgiana le Fay is a Level 4 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Heavens",
+                "Lady",
+                "Light",
+                "Life"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "The Girdle of Gold",
+              "body": [
+                "Talisman. The Girdle gives Morgiana the Fay the Magical Ward (6+) special rule."
+              ]
+            },
+            {
+              "rule": "The Chalice of Potions",
+              "body": [
+                "Arcane Item. Relic. At the start of your Magic phase, you may roll a D3 (using a D6). The number refers to the number of Power dice you may add to your army pool. However, if a natural 6 is rolled, the Chalice cannot be used again for the remainder of the game."
+              ]
+            },
+            {
+              "rule": "Morgiana's Mirror",
+              "body": [
+                "Arcane Item. Relic. At the start of the enemy Magic phase, Morgiana the Fay may choose one enemy Wizard on the battlefield; against this Wizard, she will get a +2 dispel bonus for the remainder of this turn."
+              ]
+            },
+            {
+              "rule": "Toad Familiar",
+              "body": [
+                "Arcane Item. Relic. The Toad Familiar gives Morgiana the Fay a +1 casting bonus."
+              ]
+            }
+          ],
+          "special-rules": ["Fear", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Supreme Aura of the Lady",
+              "body": [
+                "Any unit joined by Morgiana the Fay gains the Magical Attacks special rule. In addition, she causes Terror against Beastmen, Skaven, Goblins and Orcs."
+              ]
+            },
+            {
+              "rule": "Favour of the Fay",
+              "body": [
+                "One friendly character with Chivalrous Vow may be given the Favour of the Fay before the game starts but after deployment is finished. This model receives +1 To Hit in close combat. However, if the model loses the Blessing of the Lady, then both the Favoured model and Morgiana the Fay suffer a Wound with no saves allowed."
+              ]
+            },
+            {
+              "rule": "Supreme Blessing of the Lady",
+              "body": [
+                "Morgiana the Fay has the Blessing of the Lady. In addition, the Magical Ward save gained from the Blessing of the Lady is increased by +1 for any unit that is joined by her."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Silvaron (Unicorn)", "cost": 25}
+          ],
+          "order": ["troop-type", "base-size", "magic", "equipment", "magic-items", "special-rules", "options"]
+        },
+        {
+          "name": "LADY ELISE DUCHARD",
+          "subtitle": "Prophetess of the Duke of Brionne",
+          "profiles": [
+            {"name": "Élise Duchard", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 295},
+            {"name": "Ariandir (Unicorn)", "m": 10, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Ariandir (Equine)",
+          "base-size": "40x60 or 50x50",
+          "equipment": ["Hand weapon"],
+          "magic": "Élise Duchard is a Level 3 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Heavens",
+                "Life"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "The Staff of the Elements",
+              "body": [
+                "Arcane Item. Staff. This item allows Élise Duchard to use the Signature Spell from either the Lore of Life or Heavens in addition to her other chosen spells."
+              ]
+            },
+            {
+              "rule": "Chalice Of Brionne",
+              "body": [
+                "Enchanted Item. All enemy units within 12\" suffer a -2 Leadership penalty when attempting to use Inspiring Presence, Hold Your Ground, Rally, March, Redirecting a Charge, Reforming from Defeat, Restraining from Pursuit or Swift Reform."
+              ]
+            }
+          ],
+          "special-rules": ["Aura of the Lady", "Impale (Ariandir only)", "Magical Attacks (Ariandir only)", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Arcane Backlash",
+              "body": [
+                "Élise Duchard has a +1 dispel bonus. In addition, if she rolls any natural double when dispelling, treat this has having rolled Ultimate Power. If a spell is dispelled by her rolling two or more natural 6's, the casting Wizard also suffer a Wound which Ignores Armour saves."
+              ]
+            }
+          ],
+          "order": ["troop-type", "mount", "base-size", "magic", "equipment", "magic-items", "special-rules"]
+        },
+        {
+          "name": "THE GREEN KNIGHT",
+          "subtitle": "Guardian of the Sacred Sites",
+          "profiles": [
+            {"name": "The Green Knight", "m": 4, "ws": 7, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 10, "points": 240},
+            {"name": "The Shadow Steed", "m": 9, "ws": 4, "bs": 0, "s": 4, "t": 3, "w": 1, "i": 4, "a": 2, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Spirit"]
+          },
+          "mount": "The Shadow Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "The Dolorous Blade",
+              "body": [
+                "Magic Weapon. The Dolorous Blade may be used in one of two ways. Either the Green Knight can use the Blade to gain +D6 Attacks, or it can be used to add +2 to his Strength. The Green Knight may change which method he is using to attack with in each Close Combat phase if he wishes to."
+              ]
+            }
+          ],
+          "special-rules": ["Ethereal", "Terror", "Unstable"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Aura of the Fey:"}, " If the Green Knight's Wounds value is ever reduced to zero, remove him from play as normal. However, in the Remaining Moves part of the following Bretonnian Movement phase, the Bretonnian player may attempt to reawaken the Green Knight as described in Guardian of the Sacred Sites below, following all the same rules. However, each time the Green Knight is slain, a -1 is suffered on the next dice roll made to awaken him (e.g., after he is slain for the first time, he will awaken the following turn on a 4+ rather than a 3+. After the second time, he awakens on a 5+, etc). If he does not appear, a test may be taken during each following Bretonnian Remaining Moves phase to see if he returns. For calculating Victory Points, the enemy only gets full Victory Points for the Green Knight if he is not on the table at the end of the game."],
+                [{"strong": "Guardian of the Sacred Sites:"}, " The Green Knight is not deployed with the rest of the army, but follows the entry rules for Ambushers instead, with the following exception that he may appear in the first turn instead of the second."]
+              ]
+            },
+            "When the Green Knight is awoken, he must be placed in either a forest or a water terrain piece anywhere on the table, but otherwise follows the rules for Ambushers as normal. If no forest of water feature is present, he may enter from any table edge using the normal rules.",
+            "During the game, the Green Knight may disappear at will and reappear in another location completely. If the Green Knight is within (or moves into) a forest or water terrain piece during the Remaining Moves phase, then he may instantly be removed from the table and replaced anywhere on the table within another forest or water terrain piece, facing in any direction. He may not move any further that turn. Note that he still may not end his move within impassable terrain."
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Green Knight may never be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BERTRAND THE BRIGAND",
+          "subtitle": "Leader of the Bowmen of Bergerac",
+          "profiles": [
+            {"name": "Bertrand", "m": 4, "ws": 5, "bs": 6, "s": 4, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 90},
+            {"name": "Little Hugo", "m": 4, "ws": 4, "bs": 4, "s": 5, "t": 4, "w": 1, "i": 4, "a": 2, "ld": 7, "points": ""},
+            {"name": "Gui the Great", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "The Black Arrow:"}, " Enchanted Item. One use only. The Black Arrow has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "36\"",
+                "strength": "10",
+                "special-rules": ["Killing Blow"]
+              }
+            }
+          ],
+          "special-rules": ["Loner", "Scouts", "Skirmisher", "Sniper"],
+          "special-rules-body": [
+            {
+              "rule": "The Bowmen of Bergerac",
+              "body": [
+                "Bertrand must be accompanied by a unit of Herrimaults chosen from the army list at a cost of 9 points per model. This unit has +1 Ballistic Skill. Little Hugo and Gui the Great are part of the unit's Command Group and must be upgraded at no additional cost. Bertrand is the unit's Leader and may never choose to leave this unit."
+              ]
+            },
+            {
+              "rule": "Marksman",
+              "body": [
+                "Bertrand may re-roll failed to Hit rolls with missile weapons."
+              ]
+            },
+            {
+              "rule": "Hugo le Petit",
+              "body": [
+                "Little Hugo is armed with a warbow instead of a longbow."
+              ]
+            },
+            {
+              "rule": "Gui le Gros",
+              "body": [
+                "As long as Gui the Great is alive, the unit he is with may re-roll failed Leadership tests."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

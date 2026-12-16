@@ -1,0 +1,2713 @@
+{
+  "meta": {
+    "slug": "dark-elves",
+    "army": "Dark Elves",
+    "version": "1.0",
+    "align": "destruction",
+    "cover": "covers/dark-elves.png",
+    "based-on": "3.1"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        "This section of the book describes all the different units used in a Dark Elf army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the Warhammer rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules' that apply to several Dark Elf units, and these are detailed here."
+      ],
+      "rules": [
+        {
+          "name": "ELVEN GRACE",
+          "body": [
+            "Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace."
+          ]
+        },
+        {
+          "name": "ETERNAL HATRED",
+          "body": [
+            "Models with this special rule have the Hatred special rule in addition to Hatred (High Elves)."
+          ]
+        },
+        {
+          "name": "HEKARTI'S BLESSING",
+          "body": [
+            "A Wizard with this special rule gains a +1 casting bonus."
+          ]
+        },
+        {
+          "name": "MURDEROUS PROWESS",
+          "body": [
+            "Models with this special rule may re-roll all To Wound rolls of 1 when making close combat attacks."
+          ]
+        },
+        {
+          "name": "KHAINITE",
+          "body": [
+            "Models who are Khainites (except models deploying using the Hidden special rule) may only join units which are also Khainites, and models who are not Khainites may not join Khainite units."
+          ]
+        },
+        {
+          "name": "SEA DRAGON CLOAK",
+          "body": [
+            "A Sea Dragon Cloak gives the wearer the Natural Armour (5+) special rule against missile attacks."
+          ]
+        },
+        {
+          "name": "DEATHRAIN CROSSBOW",
+          "body": [
+            "Deathrain crossbows have the following profile:",
+            {
+              "weapon": {
+                "range": "16/24\"",
+                "strength": "2",
+                "special-rules": ["Multiple Shots (3)", "Rapid Fire"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPEATER HANDBOW",
+          "body": [
+            "Repeater handbows have the following profile:",
+            {
+              "weapon": {
+                "range": "8/12\"",
+                "strength": "2",
+                "special-rules": ["Multiple Shots (3)", "Quick Shot", "Rapid Fire"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF DARK MAGIC",
+      "spells": [
+        {
+          "name": "SPITEFUL CONJURATION",
+          "level": "Lore Attribute",
+          "body": [
+            ["When a Wizard successfully casts a ", {"strong": "hex"}, ", ", {"strong": "magic missile"}, " or ", {"strong": "direct damage"}, " spell from this lore, and the casting roll contains any double, the spell's target unit suffers 2D6 Strength 2 hits after the spell has been resolved. If the casting roll contains any treble, the spell's target unit instead suffers 3D6 hits instead."]
+          ]
+        },
+        {
+          "name": "DOOMBOLT OF KHARAIDON",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Doombolt of Kharaidon"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes D6 Strength 5 hits."]
+          ]
+        },
+        {
+          "name": "DEATH SPASM",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Death Spasm"}, " is a ", {"strong": "direct damage"}, " spell with a range of 18\" that targets a single enemy model (even a character in a unit). The target must take D3 Toughness tests. Each failed Toughness test causes a Wound which Ignores Armour Saves. In addition, all models in base contact with the target suffer a Hit at the target's base Strength."]
+          ]
+        },
+        {
+          "name": "NAGAELYTHE THE CHILLWIND",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Nagaelythe the Chillwind"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D6 Strength 2 hits. If the target suffers any unsaved Wounds, all models in the unit suffer a -1 penalty to their Ballistic Skill characteristic until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SHADOW DAGGERS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Shadow Daggers"}, " is a ", {"strong": "magic missile"}, " with a range of 12\" that causes D6 Strength 3 Hits with the Armour Piercing (1) special rule on all enemy units in the caster's front arc."]
+          ]
+        },
+        {
+          "name": "SAP STRENGTH",
+          "level": 2,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Sap Strength"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". All models in the target unit suffer -1 to their Strength (to a minimum of 1) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "BLADEWIND",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Bladewind"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 18\" that uses the large round template. All models hit by the template must pass a Weapon Skill test or suffer a Strength 4 hit."]
+          ]
+        },
+        {
+          "name": "POWER OF DARKNESS",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Power of Darkness"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". All models in the target unit gain +1 Strength until the start of the caster's next Magic phase. In addition, add D3 power dice to your power pool. If a natural 6 is rolled when generating these power dice, the caster suffers a Wound which Ignores Armour saves."]
+          ]
+        },
+        {
+          "name": "TENEBRAEL BLADES",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Tenebrael Blades"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Armour Piercing (2) and Magical Attacks special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CHROESH – WORD OF PAIN",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Chroesh – Word of Pain"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit gains the Always Strikes Last special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SHROUD OF DESPAIR",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            ["Remains in play. ", {"emph": "Shroud of Despair"}, " is a ", {"strong": "hex aura"}, " with a range of 12\". While the spell is in effect, the affected units cannot benefit from the Hold Your Ground or Inspiring Presence special rules. In addition, whenever an affected unit fails a Break, Panic or Terror test, all target units suffer -1 to their Leadership (this effect is cumulative)."]
+          ]
+        },
+        {
+          "name": "OBLIVION",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Oblivion"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 6\". Each model (friend and foe, except the caster) within range (even if they are engaged in close combat) suffers a Strength 5 Hit."]
+          ]
+        },
+        {
+          "name": "ANCHAN-ROGAR THE SOUL STEALER",
+          "level": 4,
+          "cast": "14+",
+          "body": [
+            [{"emph": "Anchan-Rogar the Soul Stealer"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". All models in the unit suffer a Wound on the roll of a 5+ which Ignores Armour Saves. Roll a D6 for each unsaved Wound inflicted by this spell", {"emph": "."}, " For each roll of 5+, the caster immediately gains a single Wound (to a maximum of 10)."]
+          ]
+        },
+        {
+          "name": "ARNZIPAL'S BLACK HORROR",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Arnzipal's Black Horror"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move must pass a Strength test per Wound on their profile or suffer a Wound which Ignores Armour Saves and Regeneration."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "GIFTS OF KHAINE",
+      "intro": [
+        [{"strong": "Characters may choose Gifts of Khaine as detailed in the army list. A model may not have multiples of the same upgrade, but an upgrade can be taken by more than one model in the army."}]
+      ],
+      "upgrades": [
+        {
+          "name": "DANCE OF DOOM",
+          "cost": 30,
+          "only": "Model on foot",
+          "body": [
+            "Enemies targeting the model must re-roll all successful To Hit rolls with missile weapons and in close combat."
+          ]
+        },
+        {
+          "name": "CRY OF WAR",
+          "cost": 25,
+          "body": [
+            "All enemy units in base contact with the wearer suffer -1 To Hit in the first round of close combat."
+          ]
+        },
+        {
+          "name": "RENDING STARS",
+          "cost": 25,
+          "only": "Khainite Assassin",
+          "body": [
+            "Rending Stars are missile weapons with the following profile.",
+            {
+              "weapon": {
+                "range": "6/9\"",
+                "strength": "As user +1",
+                "special-rules": ["Multiple Shots (3)", "Quick Shot"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "WITCHBREW",
+          "cost": 25,
+          "only": "Death Hag and Hag Queens",
+          "body": [
+            "This model, and all models in the same unit, gain the Frenzy special rule and can never lose their Frenzy."
+          ]
+        },
+        {
+          "name": "BLACK LOTUS",
+          "cost": 20,
+          "only": "Khainite Assassin",
+          "body": [
+            "Each unsaved Wound caused in Close Combat counts as two for the purpose of combat resolution. This has no effect against models with Immunity (Poisoned Attacks)."
+          ]
+        },
+        {
+          "name": "HAND OF KHAINE",
+          "cost": 20,
+          "body": [
+            "All enemy units in base contact suffer a -1 penalty to their Weapon Skill and Initiative."
+          ]
+        },
+        {
+          "name": "RUNE OF KHAINE",
+          "cost": 20,
+          "body": [
+            "The model gains the Random Attacks (D3) special rule in addition to its normal attacks."
+          ]
+        },
+        {
+          "name": "BLOOD SIGIL",
+          "cost": 15,
+          "only": "Disciple of Khaine",
+          "body": [
+            "The model may re-roll failed Leadership tests when using Blood Rites. However, if they roll any doubles on the second roll, they will suffer a Wound which Ignores Armour Saves."
+          ]
+        },
+        {
+          "name": "DARK VENOM",
+          "cost": 15,
+          "only": "Khainite Assassin",
+          "body": [
+            "A model with Dark Venom gains the Multiple Wounds (D3) special rule (including missile attacks). This has no effect against models with Immunity (Poisoned Attacks)."
+          ]
+        },
+        {
+          "name": "MANBANE",
+          "cost": 15,
+          "only": "Khainite Assassin",
+          "body": [
+            "A model with Manbane will automatically Wound on the roll of a 2+ (including missile attacks). This has no effect against models with Immunity (Poisoned Attacks)."
+          ]
+        },
+        {
+          "name": "TOUCH OF DEATH",
+          "cost": 15,
+          "body": [
+            "The model gains the Killing Blow special rule."
+          ]
+        },
+        {
+          "name": "KHAINITE PENDANT",
+          "cost": 10,
+          "only": "Disciple of Khaine",
+          "one-use": true,
+          "body": [
+            "The model may attempt to use two Blood Rites this turn."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Dark Elves. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "DOOMSINGER",
+              "cost": 65,
+              "body": [
+                "At the beginning of each round of close combat, roll a D3; the result is the number you may increase the wielder's Weapon Skill, Strength and Attacks by."
+              ]
+            },
+            {
+              "name": "CHILLBLADE",
+              "cost": 50,
+              "body": [
+                "Attacks made with the Chillblade wound automatically and have the Ice Attacks special rule. For each unsaved Wound suffered from the Chillblade, the target suffers -1 to its Attacks characteristic until the end of this Close Combat phase."
+              ]
+            },
+            {
+              "name": "VENOMFANG BLADE",
+              "cost": 50,
+              "only": "Khainite Assassin",
+              "body": [
+                "Any model that suffers an unsaved Wound from this weapon must pass a Toughness test on a 2D6 or automatically lose all remaining wounds."
+              ]
+            },
+            {
+              "name": "EXECUTIONER'S AXE",
+              "cost": 45,
+              "type": "Great weapon",
+              "only": "Infantry",
+              "body": [
+                "In close combat, the wielder of the Executioner's Axe counts as having a Strength value equal to double that of their target's Toughness. In addition, any attacks made with the Executioner's Axe have the Multiple Wounds (D3) special rule. Furthermore, the wielder gains the Khainite special rule."
+              ]
+            },
+            {
+              "name": "BLOOD BLADES",
+              "cost": 30,
+              "type": "Two hand weapons",
+              "only": "Hag Queen or Death Hag",
+              "body": [
+                "These weapon gives the wielder +1 Strength and the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "SHADE CLAW",
+              "cost": 30,
+              "body": [
+                "The wielder of this weapon gains the Ignores Armour saves special rule. In addition, no Parry saves may be taken against it."
+              ]
+            },
+            {
+              "name": "DRAICH OF DARK POWER",
+              "cost": 25,
+              "type": "Great weapon",
+              "only": "Model on foot",
+              "body": [
+                "The wielder of the Draich of Dark Power ignores the normal Initiative penalties from great weapons as well as gaining the Khainite and Killing Blow special rules."
+              ]
+            },
+            {
+              "name": "LIFETAKER",
+              "cost": 25,
+              "type": "Deathrain crossbow",
+              "body": [
+                "Lifetaker fires using the following profile:",
+                {
+                  "weapon": {
+                    "range": "30\"",
+                    "strength": "4",
+                    "special-rules": ["Armour Piercing (1)", "Multiple Shots (3)"]
+                  }
+                },
+                "Lifetaker ignores all To Hit modifiers."
+              ]
+            },
+            {
+              "name": "WEB OF SHADOWS",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "The model can choose to use the Web of Shadows in addition to their normal attacks. When used, one model in base contact with the character automatically takes 2D6 Strength 3 hits."
+              ]
+            },
+            {
+              "name": "BLADE OF SPITE",
+              "cost": 20,
+              "body": [
+                "Any To Hit roll of 5+ with the Blade of Spite automatically Wounds. Armour saves apply as normal. This has no effect on models with Immunity (Poisoned Attacks)."
+              ]
+            },
+            {
+              "name": "CRONE BLADE",
+              "cost": 20,
+              "only": "Hag Queen or Death Hag",
+              "body": [
+                "Roll a D6 each time the wielder of this weapon (excluding mounts) causes an unsaved Wound in close combat. On the roll of a 4+, they regain 1 Wound suffered earlier during the game."
+              ]
+            },
+            {
+              "name": "DEATHPIERCER",
+              "cost": 20,
+              "type": "Heavy lance",
+              "body": [
+                "Attacks made with Deathpiercer have the Killing Blow special rule."
+              ]
+            },
+            {
+              "name": "SHADESLIVER",
+              "cost": 20,
+              "type": "Additional hand weapon",
+              "body": [
+                "After every round of close combat in which the bearer of this item inflicts one or more Unsaved Wounds, this weapon gains +1 Strength for the remainder of the battle. This effect is cumulative."
+              ]
+            },
+            {
+              "name": "THE MIRROR GLAIVE",
+              "cost": 20,
+              "type": "Polearm",
+              "body": [
+                "Each time an enemy spell cast at the bearer of this weapon or the unit they are with is dispelled, you may attempt to cast the same spell back as if it was a Bound Spell, using your Dispel dice as if they were Power dice. The enemy may then attempt to dispel it using their Power dice."
+              ]
+            },
+            {
+              "name": "SHADRACAR'S FANG",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains +1 To Hit and the Killing Blow special rule."
+              ]
+            },
+            {
+              "name": "SOULRENDER",
+              "cost": 20,
+              "type": "Great weapon",
+              "body": [
+                "Attacks made with Soulrender have the Armour Piercing (1) special rule. In addition, the wielder gains the Khainite special rule."
+              ]
+            },
+            {
+              "name": "SWORD OF RUIN",
+              "cost": 20,
+              "body": [
+                "Attacks made with the Sword of Ruin have the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "name": "CALEDOR'S BANE",
+              "cost": 15,
+              "type": "Heavy lance",
+              "body": [
+                "Caledor's Bane gives the wielder the Devastating Charge special rule, and attacks made with it ignore Natural Armour."
+              ]
+            },
+            {
+              "name": "HEARTSEEKER",
+              "cost": 15,
+              "body": [
+                "The model wielding Heartseeker may re-roll all failed rolls To Hit and To Wound in close combat."
+              ]
+            },
+            {
+              "name": "HYDRA BLADE",
+              "cost": 15,
+              "body": [
+                "The wielder of the Hydra Blade has the Random Attacks (D6) special rule in addition to their normal attacks."
+              ]
+            },
+            {
+              "name": "DAGGER OF HOTEK",
+              "cost": 10,
+              "type": "Additional hand weapon",
+              "body": [
+                "The Dagger of Hotek gives the wielder the Always Strikes First special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "ARMOUR OF ETERNAL SERVITUDE",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer of the Armour of Eternal Servitude gains the Regeneration (4+) special rule."
+              ]
+            },
+            {
+              "name": "ARMOUR OF LIVING DEATH",
+              "cost": 40,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer gains +1 Toughness and +1 Wound. However, they also become subject to Stupidity."
+              ]
+            },
+            {
+              "name": "BLOOD ARMOUR",
+              "cost": 30,
+              "type": "Heavy armour",
+              "body": [
+                "For every unsaved wound the wearer of the Blood Armour inflicts in close combat, their armour save is improved by one point to a maximum total of 2+ for the remainder of the game."
+              ]
+            },
+            {
+              "name": "ARMOUR OF DARKNESS",
+              "cost": 35,
+              "type": "Heavy armour",
+              "body": [
+                "The Armour of Darkness gives the wearer a 3+ armour save and the Immunity (Armour Piercing) special rule."
+              ]
+            },
+            {
+              "name": "CLOAK OF HAG GRAEF",
+              "cost": 25,
+              "type": "Sea Dragon Cloak",
+              "body": [
+                "Any missile attack on a model wearing the Cloak of Hag Graef has its Strength halved (rounding up) before rolling To Wound."
+              ]
+            },
+            {
+              "name": "SHIELD OF GHROND",
+              "cost": 25,
+              "type": "Shield",
+              "body": [
+                "The Shield of Ghrond causes all Hits on the model to be resolved with -1 Strength."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "THE BLACK AMULET",
+              "cost": 55,
+              "body": [
+                "The wearer of the Black Amulet has the Magical Ward (4+) special rule. In addition, each time the bearer of the Black Amulet makes a successful Magical Ward save in close combat, the Black Amulet inflicts one Wound which Ignores Armour saves on the opponent that struck the blow."
+              ]
+            },
+            {
+              "name": "RING OF HOTEK",
+              "cost": 50,
+              "body": [
+                "The bearer and any unit they join have the Magic Resistance (3) special rule. Any enemy Wizard that attempts to cast or target a spell on a unit within 12\" of the bearer will suffer a miscast on a roll of double 6, as well as double 1."
+              ]
+            },
+            {
+              "name": "PENDANT OF KHAELETH",
+              "cost": 45,
+              "only": "Model on foot",
+              "body": [
+                "Roll a D6 for every wound suffered by the wearer; on a roll lower than the Strength of the Attack, the Wound is ignored. Rolls of 6 always fail."
+              ]
+            },
+            {
+              "name": "CROWN OF BLACK IRON",
+              "cost": 40,
+              "body": [
+                "The Crown of Black Iron gives the bearer +1 Leadership as well as the Magical Ward (5+) and Magic Resistance (1) special rules."
+              ]
+            },
+            {
+              "name": "RING OF DARKNESS",
+              "cost": 40,
+              "body": [
+                "The Ring of Darkness causes all close combat attacks directed against the bearer to be resolved at half their normal Weapon Skill (rounding up). Any missile attacks directed at the model or their unit resolved at half their normal Ballistic Skill (rounding up)."
+              ]
+            },
+            {
+              "name": "HEART-STONE OF DARKNESS",
+              "cost": 30,
+              "body": [
+                "The Heart-stone of Darkness gives the bearer the Magical Ward (4+) special rule against close combat attacks."
+              ]
+            },
+            {
+              "name": "CLOAK OF TWILIGHT",
+              "cost": 30,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "Enemy units cannot charge or target the bearer with missile attacks or spells if they are more than 12\" away from them. Within 12\", they can only be charged or targeted by first rolling a 4+ on a D6. If the test is failed, the unit may choose a new target as normal."
+              ]
+            },
+            {
+              "name": "SHADOWSHROUD RING",
+              "cost": 30,
+              "one-use": true,
+              "body": [
+                "This ring may be used at the start of any of your turns. Until the start of your next turn, no enemy units can declare a charge or target the unit with spells or missile attacks unless they are within 6\" of the bearer of this item."
+              ]
+            },
+            {
+              "name": "SEAL OF GHROND",
+              "cost": 25,
+              "body": [
+                "The Seal of Ghrond adds +1 Dispel dice to your dispel pool at the start of every enemy Magic phase."
+              ]
+            },
+            {
+              "name": "AMBER AMULET",
+              "cost": 20,
+              "body": [
+                "The wearer of the Amber Amulet gains the Regeneration (5+) special rule."
+              ]
+            },
+            {
+              "name": "INCORPOREAL RETAINER",
+              "cost": 20,
+              "only": "Wizard",
+              "body": [
+                "All enemy models attacking the bearer of this item must re-roll successful rolls To Hit."
+              ]
+            },
+            {
+              "name": "CHARM OF HOTEK",
+              "cost": 10,
+              "body": [
+                "The model wearing the Charm of Hotek gains a 6+ Armour Save and the Immunity (Flaming Attacks) special rule."
+              ]
+            },
+            {
+              "name": "NULL TALISMAN",
+              "cost": 10,
+              "common": true,
+              "body": [
+                "Any dispel attempt made against enemy spells targeting the model carrying this item, or any unit they are with, gains a +3 dispel bonus."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "BLACK STAFF",
+              "cost": 55,
+              "type": "Staff",
+              "body": [
+                "Whenever the bearer casts a spell, they may add an additional free power dice to the result after rolling the dice. However, if this extra dice rolls a 1, the Wizard suffers 1 Wound which Ignores Armour Saves."
+              ]
+            },
+            {
+              "name": "SHADOW STONE",
+              "cost": 55,
+              "type": "Relic",
+              "body": [
+                "When casting spells from the Lore of Shadow, the Wizard gains a +1 casting bonus and may re-roll a single roll of a natural 1 per casting attempt."
+              ]
+            },
+            {
+              "name": "DARKSTAR CLOAK",
+              "cost": 50,
+              "type": "Relic",
+              "body": [
+                "The Darkstar Cloak gives the Wizard +D3 Power dice in each of your Magic phases. Only they may use these extra dice."
+              ]
+            },
+            {
+              "name": "THE SACRIFICIAL DAGGER",
+              "cost": 25,
+              "type": "Relic",
+              "body": [
+                "Once per casting attempt, after the casting dice are rolled but before a dispel attempt is made, the bearer of this magic item can sacrifice one model in her unit. Choose which model is sacrificed – it is immediately removed as a casualty with no saves of any kind allowed – then roll a D6. On a 2+, the Sorceress gains an extra power dice that must be rolled and added to the casting result; dispel attempts can now be made and the spell resolved. This can be used to allow the Wizard to use more dice than is normally allowed by their Wizard level. On a roll of a 1, the sacrifice has not generated enough power – you can either immediately sacrifice another model from the unit and roll again, following the procedure above, or accept the original casting result (if the bearer is the only model remaining in the unit, no further sacrifices can be attempted)."
+              ]
+            },
+            {
+              "name": "SOULSTONE",
+              "cost": 25,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "The Soulstone makes the Sorceress immune to the effects of her first Miscast."
+              ]
+            },
+            {
+              "name": "FOCUS FAMILIAR",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "The Focus Familiar allows the wielder to cast spells from a different position on the battlefield. Place a marker no more than 1\" in diameter at the start of each Dark Elf Magic phase within 6\" of the Wizard and at least 1\" away from units or impassable terrain. They may use this position when determining range and line of sight (at 360°) for their spells for remainder of each Magic phase."
+              ]
+            },
+            {
+              "name": "THE GEM OF SPITE",
+              "cost": 15,
+              "type": "Relic",
+              "body": [
+                "Whenever the bearer suffers a miscast, the Gem of Spite inflicts a single Strength 6 hit on every enemy Wizard within 18\"."
+              ]
+            },
+            {
+              "name": "ORB OF GHROND",
+              "cost": 15,
+              "type": "Relic",
+              "common": true,
+              "body": [
+                "The model carrying the Orb of Ghrond may consult it at the start of each of your turns as long as they are not in close combat. If they do so, they become subject to the Stupidity special rule for the remainder of the turn. However, the model may also re- roll one power or dispel dice when casting or dispelling until the start of your next turn."
+              ]
+            },
+            {
+              "name": "TOME OF FURION",
+              "cost": 15,
+              "type": "Relic",
+              "body": [
+                "The bearer of the Tome of Furion gains the Loremaster (Lore of Dark Magic) special rule."
+              ]
+            },
+            {
+              "name": "WAND OF THE KHARAIDON",
+              "cost": 15,
+              "type": "Staff",
+              "body": [
+                ["When casting the ", {"emph": "Doombolt"}, " spell from the Lore of Dark Magic, you may re-roll the number of Hits caused."]
+              ]
+            },
+            {
+              "name": "ANKLET OF EPIPHANY",
+              "cost": 10,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains +6\" to the range of their spells (except auras) if they are within 6\" of a terrain feature."
+              ]
+            },
+            {
+              "name": "CRYSTAL HEART",
+              "cost": 10,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item may choose to attempt to cast one spell twice per Magic phase. However, every time they choose to do so, roll a D6 first. On the roll of a 1, the model suffers a Wound which Ignores Armour saves."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "RUBRIC OF DARK DIMENSIONS",
+              "cost": 35,
+              "bound": {"level": 2, "cast": "7+"},
+              "body": [
+                ["The Rubric of Dark Dimensions contains a ", {"strong": "direct damage"}, " spell which targets all enemy models in base contact with the caster. The target models must pass a Strength test for each Wound on their profile or suffer a Wound which Ignores Armour Saves."]
+              ]
+            },
+            {
+              "name": "ASPHYXICA CENSER",
+              "cost": 30,
+              "only": "Disciple of Khaine",
+              "body": [
+                "At the start of each round of close combat, all enemy models in base contact with the bearer must take a Toughness test or suffer a Wound with no saves allowed."
+              ]
+            },
+            {
+              "name": "CROWN OF WOE",
+              "cost": 30,
+              "only": "Hag Queen or Death Hag",
+              "body": [
+                "Enemy units cannot use the Inspiring Presence special rule while they are within 6\" of the bearer of this item. After the bearer has slain one or more models in close combat, the range is increased to 12\" for the remainder of the game."
+              ]
+            },
+            {
+              "name": "DECANTER OF EGOS",
+              "cost": 30,
+              "only": "Wizard",
+              "body": [
+                "All friendly units within 6\" of the bearer gain +1 to their Movement characteristic."
+              ]
+            },
+            {
+              "name": "PEARL OF INFINITE BLEAKNESS",
+              "cost": 30,
+              "body": [
+                "The model bearing the Pearl of Infinite Bleakness and any unit they are with gain the Immunity (Psychology) special rule. In addition, any enemy unit in base contact with the bearer suffers -1 to their Leadership."
+              ]
+            },
+            {
+              "name": "BLACK DRAGON EGG",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "The bearer may consume this item at the start of any player turn. For the rest of that turn, the consumer has Strength and Toughness 6, and the Noxious Breath (see Black Dragons) special rule."
+              ]
+            },
+            {
+              "name": "DEATHMASK",
+              "cost": 25,
+              "body": [
+                "The wearer of the Deathmask causes Terror."
+              ]
+            },
+            {
+              "name": "THE HYDRA'S TEETH",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "The Hydra's Teeth can be used at the start of any close combat phase. Once used, they inflict 5D6 Weapon Skill 2, Strength 3 Attacks on one enemy unit in base contact."
+              ]
+            },
+            {
+              "name": "THE GUIDING EYE",
+              "cost": 20,
+              "body": [
+                "The bearer of the Guiding Eye and any unit they are with may re-roll 1's To Hit with missile weapons."
+              ]
+            },
+            {
+              "name": "CRYSTAL OF MIDNIGHT",
+              "cost": 20,
+              "body": [
+                "Nominate one enemy Wizard within 12\" at the start of any of their Magic phases. The Wizard must pass a Leadership test or lose one randomly determined spell for the rest of the battle."
+              ]
+            },
+            {
+              "name": "THE CLOAK OF DARK SOULS",
+              "cost": 10,
+              "only": "Model on foot",
+              "body": [
+                "The wearer of the Cloak of Dark Souls gains the Hidden and Scouts special rules."
+              ]
+            },
+            {
+              "name": "GEM OF NIGHTMARES",
+              "cost": 10,
+              "one-use": true,
+              "body": [
+                "The Gem of Nightmares can be used at the start of any turn. Until the end of that turn, the model and any unit it is with has the Terror special rule."
+              ]
+            },
+            {
+              "name": "SEVENFOLD SHADOW",
+              "cost": 10,
+              "only": "Model on foot",
+              "one-use": true,
+              "body": [
+                "Instead of moving normally in the Remaining Moves sub-phase, the model may be moved to anywhere on the battlefield, as long as they do not end their move within 6\" of any enemy unit or 1\" of impassable terrain."
+              ]
+            },
+            {
+              "name": "SEA SERPENT STANDARD",
+              "cost": 25,
+              "only": "Corsairs",
+              "body": [
+                "The unit carrying this standard gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "SACRIFICIAL BANNER",
+              "cost": 25,
+              "body": [
+                "All enemy Monstrous Creatures or Monsters with Line of Sight to the unit carrying this standard gain the Berserk Rage portion of the Frenzy special rule against it. In addition, they suffer a -3 Leadership modifier for any Berserk Rage tests against the unit bearing this standard."
+              ]
+            },
+            {
+              "name": "DREAD BANNER",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard gains the Fear special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF SLAUGHTER",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard gains +D3 to their combat resolution bonus on any turn the unit charges."
+              ]
+            },
+            {
+              "name": "SOUL SHADOWS STANDARD",
+              "cost": 15,
+              "body": [
+                "If the unit carrying this standard chooses Flee as a charge reaction it automatically rallies at the end of their Flee move (as long as the charging unit does not reach it)."
+              ]
+            },
+            {
+              "name": "TRAITOR'S BANNER",
+              "cost": 10,
+              "body": [
+                "Enemy units attempting to target the unit carrying this standard with missile attacks or spells must pass a Leadership test. If failed, they must choose another target. If no other target is available, they cannot choose to cast that spell this turn."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "BANNER OF NAGARYTHE",
+              "cost": 75,
+              "body": [
+                "All friendly units of Dark Elves within 12\" of this standard gain the Eternal Hatred special rule."
+              ]
+            },
+            {
+              "name": "HYDRA BANNER",
+              "cost": 50,
+              "body": [
+                "All models in the unit carrying this standard gain +1 Attack in the first round of any close combat."
+              ]
+            },
+            {
+              "name": "STANDARD OF HAG GRAEF",
+              "cost": 50,
+              "body": [
+                "The unit carrying this standard gains the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF HAR GANETH",
+              "cost": 40,
+              "only": "Executioners",
+              "body": [
+                "The unit carrying this standard causes Terror."
+              ]
+            },
+            {
+              "name": "BANNER OF COLD BLOOD",
+              "cost": 30,
+              "body": [
+                "The unit carrying this standard gains the Cold-Blooded special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF MURDER",
+              "cost": 25,
+              "body": [
+                "The unit carrying this standard adds an additional D6\" to their charge range."
+              ]
+            },
+            {
+              "name": "THE BLOOD BANNER",
+              "cost": 25,
+              "only": "Cold One Knights",
+              "body": [
+                "The unit carrying this banner are not subject to Stupidity caused by Cold Ones."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "COMMANDERS",
+          "profiles": [
+            {"name": "Dreadlord", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 125},
+            {"name": "Dreadmaster", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 55}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take a Deathrain crossbow", "cost": 8},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a Sea Dragon Cloak", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Dark Steed", "cost": 15},
+                {"text": "Cold One", "cost": 20},
+                {"text": "Dark Pegasus", "cost": 25},
+                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100},
+                {"text": "Manticore (Dreadlord only)", "cost": 150},
+                {"text": "Black Dragon (Dreadlord only)", "cost": 300}
+              ]
+            },
+            {"text": "One Dreadmaster may carry the Battle Standard", "cost": 25},
+            {"text": "A Dreadmaster may take Magic Items up to a total of 50 points"},
+            {"text": "A Dreadlord may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SORCERESSES",
+          "profiles": [
+            {"name": "Supreme Sorceress", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 2, "ld": 9, "points": 195},
+            {"name": "Sorceress", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 5, "a": 1, "ld": 8, "points": 85}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Sorceress is a Level 1 Wizard. A Supreme Sorceress is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Dark",
+                "Death",
+                "Heavens",
+                "Fire",
+                "Light",
+                "Life",
+                "Metal",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Hekarti's Blessing", "Murderous Prowess"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take light armour", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Dark Steed", "cost": 15},
+                {"text": "Cold One", "cost": 20},
+                {"text": "Dark Pegasus", "cost": 25},
+                {"text": "Manticore (Supreme Sorceress only)", "cost": 150},
+                {"text": "Black Dragon (Supreme Sorceress only)", "cost": 300}
+              ]
+            },
+            {"text": "A Sorceress may take Magic Items up to a total of 50 points"},
+            {"text": "A Supreme Sorceress may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "HAGS OF KHAINE",
+          "profiles": [
+            {"name": "Hag Queen", "m": 5, "ws": 7, "bs": 5, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 140},
+            {"name": "Death Hag", "m": 5, "ws": 6, "bs": 5, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Polearm", "cost": 10}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May be mounted on a Cauldron of Blood (Hag Queen only, replacing the Keeper of the Cauldron)", "cost": 160},
+            {"text": "One Death Hag may carry the Battle Standard", "cost": 25},
+            {"text": "A Death Hag may take Magic Items and/or Gifts of Khaine up to a total of 50 points"},
+            {"text": "A Hag Queen may take Magic Items and/or Gifts of Khaine up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLACK ARK FLEETMASTER",
+          "profiles": [
+            {"name": "Fleetmaster", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Ambushers", "Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "At Them, You Curs!",
+              "body": [
+                "If a Black Ark Fleetmaster joins a unit of Black Ark Corsairs, they may both re-roll failed To Hit rolls of 1 in close combat."
+              ]
+            },
+            {
+              "rule": "Show no Weakness",
+              "body": [
+                "Each unsaved Wound caused by a Fleetmaster counts as two Wounds when calculating combat resolution. In addition, a Fleetmaster must always accept challenges. While fighting challenges, the Fleetmaster may re-roll all failed rolls To Hit."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Repeater handbow", "cost": 5}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May take a Sea Dragon Cloak", "cost": 3},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "BEASTMASTER",
+          "profiles": [
+            {"name": "Beastmaster", "m": 5, "ws": 5, "bs": 5, "s": 4, "t": 3, "w": 2, "i": 6, "a": 2, "ld": 8, "points": 45}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "Beastslaver",
+              "body": [
+                "Unless they are mounted, a Beastmaster can join units of Monsters with the Mixed Unit special rule. A Monster that is joined by one or more Beastmasters, or a Monstrous Creature mounted by a Beastmaster, gains +D3 Attacks."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spear", "cost": 0},
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Light lance", "cost": 5}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May take a Sea Dragon Cloak", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Scourgerunner Chariot (replacing one of the crew)", "cost": 50},
+                {"text": "Manticore", "cost": 150}
+              ]
+            },
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "DISCIPLE OF KHAINE",
+          "profiles": [
+            {"name": "Disciple of Khaine", "m": 5, "ws": 5, "bs": 5, "s": 4, "t": 3, "w": 2, "i": 6, "a": 2, "ld": 9, "points": 105}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Khainite", "Magical Attacks", "Magic Resistance (1)", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Orgy of Slaughter:"}, " The model and any unit they join gain the Hatred special rule."],
+                {
+                  "text": [{"strong": "Blood Rites:"}, " A model with this special rule knows the three Blood Rites listed below. Unless fleeing, they may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the prayer is answered and takes immediate effect. Each Blood Rite lasts until the start of your next turn. A friendly unit can only be under the effect of one Blood Rite at a time."],
+                  "items": [
+                    [{"strong": "Catechism of Murder:"}, " Whenever a model in the unit causes an unsaved Wound close combat, they may immediately make an additional Attack (including supporting attacks). This additional Attack cannot generate further Attacks."],
+                    [{"strong": "Crimson Rejuvenation:"}, " All models in the unit gain the Regeneration (6+) special rule."],
+                    [{"strong": "Sacrament of Blood:"}, " All models in the unit gain the Swiftstride special rule."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional hand weapon", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take Magic Items and/or Gifts of Khaine up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "KHAINITE ASSASSIN",
+          "profiles": [
+            {"name": "Khainite Assassin", "m": 5, "ws": 9, "bs": 9, "s": 4, "t": 3, "w": 2, "i": 10, "a": 3, "ld": 9, "points": 105}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Dodge (5+)", "Hatred (High Elves)", "Hidden", "Immunity (Psychology)", "Khainite", "Murderous Prowess", "Poisoned Attacks", "Scouts"],
+          "options": [
+            {"text": "May take an additional hand weapon", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Repeater handbow", "cost": 5},
+                {"text": "Throwing weapons", "cost": 5}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May take Magic Items and/or Gifts of Khaine up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "HIGH GLADIATRIX",
+          "profiles": [
+            {"name": "High Gladiatrix", "m": 5, "ws": 8, "bs": 5, "s": 4, "t": 3, "w": 2, "i": 7, "a": 4, "ld": 9, "points": 145}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Hatred (High Elves)", "Immunity (Fear)", "Killing Blow", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "Dance of Death",
+              "body": [
+                "Models with this special rule have the Dodge (5+) special rule in close combat and can re- roll failed Dodge saves. In addition, at the start of each round of close combat, each unit with this special rule chooses one enemy unit in base contact. That unit gains no Rank Bonus and cannot make Parry saves this turn."
+              ]
+            },
+            {
+              "rule": "Paragon of Slaughter",
+              "body": [
+                "A High Gladiatrix and all Sisters of Slaughter in a unit that is joined by one or more High Gladiatrixes gain the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "rule": "The Trial of Blades",
+              "body": [
+                "Models with this rule receive +1 To Hit and To Wound if at least one enemy model in base contact with the unit has a Weapon Skill characteristic of 5+ and/or a Strength characteristic of 4+."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Buckler", "cost": 5},
+                {"text": "Polearm", "cost": 10}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A High Gladiatrix may never be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MELUSAI IRONSCALE",
+          "profiles": [
+            {"name": "Melusai Ironscale", "m": 6, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 7, "a": 4, "ld": 9, "points": 180}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Dark Elf"]
+          },
+          "base-size": "30x30 or 40x40",
+          "equipment": ["Keldrisaíth"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Keldrisaíth:"}, " Polearm. A Keldrisaíth gives the wielder the Killing Blow and Magical Attacks special rules. A Keldrisaíth can also fire in the shooting phase using the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "16/24\"",
+                "strength": "4",
+                "special-rules": ["Killing Blow", "Magical Attacks", "Multiple Shots (2)", "Quick Shot"]
+              }
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Khainite", "Magic Resistance (1)", "Murderous Prowess", "Natural Armour (6+)", "Swiftstride", "Vanguard"],
+          "special-rules-body": [
+            {
+              "rule": "Gory Offering",
+              "body": [
+                "If any enemy models are slain by a Melusai Ironscale in close combat, any Melusai in the same unit as her gain the Frenzy special rule for the remainder of the close combat phase."
+              ]
+            },
+            {
+              "rule": "Wrath of the Melusai",
+              "body": [
+                "Any unit of Melusai joined by a Melusai Ironscale can re-roll failed charge and pursue distances."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take Magic Items and/or Gifts of Khaine up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Melusai Ironscale may never be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "DARK STEED",
+          "profiles": [
+            {"name": "Dark Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "COLD ONE",
+          "profiles": [
+            {"name": "Cold One", "m": 7, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 2, "ld": 3, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Saurian"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fear", "Natural Armour (6+)", "Stupidity"],
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "DARK PEGASUS",
+          "profiles": [
+            {"name": "Dark Pegasus", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fly (9)", "Impale"]
+        },
+        {
+          "name": "MANTICORE",
+          "profiles": [
+            {"name": "Manticore", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fly (8)", "Frenzy", "Killing Blow"],
+          "upgrades": [
+            {
+              "rule": "Bloodrage",
+              "body": [
+                "The Manticore gains the Hatred special rule."
+              ]
+            },
+            {
+              "rule": "Iron-hard Skin",
+              "body": [
+                "The Manticore gains the Natural Armour (5+) special rule."
+              ]
+            },
+            {
+              "rule": "Rending Fangs",
+              "body": [
+                "The Manticore gains the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "rule": "Venom Tail",
+              "body": [
+                "The Manticore gains an additional Attack that has the Poisoned Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Rending Fangs", "cost": 5},
+            {"text": "May take Bloodrage", "cost": 15},
+            {"text": "May take Iron-hard Skin", "cost": 15},
+            {"text": "May take Venom Tail", "cost": 15}
+          ]
+        },
+        {
+          "name": "BLACK DRAGON",
+          "profiles": [
+            {"name": "Black Dragon", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Draconid"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fly (7)", "Natural Armour (3+)"],
+          "special-rules-body": [
+            {
+              "rule": "Noxious Breath",
+              "body": [
+                "A Black Dragon has a Strength 3 Breath Weapon. All models in a unit that has suffered one or more casualties from the attack suffer a -1 penalty to their Weapon Skill and Ballistic Skill until the end of the following turn."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "DREADSPEARS",
+          "profiles": [
+            {"name": "Dreadspear", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Spear", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {"text": "May upgrade one Dreadspear to a Leader", "cost": 5},
+            {"text": "May upgrade one Dreadspear to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Dreadspear to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BLEAKSWORDS",
+          "profiles": [
+            {"name": "Bleaksword", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 9}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {"text": "May upgrade one Bleaksword to a Leader", "cost": 5},
+            {"text": "May upgrade one Bleaksword to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Bleaksword to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "DARKSHARDS",
+          "profiles": [
+            {"name": "Darkshard", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 13}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Deathrain crossbow", "medium armour"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {"text": "May upgrade one Darkshard to a Leader", "cost": 5},
+            {"text": "May upgrade one Darkshard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Darkshard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BLACK ARK CORSAIRS",
+          "profiles": [
+            {"name": "Corsair", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "light armour", "Sea Dragon Cloak"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess", "Skirmishers"],
+          "special-rules-body": [
+            {
+              "rule": "Slavers",
+              "body": [
+                "Whenever a unit containing at least 5 models with this special rule breaks an enemy unit in close combat and pursues them, the fleeing unit must re-roll the highest result on their flee roll."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace one hand weapon with repeater handbows", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Corsair to a Leader", "cost": 5},
+            {"text": "May upgrade one Corsair to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Corsair to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "WITCH ELVES",
+          "profiles": [
+            {"name": "Witch Elf", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Witch Elf to a Leader", "cost": 5},
+            {"text": "May upgrade one Witch Elf to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Witch Elf to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "DARK RIDERS",
+          "profiles": [
+            {"name": "Dark Rider", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 15},
+            {"name": "Dark Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Dark Elf"]
+          },
+          "mount": "Dark Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light lance", "light armour"],
+          "special-rules": ["Elven Grace", "Fast Cavalry", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {"text": "May take Deathrain crossbows", "cost": 3, "per": "model"},
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May take barding", "cost": 0},
+            {"text": "May upgrade one Dark Rider to a Leader", "cost": 5},
+            {"text": "May upgrade one Dark Rider to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Dark Rider to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SLAVES",
+          "profiles": [
+            {"name": "Slave", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 4, "points": 2},
+            {"name": "Slavemaster", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 25}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "handler": "Slavemaster (Dark Elf)",
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapons"],
+          "special-rules": ["Elven Grace (Slave Master only)", "Expendable", "Hatred (High Elves) (Slave Master only)", "Mixed Unit", "Murderous Prowess (Slave Master only)", "Vanguard"],
+          "special-rules-body": [
+            {
+              "rule": "Slavemaster",
+              "body": [
+                "Each unit of Slaves must take a leadership test at the start of each of their turns. If failed, the unit will suffer D6 Strength 3 Hits for each Slavemaster in the unit."
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You must include one Slave Master for every 20 Slaves in the unit."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HARPIES",
+          "profiles": [
+            {"name": "Harpy", "m": 5, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 5, "a": 2, "ld": 6, "points": 11}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Harpy"]
+          },
+          "base-size": "20x20 or 25x25",
+          "special-rules": ["Expendable", "Independent", "Fly (10)"],
+          "options": [
+            {"text": "May upgrade one Harpy to a Leader", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "HAR GANETH EXECUTIONERS",
+          "profiles": [
+            {"name": "Executioner", "m": 5, "ws": 5, "bs": 4, "s": 4, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "heavy armour"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Killing Blow", "Khainite", "Murderous Prowess"],
+          "options": [
+            {"text": "May upgrade one Executioner to a Leader", "cost": 5},
+            {"text": "May upgrade one Executioner to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Executioner to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BLOOD HAGS",
+          "profiles": [
+            {"name": "Blood Hag", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Polearm", "throwing weapons", "medium armour"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
+          "options": [
+            {"text": "May upgrade one Blood Hag to a Leader", "cost": 5},
+            {"text": "May upgrade one Blood Hag to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Blood Hag to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SISTERS OF SLAUGHTER",
+          "profiles": [
+            {"name": "Sister of Slaughter", "m": 5, "ws": 6, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 9, "points": 15}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "buckler"],
+          "special-rules": ["Hatred (High Elves)", "Immunity (Fear)", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "Dance of Death",
+              "body": [
+                "Models with this special rule have the Dodge (5+) special rule in close combat and can re- roll failed Dodge saves. In addition, at the start of each round of close combat, each unit with this special rule chooses one enemy unit in base contact. That unit gains no Rank Bonus and cannot make Parry saves this turn."
+              ]
+            },
+            {
+              "rule": "The Trial of Blades",
+              "body": [
+                "Models with this rule receive +1 To Hit and To Wound if at least one enemy model in base contact with the unit has a Weapon Skill characteristic of 5+ and/or a Strength characteristic of 4+."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Sister of Slaughter to a Leader", "cost": 5},
+            {"text": "May upgrade one Sister of Slaughter to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Sister of Slaughter to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SHADES",
+          "profiles": [
+            {"name": "Shade", "m": 5, "ws": 5, "bs": 5, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Deathrain crossbow"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Independent", "Murderous Prowess", "Scouts", "Skirmishers"],
+          "options": [
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Shade to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "COLD ONE KNIGHTS",
+          "profiles": [
+            {"name": "Cold One Knight", "m": 5, "ws": 5, "bs": 4, "s": 4, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 9, "points": 32},
+            {"name": "Cold One", "m": 7, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 2, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Dark Elf"]
+          },
+          "mount": "Cold One (Saurian)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield"],
+          "special-rules": ["Elven Grace", "Fear", "Hatred (High Elves)", "Murderous Prowess", "Natural Armour (6+)", "Stupidity"],
+          "options": [
+            {"text": "May upgrade one Cold One Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Cold One Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Cold One Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "COLD ONE CHARIOT",
+          "profiles": [
+            {"name": "Cold One Chariot", "m": 6, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Charioteer", "m": "-", "ws": 5, "bs": 4, "s": 4, "t": "-", "w": "-", "i": 6, "a": 1, "ld": 9, "points": ""},
+            {"name": "Cold One", "m": "-", "ws": 3, "bs": 0, "s": 4, "t": "-", "w": "-", "i": 2, "a": 2, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "2 Charioteers (Dark Elf)",
+          "drawn-by": "2 Cold Ones (Saurian)",
+          "base-size": "50x100",
+          "equipment": ["Light lance", "Deathrain crossbow", "heavy armour", "scythes"],
+          "special-rules": ["Elven Grace", "Fear", "Hatred (High Elves)", "Murderous Prowess", "Natural Armour (6+)", "Stupidity"],
+          "options": [
+            {"text": "May be upgraded to a standard bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "SCOURGERUNNER CHARIOT",
+          "profiles": [
+            {"name": "Scourgerunner Chariot", "m": 8, "ws": "-", "bs": "-", "s": 4, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 70},
+            {"name": "Beastmaster Crew", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 5, "a": 1, "ld": 8, "points": ""},
+            {"name": "Dark Steed", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 4, "a": 1, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "2 Beastmaster Crew (Dark Elf)",
+          "drawn-by": "2 Dark Steeds (Equine)",
+          "base-size": "50x100",
+          "equipment": ["Light lance", "Deathrain crossbow", "Ravager Harpoon", "Sea Dragon Cloak"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Ravager Harpoon:"}, " A Ravager Harpoon has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24/36\"",
+                "strength": "5",
+                "special-rules": ["Armour Piercing (1)", "Multiple Wounds (D3)"]
+              }
+            },
+            "If a Monstrous Creature or Monster is Hit by this weapon but survives, it must immediately turn and move D6\" towards the Scourgerunner Chariot, stopping within 1\" of other units or impassable terrain. In its following turn, the target may choose to either suffer 1 Wound with no saves allowed or be forced to keep moving D6\" towards the Scourgerunner Chariot instead of moving normally."
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"]
+        },
+        {
+          "name": "REAPER BOLT THROWER",
+          "profiles": [
+            {"name": "Reaper Bolt Thrower", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 60},
+            {"name": "Crew", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "2 (Dark Elf)",
+          "base-size": "50x50 (Reaper Bolt Thrower), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "repeater bolt thrower", "medium armour"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
+          "options": [
+            {"text": "May take an additional Crew", "cost": 10}
+          ]
+        },
+        {
+          "name": "MELUSAI",
+          "profiles": [
+            {"name": "Melusai", "m": 6, "ws": 5, "bs": 5, "s": 3, "t": 4, "w": 2, "i": 5, "a": 2, "ld": 8, "points": 26}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "30x30 or 40x40",
+          "equipment": ["Heartshard Glaive", "light armour"],
+          "equipment-body": [
+            {
+              "rule": "Heartshard Glaive",
+              "body": [
+                "Polearm. All attacks made with this weapon have the Magical Attacks and Killing Blow special rules."
+              ]
+            },
+            {
+              "rule": "Heartseeker Bows",
+              "body": [
+                "Longbow. All attacks made with this weapon have the Magical Attacks and Killing Blow special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Khainite", "Murderous Prowess", "Natural Armour (6+)", "Swiftstride", "Vanguard"],
+          "options": [
+            {"text": "May take medium armour", "cost": 2, "per": "model"},
+            {"text": "May replace Heartshard Glaives with Heartseeker Bows", "cost": 0},
+            {"text": "May upgrade one Melusai to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "KHINERAI",
+          "profiles": [
+            {"name": "Khinerai", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon", "light armour", "shield"],
+          "special-rules": ["Ambushers", "Elven Grace", "Fly (10)", "Hatred (High Elves)", "Khainite", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "Fight and Flight",
+              "body": [
+                "In any close combat phase in which a unit with this special rule does not break or break their enemy, it may choose to disengage from combat instead of doing a combat reform (if the unit lost the combat they must pass a Leadership test just like when attempting to Reform from Defeat). If the unit manages to disengage from combat, the unit will make a Flee move as if it had broken from combat. This Flee move follows the rules for Feigned Flight. After finishing its move, the unit rallies automatically. The enemy unit is not allowed to Pursue, but may make a Combat Reform as normal."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take javelins", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Khinerai to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "BLOODWRACK MEDUSA",
+          "profiles": [
+            {"name": "Bloodwrack Medusa", "m": 6, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 7, "points": 55}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "40x40",
+          "equipment": ["Polearm"],
+          "special-rules": ["Elven Grace", "Frenzy", "Hatred (High Elves)", "Independent", "Murderous Prowess", "Natural Armour (6+)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Avert Your Gaze:"}, " At the start of each Close Combat phase, before challenges are issued, enemy models in base contact with this model suffer a Strength 4 hit with the Ignores Armour Saves, Magical Attacks and Killing Blow special rules. When rolling To Wound, substitute the target's Toughness with its Initiative value."],
+                [{"strong": "Bloodwrack Stare:"}, " Bloodwrack Stare has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12\"",
+                "strength": "4",
+                "special-rules": ["Ignores Armour saves", "Killing Blow", "Magical Attacks", "Multiple Shots (5)", "Quick Shot"]
+              }
+            },
+            "When rolling To Wound, substitute the target's Toughness with its Initiative value. This attack does not suffer any To Hit penalties."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "BLACK GUARD OF NAGGAROND",
+          "profiles": [
+            {"name": "Black Guard", "m": 5, "ws": 5, "bs": 4, "s": 4, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 9, "points": 18}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Polearm", "heavy armour"],
+          "special-rules": ["Elven Grace", "Eternal Hatred", "Immunity (Psychology)", "Murderous Prowess", "Stubborn"],
+          "options": [
+            {"text": "May upgrade one Black Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Black Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Black Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SHADOWSTALKERS",
+          "profiles": [
+            {"name": "Shadowstalker", "m": 5, "ws": 5, "bs": 5, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 8, "points": 16}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "throwing weapons"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Khainite", "Murderous Prowess", "Poisoned Attacks", "Scouts", "Skirmishers"],
+          "special-rules-body": [
+            {
+              "rule": "Harness Shadow",
+              "body": [
+                "Missile attacks targeting a unit containing one or more models with this special rule suffer -1 To Hit."
+              ]
+            },
+            {
+              "rule": "Shadowleap",
+              "body": [
+                "Instead of moving normally in the Remaining Moves sub-phase, this unit may make a Fly (6) move."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace throwing weapons with repeater handbows", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Shadowstalker to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "DOOMFIRE WARLOCKS",
+          "profiles": [
+            {"name": "Doomfire Warlock", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 25},
+            {"name": "Dark Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Dark Elf"]
+          },
+          "mount": "Dark Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Hand weapon"],
+          "magic": "A unit of Doomfire Warlocks is a Level 1 Wizard who chooses spells from one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Dark",
+                "Death",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Fast Cavalry", "Hatred (High Elves)", "Hekarti's Blessing", "Magical Ward (4+)", "Murderous Prowess", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "rule": "Cursed Coven",
+              "body": [
+                "The unit receives an additional +1 casting bonus for every 5 five models in the unit with this special rule. Each time the unit casts a spell (or is targeted by a special rule that affects a Wizard), you must nominate one Doomfire Warlock as the caster (or target) for the purposes of line of sight, range, etc. In the event of a Doomfire Warlock unit rolling a miscast, do not roll on the Miscast table. Instead, the unit suffers D3 Wounds with no saves of any kind allowed."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take barding", "cost": 0},
+            {"text": "May upgrade one Doomfire Warlock to a Leader", "cost": 5}
+          ],
+          "order": ["unit-size", "troop-type", "mount", "base-size", "equipment", "magic", "options", "special-rules"]
+        },
+        {
+          "name": "CAULDRON OF BLOOD",
+          "profiles": [
+            {"name": "Cauldron of Blood", "m": 5, "ws": "-", "bs": "-", "s": 5, "t": 6, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 165},
+            {"name": "Keeper of the Cauldron", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 6, "a": 2, "ld": 8, "points": ""},
+            {"name": "Guardian", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 6, "a": 1, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Shrine",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "1 Keeper of the Cauldron and 2 Guardians (Dark Elf)",
+          "base-size": "60x100",
+          "equipment": ["Two hand weapons"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Impact Hits (D3)", "Khainite", "Murderous Prowess", "Poisoned Attacks", "Terror"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Altar of Khaine:"}, " The Cauldron of Blood has the Magical Ward (6+) special rule. In addition, any unit joined by it gains the Stubborn special rule."],
+                {
+                  "text": [{"strong": "Blessings of Khaine:"}, " At the start of each of your turns, choose one of the Blessings below. The effect applies to all friendly Dark Elves within 6\" and lasts until the start of your next turn. A unit can only be affected by one Blessing at a time."],
+                  "items": [
+                    [{"strong": "Bloodshield of Khaine:"}, " All affected units gain the Magical Ward (6+) special rule."],
+                    [{"strong": "Fury of Khaine:"}, " All affected units gain the Frenzy special rule."],
+                    [{"strong": "Strength of Khaine:"}, " All affected units re-roll failed To Wound rolls in close combat."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Cauldron of Blood has a Line of Sight value of 5."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLOODWRACK SHRINE",
+          "profiles": [
+            {"name": "Bloodwrack Shrine", "m": 5, "ws": "-", "bs": "-", "s": 5, "t": 6, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 135},
+            {"name": "Shrinekeeper", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 5, "a": 1, "ld": 8, "points": ""},
+            {"name": "Bloodwrack Medusa", "m": "-", "ws": 5, "bs": 5, "s": 4, "t": "-", "w": "-", "i": 5, "a": 3, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Shrine",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "1 Bloodwrack Medusa and 2 Shrinekeepers (Dark Elf)",
+          "base-size": "60x100",
+          "equipment": ["Polearm"],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Impact Hits (D3)", "Murderous Prowess", "Natural Armour (6+)", "Terror"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Aura of Agony:"}, " Enemy units within 6\" suffer a -1 penalty to their Weapon Skill, Initiative and Leadership (to a minimum of 1)."],
+                [{"strong": "Avert Your Gaze:"}, " At the start of each Close Combat phase, before challenges are issued, enemy models in base contact with this model suffer a Strength 4 hit with the Ignores Armour Saves, Magical Attacks and Killing Blow special rules. When rolling To Wound, substitute the target's Toughness with its Initiative value."],
+                [{"strong": "Bloodwrack Stare:"}, " Bloodwrack Stare has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12\"",
+                "strength": "4",
+                "special-rules": ["Ignores Armour Saves", "Killing Blow", "Magical Attacks", "Multiple Shots (5)", "Quick Shot"]
+              }
+            },
+            "When rolling To Wound, substitute the target's Toughness with its Initiative value. This attack does not suffer any To Hit penalties."
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Bloodwrack Shrine has a Line of Sight value of 5."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WAR HYDRA",
+          "profiles": [
+            {"name": "War Hydra", "m": 6, "ws": 4, "bs": 4, "s": 5, "t": 5, "w": 5, "i": 2, "a": 8, "ld": 6, "points": 200},
+            {"name": "Beastmaster Apprentice", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Hydra"]
+          },
+          "handlers": "2 Beastmaster Apprentices (Dark Elf)",
+          "base-size": "50x100",
+          "equipment": ["Two hand weapons (Beastmaster Apprentices only)"],
+          "special-rules": ["Elven Grace (Beastmaster Apprentice only)", "Hatred (High Elves) (Beastmaster Apprentice only)", "Mixed Unit", "Murderous Prowess (Beastmaster Apprentice only)", "Natural Armour (4+)", "Regeneration (4+)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Loss of Heads:"}, " For each unsaved Wound the War Hydra has lost during the battle, it loses one Attack."]
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Acid Breath:"}, " The model gains a Strength 2 Breath Weapon with the Ignores Armour Saves special rule."],
+                [{"strong": "Armour Plates:"}, " The model gains the Natural Armour (6+) special rule."],
+                [{"strong": "Battle Lover:"}, " The model gains the Vanguard special rule."],
+                [{"strong": "Bloodthirsty:"}, " The model gains the Devastating Charge special rule."],
+                [{"strong": "Chameleon Skin:"}, " All enemy missile attacks targeting the model suffer -1 To Hit."],
+                [{"strong": "Daerlythe's Aura:"}, " The model gains the Magic Resistance (2) special rule."],
+                [{"strong": "Fiery Breath:"}, " The model gains a Breath Weapon with the Flaming Attacks special rule. The Strength of this attack is equal to the War Hydra's remaining Wounds."],
+                [{"strong": "Spit Fire:"}, " The model gains a shooting attack with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "8/12\"",
+                "strength": "*",
+                "special-rules": ["Flaming Attacks", "Multiple Shots (*)", "Quick Shot", "Rapid Fire"]
+              }
+            },
+            "*The Strength and Multiple Shots value of this attack is equal to the War Hydra's remaining number of Wounds."
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spit Fire", "cost": 10},
+                {"text": "Fiery Breath", "cost": 20},
+                {"text": "Acid Breath", "cost": 30}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bloodthirsty", "cost": 5},
+                {"text": "Daerlythe's Aura", "cost": 5},
+                {"text": "Battle Lover", "cost": 10},
+                {"text": "Chameleon Skin", "cost": 10},
+                {"text": "Armour Plates", "cost": 15}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KHARIBDYSS",
+          "profiles": [
+            {"name": "Kharibdyss", "m": 6, "ws": 5, "bs": 0, "s": 6, "t": 6, "w": 5, "i": 4, "a": 5, "ld": 6, "points": 210},
+            {"name": "Beastmaster Apprentice", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Sea Creature"]
+          },
+          "handlers": "2 Beastmaster Apprentices (Dark Elf)",
+          "base-size": "50x100",
+          "equipment": ["Two hand weapons (Beastmaster Apprentices only)"],
+          "special-rules": ["Aquatic", "Elven Grace (Beastmaster Apprentice only)", "Hatred (High Elves) (Beastmaster Apprentice only)", "Mixed Unit", "Murderous Prowess (Beastmaster Apprentice only)", "Multiple Wounds (D3)", "Natural Armour (4+)", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Abyssal Howl:"}, " Enemy units that are in base contact with a Kharibdyss must re-roll successful Leadership tests. This has no effect on models that have Immunity (Fear/Terror/Psychology)."],
+                [{"strong": "Feast of Bones:"}, " Roll a D6 for each unsaved Wound caused by this model with its normal Attacks. On the roll of a 6+, the Kharibdyss immediately regains 1 Wound lost previously during the game."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AVATAR OF KHAINE",
+          "profiles": [
+            {"name": "Avatar of Khaine", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 7, "w": 5, "i": 3, "a": 5, "ld": 10, "points": 265}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "50x50",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "special-rules": ["Animated Construct", "Hatred", "Killing Blow", "Magical Ward (5+)", "Unstable"],
+          "special-rules-body": [
+            {
+              "rule": "Idol of Worship",
+              "body": [
+                "All friendly Dark Elves within 12\" of an Avatar of Khaine gain +1 Leadership."
+              ]
+            },
+            {
+              "rule": "Wrath of Khaine",
+              "body": [
+                "For each successful Killing Blow scored (before any saves), the Avatar of Khaine immediately gets to make an additional Attack."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "MALEKITH",
+          "subtitle": "The Witch King of Naggaroth",
+          "profiles": [
+            {"name": "Malekith", "m": 5, "ws": 8, "bs": 7, "s": 5, "t": 4, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 495},
+            {"name": "Seraphon (Black Dragon)", "m": 6, "ws": 7, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 6, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Malekith is a Level 4 Wizard who chooses spells from the Lore of Dark Magic.",
+          "magic-items": [
+            {
+              "rule": "Destroyer",
+              "body": [
+                "Magic Weapon. At the start of every Close Combat phase, all enemy models in base contact with Malekith must reveal their magic items. Furthermore, if Malekith scores one or more hits against a model with any magic items, roll a D6; on a 4+, one randomly determined magic item is immediately destroyed and cannot be used further in this game. Do not include Magic items that are mounts, magic items that contain bound spells that miscast earlier in the game, or any magic items labelled as 'one use only' that have been used. In addition, if a Wizard suffers one or more unsaved Wounds from Destroyer, roll a D6; on a 4+, the Wizard immediately loses a Wizard level."
+              ]
+            },
+            {
+              "rule": "Hand of Khaine",
+              "body": [
+                "Magic Weapon. The Hand of Khaine gives Malekith an extra Attack at Strength 6 which Ignores armour saves."
+              ]
+            },
+            {
+              "rule": "Armour of Midnight",
+              "body": [
+                "Magic Armour. Heavy armour. The Armour of Midnight grants Malekith a 2+ invulnerable save against all non-magical attacks and the Immunity (Killing Blow/Multiple Wounds) special rule."
+              ]
+            },
+            {
+              "rule": "Supreme Spellshield",
+              "body": [
+                "Magic Armour. Shield. This item grants Malekith the Magic Resistance (2) special rule. If Malekith is ever the target of an enemy spell that he successfully dispels, the caster's unit immediately suffers D6 magical Strength 6 hits."
+              ]
+            },
+            {
+              "rule": "Circlet of Iron",
+              "body": [
+                "Arcane Item. Relic. Once per Magic phase, Malekith can use the Circlet of Iron to add a single bonus dice to any of his failed casting or dispel attempts. This bonus dice can contribute to Ultimate Power or Miscast as normal."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Fear", "Eternal Hatred", "Hekarti's Blessing", "Immunity (Psychology)", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Absolute Power:"}, " If you take Malekith, he must be your Army General. Malekith has the Inspiring Presence (6) special rule."],
+                [{"strong": "Black Guard:"}, " If your army includes Malekith, units of Black Guard are taken as Special Units instead of Rare units."]
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Cold One", "cost": 20},
+                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100},
+                {"text": "Seraphon (Black Dragon)", "cost": 320}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "At the start of each close combat, you must choose whether Malekith uses the Hand of Khaine or the Supreme Spellshield."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MORATHI",
+          "subtitle": "The Hag Sorceress of Ghrond",
+          "profiles": [
+            {"name": "Morathi", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 3, "ld": 10, "points": 335},
+            {"name": "Sulephet (Dark Pegasus)", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 3, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Morathi is a Level 4 Wizard who uses the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Dark",
+                "Death",
+                "Shadow"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Heartrender and the Darksword",
+              "body": [
+                "Magic Weapon. Light lance. Hits from this weapon have the Killing Blow special rule in the turn Morathi charges. In addition, for each Hit a Monstrous Creature, Monster or character suffers from these weapons they suffer -1 to their Strength, Toughness and Attack characteristics (to a minimum of 1) for the remainder of the close combat phase."
+              ]
+            },
+            {
+              "rule": "Amber Amulet",
+              "body": [
+                "Talisman. This item restores 1 Wound lost during the game to Morathi at the start of each or your turns."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Hekarti's Blessing", "Khainite", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "rule": "A Thousand and One Dark Blessings",
+              "body": [
+                "Morathi has the Magical Ward (6+) special rule and the Magic Resistance (2) special rule."
+              ]
+            },
+            {
+              "rule": "Beloved of Khaine",
+              "body": [
+                "All Khainite models always treat Morathi as the Army's General for all purposes, regardless of what character is the Army General."
+              ]
+            },
+            {
+              "rule": "Enchanting Beauty",
+              "body": [
+                "All models suffer -1 To Hit against Morathi in close combat. This has no effect on models with the Immunity (Psychology) special rule."
+              ]
+            },
+            {
+              "rule": "The First Sorceress",
+              "body": [
+                "Morathi has a +2 casting bonus. In addition, she can choose her spells from all the Lores of Magic available to her, in any combination she wishes. Note that she always has the Doombolt of Kharaidon as her Signature Spell."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Sulephet (Dark Pegasus)", "cost": 40}
+          ]
+        },
+        {
+          "name": "MALUS DARKBLADE",
+          "subtitle": "Scion of Hag Graef",
+          "profiles": [
+            {"name": "Malus Darkblade", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 210},
+            {"name": "Spite", "m": 7, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 3, "ld": 4, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour", "Sea Dragon Cloak"],
+          "magic-items": [
+            {
+              "rule": "Warpsword of Khaine",
+              "body": [
+                "Magic Weapon. The Warpsword of Khaine allows Malus to re-roll failed rolls To Wound and Ignores Armour saves."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Eternal Hatred", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Tz'arkan:"}, " Malus Darkblade may unleash the power of Tz'arkan at the start of any friendly Movement phase. Once the Daemon is released, he cannot be bound back during the battle. If Malus releases Tz'arkan, the following rules apply for the rest of the game:"],
+                  "items": [
+                    "Malus Darkblade immediately gains the Frenzy and Magical Ward (5+) special rules, but loses Elven Grace, Eternal Hatred and Murderous Prowess.",
+                    "Malus Darkblade gains +1 Weapon Skill, +1 Strength, +2 Toughness and +1 Initiative. However, friendly units can no longer use his Leadership.",
+                    "Each time Malus Darkblade makes a To Hit roll of 1, a friendly model in base contact (of your choice) is struck by the attack instead. Roll to Wound as normal."
+                  ]
+                },
+                [{"strong": "Not Just a Dumb Brute:"}, " Any unit of Cold One Knights joined by Spite are not subject to their normal Stupidity."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Spite (Cold One)", "cost": 50}
+          ]
+        },
+        {
+          "name": "CRONE HELLEBRON",
+          "subtitle": "The Blood Queen of Har Ganeth",
+          "profiles": [
+            {"name": "Crone Hellebron", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 9, "a": 4, "ld": 10, "points": 280}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "Deathsword and the Cursed Blade",
+              "body": [
+                "Magic Weapon. Two hand weapons. Hits from Deathsword and the Cursed Blade are resolved at Strength 10. If a model rolls a 1 To Hit whilst attacking Hellebron in close combat, it suffers an automatic Strength 4 hit for each 1 rolled."
+              ]
+            },
+            {
+              "rule": "Amulet of Dark Fire",
+              "body": [
+                "Talisman. Dispel attempts made against spells that target Hellebron or her unit receive a +5 dispel bonus."
+              ]
+            }
+          ],
+          "gifts-of-khaine": "Cry of War, Rune of Khaine, Witchbrew",
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "rule": "Queen of Khaine",
+              "body": [
+                "Crone Hellebron has the Inspiring Presence (6) special rules affecting Khainite units."
+              ]
+            },
+            {
+              "rule": "'Sisters of the Singing Doom",
+              "body": [
+                "If Crone Hellebron is included in your army, you may upgrade one unit of Witch Elves to the Sisters of the Singing Doom for a cost of +1 point per model. This unit gains the Fear special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Manticore", "cost": 150},
+                {"text": "Cauldron of Blood (replacing the Keeper of the Cauldron)", "cost": 160}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RAKARTH",
+          "subtitle": "Beastlord of Clar Karond",
+          "profiles": [
+            {"name": "Rakarth", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 3, "i": 6, "a": 3, "ld": 10, "points": 445},
+            {"name": "Bracchus (Black Dragon)", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "mount": "Bracchus (Dragon)",
+          "base-size": "50x50, 50x100 or 60x100",
+          "magic-items": [
+            {
+              "rule": "Whip of Agony",
+              "body": [
+                "Magic Weapon. The Whip of Agony gives Rakarth +1 Strength. In addition, Rakarth may make a special attack with the Always Strikes First rule. If this attack causes an unsaved Wound but does not kill the target, it is overcome with pain and must roll 6's to Hit in that round of close combat."
+              ]
+            },
+            {
+              "rule": "Beast Armour of Clar Karond",
+              "body": [
+                "Magic Armour. Heavy armour. This armour allows Rakarth to re-roll failed armour saves."
+              ]
+            }
+          ],
+          "special-rules": ["Beastslaver (see Beastmaster)", "Hatred (High Elves)", "Fly (7)", "Murderous Prowess", "Natural Armour (3+)", "Noxious Breath (see Black Dragon)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Beastlord:"}, " Any friendly Monster within 12\" of Rakarth treat him as having the Hold Your Ground! special rule. In addition, his Beastslaver special rule affects Bracchus."],
+                [{"strong": "Ravagers of Rakarth:"}, " If Rakarth is included in your army, you may upgrade any Scourgerunner Chariots to the Ravagers of Rakarth for a cost of +5 points per model. These models gain the Poisoned Attacks special rule."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KRETHUSA THE CRONESEER",
+          "subtitle": "Prophetess of Morai-Heg",
+          "profiles": [
+            {"name": "Krethusa", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 2, "ld": 9, "points": 295}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "50x50",
+          "equipment": ["Hand weapon"],
+          "magic": "Krethusa is a Level 3 Wizard who uses the Lore of Shadow. In addition, she knows the knows the Flock of Doom spell from the Lore of Beasts.",
+          "special-rules": ["Elven Grace", "Fly (10)", "Hatred (High Elves)", "Hekarti's Blessing", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Burnt Offerings:"}, " Krethusa knows the three prophecies listed below. She may attempt to use one at the start of each of your Magic phases by taking a Leadership test on her own unmodified Leadership If passed, the prophecy is fulfilled and takes immediate effect. Each prophecy targets one friendly unit within 12\"."],
+                  "items": [
+                    [{"strong": "Prophecy of Silence:"}, " Enemy units within 6\" of the unit cannot benefit from the Inspiring Presence, Hold Your Ground or Command Group bonuses."],
+                    [{"strong": "Prophecy of Dark Wings:"}, " The unit may immediately make an additional move as if it were the Remaining Moves sub-phase."],
+                    [{"strong": "Prophecy of Reclamation:"}, " Enemy units in base contact with the unit do not gain Combat Resolution bonuses from anything except the number of Wounds inflicted unless they contain at least one character."]
+                  ]
+                },
+                [{"strong": "Foresight of Morai-Heg:"}, " Krethusa has a 4+ invulnerable save."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KOURAN DARKHAND",
+          "subtitle": "Captain of the Black Guard",
+          "profiles": [
+            {"name": "Kouran Darkhand", "m": 5, "ws": 8, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 140}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "Crimson Death",
+              "body": [
+                "Magic Weapon. Polearm. Close combat attacks made with the Crimson Death are resolved at an additional +1 Strength."
+              ]
+            },
+            {
+              "rule": "The Armour of Grief",
+              "body": [
+                "Magic Armour. Heavy armour. Each time a model makes a successful To Hit roll against Kouran Darkhand in close combat, the model that struck the blow immediately suffers a Strength 5 hit."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Eternal Hatred", "Immunity (Psychology)", "Murderous Prowess", "Stubborn"],
+          "special-rules-body": [
+            {
+              "rule": "The Right Hand of Darkness",
+              "body": [
+                "If Kouran Darkhand is in a unit of Black Guard, he and all models in that unit have the Unbreakable special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TULLARIS DREADBRINGER",
+          "subtitle": "The Hand of Khaine",
+          "profiles": [
+            {"name": "Tullaris Dreadbringer", "m": 5, "ws": 7, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 130}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "The First Draich",
+              "body": [
+                "Magic Weapon. Great weapon. Tullaris' Killing Blow special rule takes effect on a 5+, rather than a 6."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (High Elves)", "Fear", "Frenzy", "Khainite", "Killing Blow", "Murderous Prowess"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Blades of the Blood Queen:"}, " Tullaris must be accompanied by a unit of Har Ganeth Executioners chosen from the army list at a cost of +1 point per model. This unit has the Frenzy special rule. Tullaris may never choose to leave this unit."],
+                [{"strong": "Khaine's Sacred Slaughterer:"}, " Each time Tullaris inflicts a successful Killing Blow, he and his unit gain a +1 bonus to their combat resolution score, in addition to any wounds inflicted by him."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LOKHIR FELLHEART",
+          "subtitle": "Krakenlord of Karond Kar",
+          "profiles": [
+            {"name": "Lokhir Fellheart", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 150}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Medium armour", "Sea Dragon Cloak"],
+          "magic-items": [
+            {
+              "rule": "The Red Blades",
+              "body": [
+                "Magic Weapon. Two hand weapons. Any hits made by the Red Blades re-roll any failed To Wound roll."
+              ]
+            },
+            {
+              "rule": "Helm of the Kraken",
+              "body": [
+                "Magic Armour. The Helm of the Kraken grants Lokhir Fellheart a 6+ armour save, +1 Toughness, as well as the Regeneration (6+) and Terror special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Ambushers", "At them, you Curs! (see Black Ark Fleetmaster)", "Elven Grace", "Hatred (High Elves)", "Murderous Prowess", "Show no Weakness (see Black Ark Fleetmaster)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Murderous Swashbuckler:"}, " If Lokhir makes a successful Parry save, he may immediately make an additional Attack back against the model that struck the blow."],
+                [{"strong": "Merciless Slaver:"}, " If an enemy unit breaks from a close combat that includes Lokhir Fellheart, all units taking Panic tests as a result of that unit breaking suffer a -1 penalty to their Leadership value for that test."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHADOWBLADE",
+          "subtitle": "Master of Assassins, the Death that Walks Unseen",
+          "profiles": [
+            {"name": "Shadowblade", "m": 6, "ws": 10, "bs": 10, "s": 4, "t": 3, "w": 2, "i": 10, "a": 3, "ld": 9, "points": 220}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Dark Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "throwing weapons"],
+          "magic-items": [
+            {
+              "rule": "Heart of Woe",
+              "body": [
+                "Enchanted Item. If Shadowblade is ever slain, centre the small round template over him before removing the model as a casualty. Every model touched by the template immediately suffers a Strength 3 hit. After any damage has been resolved, remove Shadowblade as a casualty as normal."
+              ]
+            },
+            {
+              "rule": "Potion of Diabolic Strength",
+              "body": [
+                "Enchanted Item. One use only. The Potion of Diabolic Strength can be drunk at the start of any player's Close Combat phase, after any Hidden models have revealed that they are hiding in a unit. Shadowblade gains +3 Strength until the end of the turn."
+              ]
+            }
+          ],
+          "gifts-of-khaine": "Black Lotus, Dance of Doom, Dark Venom, Hand of Khaine, Manbane, Touch of Death",
+          "special-rules": ["Dodge (5+)", "Hatred (High Elves)", "Hidden", "Immunity (Psychology)", "Khainite", "Murderous Prowess", "Poisoned Attacks", "Scouts"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Master of Disguise:"}, " Shadowblade can deploy using the Hidden special rule like an Assassin. If he does so, he can change which unit he is hiding in at the start of any Movement or Close Combat phase – keep a note of where Shadowblade is each time you change your mind. If an opponent has an ability that forces you to state that there are 'hidden' models within a unit, you only need to say that Shadowblade is hiding within a unit, but not which unit he is currently in."]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

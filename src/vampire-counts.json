@@ -1,0 +1,3736 @@
+{
+  "meta": {
+    "slug": "vampire-counts",
+    "army": "Vampire Counts",
+    "version": "1.0",
+    "align": "destruction",
+    "cover": "covers/vampire-counts.png",
+    "based-on": "3.0"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in a Vampire Counts army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Vampire Counts units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "BLOODLINES",
+          "body": [
+            "Most Vampires belong to a certain Bloodline, such as von Carstein, Necrach, Lahmian, Blood Dragon or Strigoi. Characters belonging to one Bloodline may not join units belonging to another Bloodline, nor may two characters from different Bloodlines join the same unit."
+          ]
+        },
+        {
+          "name": "THE GENERALS OF UNDEATH",
+          "body": [
+            "If your army contains any Undead units, you must include at least one character that is a Wizard that uses the Lore of Necromancy."
+          ]
+        },
+        {
+          "name": "Slain General",
+          "body": [
+            "At the end of the phase in which the General is removed as a casualty, and at the start of every friendly turn thereafter, all friendly Undead units (excluding mounts) on the battlefield must take a Leadership test. If the test is failed, the unit immediately suffers a number of Wounds equal to the amount by which it failed the Leadership test, with no saves of any kind allowed. These Wounds are distributed as if from a shooting attack.",
+            "If, at the start of any of your turns following the death of the General, there is one or more friendly Wizard Characters on the table who know spells from the Lore of Necromancy, no unit in the army needs to take this Leadership test while at least one of them remain."
+          ]
+        },
+        {
+          "name": "Battle Standards",
+          "body": [
+            "In addition to the normal rules for the army battle standard, units of Undead within 12\" of their battle standard suffer D3 Wounds less than they normally would due to the Unstable special rule, or following the death of the army's General."
+          ]
+        },
+        {
+          "name": "Characters and Units",
+          "body": [
+            "Characters who are not Undead may join Undead units despite not being Unstable themselves. Mounted Characters ignore the Undead special rule of the mount. If an Undead unit would get destroyed as a result of Unstable, any remaining character(s) will need to take a Break test as normal the same phase, using the Leadership modifier that they lost the combat by."
+          ]
+        },
+        {
+          "name": "DEATH SHRIEK",
+          "body": [
+            "A Death Shriek is a special attack that can be used against a single unit in the Shooting phase, even if the model has marched, charged, or the target is engaged in close combat. This attack has a range of 8\" and needs line of sight to its target. If the model is engaged in combat, its Death Shriek may target a unit in base contact.",
+            "To resolve a Death Shriek, roll 2D6+3. For each point by which the result exceeds the target unit's Leadership, the target unit suffers 1 Wound which Ignores Armour Saves. Death Shriek is a non-physical Magical Attack and Wounds suffered from it are distributed as if from shooting."
+          ]
+        },
+        {
+          "name": "MASTER OF THE DEAD",
+          "body": [
+            ["A model with this special rule can use the ", {"emph": "Invocation of Nehek"}, " spell from the Lore of Necromancy to increase units of Skeleton Warriors and Skeleton Archers beyond their starting size."]
+          ]
+        },
+        {
+          "name": "SPECTRAL STEEDS",
+          "body": [
+            "Mounted models with this special rule gain the Ethereal special rule for the purposes of movement only. They do not suffer the movement penalty for being barded. Whilst a unit with this special rule is joined by a character without the Spectral Steeds or Ethereal special rules, it loses this special rule."
+          ]
+        },
+        {
+          "name": "UNDEAD",
+          "body": [
+            "All models with the Undead special rule have the Animated Construct, Fear, and Unstable special rules. However, they may make march moves if they are within the Army General's Inspiring Presence range or are joined by a character with the Lore of Necromancy."
+          ]
+        },
+        {
+          "name": "VAMPIRIC",
+          "body": [
+            "Models with the Vampiric special rule have the Fear and Immunity (Psychology) special rules. In addition, models suffer -1 To Wound rolls against them, unless they are using Magical Attacks or Flaming Attacks. However, Vampiric models treat all rivers as Deadly Terrain unless they are mounted."
+          ]
+        },
+        {
+          "name": "THE RED THIRST",
+          "body": [
+            "Roll a D6 at the end of each Close Combat phase in which one or more models was slain by a Vampire with this special rule. On a 5+, the Vampire recovers a single Wound, up to their starting value (excluding additional Wounds from mounts). This does not work against Animated Constructs, Daemons, Forest Spirits or Vampires."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF NECROMANCY",
+      "spells": [
+        {
+          "name": "THE CURSE OF UNDEATH",
+          "level": "Lore Attribute",
+          "body": [
+            ["When a spell from the Lore of Necromancy is successfully cast, all Undead units (excluding mounts) within 6\" of the caster regain 1 Wound (Core Units regain D3 Wounds) following the rules for ", {"emph": "Invocation of Nehek."}]
+          ]
+        },
+        {
+          "name": "INVOCATION OF NEHEK",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Invocation of Nehek"}, " is a ", {"strong": "summoning"}, " spell with a range of 18\" that targets Undead (excluding mounts). The target immediately regains a number of Wounds as follows: Core Units gain 2D6 Wounds; Special Units (except Cavalry) gain D6 Wounds. Characters, Special Units that are Cavalry and Rare Units regain D3 Wounds per successful casting. Models gained are distributed as a summoning spell. Any characters in a unit can only be healed if targeted separately from the rest of the unit, in which case only they are healed."]
+          ]
+        },
+        {
+          "name": "HAND OF DUST",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            ["Remains in play. ", {"emph": "Hand of Dust"}, " is an ", {"strong": "augment"}, " spell that is cast on the Wizard itself. While the spell is in effect, the caster gains an additional special attack in close combat that does not benefit from any other magic items or special rule. If this Attack Hits, the target suffers an automatic Wound with the Ignores Armour Saves and Multiple Wounds (D6) special rules."]
+          ]
+        },
+        {
+          "name": "VANHEL'S DANSE MACABRE",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Vanhel's Danse Macabre"}, " is a ", {"strong": "conveyance"}, " spell with a range of 24\" that targets Undead (including mounts). The target can immediately make a normal move as if it were the Remaining Moves sub-phase (including any Characters in the unit)."]
+          ]
+        },
+        {
+          "name": "HELLISH VIGOUR",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Hellish Vigour"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". All Undead models (including mounts) in the unit gain the Always Strikes First special rule and may re-roll failed To Hit rolls in Close Combat until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "FOUNTAINS OF BLOOD",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Fountains of Blood"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, all failed To Wound rolls made against this unit may be re-rolled. In addition, Vampires gain a +1 to bonus to any The Red Thirst rolls for Wounds caused against this unit."]
+          ]
+        },
+        {
+          "name": "DEATHLY CABAL",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Deathly Cabal"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, the target gains the Fear and Magical Ward (6+) special rules."]
+          ]
+        },
+        {
+          "name": "GAZE OF NAGASH",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Gaze of Nagash"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "RAISE DEAD",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Raise Dead"}, " is a ", {"strong": "summoning"}, " spell with a range of 18\" that brings a unit of Zombies into play. Roll 2D6+3. This is how many models comprise the new unit. The caster can choose to summon 2D6+3 Skeleton Warriors with shields instead. If they do so, the casting value is increased to 12+."]
+          ]
+        },
+        {
+          "name": "UNQUIET SPIRITS",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Unquiet Spirits"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". The target suffers 3D6 Strength 2 hits with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "MALEDICTION OF NAGASH",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Malediction of Nagash"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target halves their Strength (rounding down) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "SPIRITUAL VORTEX",
+          "level": 4,
+          "cast": "11+",
+          "body": [
+            ["Remains in play. ", {"emph": "Spiritual Vortex"}, " is a ", {"strong": "summoning"}, " spell with a range of 24\" that summons the 5\" template. While the spell is in effect, the template counts as Dangerous Terrain, and enemy units within 6\" of it suffer -1 to their Leadership."]
+          ]
+        },
+        {
+          "name": "CURSE OF YEARS",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            ["Remains in Play. ", {"emph": "Curse of Years"}, " is a ", {"strong": "hex"}, " spell with a range of 18\". When cast, roll a D6 for every model in the target unit – on a score of 6 the model suffers a Wound which Ignores Armour Saves. At the end of the next Magic phase, roll again for each model in the unit, they will suffer a Wound on a 5+, and so on, to a maximum of 2+."]
+          ]
+        },
+        {
+          "name": "WIND OF UNDEATH",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Wind of Undeath"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 12\". Each unit within range suffer 2D6 Strength 3 Hits which Ignores Armour Saves."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "VAMPIRIC POWERS",
+      "intro": [
+        [{"strong": "In this section you will find powers that can be bought for your Vampires. You cannot buy multiples of the same power for a single Vampire, but different Vampires in the same army can have the same powers if you wish. Each Vampire may only take powers from their own Bloodline (unless specified)."}]
+      ],
+      "upgrades": [
+        {
+          "name": "RED FURY",
+          "cost": 30,
+          "only": "Blood Dragon or Strigoi",
+          "body": [
+            "For each unsaved Wound caused by the model in close combat, it can immediately make an additional Attack (to a maximum of +3 Attacks). These additional Attacks do not benefit from Red Fury."
+          ]
+        },
+        {
+          "name": "UNHOLY REGENERATION",
+          "cost": 30,
+          "only": "Necrarch or Strigoi",
+          "body": [
+            "The model gains the Regeneration (4+) special rule."
+          ]
+        },
+        {
+          "name": "CURSE OF THE REVENANT",
+          "cost": 20,
+          "only": "Necrarch or Strigoi",
+          "body": [
+            "The model has a 3+ invulnerable save when they have a single Wound remaining (if the model suffers multiple Wounds in a single turn, it is reduced to 1 Wound and may then attempt to take this invulnerable save)."
+          ]
+        },
+        {
+          "name": "FEAR INCARNATE",
+          "cost": 20,
+          "body": [
+            "All enemy units in base contact with the model must pass a Leadership test at the start of each round of close combat or suffer -1 To Hit this round."
+          ]
+        },
+        {
+          "name": "FLYING HORROR",
+          "cost": 20,
+          "only": "Model on foot",
+          "body": [
+            "Thе model gains the Fly (10) special rule and may join units of Fell Bats."
+          ]
+        },
+        {
+          "name": "SUPERNATURAL HORROR",
+          "cost": 15,
+          "only": "Von Carstein, Necrarch or Strigoi",
+          "body": [
+            "The model gains the Terror special rule."
+          ]
+        },
+        {
+          "name": "TRANSFIX",
+          "cost": 15,
+          "only": "Von Carstein or Lahmian",
+          "body": [
+            "At the beginning of the Close Combat phase, select one model in base contact with the Vampire. The victim must pass a Leadership test or get reduced to Weapon Skill 1 for the duration of this round of Close Combat phase and all attacks directed against the victim will hit automatically."
+          ]
+        },
+        {
+          "name": "HUNTER IN THE DARK",
+          "cost": 10,
+          "only": "Lahmian or Strigoi on foot",
+          "body": [
+            "The model has the Scouts special rule."
+          ]
+        },
+        {
+          "name": "UNBENDING WILLPOWER",
+          "cost": 10,
+          "only": "Von Carstein or Necrarch",
+          "body": [
+            "Units of Undead within 6\" of one or more models with this power suffer one less Wound than they normally would due to the Unstable special rule or following the death of the army's General. Note that this is not cumulative with the Battle Standard."
+          ]
+        },
+        {
+          "name": "HONOUR OR DEATH",
+          "cost": 5,
+          "only": "Von Carstein or Blood Dragon",
+          "body": [
+            "After issuing or accepting a challenge with a model with this power, the enemy character must take a Leadership test. If failed, the enemy model will automatically refuse the challenge following the normal rules."
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "name": "VON CARSTEIN",
+          "upgrades": [
+            {
+              "name": "AURA OF DARK MAJESTY",
+              "cost": 30,
+              "body": [
+                "All enemy units within 6\" of one or more models with the Aura of Dark Majesty suffer a -1 penalty to their Leadership. This penalty is cumulative with any other modifiers."
+              ]
+            },
+            {
+              "name": "SPECTRAL ATTENDANTS",
+              "cost": 25,
+              "body": [
+                "All enemy Wizards within 18\" of the model must re- roll successful channelling results."
+              ]
+            },
+            {
+              "name": "WALKING DEATH",
+              "cost": 20,
+              "body": [
+                "Any unit in base contact with the model must re-roll successful Break tests."
+              ]
+            },
+            {
+              "name": "CALL WINDS",
+              "cost": 10,
+              "bound": {"level": 3, "cast": "9+"},
+              "body": [
+                [{"emph": "Call Winds"}, " is a ", {"strong": "hex aura"}, " spell with a range of 24\". Until the start of caster's next Magic phase, all enemy missile attacks fired from within or at a target within range suffer -1 To Hit."]
+              ]
+            },
+            {
+              "name": "EARTH BIND",
+              "cost": 10,
+              "body": [
+                "The model and any unit they join gain the Magic Resistance (1) special rule."
+              ]
+            },
+            {
+              "name": "SUMMON CREATURES OF THE NIGHT",
+              "cost": 10,
+              "body": [
+                ["This Vampire can use the ", {"emph": "Invocation of Nehek"}, " spell to heal and increase units of Dire Wolves, Bat Swarms and Fell Bats beyond their starting size, even though they are not all Undead."]
+              ]
+            },
+            {
+              "name": "WOLF FORM",
+              "cost": 10,
+              "only": "Model on foot",
+              "body": [
+                "The model gains Movement 9 and the Swiftstride special rule. In addition, they may join units of Dire Wolves."
+              ]
+            },
+            {
+              "name": "WOLF LORD",
+              "cost": 10,
+              "body": [
+                "The model allows all friendly units of Dire Wolves within 24\" of it to March."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NECRARCH",
+          "upgrades": [
+            {
+              "name": "WELLSPRING OF DARK MAGIC",
+              "cost": 50,
+              "body": [
+                "The model and all friendly Wizards within 12\" gain +1 to cast spells from the Lore of Necromancy."
+              ]
+            },
+            {
+              "name": "SPECTRAL FORM",
+              "cost": 40,
+              "only": "Model on foot",
+              "body": [
+                "The model gains the Ethereal special rule. However, it may not join non-Ethereal units or take any magic items."
+              ]
+            },
+            {
+              "name": "MASTERY OVER FLESH",
+              "cost": 25,
+              "body": [
+                ["When casting the ", {"emph": "Invocation of Nehek, Vanhel's Danse Macabre"}, ", ", {"emph": "Hellish Vigour"}, " or ", {"emph": "Raise Dead"}, " spells from the Lore of Necromancy, the model may re-roll all the initial casting dice (unless they have rolled a Miscast)."]
+              ]
+            },
+            {
+              "name": "UNHOLY CYNOSURE",
+              "cost": 25,
+              "body": [
+                "Once per Magic phase, the model can re-roll one of the dice rolled to cast a spell. This can be used to negate a Miscast result or could cause an Ultimate Power result."
+              ]
+            },
+            {
+              "name": "FORBIDDEN LORE",
+              "cost": 20,
+              "body": [
+                "The model has the Loremaster special rule."
+              ]
+            },
+            {
+              "name": "DARK ACOLYTE",
+              "cost": 20,
+              "body": [
+                ["The model adds +1 to the number of Wounds healed (Core Units regain +D3 Wounds) whenever it successfully casts ", {"emph": "Invocation of Nehek"}, "."]
+              ]
+            },
+            {
+              "name": "NEHEKHARA'S NOBLE BLOOD",
+              "cost": 20,
+              "body": [
+                "The model adds +6\" to the range of all their spells (excluding auras)."
+              ]
+            },
+            {
+              "name": "MASTER OF THE BLACK ARTS",
+              "cost": 15,
+              "body": [
+                "A player using a model with the Master of the Black Arts power can re-roll the result when it is determining the strength of the Winds of Magic in each of your Magic phases."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLOOD DRAGON",
+          "upgrades": [
+            {
+              "name": "DOOMRIDER",
+              "cost": 20,
+              "only": "Cavalry",
+              "body": [
+                "The model and any Cavalry unit it is with can re-roll failed charge distances."
+              ]
+            },
+            {
+              "name": "DREAD KNIGHT",
+              "cost": 20,
+              "body": [
+                "While fighting in a challenge, the model will gain +1 To Hit and To Wound."
+              ]
+            },
+            {
+              "name": "WARRIOR PRIDE",
+              "cost": 20,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "The model can re-roll failed armour save results of 1."
+              ]
+            },
+            {
+              "name": "HEART PIERCING",
+              "cost": 15,
+              "body": [
+                "The model can re-roll To Wound rolls of 1 in close combat."
+              ]
+            },
+            {
+              "name": "MASTER STRIKE",
+              "cost": 15,
+              "body": [
+                "The model has the Killing Blow special rule."
+              ]
+            },
+            {
+              "name": "MIGHT OF ARMS",
+              "cost": 15,
+              "body": [
+                "The model can re-roll To Hit rolls of 1 in close combat."
+              ]
+            },
+            {
+              "name": "STRENGTH OF STEEL",
+              "cost": 10,
+              "body": [
+                "The model has the Devastating Charge and Mighty Blow (1) special rules."
+              ]
+            },
+            {
+              "name": "BLADEMASTER",
+              "cost": 10,
+              "body": [
+                "The model gains the Parry (6+) special rule, even while mounted."
+              ]
+            },
+            {
+              "name": "FURIOUS CHARGE",
+              "cost": 10,
+              "body": [
+                "In any turn in which the model makes a successful charge, they have the Ignores Armour saves special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "STRIGOI",
+          "upgrades": [
+            {
+              "name": "MASSIVE MONSTROSITY",
+              "cost": 35,
+              "only": "Model on foot",
+              "body": [
+                "The model gains +2 Wounds and becomes Monstrous Infantry. It should be placed on a 40x40mm base."
+              ]
+            },
+            {
+              "name": "LOATHSOME STENCH",
+              "cost": 20,
+              "body": [
+                "All enemy units in base contact with the model suffer -1 to their Weapon Skill."
+              ]
+            },
+            {
+              "name": "IRON SINEWS",
+              "cost": 15,
+              "body": [
+                "The model may re-roll failed To Wound roll."
+              ]
+            },
+            {
+              "name": "TERRIBLE BLOWS",
+              "cost": 15,
+              "body": [
+                "The model gains the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "GHOULKIN",
+              "cost": 10,
+              "body": [
+                "One unit of Crypt Ghouls may be deployed as Scouts."
+              ]
+            },
+            {
+              "name": "INFINITE HATRED",
+              "cost": 10,
+              "body": [
+                "The model's Hatred special rule applies in every close combat round, not just the first."
+              ]
+            },
+            {
+              "name": "MONSTROUS MASS",
+              "cost": 10,
+              "body": [
+                "The model gains the Immunity (Killing Blow, Multiple Wounds) special rule."
+              ]
+            },
+            {
+              "name": "RAVENOUS",
+              "cost": 10,
+              "body": [
+                "The model gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "SUMMON GHOULS",
+              "cost": 10,
+              "body": [
+                "The model allows one unit of Crypt Ghouls to deploy as Ambushers."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LAHMIAN",
+          "upgrades": [
+            {
+              "name": "SEDUCTION",
+              "cost": 25,
+              "body": [
+                "At the beginning of the Close Combat round, after challenges have been issued and/or accepted, select a model in base contact with the Vampire. The selected model must take a Leadership test with a -1 modifier. If the test is failed, the victim is controlled by the Vampire player in that Close Combat phase.",
+                "The model will direct its attacks against his own side. The model cannot be attacked by either side in that Close Combat phase but, after combat resolution has been worked out, it reverts immediately to the original player's control and can therefore use his Leadership for any Break tests and can be broken and pursued as normal.",
+                "If the model has no friendly models in base contact, it is unable to attack in that Close Combat phase and all attacks directed against the victim will hit automatically.",
+                "If the Vampire was in a challenge with a model that it takes control of, the challenge ends and both models may attack other targets as normal."
+              ]
+            },
+            {
+              "name": "LIGHTNING REFLEXES",
+              "cost": 25,
+              "body": [
+                "Enemies must re-roll successful rolls To Hit in close combat against this model."
+              ]
+            },
+            {
+              "name": "NIGHT CREATURE",
+              "cost": 20,
+              "only": "Model on foot",
+              "body": [
+                "If this model is a lone character, it cannot be targeted by enemy missile attacks or spells unless it is within 12\"."
+              ]
+            },
+            {
+              "name": "INNOCENCE LOST",
+              "cost": 20,
+              "body": [
+                "The model has the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "DOMINATION",
+              "cost": 15,
+              "body": [
+                "All enemy units in base contact with this model must re-roll successful Leadership tests (except Break tests)."
+              ]
+            },
+            {
+              "name": "QUICKBLOOD",
+              "cost": 15,
+              "body": [
+                "The model gains the Dodge (5+) special rule."
+              ]
+            },
+            {
+              "name": "BEGUILE",
+              "cost": 10,
+              "body": [
+                "At the beginning of the Close Combat round, all units in base contact with the model must take a Leadership test with a -3 modifier. If the test is failed, the Vampire can only be Hit on 6's this turn."
+              ]
+            },
+            {
+              "name": "SWIFTNESS",
+              "cost": 10,
+              "only": "Model on foot",
+              "body": [
+                "The model gains Movement 10 and the Swiftstride special rule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Vampire Counts. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "FROSTBLADE",
+              "cost": 60,
+              "body": [
+                "The wielder gains the Ice Attacks and Multiple Wounds (D6) special rules."
+              ]
+            },
+            {
+              "name": "SKABSCRATH",
+              "cost": 40,
+              "body": [
+                "The bearer has the Devastating Charge and Frenzy special rules, and all close combat attacks made by the bearer have the Flaming Attacks special rule. In addition, the bearer of Skabscrath gains the Death Shriek special rule."
+              ]
+            },
+            {
+              "name": "SLAKING BLADE",
+              "cost": 40,
+              "body": [
+                "The wielder of this weapon gains +1 Strength and Attacks at the end of each close combat phase in which they have inflicted at least 1 unsaved Wound (up to a maximum of +3). This bonus lasts for the remainder of the game."
+              ]
+            },
+            {
+              "name": "DREADLANCE",
+              "cost": 35,
+              "type": "Heavy lance",
+              "body": [
+                "All attacks with this weapon automatically Hit."
+              ]
+            },
+            {
+              "name": "ASP BOW",
+              "cost": 25,
+              "type": "Bow",
+              "body": [
+                "All shots from this item are resolved at Strength 4 with the Poisoned Attacks and Sniper special rules."
+              ]
+            },
+            {
+              "name": "SLITTER",
+              "cost": 25,
+              "type": "Additional hand weapon",
+              "body": [
+                "This adds one special attack after the wielder has made their normal attacks. Roll a D3; if the result is higher than the remaining number of Wounds of the target, the target is instantly slain with no saves allowed."
+              ]
+            },
+            {
+              "name": "KEENING BONE",
+              "cost": 20,
+              "only": "Strigoi",
+              "body": [
+                "Throwing weapon. All shots with this weapon automatically Hit. Characters may take this item despite not normally being allowed to take throwing weapons."
+              ]
+            },
+            {
+              "name": "REAPER OF SORROWS",
+              "cost": 15,
+              "type": "Great weapon",
+              "only": "Cairn Wraith",
+              "body": [
+                "All attacks with this weapon automatically Wound with no saves allowed."
+              ]
+            },
+            {
+              "name": "SWORD OF KINGS",
+              "cost": 15,
+              "only": "Wight Kings",
+              "body": [
+                "This item makes the model's Killing Blow special rule take effect on a 5+."
+              ]
+            },
+            {
+              "name": "THE BALEFIRE SPIKE",
+              "cost": 15,
+              "type": "Heavy lance",
+              "body": [
+                "This item gives the wielder the Devastating Charge and Flaming Attacks special rules."
+              ]
+            },
+            {
+              "name": "SHADOW'S EDGE",
+              "cost": 10,
+              "body": [
+                "For every natural 6 rolled To Hit with this weapon, that Attack has the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "ARMOUR OF NIGHT",
+              "cost": 50,
+              "type": "Heavy armour",
+              "only": "Von Carstein model on foot",
+              "body": [
+                "This item causes any missile attacks targeted at the wearer or any unit they are with to suffer -1 To Hit."
+              ]
+            },
+            {
+              "name": "THE FLAYED HAUBERK",
+              "cost": 45,
+              "type": "Heavy armour",
+              "only": "Model on foot",
+              "body": [
+                "This item gives the wearer a 2+ armour save that cannot be improved by any means."
+              ]
+            },
+            {
+              "name": "HELM OF COMMANDMENT",
+              "cost": 25,
+              "body": [
+                "This item gives the wearer a 6+ armour save. If the wearer is not engaged in close combat at the start of the Close Combat phase, one friendly Undead unit (including mounts) within 12\" may use the wearer's unmodified Weapon Skill instead of their own that round."
+              ]
+            },
+            {
+              "name": "THE SCABBING PLATE",
+              "cost": 35,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer of this armour automatically restores 1 Wound lost during the battle at the end of each round of close combat in which it has inflicted one or more unsaved Wounds."
+              ]
+            },
+            {
+              "name": "THE ACCURSED ARMOUR",
+              "cost": 30,
+              "type": "Heavy armour",
+              "body": [
+                "This item gives the wearer +1 Toughness, but makes them suffer -1 Weapon Skill and Initiative."
+              ]
+            },
+            {
+              "name": "THE ARMOUR OF BLOOD",
+              "cost": 30,
+              "type": "Heavy armour",
+              "only": "Blood Dragon",
+              "body": [
+                "This item allows the wielder to automatically regain Wounds through the Red Thirst."
+              ]
+            },
+            {
+              "name": "THE RED CASKET",
+              "cost": 30,
+              "type": "Heavy armour",
+              "only": "Blood Dragon",
+              "body": [
+                "The wearer of this armour gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "WAILING HELM",
+              "cost": 25,
+              "body": [
+                "This item gives the wearer a 6+ armour save and the Terror special rule."
+              ]
+            },
+            {
+              "name": "THE CADAVEROUS CUIRASS",
+              "cost": 25,
+              "type": "Heavy armour",
+              "only": "Vampires",
+              "body": [
+                "This item gives the wearer the Immunity (Killing Blow) special rule."
+              ]
+            },
+            {
+              "name": "ARMOUR OF BONE",
+              "cost": 15,
+              "type": "Medium armour",
+              "body": [
+                "When the wearer fails their first armour save (or if they are wounded by an attack which ignores armour saves), the Armour of Bone crumbles to dust and is destroyed, but the Wound is ignored. This armour may be taken by Necromancers despite them normally not being allowed to take armour."
+              ]
+            },
+            {
+              "name": "THE CURSED SHIELD OF MOUSILLON",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                ["This item causes one enemy model in base contact of your choice to lose 1 Attack. In addition, the bearer gains the Hatred (Bretonnia) special rule, and all models in ", {"emph": "Warhammer: Bretonnia"}, " have the Hatred special rule against the bearer."]
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "NIGHTSHROUD",
+              "cost": 50,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "Enemy models in base contact with the wearer lose all Strength bonuses conferred from normal and magical weapons, and are subject to the Always Strikes Last special rule."
+              ]
+            },
+            {
+              "name": "TALISMAN OF THE NADIR",
+              "cost": 30,
+              "body": [
+                "All friendly units within 12\" of the bearer of this item gain the Magic Resistance (1) special rule."
+              ]
+            },
+            {
+              "name": "THE GEM OF BLOOD",
+              "cost": 25,
+              "only": "Vampires",
+              "one-use": true,
+              "body": [
+                "The Gem of Blood activates when the bearer suffers their first Wound in close combat (before saves). Roll a D6; on a roll of a 1 the wearer suffers the Wound as normal, and an additional Wound with no saves allowed. On a 2+ the Wound is saved, and is rebounded onto the model that caused it with no saves allowed."
+              ]
+            },
+            {
+              "name": "SPLINTERVANE BROACH",
+              "cost": 25,
+              "only": "Strigoi",
+              "body": [
+                "All enemy Wizards within 18\" of the bearer of this item suffer -1 to casting penalty."
+              ]
+            },
+            {
+              "name": "WRISTBANDS OF BLACK GOLD",
+              "cost": 25,
+              "body": [
+                "The Wristbands of Black Gold gives the wearer a Magical Ward (3+) against all missile attacks."
+              ]
+            },
+            {
+              "name": "CHIROPTERAN CLOAK",
+              "cost": 15,
+              "only": "Von Carstein",
+              "body": [
+                "If a model attacking the wearer of this item rolls a natural 1 To Hit in close combat, they suffer a Strength 4 Hit."
+              ]
+            },
+            {
+              "name": "CLOAK OF THE WAXING MOON",
+              "cost": 15,
+              "only": "Cairn Wraith",
+              "body": [
+                "The wearer of this item can only be Hit on To Hit rolls of natural 6's."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "THE DERMAL ROBE",
+              "cost": 70,
+              "type": "Relic",
+              "body": [
+                "The wearer gains a +1 casting and dispel bonus. In addition, they gain +1 to their channelling rolls."
+              ]
+            },
+            {
+              "name": "STAFF OF RAUKHAMON",
+              "cost": 45,
+              "type": "Staff",
+              "only": "Necrarch",
+              "bound": true,
+              "body": [
+                ["This staff contains the ", {"emph": "Hellish Vigour"}, " spell from the Lore of Necromancy. Roll a D6 each time the Staff is used. On a roll of 1, the Staff is temporarily exhausted and cannot cast this bound spell for the rest of the battle. In addition, all enemy units within 6\" of the Staff`s bearer suffer a -1 penalty on their rolls To Hit in close combat."]
+              ]
+            },
+            {
+              "name": "SCEPTRE DE NOIROT",
+              "cost": 40,
+              "type": "Staff",
+              "body": [
+                ["The bearer of this item may re-roll one dice of their choice when determining the number of Zombies or Skeletons raised with the ", {"emph": "Invocation of Nehek"}, " and ", {"emph": "Raise Dead"}, " spells from the Lore of Necromancy."]
+              ]
+            },
+            {
+              "name": "BOOK OF ARKHAN",
+              "cost": 35,
+              "type": "Relic",
+              "bound": true,
+              "body": [
+                ["This item casts the ", {"emph": "Vanhel's Danse Macabre"}, " spell from the Lore of Necromancy."]
+              ]
+            },
+            {
+              "name": "CARRION WAND",
+              "cost": 35,
+              "type": "Staff",
+              "only": "Strigoi",
+              "body": [
+                "The wielder counts their Wizard level as being 1 higher than normal."
+              ]
+            },
+            {
+              "name": "THE CURSED BOOK",
+              "cost": 35,
+              "type": "Relic",
+              "body": [
+                "At the beginning of the bearer's Magic phase, the bearer may choose to sacrifice one power dice from the pool. If they do so, roll a D6 on the following chart. Assuming there is a viable target for the indicated spell, that spell is automatically cast at its minimum casting value, requiring no power dice. A dispel attempt can be made as normal.",
+                {
+                  "chart": [
+                    ["D6", "Spell Cast"],
+                    ["1", "Melkoth's Mystifying Miasma (Lore of\nShadow)"],
+                    ["2", "The Enfeebling Foe (Lore of Shadow)"],
+                    ["3", "The Withering (Lore of Shadow)"],
+                    ["4", "Portent of Doom (Lore of Heavens)"],
+                    ["5", "Doom and Darkness (Lore of Death)"],
+                    ["6", "Soulblight (Lore of Death)"]
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ROD OF FLAMING DEATH",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["Staff. This item casts the ", {"emph": "Fulminating Flame Cage"}, " spell from the Lore of Fire."]
+              ]
+            },
+            {
+              "name": "STAFF OF DAMNATION",
+              "cost": 35,
+              "type": "Staff",
+              "bound": {"level": 2, "cast": "8+"},
+              "body": [
+                ["If cast successfully, this item casts an ", {"strong": "augment"}, " spell. All Undead models (including mounts) in friendly units within 6\" of the bearer gain +1 Attack until the start of the bearer's next Magic phase."]
+              ]
+            },
+            {
+              "name": "BLACK PERIAPT",
+              "cost": 30,
+              "type": "Relic",
+              "body": [
+                "The Black Periapt allows the bearer to save up to two of his army's unused power dice or dispel dice at the end of any Magic phase, and then add them to his side's power or dispel dice pool at the start of the next Magic phase."
+              ]
+            },
+            {
+              "name": "BLASPHEMOUS TOME",
+              "cost": 30,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains a +2 casting bonus when using the Lore of Necromancy. However, if they Miscast, they must roll on additional D6 on the Miscast table and discard the lowest result."
+              ]
+            },
+            {
+              "name": "WYCHLIGHT LANTERN",
+              "cost": 30,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item can be used during any of your Magic phases. Once used, it allows the bearer to cast one of their spells automatically without using any power dice, at its minimum casting value."
+              ]
+            },
+            {
+              "name": "AMULET OF SCREAMS",
+              "cost": 20,
+              "type": "Relic",
+              "only": "Lahmian",
+              "body": [
+                "Roll a D6 every time an enemy Wizard within 18\" successfully casts a spell. On a 1, that Wizard suffer 1 Wound which Ignores Armour saves."
+              ]
+            },
+            {
+              "name": "CRIMSON GEM OF LAHMIA",
+              "cost": 20,
+              "only": "Lahmian",
+              "body": [
+                "Once per magic phase, while casting spells, the bearer of the Crimson Gem of Lahmia can choose to take a Toughness test. If passed, they may re- roll a single power dice of their choice. If failed, they suffer a Wound with no saves allowed."
+              ]
+            },
+            {
+              "name": "MIDNIGHT TOME",
+              "cost": 20,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item can be used when the wearer successfully casts a spell with a casting value of 10 or less. When used, the opponent cannot attempt to dispel it."
+              ]
+            },
+            {
+              "name": "MORBHEG'S CLAW",
+              "cost": 20,
+              "type": "Relic",
+              "only": "Von Carstein",
+              "body": [
+                "The wearer of this item gains +2 to cast spells if they have not moved that turn or are not engaged in close combat."
+              ]
+            },
+            {
+              "name": "STAVE OF SUFFERING",
+              "cost": 15,
+              "type": "Staff",
+              "body": [
+                "The bearer of this item gains a +1 casting bonus for each spell that has successfully inflicted one or more unsaved Wounds the same Magic Phase. This bonus is cumulative."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "MIDNIGHT AMULET",
+              "cost": 40,
+              "one-use": true,
+              "body": [
+                "This item can be used in any of your Magic phases. Pick one enemy unit within 12\"; that unit suffers D6 Strength 4 Hits multiplied by the number of the current game turn."
+              ]
+            },
+            {
+              "name": "THE CASKET OF AGES",
+              "cost": 35,
+              "bound": {"level": 1, "cast": "6+"},
+              "body": [
+                ["The Casket of Ages contains a ", {"strong": "direct damage"}, " spell that targets one enemy model in base contact. The target model suffers one Wound which Ignores Armour Saves. If the Wound is not saved, the victim must pass a Toughness test or suffer an additional Wound with no saves allowed."]
+              ]
+            },
+            {
+              "name": "TALON OF DEATH",
+              "cost": 35,
+              "body": [
+                "All enemy models in base contact with the bearer must pass a Toughness test or suffer a Wound which Ignores Armour saves at the start of each round of combat."
+              ]
+            },
+            {
+              "name": "DREADBOLT RING",
+              "cost": 30,
+              "body": [
+                "For each unsaved Wound the bearer of this item inflicts in close combat, one enemy unit in base contact suffer D3 Strength 3 Attacks with the Flaming Attacks special rule after they have resolved their normal attacks."
+              ]
+            },
+            {
+              "name": "BREATH OF THE VOID MAW",
+              "cost": 25,
+              "only": "Necrarch",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any Magic phase. Once used, pick one enemy unit within 6\" that is not engaged in close combat. Roll a D6; on a 2+ the target unit suffer a number of Strength 5 Hits equal to the roll."
+              ]
+            },
+            {
+              "name": "FRAGMENT OF THE KEEP",
+              "cost": 25,
+              "only": "Blood Dragon",
+              "body": [
+                "The bearer gains the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "THE GRIM GARLAND",
+              "cost": 25,
+              "only": "Strigoi",
+              "body": [
+                "Enemy units in base contact with the bearer must roll 3D6 for their Leadership tests and discard the lowest result."
+              ]
+            },
+            {
+              "name": "LIGHTSHARD OF THE HARVEST MOON",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any close combat phase. The bearer and any unit they are with may re-roll failed rolls To Hit for the duration of the turn."
+              ]
+            },
+            {
+              "name": "PENDANT OF THE FELL WIND",
+              "cost": 25,
+              "body": [
+                "The character and any unit they are with gain +1 Movement."
+              ]
+            },
+            {
+              "name": "THE SACCHARINE GOBLET",
+              "cost": 25,
+              "only": "Vampire",
+              "body": [
+                "This item can be used at the start of any round of close combat. When used, the bearer gains +1 To Hit and To Wound. However, for each of their Attacks that does not inflict an unsaved Wound, they must pass a Toughness test or suffer one Wound with no saves allowed at the end of the combat (before Break tests are taken)."
+              ]
+            },
+            {
+              "name": "SIGIL OF THE SANGUINE THRONE",
+              "cost": 25,
+              "only": "Von Carstein",
+              "body": [
+                "The bearer and any friendly Vampire unit within 12\" may re-roll one of their charge distance dice."
+              ]
+            },
+            {
+              "name": "THE FURIOUS CROWN",
+              "cost": 20,
+              "body": [
+                "In any turn in which the bearer of this item makes a successful charge, they gain +1 Attack for every enemy model in base contact, up to a maximum of +3."
+              ]
+            },
+            {
+              "name": "GRAVE-SAND SHARD",
+              "cost": 20,
+              "only": "Blood Dragon",
+              "one-use": true,
+              "body": [
+                ["This item can be used in any of your Magic phases. Once used, it automatically restores Wounds to any unit they are with following the rules for ", {"emph": "Invocation of Nehek"}, " from the Lore of Necromancy."]
+              ]
+            },
+            {
+              "name": "MEDAL OF MADNESS",
+              "cost": 20,
+              "only": "Strigoi",
+              "body": [
+                "The bearer gains the Inspiring Presence (6) special rule."
+              ]
+            },
+            {
+              "name": "SOULFIRE RING",
+              "cost": 20,
+              "only": "Cairn Wraith",
+              "body": [
+                "For every unsaved Wound caused in close combat by the bearer, they and/or their unit regain 1 Wound, just like a summoning spell."
+              ]
+            },
+            {
+              "name": "BLOOD RIVER CHALICE",
+              "cost": 15,
+              "only": "Vampire",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of the controlling player's turn. The model immediately recovers all lost Wounds (ignoring any additional Wounds from mounts) up to their starting value."
+              ]
+            },
+            {
+              "name": "BRAZIER OF NAGASHIZZAR",
+              "cost": 15,
+              "only": "Cairn Wraith",
+              "body": [
+                "The bearer and any unit they join may re-roll failed charge and pursuit distances."
+              ]
+            },
+            {
+              "name": "MIRROR OF ECHOING FAILURES",
+              "cost": 15,
+              "body": [
+                "Any Wizard within 18\" of the bearer that fails a spellcasting attempt (not including dispels) suffers one Wound which Ignores Armour Saves."
+              ]
+            },
+            {
+              "name": "NATHMAR'S SKULL",
+              "cost": 15,
+              "only": "Master Necromancer or Necromancer",
+              "body": [
+                "All friendly units of Skeletons and Zombies within 12\" of the bearer may March despite being Undead."
+              ]
+            },
+            {
+              "name": "RUBY VIAL",
+              "cost": 15,
+              "only": "Vampire",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any of your turns. Until the start of your next turn, all enemy units within 18\" of the bearer suffer -1 to their Movement."
+              ]
+            },
+            {
+              "name": "SIGNET OF THE FIRST COURT",
+              "cost": 15,
+              "only": "Strigoi",
+              "body": [
+                "The bearer of this item gains the Killing Blow special rule."
+              ]
+            },
+            {
+              "name": "THE BILIOUS DECANTER",
+              "cost": 10,
+              "only": "Ghoul or Strigoi",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any close combat phase. The bearer gains the Frenzy special rule and +1 Attack for the remainder of the game. However, they will automatically fail any Berserk Rage tests and must always Pursue."
+              ]
+            },
+            {
+              "name": "ORB OF ENCHANTMENT",
+              "cost": 10,
+              "only": "Lahmian",
+              "body": [
+                "One enemy model in base contact (chosen by the bearer) must take a Leadership test at the start of each round of close combat. If failed, they may not attack this turn."
+              ]
+            },
+            {
+              "name": "TALISMAN OF THE LYCNI",
+              "cost": 10,
+              "only": "Vampire",
+              "body": [
+                "Model on foot only. The bearer of this item gains +4 to their Movement value and the Swiftstride special rule. In addition, they may join units of Dire Wolves."
+              ]
+            },
+            {
+              "name": "HEART OF THE GIANT FEAST",
+              "cost": 10,
+              "only": "Vampire",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any close combat phase. The bearer can re- roll failed To Wound rolls for the duration of the turn."
+              ]
+            },
+            {
+              "name": "SHARD OF NIGHT",
+              "cost": 5,
+              "only": "Vampire",
+              "one-use": true,
+              "body": [
+                "This item may be used at the start of any round of Close Combat. When it is, the bearer suffers 1 Wound with no saves allowed. In exchange, they gain +2 Strength for the duration of this round of close combat."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "THE DRAKENHOF BANNER",
+              "cost": 75,
+              "only": "Von Carstein or Wight",
+              "body": [
+                "May only be taken if your army includes a von Carstein Vampire Character. All Undead models (excluding mounts) in the unit carrying this standard gain the Regeneration (4+) special rule."
+              ]
+            },
+            {
+              "name": "THE FLAG OF BLOOD KEEP",
+              "cost": 45,
+              "only": "Blood Knights",
+              "body": [
+                "May only be taken if your army includes a Blood Dragon Vampire Character. The unit carrying this standard gains a Magical Ward (4+) against missile attacks."
+              ]
+            },
+            {
+              "name": "BANNER OF THE BARROWS",
+              "cost": 40,
+              "body": [
+                "All Wights in the same unit as this standard receive +1 To Hit in close combat. This does not apply to mounts."
+              ]
+            },
+            {
+              "name": "HELL BANNER",
+              "cost": 40,
+              "body": [
+                "All enemy units with Line of Sight to this standard suffer a -1 penalty to their Leadership. This standard has no effect on models with Immunity (Psychology)."
+              ]
+            },
+            {
+              "name": "CURSED PENNANT OF MOUSILLON",
+              "cost": 35,
+              "only": "Blood Dragon, Skeletons, Wights or Blood Knights",
+              "body": [
+                "May only be taken if your army includes a Blood Dragon Vampire Character. Any enemy unit that is in base contact with the unit carrying this standard must re-roll 6's when rolling To Hit, To Wound and when taking armour saves."
+              ]
+            },
+            {
+              "name": "BANNER OF DOOM",
+              "cost": 25,
+              "body": [
+                "All Undead models (excluding mounts) in the unit carrying this standard gains the Regeneration (5+) special rule against missile attacks."
+              ]
+            },
+            {
+              "name": "BANNER OF THE DEAD LEGION",
+              "cost": 25,
+              "body": [
+                "All Undead models (including mounts) in the unit carrying this standard counts as having twice their actual Unit Strength in close combat."
+              ]
+            },
+            {
+              "name": "BANNER OF HELLFIRE",
+              "cost": 25,
+              "bound": true,
+              "body": [
+                ["This banner contains the ", {"emph": "Flaming Sword of Rhuin"}, " spell from the Lore of Fire. It can only be cast on the unit carrying this standard."]
+              ]
+            },
+            {
+              "name": "THE FLAYED PENNANT",
+              "cost": 25,
+              "only": "Strigoi or Ghoul",
+              "body": [
+                "The unit carrying this standard gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "INFERNAL STANDARD",
+              "cost": 25,
+              "only": "Wight King with Battle Standard",
+              "body": [
+                "The model carrying this standard gains the Hold Your Ground (6) special rule."
+              ]
+            },
+            {
+              "name": "ROYAL STANDARD OF STRIGOS",
+              "cost": 25,
+              "body": [
+                "May only be taken if your army includes a Strigoi Vampire Character. Strigoi or Ghoul only. The unit carrying this standard gains the Hatred special rule."
+              ]
+            },
+            {
+              "name": "THE SCREAMING BANNER",
+              "cost": 25,
+              "body": [
+                "Enemy units on base contact with the unit carrying this standard must pass a Leadership test at the start of each close combat phase. If failed, they require 6’s To Hit for the duration of the phase."
+              ]
+            },
+            {
+              "name": "ICON OF VENGEANCE",
+              "cost": 20,
+              "body": [
+                "Any Undead model (including mounts) in the unit carrying this standard that is slain in close combat may immediately make an additional Attack, even if they have already attacked this turn."
+              ]
+            },
+            {
+              "name": "STANDARD OF HELLISH VIGOUR",
+              "cost": 15,
+              "only": "Undead",
+              "body": [
+                "May only be taken if your army includes a Necrarch Vampire Character. The unit carrying this standard may March despite being Animated Constructs."
+              ]
+            },
+            {
+              "name": "BANNER OF THE ENDLESS NIGHTMARE",
+              "cost": 10,
+              "body": [
+                "The unit carrying this standard counts as having one more rank than normal for the purpose of combat resolution."
+              ]
+            },
+            {
+              "name": "STANDARD OF EVERLASTING DEATH",
+              "cost": 10,
+              "body": [
+                "The unit carrying this standard suffers one fewer Wound than they normally would due to the Unstable special rule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "VON CARSTEINS",
+          "profiles": [
+            {"name": "Count", "m": 6, "ws": 7, "bs": 5, "s": 6, "t": 5, "w": 3, "i": 7, "a": 4, "ld": 10, "points": 190},
+            {"name": "Scion", "m": 6, "ws": 6, "bs": 5, "s": 5, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 9, "points": 80}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Vampire", "von Carstein"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A von Carstein who is a Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "options": [
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Level 1 Wizard", "cost": 35},
+                {"text": "Level 2 Wizard", "cost": 70},
+                {"text": "Level 3 Wizard (Count only)", "cost": 105}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 15},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Abyssal Terror (Count only)", "cost": 125},
+                {"text": "Zombie Dragon (Count only)", "cost": 245}
+              ]
+            },
+            {"text": "One Scion may carry the Battle Standard", "cost": 25},
+            {"text": "A Scion may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
+            {"text": "A Count may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NECRARCHS",
+          "profiles": [
+            {"name": "Master", "m": 6, "ws": 5, "bs": 3, "s": 5, "t": 5, "w": 3, "i": 6, "a": 3, "ld": 9, "points": 245},
+            {"name": "Acolyte", "m": 6, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 5, "a": 2, "ld": 8, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Vampire", "Necrarch"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "An Acolyte is a Level 1 Wizard. A Master is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Heavens",
+                "Metal",
+                "Necromancy",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May be upgraded to a Master of the Dead", "cost": 20},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 15},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Abyssal Terror (Master only)", "cost": 125},
+                {"text": "Zombie Dragon (Master only)", "cost": 245}
+              ]
+            },
+            {"text": "One Acolyte may carry the Battle Standard", "cost": 25},
+            {"text": "An Acolyte may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
+            {"text": "A Master may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LAHMIANS",
+          "profiles": [
+            {"name": "Lady", "m": 6, "ws": 6, "bs": 5, "s": 5, "t": 5, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 175},
+            {"name": "Courtesan", "m": 6, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Vampire", "Lahmian"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "A Lahmian who is a Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["Dodge (6+)", "The Red Thirst", "Vampiric"],
+          "options": [
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Level 1 Wizard", "cost": 35},
+                {"text": "Level 2 Wizard", "cost": 70},
+                {"text": "Level 3 Wizard (Lady only)", "cost": 105}
+              ]
+            },
+            {"text": "May take an additional hand weapon", "cost": 5},
+            {"text": "May take throwing weapons", "cost": 6},
+            {"text": "May take a shortbow", "cost": 4},
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May have Poisoned Attacks", "cost": 10},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 15},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Coven Throne (Lady only, replacing one of the crew)", "cost": 200}
+              ]
+            },
+            {"text": "May take Vampiric Powers and/or Magic Items up to a total of 100 points"},
+            {"text": "One Courtesan may carry the Battle Standard", "cost": 25},
+            {"text": "A Courtesan may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
+            {"text": "A Lady may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLOOD DRAGONS",
+          "profiles": [
+            {"name": "Lord", "m": 6, "ws": 8, "bs": 3, "s": 6, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 215},
+            {"name": "Kastellan", "m": 6, "ws": 7, "bs": 3, "s": 5, "t": 4, "w": 2, "i": 6, "a": 4, "ld": 9, "points": 100}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Vampire", "Blood Dragon"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "magic": "A Blood Dragon who is a Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Martial Honour",
+              "body": [
+                "The Vampire must always issue and accept challenges when possible."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Level 1 Wizard", "cost": 35},
+                {"text": "Level 2 Wizard (Lord only)", "cost": 70}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {"text": "May take heavy armour", "cost": 18},
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 20},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Abyssal Terror", "cost": 125},
+                {"text": "Zombie Dragon", "cost": 245}
+              ]
+            },
+            {"text": "One Kastellan may carry the Battle Standard", "cost": 25},
+            {"text": "A Kastellan may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
+            {"text": "A Lord may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "STRIGOI",
+          "profiles": [
+            {"name": "Ghoul King", "m": 6, "ws": 6, "bs": 3, "s": 6, "t": 6, "w": 3, "i": 7, "a": 5, "ld": 9, "points": 220},
+            {"name": "Ghoul Prince", "m": 6, "ws": 5, "bs": 3, "s": 5, "t": 5, "w": 2, "i": 6, "a": 4, "ld": 8, "points": 120}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Vampire", "Strigoi"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Strigoi who is a Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Necromancy"
+              ]
+            }
+          ],
+          "special-rules": ["Hatred", "Natural Armour (6+)", "The Red Thirst", "Vampiric"],
+          "options": [
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Level 1 Wizard", "cost": 35},
+                {"text": "Level 2 Wizard (Ghoul King only)", "cost": 70}
+              ]
+            },
+            {"text": "May be mounted on a Terrorgheist (Ghoul King only)", "cost": 225},
+            {"text": "One Ghoul Prince may carry the Battle Standard", "cost": 25},
+            {"text": "A Ghoul Prince may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
+            {"text": "A Ghoul King may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NECROMANCERS",
+          "profiles": [
+            {"name": "Master Necromancer", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 160},
+            {"name": "Necromancer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 65}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Necromancer is a Level 1 Wizard. A Master Necromancer is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy"
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May be upgraded to a Master of the Dead", "cost": 20},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 20},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Corpse Cart (replacing the Corpsemaster)", "cost": 100},
+                {"text": "Abyssal Terror (Master Necromancer only)", "cost": 125}
+              ]
+            },
+            {"text": "A Necromancer may take Magic Items up to a total of 50 points"},
+            {"text": "A Master Necromancer may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "LICHE LORD",
+          "profiles": [
+            {"name": "Liche Lord", "m": 4, "ws": 4, "bs": 3, "s": 5, "t": 5, "w": 4, "i": 2, "a": 2, "ld": 9, "points": 290}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Undead", "Liche"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Liche Lord is a Level 4 Wizard who chooses spells from one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy"
+              ]
+            }
+          ],
+          "special-rules": ["Master of the Dead", "Terror", "Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May be mounted on a Mortis Engine replacing the (Corpsemaster)", "cost": 200},
+            {"text": "May take Magic Items up to a total of 100 points"}
+          ],
+          "order": ["troop-type", "base-size", "magic", "equipment", "special-rules", "options"]
+        },
+        {
+          "name": "WIGHT LORDS",
+          "profiles": [
+            {"name": "Wight King", "m": 4, "ws": 6, "bs": 3, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 9, "points": 140},
+            {"name": "Wight Lord", "m": 4, "ws": 5, "bs": 3, "s": 5, "t": 5, "w": 3, "i": 4, "a": 3, "ld": 8, "points": 100}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Undead", "Wight"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Killing Blow", "Magical Attacks", "Spectral Steeds", "Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Skeletal Steed", "cost": 12},
+                {"text": "Barrow Chariot", "cost": 50}
+              ]
+            },
+            {"text": "One Wight Lord may carry the Battle Standard", "cost": 25},
+            {"text": "A Wight Lord may take Magic Items up to a total of 50 points"},
+            {"text": "A Wight King may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CAIRN WRAITH",
+          "profiles": [
+            {"name": "Cairn Wraith", "m": 6, "ws": 4, "bs": 0, "s": 3, "t": 3, "w": 2, "i": 3, "a": 3, "ld": 7, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Undead", "Spirit"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Ethereal", "Ignores Armour Saves", "Terror", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Chill Grasp",
+              "body": [
+                "A Cairn Wraith can substitute all of its Attacks in close combat for a single Chill Grasp Attack. The Cairn Wraith makes a single Attack; if this Attack hits, then it will automatically Wound with the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            },
+            {
+              "rule": "Soulstriders",
+              "body": [
+                "Cavalry models with this special rule can move through any unengaged units during the Remaining Moves sub-phase, but cannot end their movement within 1\" of another unit."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 2},
+                {"text": "Great weapon", "cost": 4}
+              ]
+            },
+            {"text": "May be mounted on a Skeletal Steed", "cost": 12},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "TOMB BANSHEE",
+          "compact": true,
+          "profiles": [
+            {"name": "Tomb Banshee", "m": 6, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 5, "points": 80}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Undead", "Spirit"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Death Shriek", "Ethereal", "Fly (6)", "Terror", "Undead"]
+        },
+        {
+          "name": "SWAIN",
+          "profiles": [
+            {"name": "Swain", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 50}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Immunity (Psychology)"],
+          "special-rules-body": [
+            {
+              "rule": "Til Death Do Us Part",
+              "body": [
+                "Pick one Lahmian Vampire Character in your army to be this model's mistress. If both models are in base contact, the Lahmian gains a 3+ 'Look Out, Sir!' save in close combat with any Hits being allocated against the Swain instead. If the Lahmian is slain, the Swain will be subject to the Hatred and Frenzy special rules for the remainder of the game."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take a pistol", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 2},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may only include a Swain if your army contains at least one Lahmian Vampire Character."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CRYPT GHAST",
+          "profiles": [
+            {"name": "Crypt Ghast", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 5, "w": 2, "i": 5, "a": 3, "ld": 7, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Ghoul"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Fear", "Poisoned Attacks"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "One Crypt Ghast may carry the Battle Standard", "cost": 25},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Battle Standard Bearer can have a magic banner with no points limit. However, a model carrying a magic standard can only carry other magic items up to a total of 25 points."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "STRIGANY MYSTIC",
+          "profiles": [
+            {"name": "Strigany Mystic", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 65}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Strigany Mystic is a Level 1 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Heavens",
+                "Necromancy"
+              ]
+            }
+          ],
+          "special-rules": ["Expendable"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may only include a Strigany Mystic if your army contains at least one Strigoi Vampire Character.",
+                "A Strigany Mystic may only join units of Strigany or Ghouls."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "SKELETAL STEED",
+          "profiles": [
+            {"name": "Skeletal Steed", "m": 8, "ws": 2, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Undead", "Skeleton"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "NIGHTMARE",
+          "profiles": [
+            {"name": "Nightmare", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 3, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Undead", "Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "HELLSTEED",
+          "compact": true,
+          "profiles": [
+            {"name": "Hellsteed", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 2, "a": 2, "ld": 3, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Undead", "Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fly (9)", "Undead"]
+        },
+        {
+          "name": "BARROW CHARIOT",
+          "profiles": [
+            {"name": "Barrow Chariot", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": "-"},
+            {"name": "Crew", "m": "-", "ws": 2, "bs": 2, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": "-", "points": ""},
+            {"name": "Skeletal Steed", "m": "-", "ws": 2, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "1 Crew (Undead, Skeleton)",
+          "drawn-by": "2 Skeletal Steeds (Undead, Skeleton)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May take scythes", "cost": 5},
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "ABYSSAL TERROR",
+          "profiles": [
+            {"name": "Abyssal Terror", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 2, "a": 3, "ld": 4, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Undead", "Chimeric"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Fly (8)", "Undead"],
+          "upgrades": [
+            {
+              "rule": "Poisonous Tail",
+              "body": [
+                "The Abyssal Terror gains the Poisoned Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Sword-claws",
+              "body": [
+                "The Abyssal Terror gains the Armour Piercing (1) special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Poisonous Tail", "cost": 10},
+            {"text": "May take Sword-claws", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "SKELETON WARRIORS",
+          "profiles": [
+            {"name": "Skeleton Warrior", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 5, "points": 3}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Undead", "Skeleton"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless they are armed with great weapons)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5},
+            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Skeleton Warrior to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SKELETON ARCHERS",
+          "profiles": [
+            {"name": "Skeleton Archer", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 5, "points": 4}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Undead", "Skeleton"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shortbow"],
+          "special-rules": ["Undead"],
+          "options": [
+            {
+              "text": "May replace shortbows with one of the following:",
+              "choices": [
+                {"text": "Longbows", "cost": 1, "per": "model"},
+                {"text": "Crossbows", "cost": 2, "per": "model"}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Skeleton Archer to a Leader", "cost": 5},
+            {"text": "May upgrade one Skeleton Archer to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Skeleton Archer to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Skeleton Archers than Skeleton Warriors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SKELETON HORSEMEN",
+          "profiles": [
+            {"name": "Skeleton Horseman", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 5, "points": 9},
+            {"name": "Skeletal Steed", "m": 8, "ws": 2, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Undead", "Skeleton"]
+          },
+          "mount": "Skeletal Steed (Undead, Skeleton)",
+          "base-size": "25x50",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Fast Cavalry", "Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Replace shields with bows", "cost": 0},
+                {"text": "Light lances", "cost": 1, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Skeleton Horseman to a Leader", "cost": 5},
+            {"text": "May upgrade one Skeleton Horseman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Skeleton Horseman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Skeleton Horsemen than Skeleton Warriors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ZOMBIES",
+          "profiles": [
+            {"name": "Zombie", "m": 4, "ws": 1, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 1, "a": 1, "ld": 2, "points": 2.5}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Undead", "Zombie"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Undead"],
+          "special-rules-body": [
+            {
+              "rule": "The Newly Dead",
+              "body": [
+                ["Zombie units can be increased beyond their starting size by spells and effects that add models to an existing unit. In addition, when Zombie units are successfully targeted by the ", {"emph": "Invocation of Nehek"}, " spell from the Lore of Necromancy, they regain an extra D6 Wounds. However, they also suffer D3 more casualties than normal due to being Unstable."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one Zombie to a Musician", "cost": 5},
+            {"text": "May upgrade one Zombie to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "CRYPT GHOULS",
+          "profiles": [
+            {"name": "Crypt Ghoul", "m": 4, "ws": 3, "bs": 0, "s": 3, "t": 4, "w": 1, "i": 3, "a": 2, "ld": 6, "points": 7}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Ghoul"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Fear", "Poisoned Attacks"],
+          "options": [
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Crypt Ghoul to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "SYLVANIAN LEVY",
+          "profiles": [
+            {"name": "Peasant", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 2}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Longbows", "cost": 4, "per": "model"},
+                {"text": "Crossbows", "cost": 5, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Peasant to a Leader", "cost": 5},
+            {"text": "May upgrade one Peasant to a Musician", "cost": 5},
+            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may only include Sylvanian Peasant Levy if your army includes a von Carstein Vampire Character."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "STRIGANY",
+          "profiles": [
+            {"name": "Strigany", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 4}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons"],
+          "special-rules": ["Expendable"],
+          "options": [
+            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Strigany to a Leader", "cost": 5},
+            {"text": "May upgrade one Strigany to a Musician", "cost": 5},
+            {"text": "May upgrade one Strigany to a Standard Bearer", "cost": 10}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may only include Strigany if your army includes a Strigoi Vampire Character."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DIRE WOLVES",
+          "profiles": [
+            {"name": "Dire Wolf", "m": 9, "ws": 2, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Undead", "Canine"]
+          },
+          "base-size": "25x50",
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May upgrade one Dire Wolf to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "FELL BATS",
+          "compact": true,
+          "profiles": [
+            {"name": "Fell Bat", "m": 1, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 2, "i": 3, "a": 2, "ld": 5, "points": 12}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Chiropter"]
+          },
+          "base-size": "40x40",
+          "special-rules": ["Fly (9)"]
+        },
+        {
+          "name": "BAT SWARMS",
+          "profiles": [
+            {"name": "Bat Swarm", "m": 1, "ws": 3, "bs": 0, "s": 2, "t": 2, "w": 6, "i": 4, "a": 6, "ld": 3, "points": 30}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Swarm",
+            "keywords": ["Chiropter"]
+          },
+          "base-size": "40x40",
+          "special-rules": ["Fly (6)"],
+          "special-rules-body": [
+            {
+              "rule": "Cloud of Horror",
+              "body": [
+                "An enemy unit that is attacked in the flank or rear by one or more Bat Swarms is automatically Disrupted."
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Bat Swarms have a Line of Sight value of 1."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SPIRIT HOSTS",
+          "profiles": [
+            {"name": "Spirit Host", "m": 6, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 4, "i": 1, "a": 4, "ld": 4, "points": 40}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Swarm",
+            "keywords": ["Undead", "Spirit"]
+          },
+          "base-size": "40x40",
+          "special-rules": ["Ethereal", "Undead"],
+          "notes": [
+            {
+              "list": [
+                "Spirit Hosts have a Line of Sight value of 1."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "GRAVE GUARD",
+          "profiles": [
+            {"name": "Grave Guard", "m": 4, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Undead", "Wight"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "medium armour"],
+          "special-rules": ["Killing Blow", "Magical Attacks", "Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take heavy armour", "cost": 1.5, "per": "model"},
+            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Grave Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Grave Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Grave Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BLACK KNIGHTS",
+          "profiles": [
+            {"name": "Black Knight", "m": 4, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 22},
+            {"name": "Skeletal Steed", "m": 8, "ws": 2, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Undead", "Wight"]
+          },
+          "mount": "Skeletal Steed (Undead, Skeleton)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "medium armour", "shield"],
+          "special-rules": ["Killing Blow", "Magical Attacks", "Spectral Steeds", "Undead"],
+          "options": [
+            {"text": "May take heavy armour", "cost": 2, "per": "model"},
+            {"text": "May take barding", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Black Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Black Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Black Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "CRYPT GUARD",
+          "profiles": [
+            {"name": "Crypt Guard", "m": 4, "ws": 4, "bs": 0, "s": 3, "t": 4, "w": 1, "i": 3, "a": 2, "ld": 7, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Ghoul"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Fear", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "rule": "Royal Bodyguard",
+              "body": [
+                "If a unit of Crypt Guard is joined by a Strigoi Vampire Character, the unit becomes Stubborn."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take polearms", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Crypt Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Crypt Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Crypt Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "CRYPT HORRORS",
+          "profiles": [
+            {"name": "Crypt Horror", "m": 6, "ws": 3, "bs": 0, "s": 4, "t": 5, "w": 3, "i": 2, "a": 3, "ld": 7, "points": 35}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Ghoul"]
+          },
+          "base-size": "40x40",
+          "special-rules": ["Poisoned Attacks", "Regeneration (5+)"],
+          "options": [
+            {"text": "May upgrade one Crypt Horror to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "VARGHEISTS",
+          "profiles": [
+            {"name": "Vargheist", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": 50}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Vampire"]
+          },
+          "base-size": "40x40",
+          "special-rules": ["Fly (8)", "Frenzy", "The Red Thirst", "Vampiric"],
+          "options": [
+            {"text": "May upgrade one Vargheist to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "FLESH GOLEMS",
+          "compact": true,
+          "profiles": [
+            {"name": "Flesh Golem", "m": "*", "ws": 2, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 1, "a": "*", "ld": 2, "points": 20}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Undead"]
+          },
+          "base-size": "40x40",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Random Attacks (D3+1)", "Random Movement (2D6)", "Undead"]
+        },
+        {
+          "name": "SKELETON CHARIOT",
+          "profiles": [
+            {"name": "Skeleton Chariot", "m": 7, "ws": "-", "bs": "-", "s": 4, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 45},
+            {"name": "Crew", "m": "-", "ws": 2, "bs": 2, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": 5, "points": ""},
+            {"name": "Skeletal Steed", "m": "-", "ws": 2, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 1, "a": 1, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 6+"]
+          },
+          "crew": "2 Crew (Undead, Skeleton)",
+          "drawn-by": "2 Skeletal Steeds (Undead, Skeleton)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May take light lances", "cost": 2},
+            {"text": "May take bows", "cost": 2},
+            {"text": "May take shields", "cost": 8},
+            {"text": "May take barding", "cost": 4},
+            {"text": "May take scythes", "cost": 5}
+          ]
+        },
+        {
+          "name": "CORPSE CART",
+          "profiles": [
+            {"name": "Corpse Cart", "m": 4, "ws": "-", "bs": "-", "s": 4, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Corpsemaster", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": 5, "points": ""},
+            {"name": "The Restless Dead", "m": "-", "ws": 1, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 1, "a": "*", "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Shrine",
+            "keywords": ["Armour save 6+", "Undead"]
+          },
+          "crew": "1 Corpsemaster (Human)",
+          "drawn-by": "The Restless Dead (Undead, Zombie)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Random Attacks (2D6) (The Restless Dead only)", "Regeneration (4+)", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Vigour Mortis",
+              "body": [
+                "All friendly Skeleton and Zombie units (but not any characters) within 6\" of the Corpse Cart may re-roll all failed rolls To Wound in close combat and gain the Regeneration (6+) special rule."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Balefire",
+              "body": [
+                "Enemy Wizards suffer a -1 casting penalty if there is one or more Corpse Carts with a Balefire within 18\"."
+              ]
+            },
+            {
+              "rule": "Unholy Lodestone",
+              "body": [
+                "When a friendly Wizard within 12\" of an Unholy Lodestone successfully casts Invocation of Nehek, they may re-roll a single dice to determine how many Wounds are restored."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Balefire", "cost": 20},
+                {"text": "Unholy Lodestone", "cost": 20}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WRAITHWISPS",
+          "profiles": [
+            {"name": "Wraithwisp", "m": 6, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 5, "points": 13}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Undead", "Spirit"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Ethereal", "Terror", "Skirmishers", "Undead"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Crossbows", "cost": 3, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Wraithwisp to a Leader", "cost": 5},
+            {"text": "May upgrade one Wraithwisp to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Wraithwisp to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HEXWRAITHS",
+          "profiles": [
+            {"name": "Hexwraith", "m": 6, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 5, "points": 27},
+            {"name": "Skeletal Steed", "m": 8, "ws": 2, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Undead", "Spirit"]
+          },
+          "mount": "Skeletal Steed (Undead, Skeleton)",
+          "base-size": "25x50",
+          "equipment": ["Great weapon"],
+          "special-rules": ["Ethereal", "Fast Cavalry", "Flaming Attacks", "Ignores Armour Saves", "Terror", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Soulstriders",
+              "body": [
+                "Cavalry models with this special rule can move through any unengaged units during the Remaining Moves sub-phase, but cannot end their movement within 1\" of another unit."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one Hexwraith to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "VARGHULF",
+          "profiles": [
+            {"name": "Varghulf", "m": 8, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 4, "a": 5, "ld": 7, "points": 135}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Vampire"]
+          },
+          "base-size": "50x50 or 50x100",
+          "special-rules": ["Hatred", "The Red Thirst", "Regeneration (4+)", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Bestial Fury",
+              "body": [
+                "For the purposes of calculating combat result bonuses, a Varghulf counts as having no flanks or rear."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MOURNGUL",
+          "profiles": [
+            {"name": "Mourngul", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 2, "a": 4, "ld": 5, "points": 130}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Undead", "Spirit"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Ice Attacks", "Killing Blow", "Magical Ward (4+)", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Carnophage",
+              "body": [
+                "For every unsaved Wound the Mourngul inflicts in close combat, it regains one Wound it has previously lost during the battle."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "BLOOD KNIGHTS",
+          "profiles": [
+            {"name": "Blood Knight", "m": 6, "ws": 6, "bs": 3, "s": 5, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 8, "points": 36},
+            {"name": "Nightmare", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Vampire"]
+          },
+          "mount": "Nightmare (Undead, Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
+          "special-rules": ["Vampiric"],
+          "options": [
+            {"text": "May upgrade one Blood Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Blood Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Blood Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+            }
+          ]
+        },
+        {
+          "name": "LAHMIAN HANDMAIDENS",
+          "profiles": [
+            {"name": "Handmaiden", "m": 6, "ws": 5, "bs": 4, "s": 4, "t": 4, "w": 1, "i": 6, "a": 2, "ld": 8, "points": 18}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Vampire", "Lahmian"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "light armour"],
+          "special-rules": ["Dodge (6+)", "Scouts", "Skirmishers", "Vampiric"],
+          "options": [
+            {"text": "May take throwing weapons", "cost": 3, "per": "model"},
+            {"text": "May have Poisoned Attacks", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Handmaiden to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "MORBHEG KNIGHTS",
+          "profiles": [
+            {"name": "Morbheg Knight", "m": 6, "ws": 4, "bs": 0, "s": 3, "t": 4, "w": 1, "i": 3, "a": 2, "ld": 7, "points": 35},
+            {"name": "Nightshrieker", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Ghoul"]
+          },
+          "mount": "Nightshrieker (Chiropter)",
+          "base-size": "50x75",
+          "equipment": ["Light lance", "shield"],
+          "special-rules": ["Fly (5)", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "rule": "Shrieking Charge",
+              "body": [
+                "In any turn that a unit of Morbheg Knights successfully charge an enemy unit, roll 2D6 and add 1 for each Nightshrieker in the unit. For each point by which the result exceeds the target unit's Leadership, the target unit suffers 1 Wound which Ignores Armour Saves. Shrieking Charge is a non-physical attack and Wounds suffered from it are distributed as if from shooting. This has no effect on Animated Constructs."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one Morbheg Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Morbheg Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Morbheg Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "TERRORGHEIST",
+          "profiles": [
+            {"name": "Terrorgheist", "m": 6, "ws": 3, "bs": 0, "s": 5, "t": 6, "w": 6, "i": 3, "a": 4, "ld": 4, "points": 225}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Undead", "Chiropter"]
+          },
+          "base-size": "100x150",
+          "special-rules": ["Death Shriek", "Fly (7)", "Regeneration (6+)", "Undead"],
+          "upgrades": [
+            {
+              "rule": "Infested",
+              "body": [
+                "When a Terrorgheist with this upgrade is removed as a casualty, all units that were in base contact (friend or foe) take 3D6 Strength 2 hits."
+              ]
+            },
+            {
+              "rule": "Rancid Maw",
+              "body": [
+                "Attacks made by a Terrorgheist with this upgrade have the Poisoned Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Infested", "cost": 10},
+            {"text": "May take Rancid Maw", "cost": 10}
+          ]
+        },
+        {
+          "name": "ZOMBIE DRAGON",
+          "profiles": [
+            {"name": "Zombie Dragon", "m": 6, "ws": 4, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 2, "a": 5, "ld": 4, "points": 245}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Undead", "Draconid"]
+          },
+          "base-size": "50x50 or 100x150",
+          "special-rules": ["Fly (7)", "Natural Armour (5+)", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Pestilential Breath",
+              "body": [
+                "A Zombie Dragon has a Breath Weapon. Any model hit suffers a Strength 2 Hit with the Ignores Armour saves special rule."
+              ]
+            },
+            {
+              "rule": "Swarm of Flies",
+              "body": [
+                "Enemy units in base contact with a Zombie Dragon suffer -1 to their Weapon Skill."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NECROFEX COLOSSUS",
+          "profiles": [
+            {"name": "Necrofex Colossus", "m": 6, "ws": 3, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 1, "a": "*", "ld": 8, "points": 240}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Undead", "Animated Construct"]
+          },
+          "base-size": "50x100 or 100x150",
+          "special-rules": ["Regeneration (4+)", "Undead"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Vortex of Death:"}, " Any Wizard attempting to cast spells from the Lore of Death or Lore of Necromancy within 12\" of the Necrofex Colossus gains +1 to their Casting roll."],
+                [{"strong": "Necrofex Colossus Special Attacks:"}, " A creature of nightmarish power and massive stature, a Necrofex Colossus can make one of a number of attacks in close combat. When it is the Necrofex Colossus' turn to strike in close combat, roll a D6 and consult the table below to determine what kind of attack it will make:"]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1-2", "Batter and Slash: The Necrofex Colossus fights using the Random Attacks (D6+1) special rule."],
+                ["3-4", "Impale: Select one model in base contact; that model, and all models in the same file, must pass an\nInitiative test or suffer a Strength 7 Hit with the Multiple Wounds (D6) special rule."],
+                ["5-6", "Screams of the Damned: The Necrofex Colossus may make a Death Shriek into close combat. To\nresolve a Death Shriek, roll 2D6+3. For each point by which the result exceeds the target unit's\nLeadership, the target unit suffers 1 Wound which Ignores Armour Saves. Death Shriek is a non-\nphysical Magical Attack and Wounds suffered from it are distributed as if from shooting."]
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Corpse Killers",
+              "body": [
+                "After resolving its regular attacks, all enemy units in base contact with the Necrofex Colossus suffer D6 Strength 2 hits."
+              ]
+            },
+            {
+              "rule": "Dark Soul",
+              "body": [
+                "The Necrofex Colossus becomes a Level 1 Wizard who uses spells from the Lore of Death or Lore of Necromancy. However, should the Necrofex Colossus suffer a miscast, in addition to any other effect, the Necrofex Colossus permanently has its Toughness value reduced by 1, as the backlash of the miscast damages the very fabric that holds the horror together."
+              ]
+            },
+            {
+              "rule": "Scythes and Barbs",
+              "body": [
+                "The Necrofex Colossus' number of Random Attacks and Stomp hits may be re-rolled."
+              ]
+            },
+            {
+              "rule": "Vampire Blood",
+              "body": [
+                "The Necrofex Colossus gains the Regeneration (3+) special rule, but is also subject to the Berserk Rage part of Frenzy."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Scythes and Barbs", "cost": 10},
+            {"text": "May take Vampire Blood", "cost": 10},
+            {"text": "May take Corpse Killers", "cost": 20},
+            {"text": "May take Dark Soul", "cost": 45}
+          ]
+        },
+        {
+          "name": "SKELETON CATAPULT",
+          "profiles": [
+            {"name": "Skeleton Catapult", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": 3, "i": "-", "a": "-", "ld": "-", "points": 80},
+            {"name": "Crew", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Undead, Skeleton)",
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "stone thrower"],
+          "special-rules": ["Undead"],
+          "options": [
+            {"text": "May take light armour", "cost": 3}
+          ]
+        },
+        {
+          "name": "BLACK COACH",
+          "profiles": [
+            {"name": "Black Coach", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 140},
+            {"name": "Wraith", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 2, "a": 2, "ld": 5, "points": ""},
+            {"name": "Spectres", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 1, "a": 3, "ld": "-", "points": ""},
+            {"name": "Nightmare", "m": "-", "ws": 3, "bs": 0, "s": 4, "t": "-", "w": "-", "i": 2, "a": 1, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "1 Wraith (Undead, Spirit)",
+          "drawn-by": "2 Nightmares (Undead, Equine)",
+          "base-size": "50x100",
+          "equipment": ["Great weapon (Wraith only)"],
+          "special-rules": ["Magical Attacks", "Magical Ward (4+)", "Terror", "Undead"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Evocation of Death:"}, " When rolling for the Winds of Magic each turn, each natural 6 rolled increases the Black Coach's abilities for the rest of the game, as detailed on the chart below. All of the increases listed are cumulative."]
+              ]
+            },
+            {
+              "chart": [
+                ["Dice", "Effect:"],
+                ["1", "The Black Coach adds +1 to the number of Impact Hits it inflicts when it charges."],
+                ["2", "The Wraith, Spectres and Nightmares gain +1 Strength."],
+                ["3", "The Black Coach's Impact Hits, Nightmares', Wraith's and Spectres Attacks gain the Killing Blow\nand Flaming Attacks special rules."],
+                ["4", "The Black Coach gains the Magic Resistance (2) and Strider special rules."],
+                ["5", "The Black Coach gains the Fly (8) special rule."],
+                ["6", "The Black Coach gains the Ethereal special rule."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take two additional Nightmares", "cost": 6},
+            {"text": "May take Spectres", "cost": 5}
+          ]
+        },
+        {
+          "name": "COVEN THRONE",
+          "profiles": [
+            {"name": "Coven Throne", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 200},
+            {"name": "Pallid Handmaiden", "m": "-", "ws": 5, "bs": 3, "s": 5, "t": "-", "w": "-", "i": 6, "a": 2, "ld": 8, "points": ""},
+            {"name": "Spirit Horde", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 1, "a": "*", "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "3 Pallid Handmaidens (Vampire, Lahmian)",
+          "drawn-by": "1 Spirit Horde (Undead, Spirit)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Fly (7)", "Magical Attacks (Spirit Horde only)", "Magical Ward (4+)", "Random Attacks (2D6) (Spirit Horde only)", "Spectral Steeds", "Terror", "Vampiric"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Battle of Wills:"}, " Immediately before the first model in an enemy unit rolls To Hit against the Coven Throne (either in close combat or shooting), the opponent must roll a D6 and add it to their unit's Leadership. Next, roll a D6 and add it to the Coven Throne's Leadership. To find the result of the Battle of Wills, subtract the enemy's total from the Coven Throne's total, and apply the result to the table below – the results last until the end of the turn."]
+              ]
+            },
+            {
+              "chart": [
+                ["Result:", "Effect:"],
+                ["0 or less", "Back off, Devils!: No effect."],
+                ["1-2", "Must... Resist...: The enemy is at -1 Weapon Skill and -l Ballistic Skill. Artillery weapons that\ndo not roll to Hit may be forced to re-roll the scatter dice."],
+                ["3-5", "Bewitched: The enemy must re-roll successful To Hit rolls. Artillery weapons that do not roll to\nHit must roll a 4+ to be able to fire."],
+                ["6+", "Completely Enthralled: Every model in the enemy unit makes a single close combat attack,\nresolved against its own unit. Roll To Hit, To Wound and take saves as normal. The caster may\nchoose which of the unit's weapons is used for these attacks. Parry or Dodge save does not\napply, and neither do any special rules that only applies in the first round of close combat.\nAffected units may not otherwise shoot or attack this turn."]
+              ]
+            },
+            {
+              "list": [
+                [{"strong": "Insubstantial Form:"}, " A model with this special rule has a."],
+                [{"strong": "Scrying Pool:"}, " Enchanted Item. Bound Spell (Level 1, cast on 5+). This is an ", {"strong": "augment"}, " spell that targets the Coven Throne. All crew (including any characters mounted on it) may re-roll all failed To Hit and To Wound rolls for the remainder of the turn."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Coven Throne has a Line of Sight value of 5."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MORTIS ENGINE",
+          "profiles": [
+            {"name": "Mortis Engine", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 220},
+            {"name": "Corpsemaster", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": 5, "points": ""},
+            {"name": "Banshee", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": "-", "points": ""},
+            {"name": "Spirit Horde", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 2, "a": "*", "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "1 Corpsemaster (Human), 3 Banshees (Undead, Spirit)",
+          "drawn-by": "1 Spirit Horde (Undead, Spirit)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Death Shriek", "Fly (7)", "Magical Attacks (Spirit Horde only)", "Random Attacks (2D6) (Spirit Horde only)", "Regeneration (4+)", "Spectral Steeds", "Terror", "Undead"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Reliquary:"}, " At the start of each of your turns, roll 2D6 and add the current turn number. This is range of the reliquary's dark aura this turn in inches. All enemy units within range of the dark aura immediately take D6 hits, with a Strength equal to the current turn number, distributed as from shooting. Also, place a marker next to all friendly Undead units that were within range of the dark aura at the start of the turn. These units improve their Regeneration saves by one point until the start of their next turn, to a maximum of 4+. If they have no Regeneration save, they are treated as having the Regeneration (6+) special rule instead. Finally, if the 2D6 result was a double, then the fell energies prove too powerful; in addition to the usual effects, the Mortis Engine takes 1 Wound with no saves of any kind allowed. When the Mortis Engine suffers its last unsaved Wound, every unit within 12 plus the turn number in inches, friend or foe, must take 2D6 hits with a Strength equal to the current turn number. These hits are distributed as shooting."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Mortis Engine has a Line of Sight value of 5."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "VLAD VON CARSTEIN",
+          "subtitle": "First Count of Sylvania",
+          "profiles": [
+            {"name": "Vlad von Carstein", "m": 6, "ws": 7, "bs": 5, "s": 6, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 450}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "von Carstein"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic": "Vlad von Carstein is a Level 3 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "rule": "Blood Drinker",
+              "body": [
+                "Magic Weapon. Close combat attacks made with Blood Drinker are resolved at +1 Strength. In addition, whilst Vlad wields Blood Drinker, he restores lost Wounds on a score of 3+ rather than 5+ for the purposes of the Red Thirst special rule."
+              ]
+            },
+            {
+              "rule": "The Carstein Ring",
+              "body": [
+                "Talisman. The Carstein Ring grants Vlad a Magical Ward (4+). Furthermore, the first time Vlad is removed from play, roll a D6 at the end of the phase. On a roll of 2+, he is immediately returned to 'life' with a single Wound. Vlad must then be placed in the front rank of a friendly unit anywhere within 12\" of the point where he fell (even one in close combat). If there is no such unit for Vlad to join, he is removed as a casualty."
+              ]
+            }
+          ],
+          "vampiric-powers": "Aura of Dark Majesty, Supernatural Horror, Transfix",
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Beloved in Death",
+              "body": [
+                "If Vlad and Isabella von Carstein are in the same unit, they are inspired to fight all the harder, and gain +1 Combat Resolution. Furthermore, Vlad becomes subject to Frenzy and Hatred should Isabella be slain, and vice versa."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ISABELLA VON CARSTEIN",
+          "subtitle": "Beloved of Vlad",
+          "profiles": [
+            {"name": "Isabella von Carstein", "m": 6, "ws": 6, "bs": 4, "s": 5, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 110}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "von Carstein"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "medium armour"],
+          "magic-items": [
+            {
+              "rule": "Blood Chalice of Bathori",
+              "body": [
+                "Enchanted Item. The bearer, or another Vampiric character in the same unit, may drink from the Blood Chalice of Bathori at the start of each friendly Magic phase. The chosen model regains a single Wound lost earlier in the battle."
+              ]
+            }
+          ],
+          "vampiric-powers": "Beguile",
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Beloved in Death",
+              "body": [
+                "If Vlad and Isabella von Carstein are in the same unit, they are inspired to fight all the harder, and gain +1 Combat Resolution. Furthermore, Vlad becomes subject to Frenzy and Hatred should Isabella be slain, and vice versa."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KONRAD VON CARSTEIN",
+          "subtitle": "The Mad Blood Count",
+          "profiles": [
+            {"name": "Konrad von Carstein", "m": 6, "ws": 7, "bs": 4, "s": 5, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 6, "points": 215}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "von Carstein"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Sword of Waldenhof",
+              "body": [
+                "Magic Weapon. Two hand weapons. The wielder gains the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "Ring of the Night",
+              "body": [
+                ["Talisman. The bearer gains a Magical Ward (5+)", {"strong": "."}, " In addition, all missile attacks targeted at the bearer of the Ring of the Night or the unit they are with suffer -1 To Hit."]
+              ]
+            }
+          ],
+          "vampiric-powers": "Red Fury",
+          "special-rules": ["The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "One Bat Short of a Belfry",
+              "body": [
+                "At the start of each of Konrad's turns, roll a D6. On a roll of a 1-3, Konrad is subject to the rules for Stupidity until the start of his next turn. On a roll of a 4-6, Konrad is subject to Frenzy until the start of his next turn"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MANNFRED VON CARSTEIN",
+          "subtitle": "Last of the Von Carsteins",
+          "profiles": [
+            {"name": "Mannfred von Carstein", "m": 6, "ws": 7, "bs": 5, "s": 6, "t": 5, "w": 3, "i": 7, "a": 4, "ld": 10, "points": 565}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "von Carstein"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic": "Mannfred von Carstein is a Level 4 Wizard who uses both of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Timor Noctis, the Sword of Unholy Power",
+              "body": [
+                "Magic Weapon. For each unsaved Wound caused by the sword, the wielder gains an extra dice at the start of the ensuing Magic phase (this will be a power dice in his own Magic phase, and a dispel dice in the enemy's Magic phase)."
+              ]
+            },
+            {
+              "rule": "Armour of Templehof",
+              "body": [
+                "Magic Armour. Heavy armour. This item gives the wearer +2 Wounds (in addition to any Wounds he would get from being mounted on a Monster)."
+              ]
+            },
+            {
+              "rule": "Cloak of Darkness",
+              "body": [
+                "Talisman. This item gives the wearer the Magic Resistance (3) special rule."
+              ]
+            },
+            {
+              "rule": "Ebony Staff",
+              "body": [
+                ["Arcane Item. Staff. This item allows the bearer to cast ", {"emph": "Invocation of Nehek"}, " from the Lore of Necromancy without using any Power dice in each of his Magic phases. The spell is cast with a Power Level equal to its basic casting value and can be dispelled normally."]
+              ]
+            }
+          ],
+          "vampiric-powers": "Dark Acolyte, Master of the Black Arts, Summon Creatures of the Night",
+          "special-rules": ["Loremaster (Lore of Death, Necromancy)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Drakenhof Guard",
+              "body": [
+                "If Mannfred von Carstein is included in your army, you may upgrade one unit of Grave Guard to the Drakenhof Guard for +1 point per model. This unit ignores casualties caused by being Unstable."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 20},
+                {"text": "Hellsteed", "cost": 25},
+                {"text": "Abyssal Terror", "cost": 125},
+                {"text": "Zombie Dragon", "cost": 245}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ZACHARIAS THE EVERLIVING",
+          "profiles": [
+            {"name": "Zacharias the Everliving", "m": 6, "ws": 6, "bs": 3, "s": 5, "t": 5, "w": 3, "i": 6, "a": 3, "ld": 9, "points": 720},
+            {"name": "Zombie Dragon", "m": 6, "ws": 4, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 2, "a": 5, "ld": 4, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "Vampire", "Necrarch"]
+          },
+          "mount": "Zombie Dragon (Undead, Dragon)",
+          "base-size": "50x50",
+          "equipment": ["Hand weapon"],
+          "magic": "Zacharias is a Level 4 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Fire",
+                "Death",
+                "Heavens",
+                "Light",
+                "Metal",
+                "Necromancy",
+                "Shadow"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Circlet of Rathek",
+              "body": [
+                "Talisman. The circlet gives Zacharias a Magical Ward (4+)."
+              ]
+            },
+            {
+              "rule": "Scrolls of Semhtep",
+              "body": [
+                "Arcane Item. Charm. The Scrolls of Semhtep follow all the rules for Dispel Scrolls, except that you may attempt to use one in each of the opposing player's Magic phases. After the first time you have used one, roll a D6; on a 2+ you can use a scroll the next turn as well. The second time you use one, you need to roll a 3+, the third time a 4+ and so on. A roll of 6 always succeeds."
+              ]
+            },
+            {
+              "rule": "Book of Nagash",
+              "body": [
+                ["Arcane Item. Relic. When casting the spell ", {"emph": "Invocation of Nehek"}, " from the Lore of Necromancy, Zacharias restores 3D6 Wounds instead of 2D6 for Core Units and 2D6 Wounds for Special Units (except Cavalry) instead of D6. Characters, Special Units that are Cavalry and Rare Units regain D6 Wounds per successful casting."]
+              ]
+            },
+            {
+              "rule": "Staff of Kaphamon",
+              "body": [
+                ["Enchanted Item. Bound Spell. This staff contains the ", {"emph": "Gaze of Nagash"}, " spell from the Lore of Necromancy."]
+              ]
+            }
+          ],
+          "vampiric-powers": "Dark Acolyte, Forbidden Lore, Master of the Black Arts",
+          "special-rules": ["Fly (7)", "Natural Armour (5+)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Pestilential Breath",
+              "body": [
+                "A Zombie Dragon has a Breath Weapon. Any model hit suffers a Strength 2 Hit with the Ignores Armour saves special rule."
+              ]
+            },
+            {
+              "rule": "Swarm of Flies",
+              "body": [
+                "Enemy units in base contact with a Zombie Dragon suffer -1 to their Weapon Skill."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MELKHIOR THE ANCIENT",
+          "profiles": [
+            {"name": "Melkhior", "m": 6, "ws": 6, "bs": 3, "s": 5, "t": 5, "w": 3, "i": 6, "a": 3, "ld": 9, "points": 455},
+            {"name": "Abyssal Terror", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 2, "a": 3, "ld": 4, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Special Character", "Vampire", "Necrarch"]
+          },
+          "mount": "Abyssal Terror (Undead)",
+          "base-size": "50x50",
+          "magic": "Melkhior is a Level 4 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "rule": "Painbringer",
+              "body": [
+                "Magic Weapon. If the wielder of this item rolls a 6 when rolling To Wound, that attack has the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "rule": "Black Cloak of Lahmia",
+              "body": [
+                "Talisman. This item makes the wearer unable to be targeted by non-magical shooting attacks."
+              ]
+            },
+            {
+              "rule": "Grimoire Necronium",
+              "body": [
+                ["Arcane Item. Relic. This item allows the bearer to cast ", {"emph": "Invocation of Nehek"}, " at its basic value without using any Power dice. Each time you use the book roll a D6: on a roll of 1 it runs out of power and cannot be used for the remainder of the battle."]
+              ]
+            }
+          ],
+          "vampiric-powers": "Dark Acolyte, Forbidden Lore, Nehekhara's Noble Blood",
+          "special-rules": ["Fly (8)", "Frenzy", "Stupidity", "The Red Thirst", "Vampiric"]
+        },
+        {
+          "name": "NEFERATA",
+          "subtitle": "The Queen of Mysteries and Shadows",
+          "profiles": [
+            {"name": "Neferata", "m": 6, "ws": 7, "bs": 5, "s": 5, "t": 5, "w": 3, "i": 9, "a": 5, "ld": 10, "points": 510}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "Lahmian"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Neferata is a Level 3 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy",
+                "Shadows"
+              ]
+            },
+            "In addition, she knows the following spell:",
+            {
+              "list": [
+                [{"strong": "Shadowblood:"}, " Level 3, cast on 10+. ", {"emph": "Shadowblood"}, " is a ", {"strong": "magic missile"}, " with a range of 24\". When cast, Neferata must declare how many Wounds she is using to boost the effects of the spell. The spell causes D6 Strength 5 hits with the Flaming Attacks special rule plus an extra D6 hits for each Wound Neferata expends. In addition, a unit suffering one or more wounds from this spell must immediately take a Panic test."]
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Dagger of Jet",
+              "body": [
+                "Magic Weapon. The wielder gains +1 Strength and the Poisoned Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Ruby of Lahmia",
+              "body": [
+                "Talisman. At the end of each turn of the game that the bearer is still alive, the Ruby of Lahmia automatically lets them regain one Wound that they has lost during the battle."
+              ]
+            },
+            {
+              "rule": "The Staff of Pain",
+              "body": [
+                ["Arcane Item. Staff. When the bearer successfully casts a ", {"strong": "magic missile"}, ", ", {"strong": "direct damage"}, " or ", {"strong": "hex"}, " spell, each target suffer D3 additional Strength 5 hits after the spell effect has been resolved."]
+              ]
+            },
+            {
+              "rule": "Bastet",
+              "body": [
+                "Enchanted Item. At the beginning of each of her turns, Neferata can send Bastet to any enemy unit on the battlefield within 12\". Place a marker of Bastet next to the affected unit. Bastet looks just like an ordinary black cat and therefore will be ignored by the enemy (the model can be moved through, it doesn't stop the enemy from marching, etc.). The target unit will be afflicted by miserable bad luck and everything that can go wrong will. The unit must re-roll any successful armour save it takes while under Bastet's influence. This lasts for the duration of the Vampire player's turn."
+              ]
+            }
+          ],
+          "vampiric-powers": "Lightning Reflexes, Quickblood, Seduction",
+          "special-rules": ["Dodge (6+)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Heavenly Creature",
+              "body": [
+                "Enemy units in base contact with Neferata suffer a -2 penalty to their Leadership."
+              ]
+            },
+            {
+              "rule": "Queen of Lahmia",
+              "body": [
+                "Neferata must be the Army General. In addition, units of Lahmian Handmaidens may be included as Special Units rather than Rare Units."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take medium armour", "cost": 9},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Nightmare", "cost": 21},
+                {"text": "Hellsteed", "cost": 30},
+                {"text": "Abyssal Terror", "cost": 125},
+                {"text": "Coven Throne (replacing one of the crew)", "cost": 200}
+              ]
+            }
+          ],
+          "order": ["troop-type", "base-size", "magic", "magic-items", "options", "vampiric-powers", "special-rules"]
+        },
+        {
+          "name": "SEKHAR",
+          "subtitle": "The Fang of Lahmia",
+          "profiles": [
+            {"name": "Sekhar", "m": 6, "ws": 6, "bs": 5, "s": 5, "t": 4, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 190},
+            {"name": "Ouboroth", "m": "-", "ws": 4, "bs": 0, "s": 4, "t": "-", "w": "-", "i": 4, "a": 2, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "Lahmian"]
+          },
+          "base-size": "40x60 or 50x75",
+          "equipment": ["Polearm", "medium armour"],
+          "magic": "Sekhar is a Level 2 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Necromancy",
+                "Shadows"
+              ]
+            }
+          ],
+          "vampiric-powers": "Seduction, Lightning Reflexes",
+          "special-rules": ["Dodge (6+)", "Poisoned Attacks (Ouboroth only)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "The Time-Swallower’s Maw",
+              "body": [
+                "This ability can be used once per game, at the start of any close combat phase. All enemy models in base contact with Sekhar must pass an Initiative test or suffer 1 Wound for every point they failed the Initiative test by."
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Sekhar has a Unit Strength of 2."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WALACH HARKON",
+          "subtitle": "Grand Master of the Blood Knights",
+          "profiles": [
+            {"name": "Walach Harkon", "m": 6, "ws": 9, "bs": 3, "s": 6, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 490},
+            {"name": "Nightmare", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 3, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Vampire", "Blood Dragon"]
+          },
+          "mount": "Nightmare (Undead, Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Barding"],
+          "magic": "Walach Harkon is a Level 2 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Crimson Blade:"}, " Magic Weapon. The Crimson Blade automatically Wounds on a 2+. In addition, to see what additional effect the attack has, compare the result of each To Wound dice rolled with the table below:"]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["2-3", "Arm wound: The model (or rider if mounted) loses 1 Attack for the remainder of the game."],
+                ["3-5", "Chest wound: The attack is resolved with the Multiple Wounds (D3) special rule."],
+                ["6", "Beheaded: The attack is resolved as a Heroic Killing Blow."]
+              ]
+            },
+            {
+              "list": [
+                [{"strong": "Walach's Bloody Hauberk:"}, " Magic Armour. Heavy armour. This item gives the wielder a Magical Ward (5+)."],
+                {
+                  "text": [{"strong": "Blood Chalice:"}, " Enchanted Item. At the beginning of each Vampire Counts turn, the bearer can drink from the Blood Chalice allowing them to do one of the following:"],
+                  "items": [
+                    "Heal 1 Wound suffered earlier in the battle.",
+                    "Gain +D3 Attack until the start of your next turn.",
+                    "Re-roll 1's To Hit and To Wound and gain the Flaming Attacks special rule until the start of your next turn."
+                  ]
+                },
+                [{"strong": "Blood Dragon Standard:"}, " Magic Standard. This is the army's Battle Standard, though Walach may still be the Army General. All Blood Dragon Vampires within 12\" gain the Hatred special rule."]
+              ]
+            }
+          ],
+          "vampiric-powers": "Dread Knight, Doom Rider, Warrior Pride",
+          "special-rules": ["Hatred (The Empire)", "Martial Honour (see Blood Dragons)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "Grand Master of the Blood Knights",
+              "body": [
+                "If Walach is included in your army, units of Blood Knights are taken as Special Units instead of Rare Units."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PRINCE VHORDRAI",
+          "subtitle": "Lord of Crimson Keep",
+          "profiles": [
+            {"name": "Prince Vhordrai", "m": 6, "ws": 8, "bs": 3, "s": 6, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 615},
+            {"name": "Shordemaire (Zombie Dragon)", "m": 6, "ws": 4, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 2, "a": 5, "ld": 4, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "Vampire", "Blood Dragon"]
+          },
+          "mount": "Zombie Dragon (Undead, Draconid)",
+          "base-size": "100x150",
+          "equipment": ["Heavy armour", "shield"],
+          "magic": "Prince Vhordrai is a Level 1 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "rule": "Bloodlance",
+              "body": [
+                "Magic Items. Heavy lance. In any turn in which Prince Vhordrai charges, he gains the Multiple Wounds (D3) special rule."
+              ]
+            }
+          ],
+          "vampiric-powers": "Heart Piercing, Honour or Death, Red Fury",
+          "special-rules": ["Fly (7)", "Martial Honour (see Blood Dragons)", "Natural Armour (5+)", "The Red Thirst", "Swarm of Flies (see Zombie Dragon)", "Vampiric"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Breath of Shyish:"}, " Shordemaire has a Strength 3 Breath Weapon with the Ignores Armour Saves special rule."],
+                [{"strong": "Fist of Abhorash:"}, " All units of Blood Knights within 12\" of Prince Vhordrai may re-roll failed charge distance rolls."],
+                [{"strong": "Swarm of Flies:"}, " Enemy units in base contact with a Zombie Dragon suffer -1 to their Weapon Skill."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "USHORAN",
+          "subtitle": "The Carrion King",
+          "profiles": [
+            {"name": "Ushoran", "m": 6, "ws": 7, "bs": 3, "s": 7, "t": 7, "w": 4, "i": 7, "a": 5, "ld": 10, "points": 590}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Special Character", "Vampire", "Strigoi"]
+          },
+          "base-size": "100x100",
+          "magic": "Ushoran is a Level 2 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Death",
+                "Necromancy"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Sceptre of the Carrion King",
+              "body": [
+                "Magic weapon. This item gives the wielder the Multiple Wounds (D6) special rule."
+              ]
+            },
+            {
+              "rule": "The King's Chalice",
+              "body": [
+                "Talisman. This item gives the bearer a Magical Ward (5+). In addition, at the start of each of your turns, it can restore one Wound lost earlier during the game."
+              ]
+            },
+            {
+              "rule": "Shroudcage Fragment",
+              "body": [
+                "Enchanted Item. All enemy units in base contact with Ushoran are subject to the Always Strikes Last special rule."
+              ]
+            }
+          ],
+          "vampiric-powers": "Monstrous Mass, Summon Ghouls",
+          "special-rules": ["Hatred", "Natural Armour (6+)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "rule": "The Carrion King",
+              "body": [
+                "Ushoran must be the Army General. In addition, all friendly Ghouls within 12\" of Ushoran are subject to the Frenzy special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GORMAYNE",
+          "subtitle": "Grand Justice",
+          "profiles": [
+            {"name": "Gormayne", "m": 6, "ws": 6, "bs": 3, "s": 5, "t": 5, "w": 2, "i": 6, "a": 4, "ld": 8, "points": 170}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Vampire", "Strigoi"]
+          },
+          "base-size": "20x20 or 25x25",
+          "vampiric-powers": "Unholy Regeneration",
+          "special-rules": ["Hatred", "Natural Armour (6+)", "The Red Thirst", "Vampiric"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Pronounce Judgement:"}, " At the start of each of your turns, choose one enemy unit within Line of Sight. Then roll a D6 and consult the table below:"]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1-2", "Petty Transgression: Until the start of your next turn, all friendly Ghouls may re-roll 1's on their\ncharge and pursuit distance against that unit."],
+                ["3-4", "Dishonourable Conduct in Battle: Until the start of your next turn, all friendly Ghouls may re-roll\nfailed To Wound rolls of 1 against that unit."],
+                ["5", "Grievous Insult to the Court: Until the start of your next turn, all friendly Ghouls may re-roll failed\nTo Hit rolls of 1 against that unit."],
+                ["6", "Regicide: Until the start of your next turn, all friendly Ghouls gain the Killing Blow special rule\nagainst that unit."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HEINRICH KEMMLER",
+          "subtitle": "The Lichemaster",
+          "profiles": [
+            {"name": "Heinrich Kemmler", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 325}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Heinrich Kemmler is a Level 4 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "rule": "Chaos Tomb Blade",
+              "body": [
+                "Magic Weapon. The Chaos Tomb Blade confers +1 Strength and +2 Attacks. Furthermore, if the wielder is in a unit of Skeleton Warriors or Grave Guard, for each model he slays in close combat, an extra model is added to his unit following the rules for Resurrecting Fallen Warriors. Newly created models have the same equipment as the rest of the unit."
+              ]
+            },
+            {
+              "rule": "Skull Staff",
+              "body": [
+                "Arcane Item. Staff. At the beginning of the friendly Magic phase, your opponent must declare all of his magic items that are within 12\" of the bearer, and the models/units that are carrying them. In addition, the bearer receives a +1 to their dice rolls when they attempt to dispel."
+              ]
+            },
+            {
+              "rule": "Cloak of Mists and Shadows",
+              "body": [
+                "Enchanted Item. At the beginning of each of your turns, choose either the Fly (10) or Ethereal special rule. The wearer has that rule until the beginning of his next turn."
+              ]
+            }
+          ],
+          "special-rules": ["Loremaster (Lore of Necromancy)", "Master of the Dead"]
+        },
+        {
+          "name": "HELMAN GHORST",
+          "profiles": [
+            {"name": "Helman Ghorst", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 165}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "Helman Ghorst is a Level 2 Wizard who uses the Lore of Necromancy.",
+          "magic-items": [
+            {
+              "rule": "The Liber Noctis",
+              "body": [
+                "Arcane Item. Relic. This tome gives Helman Ghorst +1 Power dice in each of their Magic phases. Only he may use this dice."
+              ]
+            }
+          ],
+          "special-rules": ["Loremaster (Lore of Necromancy)", "Master of the Dead"],
+          "special-rules-body": [
+            {
+              "rule": "Awaken from the Grave",
+              "body": [
+                ["When Helman Ghorst successfully casts the ", {"emph": "Invocation of Nehek"}, " or ", {"emph": "Raise Dead"}, " spells, he can add +D3 to the total number of Skeletons or Zombies created."]
+              ]
+            },
+            {
+              "rule": "The Brothers Ghorst",
+              "body": [
+                "If Helman Ghorst is mounted on a Corpse Cart, all attacks from the Restless Dead pulling it are resolved at Strength 4."
+              ]
+            },
+            {
+              "rule": "The Konigstein Stalkers",
+              "body": [
+                "If Helman Ghorst is included in your army, you may upgrade one unit of Skeleton Warriors to the Konigstein Stalkers for +1 point per model. This unit has the Poisoned Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Corpse Cart (replacing the Corpsemaster)", "cost": 100}
+          ],
+          "order": ["troop-type", "base-size", "magic", "equipment", "magic-items", "special-rules", "options"]
+        },
+        {
+          "name": "KRELL",
+          "subtitle": "Lord of Undeath",
+          "profiles": [
+            {"name": "Krell", "m": 4, "ws": 6, "bs": 3, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 9, "points": 235}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Undead", "Wight"]
+          },
+          "base-size": "20x20, 25x25 or 30x30",
+          "magic-items": [
+            {
+              "rule": "The Black Axe of Krell",
+              "body": [
+                "Magic Weapon. Great weapon. This item confers the Multiple Wounds (D3) special rule. Furthermore, any model taking an unsaved Wound from the Black Axe must roll a D6 at the start of each of its subsequent turns. If the result is higher than the number of Wounds it has remaining, that model suffers an additional Wound which Ignores Armour saves."
+              ]
+            },
+            {
+              "rule": "Armour of the Barrows",
+              "body": [
+                "Magic Armour. Heavy armour. If an enemy with a magic weapon Wounds the wearer in close combat and the wearer passes their armour save, that magic weapon's abilities are nullified; it is treated as a normal, non-magical weapon of the same type for the remainder of the game."
+              ]
+            },
+            {
+              "rule": "Crown of the Damned",
+              "body": [
+                "Talisman. This item grants the wearer a Magical Ward (4+) and the Stupidity special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Killing Blow", "Terror", "Undead"],
+          "special-rules-body": [
+            {
+              "rule": "Champion of the Dead",
+              "body": [
+                "Krell must always issue and accepts challenges whenever possible. If Krell is fighting a challenge whilst in the same unit as Heinrich Kemmler, he has the Heroic Killing Blow special rule."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

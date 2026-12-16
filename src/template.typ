@@ -1681,7 +1681,8 @@
 
 // A paragraph in runs, each set as the markup it stands for set it: `emph` as
 // `_.._`, `strong` as `*..*`, a string as itself.
-#let _runs(runs, where) = {
+// `keys` adds `runin`, the run-in head face, for an army book.
+#let _runs(runs, where, keys: _RUN_KEYS) = {
   // Runs of plain strings alone are a body nested one level too deep, whose
   // paragraphs would otherwise be printed as one with no space between them.
   if not runs.any(r => _typeof(r) == dictionary) {
@@ -1691,12 +1692,14 @@
   runs.map(r => {
     if _typeof(r) == str { r }
     else if (_typeof(r) == dictionary and r.len() == 1
-        and r.keys().first() in _RUN_KEYS) {
+        and r.keys().first() in keys) {
       let k = r.keys().first()
       _need(r, k, str, "a string", where + ", " + k + " run")
-      if k == "emph" { emph(r.at(k)) } else { strong(r.at(k)) }
+      if k == "emph" { emph(r.at(k)) } else if k == "strong" { strong(r.at(k)) }
+      else { runin(r.at(k)) }
     } else {
-      panic(where + ": a run is a string, (emph: ..) or (strong: ..), not " + repr(r))
+      panic(where + ": a run is a string or one of " + keys.map(k => "(" + k + ": ..)")
+        .join(", ") + ", not " + repr(r))
     }
   }).join()
 }
@@ -1883,7 +1886,8 @@
 }
 
 // `at` is the item's place in its section, which names it until its name can.
-#let _magic-item-data(item, kind, at) = {
+// `body` sets the rules text; an army book's takes the blocks only it has.
+#let _magic-item-data(item, kind, at, body: _data-body) = {
   if _typeof(item) != dictionary {
     panic(at + ": an item must be a dictionary, not " + repr(_typeof(item)))
   }
@@ -1906,7 +1910,7 @@
   for k in _MAGIC_ITEM_ARGS {
     if k in item { args.insert(k, item.at(k)) }
   }
-  magic-item(item.name, item.cost, _data-body(item.body, where), ..args)
+  magic-item(item.name, item.cost, body(item.body, where), ..args)
 }
 
 #let magic-items(data) = {
@@ -1975,7 +1979,8 @@
 #let _SPELL_KEYS = ("name", "level", "cast", "body")
 
 // `at` is the spell's place in its lore, which names it until its name can.
-#let _spell-data(s, at) = {
+// `body` sets the rules text, as `_magic-item-data`'s does.
+#let _spell-data(s, at, body: _data-body) = {
   if _typeof(s) != dictionary {
     panic(at + ": a spell must be a dictionary, not " + repr(_typeof(s)))
   }
@@ -1993,7 +1998,7 @@
   _need(s, "body", array, "an array of blocks", where)
   if s.body.len() == 0 { panic(where + ": body needs at least one block") }
   let args = if "cast" in s { (cast: s.cast) } else { (:) }
-  spell(s.name, s.level, _data-body(s.body, where), ..args)
+  spell(s.name, s.level, body(s.body, where), ..args)
 }
 
 #let spells(data) = {
@@ -3066,4 +3071,516 @@
   )
 
   body
+}
+
+// --- the army books' data ---------------------------------------------------
+
+// An army book's `src/<slug>.json`, as docs/faction-source.md sets it out, set by `faction`.
+
+#let _FACTION_KEYS = ("meta", "chapters", "credits")
+#let _FACTION_META_KEYS = ("slug", "army", "version", "align", "cover", "based-on")
+#let _CHAPTER_KEYS = (
+  special-rules: ("kind", "title", "intro", "rules"),
+  lore: ("kind", "title", "intro", "spells"),
+  upgrades: ("kind", "title", "intro", "prose", "upgrades", "groups"),
+  magic-items: ("kind", "title", "intro", "sections"),
+  units: ("kind", "title", "category", "solo", "units"),
+)
+// The army-list slots; a `special-characters` chapter is solo unless it says `solo: false`.
+#let UNIT_CATEGORIES = ("characters", "lords", "heroes", "mounts", "core", "special",
+  "rare", "special-characters")
+#let _F_RUN_KEYS = _RUN_KEYS + ("runin",)
+#let _F_BLOCK_KEYS = (
+  rule: ("rule", "body"),
+  weapon: ("weapon",),
+  armour: ("armour",),
+  spell: ("spell",),
+  chart-label: ("chart-label",),
+  list: ("list", "tight"),
+)
+#let _F_PROFILES = (
+  weapon: (cols: ("Range", "Strength", "Special Rules"), keys: ("range", "strength")),
+  armour: (cols: ("Combat", "Missile", "Special Rules"), keys: ("combat", "missile")),
+)
+// The fields a unit writes as a list of names, as a string, and as a body.
+#let _NAME_FIELDS = ("equipment", "special-rules")
+#let _BODY_FIELDS = ("magic-items", "upgrades", "notes")
+#let _UNIT_DATA_KEYS = (("name", "subtitle", "compact", "profiles") + _UNIT_KEYS
+  + _UNIT_KEYS.map(k => k + "-body") + ("order", "labels"))
+#let _OPTION_KEYS = ("text", "cost", "per", "choices", "options", "kind")
+// The `optionGroups` kinds of docs/format.md, which `kind` may name.
+#let OPTION_KINDS = ("equipment", "mount", "command", "magicStandard", "magicItems",
+  "battleStandard", "wizardLevel", "factionUpgrade", "specialRule", "upgrade")
+
+#let _is-block(b, key) = _typeof(b) == dictionary and key in b
+
+// An array of names, every one of them set.
+#let _names(v, what, where) = {
+  if _typeof(v) != array or not v.all(n => _typeof(n) == str and n.trim() != "") {
+    panic(where + ": " + what + " must be an array of names, not " + repr(v))
+  }
+  v
+}
+
+// A list item: a line, a line of runs, or a line over a nested list.
+#let _f-item(it, at) = {
+  if _typeof(it) == str {
+    if it.trim() == "" { panic(at + " is empty") }
+    list.item(it)
+  } else if _typeof(it) == array {
+    list.item(_runs(it, at, keys: _F_RUN_KEYS))
+  } else if _typeof(it) == dictionary {
+    _closed(it, ("text", "items"), at)
+    if "text" not in it or _typeof(it.text) not in (str, array) {
+      panic(at + ": needs text, a string or an array of runs")
+    }
+    _need(it, "items", array, "an array of items", at)
+    if it.items.len() == 0 { panic(at + ": items needs at least one item") }
+    let text = if _typeof(it.text) == str { it.text } else { _runs(it.text, at, keys: _F_RUN_KEYS) }
+    list.item([#text#it.items.enumerate().map(((j, s)) =>
+      _f-item(s, at + ", item " + str(j + 1))).join()])
+  } else {
+    panic(at + " must be a string, an array of runs or (text: .., items: ..), not "
+      + repr(_typeof(it)))
+  }
+}
+
+// One block of an army book's body; `body` is `_f-body`, for a spell's own body.
+#let _f-block(b, where, body) = {
+  if _typeof(b) == array { return _runs(b, where, keys: _F_RUN_KEYS) }
+  if _typeof(b) != dictionary { return _data-block(b, where) }
+  let kind = b.keys().find(k => k in _F_BLOCK_KEYS)
+  if kind == none {
+    if b.keys().any(k => k in _BLOCK_KEYS) { return _data-block(b, where) }
+    panic(where + ": unknown block " + b.keys().join(", ") + " (known: "
+      + (_BLOCK_KEYS.keys() + _F_BLOCK_KEYS.keys()).join(", ") + ")")
+  }
+  _closed(b, _F_BLOCK_KEYS.at(kind), where + ", " + kind)
+  if kind == "list" {
+    _need(b, "list", array, "an array of items", where)
+    if b.list.len() == 0 { panic(where + ": list needs at least one item") }
+    if "tight" in b { _need(b, "tight", bool, "true or false", where) }
+    // A paragraph break between items sets a list loose, as a blank line did.
+    b.list.enumerate().map(((i, it)) => _f-item(it, where + ": list item " + str(i + 1)))
+      .join(if b.at("tight", default: true) { none } else { parbreak() })
+  } else if kind in _F_PROFILES {
+    let spec = _F_PROFILES.at(kind)
+    let at = where + ", " + kind
+    _need(b, kind, dictionary, "a dictionary of " + spec.keys.join(", ")
+      + " and special-rules", where)
+    let p = b.at(kind)
+    _closed(p, spec.keys + ("special-rules",), at)
+    for k in spec.keys { _need(p, k, str, "a string, as printed", at) }
+    let rules = _names(p.at("special-rules", default: none), "special-rules", at)
+    minitable(spec.cols, spec.keys.map(k => p.at(k))
+      + (if rules.len() == 0 { "-" } else { rules.join(", ") },))
+  } else if kind == "spell" {
+    _need(b, "spell", dictionary, "a spell", where)
+    _spell-data(b.spell, where + ", spell", body: body)
+  } else if kind == "chart-label" {
+    _need(b, "chart-label", str, "a string", where)
+    chartlabel(b.at("chart-label"))
+  } else {
+    panic(where + ", rule " + repr(b.rule) + ": a rule block belongs in a unit's field body")
+  }
+}
+
+// A body's blocks a paragraph apart; with `rules`, a run of rule blocks is one list.
+#let _f-body(blocks, where, rules: false) = {
+  let listing(b) = _is-block(b, "list") or _is-block(b, "rule")
+  for i in range(1, blocks.len()) {
+    let (a, b) = (blocks.at(i - 1), blocks.at(i))
+    if listing(a) and listing(b) and not (_is-block(a, "rule") and _is-block(b, "rule")) {
+      panic(where + ": two lists in a row print as one; put their items in one list block")
+    }
+  }
+  let out = ()
+  let named = ()
+  for b in blocks {
+    if rules and _is-block(b, "rule") {
+      _closed(b, _F_BLOCK_KEYS.rule, where + ", rule")
+      _need(b, "rule", str, "a string", where + ", rule")
+      _need(b, "body", array, "an array of blocks", where + ", rule " + b.rule)
+      named.push([*#b.rule:* #_f-body(b.body, where + ", rule " + b.rule)])
+    } else {
+      if named.len() > 0 { out.push(list(..named)); named = () }
+      out.push([#_f-block(b, where, _f-body)])
+    }
+  }
+  if named.len() > 0 { out.push(list(..named)) }
+  out.join(parbreak())
+}
+
+// A unit field's body: rules alone pass as `rule(..)` records, as the markup wrote them.
+#let _f-field-body(blocks, where) = {
+  if _typeof(blocks) != array or blocks.len() == 0 {
+    panic(where + ": must be an array of blocks, at least one")
+  }
+  if blocks.all(b => _is-block(b, "rule")) {
+    blocks.map(b => {
+      _closed(b, _F_BLOCK_KEYS.rule, where + ", rule")
+      _need(b, "rule", str, "a string", where + ", rule")
+      _need(b, "body", array, "an array of blocks", where + ", rule " + b.rule)
+      rule(b.rule, _f-body(b.body, where + ", rule " + b.rule))
+    })
+  } else {
+    _f-body(blocks, where, rules: true)
+  }
+}
+
+// The price an option line ends on, in the one wording every line takes.
+#let _price(cost, per) = {
+  if cost == 0 { return "free" }
+  ("+" + str(cost) + (if cost <= 1 { " point" } else { " points" })
+    + (if per != none { "/" + per } else { "" }))
+}
+
+// OPTIONS as the markup list it was: each line, its price, then its `choices` or `options`.
+#let _f-options(opts, where) = {
+  if _typeof(opts) != array or opts.len() == 0 {
+    panic(where + ": must be an array of options, at least one")
+  }
+  opts.enumerate().map(((i, o)) => {
+    let at = where + ", option " + str(i + 1)
+    if _typeof(o) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(o))) }
+    let at = if _typeof(o.at("text", default: none)) == str { where + ", option " + repr(o.text) }
+      else { at }
+    _closed(o, _OPTION_KEYS, at)
+    _need(o, "text", str, "the line as printed, without its price", at)
+    if o.text.trim() == "" { panic(at + ": text is empty") }
+    if "cost" in o and not (_typeof(o.cost) in (int, float) and o.cost >= 0) {
+      panic(at + ": cost must be a number of points, 0 for free, not " + repr(o.cost))
+    }
+    if "per" in o {
+      _need(o, "per", str, "what the price is per, \"model\"", at)
+      if o.per.trim() == "" { panic(at + ": per is empty") }
+      if "cost" not in o or o.cost == 0 { panic(at + ": per needs a cost above 0") }
+    }
+    if "choices" in o and "options" in o {
+      panic(at + ": choices or options, not both")
+    }
+    if "kind" in o and o.kind not in OPTION_KINDS {
+      panic(at + ": kind must be one of " + OPTION_KINDS.join(", ") + ", not " + repr(o.kind))
+    }
+    let line = if "cost" in o { o.text + " " + _price(o.cost, o.at("per", default: none)) }
+      else { o.text }
+    let subs = o.at("choices", default: o.at("options", default: none))
+    list.item(if subs == none { line } else { [#line#_f-options(subs, at)] })
+  }).join()
+}
+
+// One unit as `unit`'s call, its values printed as the strings the markup passed.
+#let _f-unit(u, first, solo, singulars, at) = {
+  if _typeof(u) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(u))) }
+  let where = if _typeof(u.at("name", default: none)) == str { "unit " + u.name } else { at }
+  _closed(u, _UNIT_DATA_KEYS, where)
+  _need(u, "name", str, "a string", where)
+  // A block under no label would be dropped from the page without a word.
+  for k in u.keys().filter(k => k.ends-with("-body") and k.slice(0, -5) not in u) {
+    panic(where + ": " + k + " is set without " + k.slice(0, -5) + ", the field it belongs under")
+  }
+  _need(u, "profiles", array, "an array of rows", where)
+  if u.profiles.len() == 0 { panic(where + ": profiles needs at least one row") }
+  for (i, r) in u.profiles.enumerate() {
+    if _typeof(r) != dictionary { panic(where + ": a profile row must be a dictionary") }
+    _need(r, "name", str, "a string", where + ", profile row " + str(i + 1))
+    for (k, v) in r {
+      if k != "name" and _typeof(v) not in (int, float, str) {
+        panic(where + ": profile " + k + " must be a number or a string, not " + repr(v))
+      }
+    }
+    let _ = profile-row(r, where)
+  }
+  let compact = u.at("compact", default: false)
+  if "compact" in u { _need(u, "compact", bool, "true or false", where) }
+  let args = (:)
+  if first and not compact { args.insert("first", true) }
+  if solo { args.insert("solo", true) }
+  if compact { args.insert("compact", true) }
+  if "subtitle" in u {
+    _need(u, "subtitle", str, "a string", where)
+    args.insert("subtitle", u.subtitle)
+  }
+  args.insert("profiles", u.profiles)
+  let order = if "order" in u {
+    _need(u, "order", array, "an array of field keys", where)
+    u.order
+  } else { _UNIT_KEYS }
+  for key in order.filter(k => k in u) + _UNIT_KEYS.filter(k => k in u and k not in order) {
+    let at = where + ", " + key
+    let v = u.at(key)
+    let body = u.at(key + "-body", default: none)
+    let value = if key == "unit-size" {
+      _need(u, key, dictionary, "(min: .., max: ..)", where)
+      _closed(v, ("min", "max"), at)
+      _troop-key(v, "min", "a whole number of at least 1", n => _whole(n, 1), at)
+      if "max" not in v { panic(at + ": needs max, a number, or null for no maximum") }
+      if v.max != none and not (_whole(v.max, 1) and v.max >= v.min) {
+        panic(at + ": max must be a whole number no less than min, or null")
+      }
+      if v.max == v.min { str(v.min) } else if v.max == none { str(v.min) + "+" }
+        else { str(v.min) + "-" + str(v.max) }
+    } else if key == "troop-type" {
+      if _typeof(v) == str { v } else {
+        _need(u, key, dictionary, "(type: .., keywords: (..)) or a string", where)
+        _closed(v, ("type", "keywords"), at)
+        _need(v, "type", str, "a core troop type in the singular", at)
+        if v.type not in singulars {
+          panic(at + ": type must be one of " + singulars.join(", ") + ", not " + repr(v.type))
+        }
+        if "keywords" in v {
+          let words = _names(v.keywords, "keywords", at)
+          if words.len() == 0 { panic(at + ": keywords needs at least one; leave it out for none") }
+          v.type + " (" + words.join(", ") + ")"
+        } else { v.type }
+      }
+    } else if key in _NAME_FIELDS {
+      let names = _names(v, key, at)
+      if names.len() == 0 and body == none {
+        panic(at + ": no names and no " + key + "-body would print an empty label")
+      }
+      // No names over a block: the block is the field's value, as the markup wrote it.
+      if names.len() == 0 and body != none {
+        let b = _f-field-body(body, at + "-body")
+        body = none
+        b
+      } else { names.join(", ") }
+    } else if key in _BODY_FIELDS {
+      _f-field-body(v, at)
+    } else if key == "options" {
+      _f-options(v, at)
+    } else {
+      _need(u, key, str, "a string, as printed", where)
+      v
+    }
+    args.insert(key, value)
+    if body != none { args.insert(key + "-body", _f-field-body(body, at + "-body")) }
+  }
+  if "order" in u { args.insert("order", u.order) }
+  if "labels" in u {
+    _need(u, "labels", dictionary, "a dictionary of printed labels by field", where)
+    args.insert("labels", u.labels)
+  }
+  unit(u.name, ..args)
+}
+
+// An upgrade, its `(who, price)` cost lines from `{who, price}` objects.
+#let _f-upgrade(up, at) = {
+  if _typeof(up) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(up))) }
+  let where = if _typeof(up.at("name", default: none)) == str { "upgrade " + up.name } else { at }
+  _closed(up, ("name", "cost", "only", "bound", "one-use", "body"), where)
+  _need(up, "name", str, "a string", where)
+  if "cost" not in up { panic(where + ": needs cost, a number, an array or null") }
+  _need(up, "body", array, "an array of blocks", where)
+  if up.body.len() == 0 { panic(where + ": body needs at least one block") }
+  let cost = if (_typeof(up.cost) == array and up.cost.len() > 0
+      and up.cost.all(c => _typeof(c) == dictionary)) {
+    up.cost.map(c => {
+      _closed(c, ("who", "price"), where + ", cost")
+      _need(c, "who", str, "a string", where + ", cost")
+      _need(c, "price", str, "a string, as printed", where + ", cost")
+      (c.who, c.price)
+    })
+  } else { up.cost }
+  let args = (:)
+  if "only" in up { _need(up, "only", str, "a string", where); args.insert("only", up.only) }
+  if "bound" in up { args.insert("bound", up.bound) }
+  if "one-use" in up {
+    _need(up, "one-use", bool, "true or false", where)
+    args.insert("one-use", up.at("one-use"))
+  }
+  upgrade(up.name, cost, _f-body(up.body, where), ..args)
+}
+
+// The upgrades of a chapter or a group, each set by `upgrade`.
+#let _f-upgrades(ups, at) = {
+  _need((upgrades: ups), "upgrades", array, "an array of upgrades", at)
+  ups.enumerate().map(((i, up)) => _f-upgrade(up, at + ", upgrade " + str(i + 1)))
+}
+
+#let _f-chapter(c, i, singulars) = {
+  let at = "chapter " + str(i + 1)
+  if _typeof(c) != dictionary { panic(at + " must be a dictionary, not " + repr(_typeof(c))) }
+  let where = if _typeof(c.at("title", default: none)) == str { "chapter " + c.title } else { at }
+  _need(c, "kind", str, "one of " + _CHAPTER_KEYS.keys().join(", "), where)
+  if c.kind not in _CHAPTER_KEYS {
+    panic(where + ": kind must be one of " + _CHAPTER_KEYS.keys().join(", ") + ", not "
+      + repr(c.kind))
+  }
+  _closed(c, _CHAPTER_KEYS.at(c.kind), where)
+  _need(c, "title", str, "the title as printed", where)
+  for k in ("intro", "prose") {
+    if k in c {
+      _need(c, k, array, "an array of blocks", where)
+      if c.at(k).len() == 0 { panic(where + ": " + k + " needs at least one block") }
+    }
+  }
+  let intro = if "intro" in c { _f-body(c.intro, where + ", intro") }
+  if c.kind == "special-rules" {
+    // Each rule its head and its body, kept on one column.
+    _need(c, "rules", array, "an array of rules", where)
+    let rules = c.rules.enumerate().map(((j, r)) => {
+      let at = where + ", rule " + str(j + 1)
+      if _typeof(r) != dictionary { panic(at + " must be a dictionary of name and body") }
+      let at = if _typeof(r.at("name", default: none)) == str { "special rule " + r.name } else { at }
+      _closed(r, _SPECIAL_RULE_KEYS, at)
+      _need(r, "name", str, "a string", at)
+      _need(r, "body", array, "an array of blocks", at)
+      (namecost(r.name, ""),) + if r.body.len() > 0 { (_f-body(r.body, at),) } else { () }
+    }).flatten()
+    heading(level: 1, c.title)
+    parbreak()
+    balanced-columns(whole: true, ((intro,) + rules).filter(x => x != none).join(parbreak()))
+  } else if c.kind == "lore" {
+    _need(c, "spells", array, "an array of spells", where)
+    if c.spells.len() == 0 { panic(where + ": spells needs at least one spell") }
+    lore(c.title, intro: intro, c.spells.enumerate()
+      .map(((j, s)) => _spell-data(s, where + ", spell " + str(j + 1), body: _f-body))
+      .join(parbreak()))
+  } else if c.kind == "upgrades" {
+    _need(c, "upgrades", array, "an array of upgrades, empty if all are in groups", where)
+    let parts = ()
+    if "prose" in c { parts.push(_f-body(c.prose, where + ", prose")) }
+    parts += _f-upgrades(c.upgrades, where)
+    if "groups" in c {
+      _need(c, "groups", array, "an array of groups", where)
+      for (j, g) in c.groups.enumerate() {
+        let at = where + ", group " + str(j + 1)
+        if _typeof(g) != dictionary { panic(at + " must be a dictionary") }
+        let at = if _typeof(g.at("name", default: none)) == str { "group " + g.name } else { at }
+        _closed(g, ("name", "note", "intro", "upgrades"), at)
+        _need(g, "name", str, "a string", at)
+        if "note" in g { _need(g, "note", str, "a string, set in italics", at) }
+        parts.push(group(g.name, note: if "note" in g { emph(g.note) }))
+        if "intro" in g {
+          _need(g, "intro", array, "an array of blocks", at)
+          parts.push(_f-body(g.intro, at + ", intro"))
+        }
+        _need(g, "upgrades", array, "an array of upgrades, empty if it has none", at)
+        parts += _f-upgrades(g.upgrades, at)
+      }
+    }
+    upgrade-chapter(c.title, intro: intro, parts.join(parbreak()))
+  } else if c.kind == "magic-items" {
+    _need(c, "sections", array, "an array of sections", where)
+    if c.sections.len() == 0 { panic(where + ": sections needs at least one section") }
+    magic-item-chapter(title: c.title, intro: intro)
+    let seen = ()
+    for (j, s) in c.sections.enumerate() {
+      parbreak()
+      let at = where + ", section " + str(j + 1)
+      if _typeof(s) != dictionary { panic(at + " must be a dictionary") }
+      let at = if _typeof(s.at("category", default: none)) == str { where + ", section " + s.category }
+        else { at }
+      _closed(s, ("category", "intro", "prose", "items"), at)
+      _need(s, "category", str, "one of " + MAGIC_ITEM_KINDS.join(", "), at)
+      if s.category not in MAGIC_ITEM_KINDS {
+        panic(at + ": category must be one of " + MAGIC_ITEM_KINDS.join(", "))
+      }
+      if s.category in seen { panic(at + ": category " + s.category + " is already a section") }
+      seen.push(s.category)
+      _need(s, "items", array, "an array of items", at)
+      if s.items.len() == 0 { panic(at + ": items needs at least one item") }
+      for k in ("intro", "prose") { if k in s { _need(s, k, array, "an array of blocks", at) } }
+      let items = s.items.enumerate().map(((n, item)) => _magic-item-data(item, s.category,
+        at + ", item " + str(n + 1), body: _f-body))
+      let prose = if "prose" in s { (_f-body(s.prose, at + ", prose"),) } else { () }
+      magic-item-section(s.category, first: j == 0,
+        intro: if "intro" in s { _f-body(s.intro, at + ", intro") },
+        (prose + items).join(parbreak()))
+    }
+  } else {
+    _need(c, "category", str, "one of " + UNIT_CATEGORIES.join(", "), where)
+    if c.category not in UNIT_CATEGORIES {
+      panic(where + ": category must be one of " + UNIT_CATEGORIES.join(", ") + ", not "
+        + repr(c.category))
+    }
+    if "solo" in c {
+      _need(c, "solo", bool, "true or false", where)
+      if c.category != "special-characters" {
+        panic(where + ": solo is for a special-characters chapter")
+      }
+    }
+    _need(c, "units", array, "an array of units", where)
+    if c.units.len() == 0 { panic(where + ": units needs at least one unit") }
+    let solo = c.category == "special-characters" and c.at("solo", default: true)
+    heading(level: 1, c.title)
+    parbreak()
+    c.units.enumerate().map(((j, u)) =>
+      _f-unit(u, j == 0, solo, singulars, where + ", unit " + str(j + 1))).join(parbreak())
+  }
+}
+
+// CREDITS as the entries they were: the first line a subtitle, the rest run-in heads.
+#let _f-credits(credits) = {
+  _need((credits: credits), "credits", array, "an array of credits", "credits")
+  heading(level: 1, "CREDITS")
+  parbreak()
+  credits.enumerate().map(((i, c)) => {
+    let at = "credits, credit " + str(i + 1)
+    if _typeof(c) != dictionary { panic(at + " must be a dictionary of head and lines") }
+    _closed(c, ("head", "lines"), at)
+    _need(c, "head", str, "a string", at)
+    let lines = _names(c.at("lines", default: none), "lines", at)
+    if lines.len() == 0 { panic(at + ": lines needs at least one line") }
+    let rest = lines.slice(1).map(l => namecost(l, "")).join()
+    unit(c.head, ..(if i == 0 { (first: true) } else { (:) }), subtitle: lines.first(),
+      ..(if rest != none { (before: rest) } else { (:) }))
+  }).join(parbreak())
+}
+
+#let faction(data, body) = {
+  if _typeof(data) != dictionary {
+    panic("faction: the data must be a dictionary of meta, chapters and credits, not "
+      + repr(_typeof(data)))
+  }
+  _closed(data, _FACTION_KEYS, "faction")
+  _need(data, "meta", dictionary, "a dictionary", "faction")
+  let m = data.meta
+  _closed(m, _FACTION_META_KEYS, "faction meta")
+  for k in ("slug", "army", "version", "based-on") { _need(m, k, str, "a string", "faction meta") }
+  for k in ("align", "cover") { if k in m { _need(m, k, str, "a string", "faction meta") } }
+  _need(data, "chapters", array, "an array of chapters", "faction")
+  _need(data, "credits", array, "an array of credits", "faction")
+  let titles = data.chapters.map(c => if _typeof(c) == dictionary { c.at("title", default: none) })
+  for (i, t) in titles.enumerate() {
+    if t != none and t in titles.slice(0, i) { panic("chapter " + t + ": no two chapters share a title") }
+  }
+  // The core troop types in the singular, as `troop-types` names a model.
+  let singulars = json("core-rules.json").at("troop-types").types.map(t => {
+    let p = t.name.split(" ").map(w => upper(w.first()) + lower(w.slice(w.first().len()))).join(" ")
+    if "singular" in t { t.singular } else if p.ends-with("s") { p.slice(0, -1) } else { p }
+  })
+  let army = m.army
+  [#book-meta(slug: m.slug, army: army, version: m.version, layout: "army",
+    ..(if "cover" in m { (cover: m.cover) } else { (:) }),
+    ..(if "align" in m { (align: m.align) } else { (:) }))]
+  book(title: "Warhammer Armies Revamped — " + army + " " + m.version, {
+    cover(title: army, subtitle: "Warhammer Armies Revamped · " + m.version,
+      art: if "cover" in m { "/assets/" + m.cover })
+    parbreak()
+    colophon((
+      [*Warhammer Armies Revamped: #army*, version #m.version — an unofficial,
+        non-commercial fan edition. It builds on *Warhammer Armies Project: #army*,
+        version #m.at("based-on"), written and freely distributed by Mathias Eliasson.],
+      [The rules text, army design and points values descend from his work and are
+        used with gratitude; where this edition departs from them, the changes are
+        its own and not his.],
+      [Warhammer, Warhammer Fantasy Battle and all associated names, races and
+        places are trademarks of Games Workshop Limited. This document is
+        unofficial and unaffiliated, and no challenge to their status is intended.],
+      [Typeset with Typst. Not for sale.],
+    ))
+    parbreak()
+    outline(title: [Contents], depth: 2)
+    for (i, c) in data.chapters.enumerate() {
+      parbreak()
+      _f-chapter(c, i, singulars)
+    }
+    if data.credits.len() > 0 {
+      parbreak()
+      _f-credits(data.credits)
+    }
+    body
+  })
 }

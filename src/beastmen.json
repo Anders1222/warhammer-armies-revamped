@@ -1,0 +1,3051 @@
+{
+  "meta": {
+    "slug": "beastmen",
+    "army": "Beastmen",
+    "version": "1.0",
+    "align": "destruction",
+    "cover": "covers/beastmen.png",
+    "based-on": "3.0"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in a Beastmen army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Beastmen units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "BEASTMEN BREEDS",
+          "body": [
+            "Beastmen are divided into Gors, Ungors, Centigors and Minotaurs. Characters may only join units of the same breed as themselves. In addition, Ungors do not cause Panic in any of the other breeds above."
+          ]
+        },
+        {
+          "name": "BLOODGREED",
+          "body": [
+            "Whenever a model with this special rule wins a round of close combat in which it has caused at least one unsaved Wound, it gains the Frenzy special rule until the end of the next close combat phase. However, they may never choose to Overrun. Bloodgreed has no effect against Animated Constructs, Daemons, Forest Spirits or Vampires."
+          ]
+        },
+        {
+          "name": "DRUNKEN",
+          "body": [
+            "Roll a D6 for each unit containing models with this special rule at the beginning of each of their turns and consult the table below to see what effect they have until the start of their next turn:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1-2", "Drunken Stupor: The unit is subject to the\nStupidity special rule."],
+                ["3-4", "Drunken Frenzy: The unit is subject to the\nFrenzy special rule."],
+                ["5-6", "Drunken Bravado: The unit is subject to the\nStubborn special rule."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MARKS OF CHAOS",
+          "body": [
+            "Several characters and regiments in the Beastmen army have, or can purchase, one of the four Marks of Chaos detailed below. A character with a Mark of Chaos cannot join a unit that has a different Mark of Chaos. A character with a Mark of Chaos cannot join a unit that has already been joined by a character that has a different Mark of Chaos.",
+            {
+              "list": [
+                [{"strong": "Mark of Khorne:"}, " Models with the Mark of Khorne have the Frenzy special rule."],
+                [{"strong": "Mark of Nurgle:"}, " Models with the Mark of Nurgle add +1 to their Toughness."],
+                [{"strong": "Mark of Slaanesh:"}, " Models with the Mark of Slaanesh have the Immunity (Psychology) special rule and may re-roll the lowest dice on their charge and pursuit distances."],
+                [{"strong": "Mark of Tzeentch:"}, " Models with the Mark of Tzeentch have the Magical Ward (6+) and Magic Resistance (1) special rules."]
+              ],
+              "tight": false
+            }
+          ]
+        },
+        {
+          "name": "PRIMAL FURY",
+          "body": [
+            "At the beginning of each round of close combat, each engaged unit with the Primal Fury special rule must take a Leadership test. If the test is passed, that unit gains the Hatred special rule until the end of the close combat phase. In addition, if they passed the Leadership test and rolled a double, they also gain the Frenzy special rule until the end of the close combat phase."
+          ]
+        },
+        {
+          "name": "TUSKER CHARGE",
+          "body": [
+            "Models with this special rule have the Mighty Blow (1) special rule in any turn that they charge."
+          ]
+        },
+        {
+          "name": "UNRULY",
+          "body": [
+            "All models with this special rule follow the Berserk Rage rules from Frenzy. In addition, if they are forced to charge as a result of a failed Berserk Rage test, they may re-roll failed charge distance results."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF THE WILD",
+      "spells": [
+        {
+          "name": "PRIMAL ONSLAUGHT",
+          "level": "Lore Attribute",
+          "body": [
+            "Each time a spell from the Lore of the Wild is successfully cast, all friendly units with the Primal Fury special rule within 6\" gain a +1 Leadership bonus to their Primal Fury tests in the following close combat phase. This bonus is cumulative."
+          ]
+        },
+        {
+          "name": "BESTIAL SURGE",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Bestial Surge"}, " is a ", {"strong": "conveyance"}, " spell that targets all friendly units within 6\". If cast, all units will immediately make a move straight forward following the rules for Random Movement (D6+1)."]
+          ]
+        },
+        {
+          "name": "TITANIC FURY",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Titanic Fury"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains the Mighty Blow (1) special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "VILETIDE",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Viletide is"}, " a ", {"strong": "magic missile"}, " with a range of 24\" that inflicts 5D6 Strength 1 hits."]
+          ]
+        },
+        {
+          "name": "BRAY-SCREAM",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Bray-Scream"}, " is a ", {"strong": "direct damage"}, " spell. The caster makes a Breath Weapon Attack with Strength 4. This may be cast in close combat, following the normal rules for Breath Weapons."]
+          ]
+        },
+        {
+          "name": "PRIMAL DOMINANCE",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Primal Dominance"}, " is a ", {"strong": "hex"}, " spell with a range of 24\" that targets a Monstrous Creature or Monster. The model suffers -D3 Attacks and cannot use the Impact Hits or Stomp special rules until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "VICIOUS STRANGLETHORNS",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Vicious Stranglethorns"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit suffer -D3 to all its Movement until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "WILD RAMPAGE",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Wild Rampage"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, every time a model in the target unit makes a successful To Hit roll in close combat, they may immediately make an additional Attack. These additional attacks cannot generate further attacks."]
+          ]
+        },
+        {
+          "name": "DEVOLVE",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Devolve"}, " is a ", {"strong": "hex"}, " spell that targets all enemy units within 12\". All target units must pass a Leadership test or suffer a number of wounds equal to the amount the test was failed by with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "RUINER OF THE WROUGHT",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Ruiner of the Wrought"}, " is a ", {"strong": "direct damage"}, " spell that targets all enemy Chariots, Shrines and War Machines within 24\" of the caster's front arc. All targets suffer D6 Strength 7 Hits."]
+          ]
+        },
+        {
+          "name": "TRAITOR-KIN",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Traitor-kin"}, " is a ", {"strong": "hex"}, " spell that targets all enemy Cavalry, Monstrous Cavalry, Chariots, ridden Monstrous Creatures and Monsters as well as War Beasts/Monstrous Beasts/Monsters with the Mixed Unit special rule within 12\". All affected models will suffer a number of hits equal to the Attacks characteristics of their mount(s), using its Strength and the Toughness of the rider. In the case of Mixed Units, only the handlers are targeted, and only by models in base contact (in the case of Skirmishers, calculate this as if the models were ranked up in combat). Any armour save bonuses from the beast’s Natural Armour, barding etc, have no effect."]
+          ]
+        },
+        {
+          "name": "MANTLE OF GHOROK",
+          "level": 4,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Mantle of Ghorok"}, " is an ", {"strong": "augment"}, " spell with a range of 12\" that can be cast on a friendly Character, including the Wizard itself. The character (but not any mount) gains +D6 Strength and +D6 Attacks (both to a maximum of 10) until the start of the caster's next magic phase. Additionally, if one or more 6's are rolled for the result above, the model also suffers a Strength 5 Hit with no saves of any kind possible."]
+          ]
+        },
+        {
+          "name": "TENDRILS OF ATROPHY",
+          "level": 4,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Tendrils of Atrophy"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, all models attacking the unit gains +1 To Wound, and any armour saves taken by it suffer a -1 penalty."]
+          ]
+        },
+        {
+          "name": "SAVAGE DOMINION",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Savage Dominion"}, " is a ", {"strong": "summoning"}, " spell. The Wizard may summon a Ghorgon, Jabberslythe or Chaos Giant with its base touching any table edge. Every time the beast suffers a Wound, the Wizard that summoned it must pass a Toughness test or suffer a Wound with no saves allowed. Only one monster may be summoned by the same Wizard at any one time."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF CHAOS",
+      "spells": [
+        {
+          "name": "BOON OF CHAOS",
+          "level": "Lore Attribute",
+          "body": [
+            "Whenever a Wizard successfully cast a spell from the Lore of Chaos, the Wizard’s Weapon Skill, Toughness and Leadership are increased by 1 until the start of their next Magic phase."
+          ]
+        },
+        {
+          "name": "THE SUMMONING",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "The Summoning"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes 2D6 Strength 3 hits with the Armour Piercing (1) special rule."]
+          ]
+        },
+        {
+          "name": "DAEMONIC FAMILIARS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Daemonic Familiars"}, " is a ", {"strong": "hex"}, " spell that targets one unit in base contact with the Wizard. The target suffer 2D6 Strength 2 hits with the Ignores Armour saves special rule."]
+          ]
+        },
+        {
+          "name": "GIFT OF CHAOS",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Gift of Chaos"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 12\". Each target suffers D6 Strength 3 Hits."]
+          ]
+        },
+        {
+          "name": "VEIL OF GLOOM",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Veil of Gloom"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains a Magical Ward (5+) against missile attacks until the start of your next Magic phase."]
+          ]
+        },
+        {
+          "name": "VISION OF TORMENT",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Vision of Torment"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target must pass a Psychology test or be unable to voluntarily move or shoot until the start of the caster's next turn."]
+          ]
+        },
+        {
+          "name": "WINDS OF CHAOS",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Winds of Chaos"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target suffers -2 to their Movement until the start of the caster's next turn."]
+          ]
+        },
+        {
+          "name": "BINDING DAMNATION",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Binding Damnation"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target suffers -3 to their Weapon Skill and Ballistic Skill (to a minimum of 1) until the start of the caster's next turn."]
+          ]
+        },
+        {
+          "name": "MASK OF DARKNESS",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Mask of Darkness"}, " is a ", {"strong": "conveyance"}, " spell with a range of 12\". The target is immediately picked up and may be moved to any point on the battlefield within 12\" of its original position, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "VEIL OF CORRUPTION",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Veil of Corruption"}, " is a ", {"strong": "direct damage"}, " spell. Place the large round template anywhere within 24\" – it then scatters D6\". All models hit by the template suffer a Strength 3 hit."]
+          ]
+        },
+        {
+          "name": "RUINOUS VIGOUR",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Ruinous Vigour"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains +1 Movement, Toughness and Initiative until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "CHAOTIC CONDUIT",
+          "level": 4,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Chaotic Conduit"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains +1 To Hit and To Wound in close combat until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "SPITE-TONGUE CURSE",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Spite-tongue Curse"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\" that causes 3D6 Strength 5 hits. However, if the spell fails to reach its casting value, the caster suffers 1 Wound which Ignores Armour Saves."]
+          ]
+        },
+        {
+          "name": "VORTEX OF CHAOS",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Vortex Of Chaos"}, " is a ", {"strong": "magical vortex"}, " that uses the large round template. Any model touched by the template at any point during its move suffer a Strength 4 hit."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF NURGLE",
+      "spells": [
+        {
+          "name": "BLOATED WITH DISEASE",
+          "level": "Lore Attribute",
+          "body": [
+            "Whenever a Wizard successfully cast a spell from the Lore of Nurgle, roll a D6 after resolving the spell's effect(s). On the roll of a 6, the Wizard or one friendly Character within 6\" gain +1 Wound for the remainder of the game."
+          ]
+        },
+        {
+          "name": "STREAM OF CORRUPTION",
+          "level": "Signature Spell",
+          "cast": "7+",
+          "body": [
+            [{"emph": "Stream of Corruption"}, " is a ", {"strong": "direct damage"}, " spell. The caster makes a Breath Weapon Attack. This may be cast in close combat, following the normal rules for Breath Weapons. All models Hit must pass a Toughness test or suffer a Wound with the Ignores Armour saves special rule."]
+          ]
+        },
+        {
+          "name": "MIASMA OF PESTILENCE",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Miasma of Pestilence"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster’s next Magic phase, all enemy units in base contact with the target unit reduce their Weapon Skill and Initiative by 1 (to a minimum of 1)."]
+          ]
+        },
+        {
+          "name": "BLADES OF PUTREFACTION",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Blades of Putrefaction"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit’s close combat attacks gain the Poisoned Attacks special rule until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "MAGNIFICIENT BUBOUES",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Magnificent Buboes"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that targets a single enemy model (even a character in a unit). The target suffers one Wound which Ignores Armour saves."]
+          ]
+        },
+        {
+          "name": "CURSE OF THE LEPER",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Curse of the Leper"}, " is an ", {"strong": "augment/hex"}, " spell with a range of 24\". If cast on a friendly unit, it increases the target unit’s Toughness by 1 until the start of the caster's next Magic phase. If cast on an enemy unit, it reduces the target unit’s Toughness by 1 (to a minimum of 1) until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "PLAGUE SQUALL",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Plague Squall"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". Place the large round template with the centre anywhere within this range; it scatters like a stone thrower. If a misfire is rolled, the caster suffers 1 Wound which Ignores Armour Saves. Any model hit suffers a Strength 1 Hit with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "RANCID VISITATIONS",
+          "level": 2,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Rancid Visitations"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that inflicts D6 Strength 5 hits. The target unit must then immediately pass a Toughness test or suffer a further D6 hits. The target must keep taking Toughness tests until it passes, or is removed as a casualty."]
+          ]
+        },
+        {
+          "name": "ROTBOMB",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Rotbomb"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target's armour save is lowered by two points for the rest of the game. Rotbomb can be repeatedly cast on the same target, reducing its armour save by a further -2 each time."]
+          ]
+        },
+        {
+          "name": "CLOYING QUAGMIRE",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Cloying Quagmire"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". All models in the unit must take an Initiative test. Those that fail must then take an armour save. If passed, they are removed as casualties, with no saves allowed. Models without armour count as passing on a 6. This spell has no effect on models with the Fly, Ethereal or Strider special rules."]
+          ]
+        },
+        {
+          "name": "FLESHY ABUNDANCE",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Fleshy Abundance"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster’s next Magic phase, the target has the Regeneration (5+) special rule (to a maximum of a 3+ save for Daemons of Nurgle)."]
+          ]
+        },
+        {
+          "name": "GRANDFATHER NURGLE'S CIRCLE OF LIFE",
+          "level": 4,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Grandfather Nurgle's Circle of Life"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" that causes D6 hits that wound on a 4+ with the Ignores Armour Saves special rule. For each unsaved Wound caused, one friendly unit within 6\" of the caster instantly recovers 1 Wounds' worth of models slain earlier in the battle, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "PLAGUE WIND",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            ["Remains in play. ", {"emph": "Plague Wind"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move must pass a Toughness test or suffer a single Wound with the Ignores Armour Saves special rule."]
+          ]
+        },
+        {
+          "name": "ROT, GLORIOUS ROT",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Rot, Glorious Rot"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 18\". Each target suffers D6 Strength 3 Hits with the Ignores Armour Saves special rule."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF SLAANESH",
+      "spells": [
+        {
+          "name": "BLISS IN TORMENT",
+          "level": "Lore Attribute",
+          "body": [
+            "Whenever a Wizard successfully cast a spell from the Lore of Slaanesh on an enemy unit, the target suffers D6 Strength 3 Hits after resolving all effects of the spell."
+          ]
+        },
+        {
+          "name": "LASH OF SLAANESH",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Lash of Slaanesh"}, " is a ", {"strong": "direct damage"}, " spell. Extend a straight line, 24\" in length, within the caster’s forward arc and directly from their base. Each model in the way (determined using the line template) suffers a Strength 4 hit with the Armour Piercing (1) special rule. Any unit that suffers a casualty from this spell may not march in its next Movement phase."]
+          ]
+        },
+        {
+          "name": "HYSTERICAL FRENZY",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            ["Remains in play. ", {"emph": "Hysterical Frenzy"}, " is an ", {"strong": "augment/hex"}, " spell with a range of 24\". While the spell is in effect, the target gains the Frenzy special rule (which is not lost if the unit is defeated in close combat) and suffers D6 Strength 3 hits at the end of each of the caster’s Magic phases."]
+          ]
+        },
+        {
+          "name": "PAVANE OF SLAANESH",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Pavane of Slaanesh"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\" that targets a single enemy model (even a character in a unit). If successfully cast, the target must pass a Leadership test on their own unmodified Leadership or suffer 1 Wound which Ignores Armour Saves for every point they failed the test by."]
+          ]
+        },
+        {
+          "name": "SUCCOUR OF CHAOS",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Succour of Chaos"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains the Always Strikes First special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "TITILLATING DELUSIONS",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            ["Remains in Play. Titillating Delusions is a ", {"strong": "hex"}, " spell with a range of 24\". Place a marker (this has a Line of Sight value of 1) within 24\". While the spell is in effect, the target must pass a Leadership test at the start of each of their Movement phases or be forced to move towards the target as quickly as possible. The spell is automatically dispelled as soon as the unit reaches the marker or loses Line of Sight to it."]
+          ]
+        },
+        {
+          "name": "SLOTHFUL STUPOR",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Slothful Stupor"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target suffers -2 Leadership and gains the Stupidity special rule until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "ACQUIESCENCE",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Acquiescence"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit is subject to the Always Strikes Last and Random Movement (D6) special rules until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "DELICIOUS EXCRUCIATION",
+          "level": 3,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Delicious Excruciation"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, all models in the target are automatically Hit in close combat and gain the Unbreakable special rule."]
+          ]
+        },
+        {
+          "name": "SLICING SHARDS",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Slicing Shards"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that inflicts D6 Strength 4 hits with the Armour Piercing (1) special rule. The target must then immediately pass a Leadership test or suffer a further D6 hits. The target must keep taking Leadership tests until it passes, or is removed as a casualty."]
+          ]
+        },
+        {
+          "name": "PHANTASMAGORIA",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Phantasmagoria"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster’s next Magic phase, the target unit must roll an additional D6 whenever it takes a Leadership test, discarding the lowest result rolled."]
+          ]
+        },
+        {
+          "name": "CACOPHONIC CHOIR",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Cacophonic Choir"}, " is a ", {"strong": "hex"}, " spell with a range of 12\". The target takes 3D6 hits that wound on a 4+ which Ignores Armour saves. If at least one unsaved Wound is caused, the target is subject to the Always Strikes Last and Random Movement (D6) special rules until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "ECSTATIC SEIZURES",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Ecstatic Seizures"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\". All models in the target unit must pass a Strength test or suffer 1 Wound which Ignores Armour Saves."]
+          ]
+        },
+        {
+          "name": "SONG OF SEDUCTION",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Song of Seduction"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in effect, this unit is wholly under the caster's control. It may move and shoot (but not charge, cast spells or channel dice) during the enemy's turn as if it were your own unit. At the end of each subsequent Magic phase, the unit must take a Leadership test. If passed, the spell is dispelled. The spell is immediately dispelled if the unit becomes engaged in close combat."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF TZEENTCH",
+      "spells": [
+        {
+          "name": "BOON OF MAGIC",
+          "level": "Lore Attribute",
+          "body": [
+            "When a spell from the Lore of Tzeentch is successfully cast you may add a Power Dice to your pool for each natural 6 that was rolled to cast the spell, after resolving the spell's effect(s)."
+          ]
+        },
+        {
+          "name": "BLUE FIRE OF TZEENTCH",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Blue Fire of Tzeentch"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes D6 Strength D6+1 hits with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "BALEFUL TRANSMOGRIFICATION",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Baleful Transmogrification"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". The target suffers D3 Strength D6 Hits which Ignores Armour Saves. If a 3 is rolled for the number of Hits, it suffers an additional D3 hits."]
+          ]
+        },
+        {
+          "name": "BOON OF TZEENTCH",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Boon of Tzeentch"}, " is an ", {"strong": "augment"}, " spell that is cast on the Wizard itself. The Wizard immediately gains D3+1 Power dice, that only they may use."]
+          ]
+        },
+        {
+          "name": "PANDEMONIUM",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Pandemonium"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster’s next Magic phase, the target unit must use the lowest Leadership value in the unit (including that of mounts) and cannot benefit from the Inspiring Presence or Hold Your Ground! abilities."]
+          ]
+        },
+        {
+          "name": "PINK FIRE OF TZEENTCH",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Pink Fire of Tzeentch"}, " is a ", {"strong": "direct damage"}, " spell. Place the teardrop-shaped template with its narrow end touching the front of the Wizard’s base and the large end aimed at the target. Roll 2D6 and move the template directly forwards the number of inches indicated. All models underneath the template suffer a Strength D6+1 hit (roll once and apply the result to all models) with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "BOLT OF CHANGE",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Bolt of Change"}, " is a ", {"strong": "magic missile"}, " with a range of 24\". It inflicts a single Strength D6+4 hit with the Multiple Wounds (D3), Ignores Armour Saves and Flaming Attacks special rules, and then penetrates ranks in the same manner as a shot from a bolt thrower."]
+          ]
+        },
+        {
+          "name": "SHIELD OF FATE",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Shield of Fate"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target may re-roll armour and Ward save rolls of 1 until the start of the caster’s next Magic phase."]
+          ]
+        },
+        {
+          "name": "FOLD REALITY",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Fold Reality"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit instantly recovers D3+1 Wounds' worth of models slain earlier in the battle, just like a summoning spell. However, if a 1 is rolled, the target suffers D3+1 Wounds with no saves allowed instead."]
+          ]
+        },
+        {
+          "name": "GLEAN MAGIC",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Glean Magic"}, " is a ", {"strong": "hex"}, " spell that targets a single enemy Wizard within 18\". The caster and the target both roll a D6 and add their Wizard level to the score. If the caster rolls higher, the target suffers a Strength 4 hit with the Flaming Attacks special rule and loses one Wizard level (along with one spell). The caster gains access to this spell (unless it is a ", {"strong": "summoning"}, " spell) and can cast it themselves for the remainder of the game (using Boon of Magic as the Lore Attribute)."]
+          ]
+        },
+        {
+          "name": "TZEENTCH'S FIRESTORM",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Tzeentch's Firestorm"}, " is a ", {"strong": "direct damage"}, " spell. Place the small round template anywhere within 30\" – it then scatters D3\". All models hit by the template suffer a Strength D6+1 hit (roll once and apply the result to all models) with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "DAEMONFIRE VORTEX",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            ["Remains in play. ", {"emph": "Daemonfire Vortex"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template at any point during its move suffers a Strength D6+1 hit (roll once for each unit and apply the result to all models in that unit) with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "TREASON OF TZEENTCH",
+          "level": 4,
+          "cast": "14+",
+          "body": [
+            [{"emph": "Treason of Tzeentch"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". All models in the unit immediately make a number of close combat attacks equal to the models' Attack characteristic (in addition to any extra Attacks from weapons) against the unit itself. Roll To Hit, To Wound and take saves as normal. The caster may choose which of the unit's weapons is used for these attacks. Parry or Dodge save does not apply, and neither do any special rules that only applies in the first round of close combat."]
+          ]
+        },
+        {
+          "name": "INFERNAL GATEWAY",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Infernal Gateway"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". The target suffers 2D6 Strength 2D6 hits with the Flaming Attacks special rule. Roll for the Strength first. If an 11 or 12 is rolled when determining the spell’s Strength value, the hits are resolved at Strength 10, and the unit suffers 3D6 hits rather than 2D6."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "MUTATIONS & TRAITS",
+      "intro": [
+        [{"strong": "Below are Mutations & Traits that can be bought for your characters. Each can only be chosen once per army, and no model may choose more than three."}]
+      ],
+      "upgrades": [
+        {
+          "name": "CROWN OF HORNS",
+          "cost": 30,
+          "only": "General",
+          "body": [
+            "The character gains a Magical Ward (5+). In addition, any unit they join gains +1 to any Rally attempts they make."
+          ]
+        },
+        {
+          "name": "ROARING BRUTE",
+          "cost": 30,
+          "body": [
+            "Enemy units within 6\" of this character suffer -1 to their Leadership."
+          ]
+        },
+        {
+          "name": "EATER OF HEROES",
+          "cost": 25,
+          "body": [
+            "The character may re-roll To Hit and To Wound when fighting in challenges."
+          ]
+        },
+        {
+          "name": "RUNE OF THE BEAST ASCENDANT",
+          "cost": 25,
+          "only": "Beastlord or Wargor",
+          "body": [
+            "Friendly units of Gors, Ungors and Bestigors within 6\" of the character gain +1 Leadership."
+          ]
+        },
+        {
+          "name": "INDOMITABLE BEAST",
+          "cost": 20,
+          "body": [
+            "The character gains +1 Wound."
+          ]
+        },
+        {
+          "name": "GNARLED HIDE",
+          "cost": 15,
+          "body": [
+            "The character gains the Natural Armour (5+) special rule."
+          ]
+        },
+        {
+          "name": "ORACLE OF THE DARK TONGUE",
+          "cost": 15,
+          "body": [
+            "Enemy units in base contact with this character cannot use the Inspiring Presence special rule."
+          ]
+        },
+        {
+          "name": "RAMPANT JUGGERNAUT",
+          "cost": 15,
+          "body": [
+            "The character gains the Devastating Charge and Mighty Blow (1) special rules in any turn that they make a successful charge."
+          ]
+        },
+        {
+          "name": "MANY-LIMBED FIEND",
+          "cost": 15,
+          "body": [
+            "The character gains +1 Attack."
+          ]
+        },
+        {
+          "name": "MUSCULAR MONSTROSITY",
+          "cost": 15,
+          "body": [
+            "The character gains +1 Strength."
+          ]
+        },
+        {
+          "name": "GORGER",
+          "cost": 10,
+          "body": [
+            "Every time the character rolls a 6 To Wound and slays a model, they regain one Wound lost previously during the game."
+          ]
+        },
+        {
+          "name": "GOUGE-TUSKS",
+          "cost": 10,
+          "body": [
+            "The character gains the Armour Piercing (1) special rule."
+          ]
+        },
+        {
+          "name": "RUNE OF THE INSATIABLE BEAST",
+          "cost": 10,
+          "body": [
+            "The character can re-roll To Wound rolls of 1 in Close Combat."
+          ]
+        },
+        {
+          "name": "RUNE OF THE TRUE BEAST",
+          "cost": 10,
+          "body": [
+            "War Beasts, Swarms and any mounts are not allowed to target the character in close combat, although any riders may attack as normal."
+          ]
+        },
+        {
+          "name": "SLUG-SKIN",
+          "cost": 10,
+          "body": [
+            "All enemy models in base contact with the character at the start of any round of close combat suffer a Strength 2 hit with the Poisoned Attacks special rule."
+          ]
+        },
+        {
+          "name": "MALEVOLENT DESPOILER",
+          "cost": 5,
+          "body": [
+            "Enemy units in combat with this character gain no benefits from fighting behind Obstacles."
+          ]
+        },
+        {
+          "name": "SHADOW-HIDE",
+          "cost": 5,
+          "only": "Model on foot",
+          "body": [
+            "Enemy models targeting the character with missile attacks suffer a -1 To Hit modifier."
+          ]
+        },
+        {
+          "name": "UNCANNY SENSES",
+          "cost": 5,
+          "body": [
+            "The character gains +2 Initiative."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Beastmen. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "AXES OF KHORGOR",
+              "cost": 40,
+              "type": "Two hand weapons",
+              "body": [
+                "The bearer may re-roll all failed rolls To Hit and To Wound in close combat. In addition, he gains the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "name": "AXE OF MEN",
+              "cost": 40,
+              "body": [
+                "The Axe of Men gives the wielder the Killing Blow special rule. In addition, if the bearer kills an enemy character in a challenge, they and any unit they are with gain the Stubborn and Terror special rule for as long as they remain with the unit."
+              ]
+            },
+            {
+              "name": "THE BLACK MAUL",
+              "cost": 40,
+              "body": [
+                "The Black Maul adds +2 to the bearer's Strength and gives him the Frenzy special rule. In addition, the weapon ignores any rules that would otherwise destroy the weapon."
+              ]
+            },
+            {
+              "name": "SLAUGHTERER'S BLADE",
+              "cost": 40,
+              "type": "Great weapon",
+              "only": "Model on foot",
+              "body": [
+                "For each wound inflicted with the Slaughterer's Blade, roll a D6 immediately. Each roll of a 4+ heals one lost Wound to the bearer (up to their starting Wounds total). Wounds regained in this way do not count towards combat resolution."
+              ]
+            },
+            {
+              "name": "HUNTING SPEAR",
+              "cost": 35,
+              "type": "Spear",
+              "body": [
+                "The Hunting Spear can be thrown following the rules for javelins with a range of 24\" each Shooting phase. Resolve each hit like a Hit from a bolt thrower."
+              ]
+            },
+            {
+              "name": "THE STEEL-CLAWS",
+              "cost": 35,
+              "type": "Two hand weapons",
+              "body": [
+                "The Steel-Claws confer an extra D3 Attacks to the wielder rather than 1 (roll at the beginning of each round of close combat). If a natural 6 is rolled when determining the number of attacks, all the bearer's attacks that round gain the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "name": "THE BRASS CLEAVER",
+              "cost": 30,
+              "body": [
+                "The Brass Cleaver gives the wielder +1 Attack for each enemy model in base contact. In a challenge, it only confers +1 Attack."
+              ]
+            },
+            {
+              "name": "MANGELDER",
+              "cost": 30,
+              "body": [
+                "The bearer gains the Terror special rule. In addition, any model wounded by this weapon loses 1 point of Leadership for each Wound it suffers."
+              ]
+            },
+            {
+              "name": "PRIMEVAL CLUB",
+              "cost": 30,
+              "body": [
+                "When rolling To Wound, the owner's Strength is treated as equal to the unmodified Leadership value of the target model. This affects any armour saves the model might be required to take as well."
+              ]
+            },
+            {
+              "name": "GREAT FANG",
+              "cost": 25,
+              "body": [
+                "The wielder of Great Fang gain +1 To Wound, and enemies must re-roll successful Armour saves."
+              ]
+            },
+            {
+              "name": "HERDSTONE AXE",
+              "cost": 25,
+              "body": [
+                "If the wielder of this weapon successfully Wounds an enemy model, roll a D6 after resolving all their attacks. On a 5+, that model is automatically slain with no saves allowed."
+              ]
+            },
+            {
+              "name": "STONECRUSHER MACE",
+              "cost": 25,
+              "type": "Great weapon",
+              "body": [
+                "The Mace always wounds on a 2+. Armour saves are taken using the wielder's normal Strength. Against Buildings, Chariots, Shrines and War Machines, the wielder has the Multiple Wounds (D6) special rule."
+              ]
+            },
+            {
+              "name": "VOLCANIC AXE",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains the Flaming Attacks special rule. In addition, each time you roll a natural 6 To Hit with this weapon, that attack automatically Wounds with the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "AXE OF MORGHUR",
+              "cost": 15,
+              "body": [
+                "No Magical Ward saves can be taken against Wounds caused by this weapon."
+              ]
+            },
+            {
+              "name": "EVERBLEED",
+              "cost": 15,
+              "body": [
+                "Every time an enemy model suffers an unsaved wound from Everbleed, roll a D6. On the result of a 4+, the enemy loses an additional wound, with no saves of any kind allowed, and you must roll again. Keep on rolling as long as the result is a 4+."
+              ]
+            },
+            {
+              "name": "JAGGED DAGGER",
+              "cost": 10,
+              "only": "Wizard",
+              "body": [
+                "Every enemy model killed in close combat by the bearer of the Jagged Dagger generates an additional Power or Dispel dice that can be used in the next Magic phase."
+              ]
+            },
+            {
+              "name": "SCIMITAR OF SKULTAR",
+              "cost": 5,
+              "body": [
+                "All To Wound rolls of 6 with the Scimitar of Skultar have the Ignores Armour Saves special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "TROLLHIDE ARMOUR",
+              "cost": 35,
+              "type": "Light armour",
+              "body": [
+                "Trollhide Armour gives the wearer the Regeneration (4+) special rule."
+              ]
+            },
+            {
+              "name": "SLITHERWRACK HELM",
+              "cost": 30,
+              "body": [
+                "6+ armour save. All enemy units in base contact with the bearer are subject to the Always Strikes Last special rule in the first round of Close Combat."
+              ]
+            },
+            {
+              "name": "RAMHORN HELM",
+              "cost": 15,
+              "body": [
+                "6+ armour save. For every armour save the wearer passes, the bearer may immediately make a bonus attack at his basic Strength."
+              ]
+            },
+            {
+              "name": "BLACKENED PLATE",
+              "cost": 15,
+              "type": "Medium armour",
+              "body": [
+                "The wearer of the Blackened Plate gains the Immunity (Flaming Attacks) special rule. Any unit he joins gains a Magical Ward (4+) against non- physical Flaming Attacks."
+              ]
+            },
+            {
+              "name": "BLADE-BLUNTER ARMOUR",
+              "cost": 15,
+              "type": "Medium armour",
+              "body": [
+                "At the end of each round of close combat, roll a D6 for each magic weapon that Hit the wearer of the armour. On the result of a 2+, the enemy item loses its special rules and ceases to count as a magic weapon. Instead it will count as a normal weapon of its type for the remainder of the battle."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "BLACKENED TALISMAN OF CHAOS",
+              "cost": 50,
+              "body": [
+                "Whenever an enemy spell is casting within 12\" of the bearer of this item, deduct the highest roll from the result."
+              ]
+            },
+            {
+              "name": "THE FESTERPELT",
+              "cost": 40,
+              "body": [
+                "At the start of each turn, the bearer of this item automatically restores 1 Wound suffered earlier during game."
+              ]
+            },
+            {
+              "name": "FUR OF SHARRGU",
+              "cost": 35,
+              "body": [
+                "This Fur gives the wearer the Magical Ward (5+). In addition, they gain the Natural Armour (6+) special rule against missile attacks."
+              ]
+            },
+            {
+              "name": "PELT OF THE SHADOWGAVE",
+              "cost": 30,
+              "body": [
+                "All shooting attacks directed at the bearer or the unit he is with suffer -1 To Hit. Enemy spells that target the bearer or the unit he is with suffer -2 to cast."
+              ]
+            },
+            {
+              "name": "RUINOUS ICON",
+              "cost": 30,
+              "body": [
+                "Each time an enemy spell is cast on the bearer of this item or their unit, roll a D6. On a 4+, the spell is automatically dispelled."
+              ]
+            },
+            {
+              "name": "EYE OF NIGHT",
+              "cost": 25,
+              "body": [
+                "The Eye of Night gives the bearer and any unit they join the Magic Resistance (2) special rule. In addition, if an enemy Wizard within 24\" suffers a Miscast, you may force them to re-roll the result on the Miscast table."
+              ]
+            },
+            {
+              "name": "GLYPH-ETCHED TALISMAN",
+              "cost": 20,
+              "body": [
+                "The bearer of this item channels dispel dice in the same manner as a Level 2 Wizard. This has no effect on a model that already is a Wizard."
+              ]
+            },
+            {
+              "name": "PELT OF THE DARK YOUNG",
+              "cost": 10,
+              "body": [
+                "The Pelt of the Dark Young gives the wearer the Magic Resistance (1) and Natural Armour (6+) special rules."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "SHARD OF THE HERD STONE",
+              "cost": 50,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                ["This item may be used at the start of any of your Magic phases. When used, place a Herdstone (see Mystical Monuments in the ", {"emph": "Warhammer Rulebook"}, "), no more than 3\" in diameter, within 6\" of the Wizard. Beastmen units within 6\" of a Herdstone have the Armour Piercing (1) special rule. Each friendly Beastman Wizard within 12\" of the herdstone generates an additional power dice."]
+              ]
+            },
+            {
+              "name": "SKULL OF RARKOS",
+              "cost": 40,
+              "type": "Relic",
+              "body": [
+                "All friendly Beastman Wizards within 12\" (including the bearer himself) gain a +1 casting bonus."
+              ]
+            },
+            {
+              "name": "CHALICE OF DARK RAIN",
+              "cost": 35,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "At the beginning of the enemy Shooting phase, the bearer can summon a storm of mud and worms with which to blind his enemies. For the rest of the phase, all enemy missile units are at -1 To Hit. Weapons or attacks that do not use Ballistic Skill may only fire on the roll of a 4+."
+              ]
+            },
+            {
+              "name": "STAFF OF DARKOTH",
+              "cost": 35,
+              "type": "Staff",
+              "bound": true,
+              "body": [
+                ["The Staff of Darkoth contains the ", {"emph": "Viletide"}, " spell from the Lore of the Wild."]
+              ]
+            },
+            {
+              "name": "BLEATING GNARLSTAFF",
+              "cost": 25,
+              "type": "Staff",
+              "body": [
+                "At the start of each of your Magic phases, pick one terrain feature within 18\" of the bearer. Any enemy unit within 6\" of that terrain feature suffer D6 Strength 4 Hits."
+              ]
+            },
+            {
+              "name": "DAEMON HEART",
+              "cost": 25,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item may be used when attempting to dispel. It automatically gives you a number of dispel dice equal to the amount of power dice used to cast the spell."
+              ]
+            },
+            {
+              "name": "THE PLAGUE CHALICE",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "Mark of Nurgle only. The Shaman may drink from the Plague Chalice at the start of his Magic phase. He suffers an immediate Strength 4 hit that ignores all saves. For the remainder of that Magic phase, any spell casting attempt by the Shaman that includes any double (except 1's) on the initial roll gives the caster another free power dice to the casting attempt."
+              ]
+            },
+            {
+              "name": "HAGTREE FETISH",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "Choose an enemy unit within 24\" at the start of each Magic phase. Any failed To Wound rolls made during the Magic phase against that unit may be re- rolled."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "TANGLEHORN FAMILIARS",
+              "cost": 40,
+              "one-use": true,
+              "body": [
+                "This can be used at the start of any enemy Magic phase. Pick one Wizard within 18\", that Wizard cannot cast any spells this turn."
+              ]
+            },
+            {
+              "name": "HORN OF THE FIRST BEAST",
+              "cost": 35,
+              "only": "Beastlords and Wargors",
+              "body": [
+                "All friendly units within 12\" of the bearer of the Horn of the Great Beast may re-roll failed Primal Fury tests."
+              ]
+            },
+            {
+              "name": "HORN OF THE GREAT HUNT",
+              "cost": 35,
+              "bound": {"power": 4},
+              "body": [
+                ["The Horn of the Great Hunt contains the ", {"emph": "Bestial Surge"}, " spell from the Lore of the Wild."]
+              ]
+            },
+            {
+              "name": "CORNUCOPIA OF CORPULENCE",
+              "cost": 30,
+              "body": [
+                "All enemy models in base contact with the bearer must pass a Toughness test at the start of each round of close combat or suffer one Wound which Ignores Armour Saves."
+              ]
+            },
+            {
+              "name": "THE DARK HEART",
+              "cost": 30,
+              "body": [
+                "The character and any unit led by him adds +D3\" to their charge move. Roll after declaring charges – if the charge is failed, the models move their normal failed charge distance."
+              ]
+            },
+            {
+              "name": "STONE OF SPITE",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "Bound spell (Power Level 5). Every Arcane Item within 18\" is immediately destroyed (friend and foe), and each bearer of an Arcane Item suffers D6 Strength 4 hits per item lost."
+              ]
+            },
+            {
+              "name": "THE GORETOOTH",
+              "cost": 25,
+              "body": [
+                "The Goretooth gives the bearer the Hatred and Bloodgreed special rules."
+              ]
+            },
+            {
+              "name": "BRAYBLAST TRUMPET",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "This item may be used at the start of the Remaining Moves sub-phase on your second turn. When used, all friendly units with the Ambushers special rule gain a +1 bonus when rolling to see if they enter the battlefield that turn."
+              ]
+            },
+            {
+              "name": "CHAMPION'S DOOMCLOAK",
+              "cost": 15,
+              "body": [
+                "The bearer of this item may re-roll failed Primal Fury tests."
+              ]
+            },
+            {
+              "name": "SKIN OF MAN",
+              "cost": 15,
+              "only": "Infantry",
+              "body": [
+                "The bearer of the Skin of Man gains the Scouts special rule."
+              ]
+            },
+            {
+              "name": "BLOODHUNT HORN",
+              "cost": 10,
+              "one-use": true,
+              "body": [
+                "Once per battle, the bearer can force a fleeing enemy unit within 12\" to automatically fail their Rally test. This must be declared before the test is made."
+              ]
+            },
+            {
+              "name": "CACOPHONOUS DIRGE",
+              "cost": 10,
+              "body": [
+                "Enemy musicians within 12\" of the bearer of the Cacophonous Dirge have no effect."
+              ]
+            },
+            {
+              "name": "GILDED HORNS",
+              "cost": 10,
+              "only": "Model on foot",
+              "body": [
+                "The bearer of this item gains the Impact Hits (D3) special rule."
+              ]
+            },
+            {
+              "name": "THE KNOWING EYE",
+              "cost": 10,
+              "body": [
+                "At the start of each of your turns, the bearer of this item may choose one enemy unit within Line of Sight. That unit must reveal any Hidden models, upgrades and magic items it might have."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "THE BEAST BANNER",
+              "cost": 60,
+              "body": [
+                "The unit carrying this standard gain a +1 bonus to their Strength."
+              ]
+            },
+            {
+              "name": "THE FLESH BANNER",
+              "cost": 35,
+              "body": [
+                "At the start of each close combat phase, all enemy units in base contact with the unit carrying this standard suffers D6 Strength 4 hits, distributed as Hits from shooting. Any wounds caused by the Flesh Banner counts towards combat resolution."
+              ]
+            },
+            {
+              "name": "VITRIOLIC TOTEM",
+              "cost": 25,
+              "body": [
+                "The unit carrying this standard gains the Poisoned Attacks special rule."
+              ]
+            },
+            {
+              "name": "MANBANE STANDARD",
+              "cost": 25,
+              "body": [
+                "All enemy units within 6\" of the unit carrying this standard suffer -1 to their Leadership characteristic."
+              ]
+            },
+            {
+              "name": "BANNER OF OUTRAGE",
+              "cost": 25,
+              "body": [
+                "The unit carrying this standard automatically pass all Primal Fury and counts as having rolled doubles for it. However, all enemy units gain the Hatred special rule against the unit."
+              ]
+            },
+            {
+              "name": "TOTEM OF WRATH",
+              "cost": 25,
+              "body": [
+                "In any turn that they charge, the unit carrying this standard gains the Armour Piercing (1) special rule and may re-roll 1's To Wound."
+              ]
+            },
+            {
+              "name": "BANNER OF THE WARPED MOON",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard may take a Leadership test at the start of any of your Movement phases. If the test is passed, no units within 24\" may use the Fly special rule until the start of your next turn."
+              ]
+            },
+            {
+              "name": "THE GORE BANNER",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard may re-roll failed Psychology tests."
+              ]
+            },
+            {
+              "name": "TOTEM OF RUST",
+              "cost": 15,
+              "body": [
+                "All units (friend or foe) in base contact with the unit carrying this standard treat their armour save as 1 point worse than it actually is. The Totem of Rust has no effect on Natural Armour."
+              ]
+            },
+            {
+              "name": "PREYSEEKER",
+              "cost": 10,
+              "body": [
+                "The unit carrying this standard automatically enters the battlefield when using the Ambushers special rule (no roll is needed)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "CHIEFTAINS",
+          "profiles": [
+            {"name": "Beastlord", "m": 5, "ws": 6, "bs": 3, "s": 4, "t": 5, "w": 3, "i": 5, "a": 4, "ld": 9, "points": 125},
+            {"name": "Wargor", "m": 5, "ws": 5, "bs": 3, "s": 4, "t": 5, "w": 2, "i": 4, "a": 3, "ld": 8, "points": 85}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Forest Strider", "Primal Fury"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spear", "cost": 3},
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Throwing axes", "cost": 6},
+                {"text": "Javelins", "cost": 6}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Khorne", "cost": 15},
+                {"text": "Mark of Slaanesh", "cost": 15},
+                {"text": "Mark of Nurgle", "cost": 20},
+                {"text": "Mark of Tzeentch", "cost": 20}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250}
+              ]
+            },
+            {"text": "One Wargor may carry the Battle Standard", "cost": 25},
+            {"text": "A Wargor may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
+            {"text": "A Beastlord may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BRAY-SHAMANS",
+          "profiles": [
+            {"name": "Great Bray-Shaman", "m": 5, "ws": 5, "bs": 3, "s": 3, "t": 4, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 180},
+            {"name": "Bray-Shaman", "m": 5, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 75}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "magic": "A Bray-Shaman is a Level 1 Wizard. A Great Bray-Shaman is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Chaos",
+                "Death",
+                "Shadow",
+                "Wild"
+              ]
+            },
+            "A Bray-Shaman or Great Bray-Shaman with the Mark of Tzeentch, Nurgle or Slaanesh must use the Lore of Tzeentch, Nurgle, or Slaanesh, respectively."
+          ],
+          "special-rules": ["Forest Strider", "Primal Fury"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Slaanesh", "cost": 15},
+                {"text": "Mark of Nurgle", "cost": 20},
+                {"text": "Mark of Tzeentch", "cost": 20}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250}
+              ]
+            },
+            {"text": "A Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
+            {"text": "A Great Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "MINOTAUR CHAMPIONS",
+          "profiles": [
+            {"name": "Doombull", "m": 6, "ws": 6, "bs": 3, "s": 6, "t": 5, "w": 5, "i": 5, "a": 6, "ld": 8, "points": 240},
+            {"name": "Gorebull", "m": 6, "ws": 5, "bs": 3, "s": 6, "t": 5, "w": 4, "i": 4, "a": 5, "ld": 7, "points": 180}
+          ],
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Character", "Beastman", "Minotaur"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Bloodgreed", "Impact Hits (1)"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 5},
+                {"text": "Medium armour", "cost": 15}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Khorne", "cost": 15},
+                {"text": "Mark of Slaanesh", "cost": 15},
+                {"text": "Mark of Nurgle", "cost": 20},
+                {"text": "Mark of Tzeentch", "cost": 20}
+              ]
+            },
+            {"text": "One Gorebull may carry the Battle Standard", "cost": 25},
+            {"text": "A Gorebull may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
+            {"text": "A Doombull may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WARHOOFS",
+          "profiles": [
+            {"name": "Warhoof", "m": 8, "ws": 5, "bs": 3, "s": 4, "t": 5, "w": 2, "i": 3, "a": 4, "ld": 8, "points": 120}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Character", "Beastman", "Centigor"]
+          },
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Drunken", "Forest Strider", "Primal Fury"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 2},
+                {"text": "Light lance", "cost": 4},
+                {"text": "Great weapon", "cost": 12}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Javelins", "cost": 2},
+                {"text": "Throwing axes", "cost": 2}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May have the Ambushers special rule", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Khorne", "cost": 15},
+                {"text": "Mark of Slaanesh", "cost": 15},
+                {"text": "Mark of Nurgle", "cost": 20},
+                {"text": "Mark of Tzeentch", "cost": 20}
+              ]
+            },
+            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Warhoof may never be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HALFHORNS",
+          "profiles": [
+            {"name": "Halfhorn", "m": 5, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 7, "points": 30}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Beastman", "Ungor"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Forest Strider", "Primal Fury"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 2},
+                {"text": "Spear", "cost": 2}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbow", "cost": 3},
+                {"text": "Javelins", "cost": 4}
+              ]
+            },
+            {"text": "May take light armour", "cost": 2},
+            {"text": "May take a shield", "cost": 2},
+            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 25 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Halfhorn may never be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "GOR HERD",
+          "profiles": [
+            {"name": "Gor", "m": 5, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 8}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Forest Strider", "Primal Fury", "Unruly"],
+          "options": [
+            {"text": "May replace shields with additional hand weapons", "cost": 0},
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Gor to a Leader", "cost": 5},
+            {"text": "May upgrade one Gor to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Gor to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "GOR RAIDERS",
+          "profiles": [
+            {"name": "Gor Raider", "m": 5, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Two hand weapons"],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
+          "options": [
+            {"text": "May replace one hand weapon with shields", "cost": 0},
+            {"text": "May take throwing axes", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Gor Raider to a Leader", "cost": 5},
+            {"text": "May upgrade one Gor Raider to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Gor Raider to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "UNGOR HERD",
+          "profiles": [
+            {"name": "Ungor", "m": 5, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 3}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Ungor"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Forest Strider", "Primal Fury", "Unruly"],
+          "options": [
+            {"text": "May take spears", "cost": 0.5, "per": "model"},
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Ungor to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "UNGOR RAIDERS",
+          "profiles": [
+            {"name": "Ungor Raider", "m": 5, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 5}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Ungor"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
+          "options": [
+            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5},
+            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "UNGOR ARCHERS",
+          "profiles": [
+            {"name": "Ungor Archers", "m": 5, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 6}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Ungor"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shortbow"],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
+          "options": [
+            {"text": "May be upgraded to Scouts", "cost": 1, "per": "model"},
+            {"text": "May replace shortbows with javelins & shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5},
+            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Ungor Archers than you have units of Ungor Herds or Ungor Raiders."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MUTANTS",
+          "profiles": [
+            {"name": "Mutant", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 3}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Mutations & Traits:"}, " Roll a D6 at the start of the game and consult the table below to determine which mutation is the most prominent for the remainder of the game:"]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result:"],
+                ["1", "Pincer Hand: The unit gains the Armour Piercing (1) special rule."],
+                ["2", "Scales: The unit gains the Natural Armour (6+) special rule."],
+                ["3", "Animalistic Legs: The unit gains +1 Movement."],
+                ["4", "Tentacle-like Arms: The unit gains +1 Attack."],
+                ["5", "Hulking: The unit gains +1 Strength."],
+                ["6", "Grossly Fat: The unit gains +1 Toughness."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WARHOUNDS",
+          "profiles": [
+            {"name": "Warhound", "m": 8, "ws": 4, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 6}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Canine"]
+          },
+          "base-size": "25x50",
+          "options": [
+            {"text": "May have Natural Armour (6+)", "cost": 0.5, "per": "model"},
+            {"text": "May have Poisoned Attacks", "cost": 1, "per": "model"}
+          ]
+        },
+        {
+          "name": "HARPIES",
+          "profiles": [
+            {"name": "Harpy", "m": 5, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 5, "a": 2, "ld": 6, "points": 11}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Harpy"]
+          },
+          "base-size": "20x20 or 25x25",
+          "special-rules": ["Expendable", "Independent", "Fly (10)"],
+          "options": [
+            {"text": "May upgrade one Harpy to a Leader", "cost": 5}
+          ],
+          "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "BESTIGORS",
+          "profiles": [
+            {"name": "Bestigor", "m": 5, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastmen", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Devastating Charge", "Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Despoilers",
+              "body": [
+                "Each enemy standard bearer that is removed as a result of a successful pursuit move or slain in combat by a unit of Bestigors adds +1 to their future Combat Resolution. If the unit flees for any reason, they will lose this bonus."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Khorne", "cost": 2, "per": "model"},
+                {"text": "Mark of Tzeentch", "cost": 2, "per": "model"},
+                {"text": "Mark of Slaanesh", "cost": 2, "per": "model"},
+                {"text": "Mark of Nurgle", "cost": 3, "per": "model"}
+              ]
+            },
+            {
+              "text": "May take one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {
+              "text": "May take one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (if armed with hand weapons or polearms)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Bestigor to a Leader", "cost": 5},
+            {"text": "May upgrade one Bestigor to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Bestigor to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ],
+          "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
+        },
+        {
+          "name": "MINOTAURS",
+          "profiles": [
+            {"name": "Minotaur", "m": 6, "ws": 4, "bs": 3, "s": 5, "t": 4, "w": 3, "i": 3, "a": 3, "ld": 7, "points": 39}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Beastmen", "Minotaur"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Bloodgreed", "Impact Hits (1)"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Mark of Khorne", "cost": 4.5, "per": "model"},
+                {"text": "Mark of Tzeentch", "cost": 4.5, "per": "model"},
+                {"text": "Mark of Slaanesh", "cost": 4.5, "per": "model"},
+                {"text": "Mark of Nurgle", "cost": 6, "per": "model"}
+              ]
+            },
+            {
+              "text": "May replace shields with one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 0},
+                {"text": "Great weapons", "cost": 6, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3, "per": "model"},
+            {"text": "May upgrade one Minotaur to a Leader", "cost": 5},
+            {"text": "May upgrade one Minotaur to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Minotaur to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ],
+          "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
+        },
+        {
+          "name": "CENTIGORS",
+          "profiles": [
+            {"name": "Centigor", "m": 8, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 2, "a": 2, "ld": 7, "points": 18}
+          ],
+          "unit-size": {"min": 5, "max": null},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Beastmen", "Centigor"]
+          },
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light lance", "buckler"],
+          "special-rules": ["Drunken", "Forest Strider", "Primal Fury"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Replace bucklers with shields", "cost": 0.5, "per": "model"},
+                {"text": "Replace light lance and bucklers with great weapons", "cost": 1, "per": "model"}
+              ]
+            },
+            {
+              "text": "May take one of the following:",
+              "choices": [
+                {"text": "Javelins", "cost": 2, "per": "model"},
+                {"text": "Throwing axes", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Centigor to a Leader", "cost": 5},
+            {"text": "May upgrade one Centigor to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Centigor to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "If a Centigor character is included in your army, one unit of Centigors may deploy with the Ambushers special rule."
+              ]
+            }
+          ],
+          "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules", "notes"]
+        },
+        {
+          "name": "TUSKGOR CHARIOT",
+          "profiles": [
+            {"name": "Tuskgor Chariot", "m": 6, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 75},
+            {"name": "Bestigor", "m": "-", "ws": 4, "bs": 3, "s": 4, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Gor", "m": "-", "ws": 4, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Tuskgor", "m": "-", "ws": 3, "bs": "-", "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": "-", "points": ""},
+            {"name": "Razorgor", "m": "-", "ws": 3, "bs": "-", "s": 4, "t": "-", "w": "-", "i": 2, "a": 3, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "1 Gor & 1 Bestigor (Beastmen, Gor)",
+          "drawn-by": "2 Tuskgors (Porcine)",
+          "base-size": "50x100",
+          "equipment": ["Light lance (Gor only)", "great weapon (Bestigor only)", "light armour"],
+          "special-rules": ["Natural Armour (6+)", "Primal Fury", "Tusker Charge (Tuskgor only)"],
+          "upgrades": [
+            {
+              "rule": "Razorgor",
+              "body": [
+                "A Razorgor (Porcine) replaces the Tuskgors and uses the Razorgor profile above. A Razorgor has the Fear and Tusker Charge special rules."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace Tuskgors with Razorgor", "cost": 20},
+            {"text": "May be upgraded to a standard bearer", "cost": 10}
+          ],
+          "order": ["troop-type", "crew", "drawn-by", "base-size", "equipment", "upgrades", "options", "special-rules"]
+        },
+        {
+          "name": "RAZORGORS",
+          "compact": true,
+          "profiles": [
+            {"name": "Razorgor", "m": 7, "ws": 3, "bs": 0, "s": 4, "t": 5, "w": 3, "i": 2, "a": 3, "ld": 6, "points": 42}
+          ],
+          "unit-size": {"min": 1, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Porcine"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Impact Hits (D3)", "Natural Armour (6+)", "Tusker Charge"]
+        },
+        {
+          "name": "BALEWOLVES",
+          "compact": true,
+          "profiles": [
+            {"name": "Balewolf", "m": 8, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 3, "i": 4, "a": 3, "ld": 7, "points": 60}
+          ],
+          "unit-size": {"min": 1, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Canine"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Killing Blow", "Natural Armour (5+)", "Regeneration (5+)"]
+        },
+        {
+          "name": "TROLLS",
+          "profiles": [
+            {"name": "Troll", "m": 6, "ws": 3, "bs": 1, "s": 5, "t": 4, "w": 3, "i": 1, "a": 3, "ld": 6, "points": 46}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Troll"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Independent", "Natural Armour (6+)", "Regeneration (4+)", "Stupidity"],
+          "special-rules-body": [
+            {
+              "rule": "Troll Vomit",
+              "body": [
+                "In addition to their normal Attacks, models with this special rule inflicts one automatic Strength 4 hit which Ignores Armour Saves after resolving all their normal Attacks. This cannot be used with supporting attacks."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 3, "per": "model"},
+                {"text": "Great weapons", "cost": 6, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3, "per": "model"}
+          ]
+        },
+        {
+          "name": "SPAWN OF CHAOS",
+          "profiles": [
+            {"name": "Spawn of Chaos", "m": "*", "ws": 3, "bs": 0, "s": 4, "t": 5, "w": 3, "i": 2, "a": "*", "ld": 10, "points": 40}
+          ],
+          "unit-size": {"min": 1, "max": 3},
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Chaos Beast"]
+          },
+          "base-size": "40x40 or 50x50",
+          "special-rules": ["Random Attacks (D6+1)", "Random Movement (2D6)", "Unbreakable"],
+          "upgrades": [
+            {
+              "rule": "Spawn of Khorne",
+              "body": [
+                "A Spawn of Khorne has +1 Strength."
+              ]
+            },
+            {
+              "rule": "Spawn of Nurgle",
+              "body": [
+                "A Spawn of Nurgle has the Poisoned Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Spawn of Slaanesh",
+              "body": [
+                "A Spawn of Slaanesh rolls an additional D6 for their Random Movement result."
+              ]
+            },
+            {
+              "rule": "Spawn of Tzeentch",
+              "body": [
+                "A Spawn of Tzeentch has a Strength 3 Breath Weapon that has the Flaming Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spawn of Nurgle", "cost": 10},
+                {"text": "Spawn of Slaanesh", "cost": 10},
+                {"text": "Spawn of Khorne", "cost": 15},
+                {"text": "Spawn of Tzeentch", "cost": 20}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may take 1-2 lone Spawn of Chaos as a single Special choice."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PREYTON",
+          "profiles": [
+            {"name": "Preyton", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 6, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Cervine"]
+          },
+          "base-size": "50x50 or 75x50",
+          "special-rules": ["Fly (8)", "Forest Strider", "Impact Hits (D3)"],
+          "special-rules-body": [
+            {
+              "rule": "Consuming Hatred",
+              "body": [
+                "A Preyton has the Hatred special rule. Any wounds it suffers during close combat are included in its player's own Combat result score as well as that of their opponent's."
+              ]
+            },
+            {
+              "rule": "Endless Malice",
+              "body": [
+                "If the Preyton has killed one or more models that round of close combat and the enemy unit Breaks, it may not pursue. All enemy units within 12\" and with line of sight to the Preyton must immediately take a Panic test after the broken unit has finished their Flee move."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Filth-Encrusted Scales",
+              "body": [
+                "The Preyton gains the Natual Armour (5+) special rule."
+              ]
+            },
+            {
+              "rule": "Forest Stalker",
+              "body": [
+                "The Preyton gains the Ambushers special rule."
+              ]
+            },
+            {
+              "rule": "Insane Bloodlust",
+              "body": [
+                "The Preyton gains the Frenzy special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Forest Stalker", "cost": 5},
+            {"text": "May take Filth-Encrusted Scales", "cost": 10},
+            {"text": "May take Insane Bloodlust", "cost": 15}
+          ]
+        },
+        {
+          "name": "COCKATRICE",
+          "profiles": [
+            {"name": "Cockatrice", "m": 4, "ws": 4, "bs": 5, "s": 5, "t": 5, "w": 4, "i": 6, "a": 4, "ld": 6, "points": 165}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Fly (8)", "Natural Armour (4+)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Petrifying Gaze:"}, " Petrifying Gaze has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12\"",
+                "strength": "4",
+                "special-rules": ["Ignores Armour saves", "Heroic Killing Blow", "Magical Attacks", "Multiple Shots (2)", "Quick to Fire"]
+              }
+            },
+            "When rolling To Wound, substitute the target's Toughness with its Initiative value. This attack does not suffer any To Hit penalties."
+          ]
+        },
+        {
+          "name": "MANTICORE",
+          "profiles": [
+            {"name": "Manticore", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 5, "points": 150}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fly (8)", "Frenzy", "Killing Blow"],
+          "upgrades": [
+            {
+              "rule": "Bloodrage",
+              "body": [
+                "The Manticore gains the Hatred special rule."
+              ]
+            },
+            {
+              "rule": "Iron-hard Skin",
+              "body": [
+                "The Manticore gains the Natural Armour (5+) special rule."
+              ]
+            },
+            {
+              "rule": "Rending Fangs",
+              "body": [
+                "The Manticore gains the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "rule": "Venom Tail",
+              "body": [
+                "The Manticore gains an additional Attack that has the Poisoned Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Rending Fangs", "cost": 5},
+            {"text": "May take Bloodrage", "cost": 15},
+            {"text": "May take Iron-hard Skin", "cost": 15},
+            {"text": "May take Venom Tail", "cost": 15}
+          ],
+          "order": ["troop-type", "base-size", "special-rules", "options", "upgrades"]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "DRAGON OGRES",
+          "profiles": [
+            {"name": "Dragon Ogre", "m": 7, "ws": 4, "bs": 2, "s": 5, "t": 5, "w": 4, "i": 2, "a": 3, "ld": 8, "points": 55}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Dragon Ogre"]
+          },
+          "base-size": "40x40, 50x50 or 50x75",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Independent", "Natural Armour (5+)"],
+          "special-rules-body": [
+            {
+              "rule": "Storm Rage",
+              "body": [
+                "Dragon Ogres have the Immunity (Lightning Attacks) special rule. In addition, if they are hit with a Lightning Attack, they immediately gain the Frenzy special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 4, "per": "model"},
+                {"text": "Polearm", "cost": 6, "per": "model"},
+                {"text": "Great weapons", "cost": 9, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 8, "per": "model"},
+            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may take one unit of Dragon Ogres as a Special Unit instead of a Rare Unit for every Dragon Ogre Shaggoth in your army."
+              ]
+            }
+          ],
+          "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules", "notes"]
+        },
+        {
+          "name": "DRAGON OGRE SHAGGOTH",
+          "profiles": [
+            {"name": "Dragon Ogre Shaggoth", "m": 7, "ws": 6, "bs": 3, "s": 6, "t": 6, "w": 6, "i": 4, "a": 5, "ld": 9, "points": 235}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Dragon Ogre"]
+          },
+          "base-size": "50x50 or 50x75",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Impact Hits (D3)", "Natural Armour (5+)", "Storm Rage (see Dragon Ogres)"],
+          "special-rules-body": [
+            {
+              "rule": "Storm Call",
+              "body": [
+                ["Innate Bound Spell, power level 4. ", {"emph": "Storm Call"}, " is a ", {"strong": "direct damage"}, " spell that targets all units within a 6\" radius (friend or foe). The target units suffer D3 Strength 4 Hits with the Lightning Attacks special rule."]
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 6},
+                {"text": "Great weapons", "cost": 15}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 12}
+          ],
+          "order": ["troop-type", "base-size", "equipment", "options", "special-rules"]
+        },
+        {
+          "name": "GHORGON",
+          "profiles": [
+            {"name": "Ghorgon", "m": 7, "ws": 4, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 8, "ld": 10, "points": 240}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Beastman"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Bloodgreed", "Frenzy", "Immunity (Psychology)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "rule": "Strength from Flesh",
+              "body": [
+                "Each time a Ghorgon causes a Killing Blow with its Swallow Whole special rule, it regains 1 Wound that it has lost earlier in the battle"
+              ]
+            },
+            {
+              "rule": "Swallow Whole",
+              "body": [
+                "In addition to its normal attacks, the Ghorgon may make an additional special attack at an Initiative of 1. This attack has the Killing Blow special rule, but To Wound rolls of a 4+ act as Killing Blow attacks, instead of just rolls of 6."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CYGOR",
+          "profiles": [
+            {"name": "Cygor", "m": 7, "ws": 2, "bs": 1, "s": 6, "t": 6, "w": 6, "i": 3, "a": 4, "ld": 8, "points": 180}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Beastman"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Immunity (Psychology)", "Magic Resistance (2)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Ghostsight:"}, " The Cygor may re-roll any failed To Hit when fighting Undead, Wizards, models with Magical Attacks, Magical Ward saves or any sort of magic item."],
+                [{"strong": "Hurl Attack:"}, " This is a missile attack that fires like a Stone Thrower with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "6-24\"",
+                "strength": "4(8)",
+                "special-rules": ["Multiple Wounds (D3)", "Slow to Fire"]
+              }
+            },
+            "If the target unit contains one or more models mentioned in Ghostsight, you may re-roll the scatter dice. If a misfire is rolled, the Cygor suffers a Wound which Ignores Armour Saves.",
+            {
+              "list": [
+                [{"strong": "Soul-eater:"}, " Enemy Wizards within 24\" of one or more Cygors must take a Leadership test at the beginning of the Magic phase. If the test is failed, any spell that Wizard fails to reach the attempted casting value of will result in a miscast."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "JABBERSLYTHE",
+          "profiles": [
+            {"name": "Jabberslythe", "m": 8, "ws": 4, "bs": 4, "s": 5, "t": 5, "w": 5, "i": 3, "a": 5, "ld": 9, "points": 175}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Fly (5)", "Forest Strider", "Immunity (Psychology)", "Natural Armour (4+)", "Poisoned Attacks"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Aura of Madness:"}, " Each enemy unit within 12\" of one or more Jabberslythes at the beginning of the Beastmen Magic phase must take a Leadership test. For every point by which a unit fails its test, it suffers a wound which Ignores Armour Saves. This has no effect on units with Immunity (Psychology)."],
+                [{"strong": "Slythey Tongue:"}, " This is a shooting attack with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12\"",
+                "strength": "5",
+                "special-rules": ["Poisoned Attacks"]
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Spurting Bile-blood:"}, " For every unsaved wound caused on a Jabberslythe in close combat, the attacking unit immediately suffers a Strength 5 hit."]
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Lash Tail",
+              "body": [
+                "The Jabberslythe gains +1 Attack."
+              ]
+            },
+            {
+              "rule": "Sinisterly Skulking",
+              "body": [
+                "The Jabberslythe gains the Ambushers special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Lash Tail", "cost": 10},
+            {"text": "May take Sinisterly Skulking", "cost": 15}
+          ],
+          "order": ["troop-type", "base-size", "options", "special-rules", "upgrades"]
+        },
+        {
+          "name": "HAG TREE",
+          "profiles": [
+            {"name": "Hag Tree", "m": 5, "ws": 3, "bs": 0, "s": 5, "t": 6, "w": 5, "i": 2, "a": "*", "ld": 7, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chaos Beast"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Flammable", "Forest Strider", "Immunity (Psychology)", "Random Attacks (D6+2)", "Natural Armour (3+)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Constant Wailing:"}, " Enemy units within 6\" of this model suffer -1 to their Leadership. This has no effect on units with the Immunity (Psychology) special rule."],
+                [{"strong": "Flailing Appendages:"}, " A Hag Tree counts as having no Flanks or Rear for the purposes of Combat Resolution."],
+                [{"strong": "Regenerative Snacking:"}, " For every model killed in close combat by the Hag Tree, roll a D6. On a 4+, the Hag Tree regains one wound previously lost in battle."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GIANT SPAWN OF CHAOS",
+          "profiles": [
+            {"name": "Giant Spawn of Chaos", "m": "*", "ws": 4, "bs": 0, "s": 5, "t": 6, "w": 5, "i": 2, "a": "*", "ld": 10, "points": 195}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chaos Beast"]
+          },
+          "base-size": "50x100, 60x100 or 100x150",
+          "special-rules": ["Random Attacks (2D6)", "Random Movement (3D6)", "Unbreakable"],
+          "upgrades": [
+            {
+              "rule": "Spawn of Khorne",
+              "body": [
+                "A Spawn of Khorne has +1 Strength."
+              ]
+            },
+            {
+              "rule": "Spawn of Nurgle",
+              "body": [
+                "A Spawn of Nurgle has the Poisoned Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Spawn of Slaanesh",
+              "body": [
+                "A Spawn of Slaanesh rolls an additional D6 for their Random Movement result."
+              ]
+            },
+            {
+              "rule": "Spawn of Tzeentch",
+              "body": [
+                "A Spawn of Tzeentch has a Strength 3 Breath Weapon that has the Flaming Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spawn of Nurgle", "cost": 10},
+                {"text": "Spawn of Slaanesh", "cost": 15},
+                {"text": "Spawn of Khorne", "cost": 15},
+                {"text": "Spawn of Tzeentch", "cost": 20}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHIMERA",
+          "profiles": [
+            {"name": "Chimera", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 5, "i": 2, "a": 6, "ld": 5, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fly (8)"],
+          "upgrades": [
+            {
+              "rule": "Fiend Tail",
+              "body": [
+                "The Chimera gains +1 Attack."
+              ]
+            },
+            {
+              "rule": "Flaming Breath",
+              "body": [
+                "The Chimera gains a Strength 4 Breath Weapon which has the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Iron-hard Skin",
+              "body": [
+                "The Chimera gains the Natural Armour (4+) special rule."
+              ]
+            },
+            {
+              "rule": "Regenerating Flesh",
+              "body": [
+                "The Chimera gains the Regeneration (4+) special rule."
+              ]
+            },
+            {
+              "rule": "Venomous Ooze",
+              "body": [
+                "The Chimera gains the Poisoned Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Venomous Ooze", "cost": 10},
+            {"text": "May take Fiend Tail", "cost": 15},
+            {"text": "May take Iron-hard Skin", "cost": 25},
+            {"text": "May take Flaming Breath", "cost": 30},
+            {"text": "May take Regenerating Flesh", "cost": 40}
+          ],
+          "order": ["troop-type", "base-size", "options", "special-rules", "upgrades"]
+        },
+        {
+          "name": "RAMHORN",
+          "compact": true,
+          "profiles": [
+            {"name": "Ramhorn", "m": 8, "ws": 3, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 1, "a": 5, "ld": 6, "points": 240},
+            {"name": "Bestigor Crew", "m": "-", "ws": 4, "bs": 3, "s": 4, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Porcine"]
+          },
+          "crew": "4 Bestigor Crew (Beastmen, Gor)",
+          "base-size": "100x150",
+          "equipment": ["Great weapon (Bestigor Crew only)"],
+          "special-rules": ["Frenzy", "Impact Hits (D6+2)", "Natural Armour (4+)", "Primal Fury (Bestigors only)", "Stubborn", "Tusker Charge"]
+        },
+        {
+          "name": "GIANT",
+          "profiles": [
+            {"name": "Giant", "m": 6, "ws": 3, "bs": 3, "s": 6, "t": 6, "w": 6, "i": 3, "a": "*", "ld": 10, "points": 180}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Giant"]
+          },
+          "base-size": "50x50 or 50x75",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Immunity (Psychology)", "Natural Armour (6+)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Fall Over:"}, " A Giant must test to see whether it falls over if any of the following apply:"],
+                  "items": [
+                    "If it is beaten in close combat. Test once results are established but before taking a Break test.",
+                    "If it is fleeing at the start of the Movement phase.",
+                    "When it crosses an obstacle. Test when the obstacle is reached.",
+                    "If the Giant decides to Jump Up and Down on an enemy. Test immediately beforehand."
+                  ]
+                }
+              ]
+            },
+            "To see if a Giant falls over roll a D6. On a roll of 1, the Giant falls over. A slain Giant falls over automatically. To determine in which direction the Giant falls, roll a scatter dice. Place the small round template in base contact with the Giant in the direction of the scatter dice, measured from the centre of the Giant's base. A model hit by a falling Giant suffers a Strength 6 Hit with the Multiple Wounds (D3) special rule. If the unit is in combat and the Giant has fallen over whilst attempting to Jump Up and Down, wounds inflicted by a falling Giant count towards the combat result. A Giant that falls over automatically suffers 1 wound. If the Giant is in combat then this Wound counts towards combat resolution.",
+            "Once on the ground, a Giant may get up in his following Movement phase, but may not move in the Movement phase that turn. Whilst on the ground a Giant may not attack, but he can still defend himself after a fashion so the enemy must still roll to score hits on him. If forced to flee whilst on the ground the Giant is slain. If the Giant gets the opportunity to pursue his foes whilst he's on the ground he stands up instead. A Giant may attack in close combat as usual on the turn he stands up.",
+            {
+              "list": [
+                [{"strong": "Giant Special Attacks:"}, " To determine what a Giant does in each Close Combat phase, pick a unit in base contact with the Giant and roll a D6 on one of the following tables. Which table you use depends on the size of the Giant's victim. If no suitable target is in base contact, roll again on the chart until you get another result."]
+              ]
+            },
+            [{"strong": "MAN-SIZED THINGS CHART "}, {"emph": "Use this chart when fighting Infantry, Large Infantry, Cavalry, War Beasts or Swarms."}],
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Yell and Bawl"],
+                ["2", "Jump Up and Down"],
+                ["3", "Pick Up and..."],
+                ["4-6", "Swing with Club"]
+              ]
+            },
+            [{"strong": "BIG THINGS CHART "}, {"emph": "Use this chart when fighting Monsters, Monstrous Creatures, Monstrous Beasts, Monstrous Infantry, Monstrous Cavalry, Chariots, War Machines, and Shrines."}],
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Yell and Bawl"],
+                ["2-4", "Thump with Club"],
+                ["5-6", "'Eadbutt"]
+              ]
+            },
+            [{"strong": "- 'Eadbutt:"}, " The Giant automatically inflicts D3 Wounds which Ignores Armour Saves. If the victim is wounded but not slain, then it loses all of its following attacks. If the target has not yet attacked in that combat round, it loses those attacks; if it has already attacked, then it loses the next round's attacks. ", {"strong": "- Jump Up and Down:"}, " The Giant must test to determine if it falls over (see previous page). If it falls over, work out where it falls and calculate damage as already described. Any wounds caused by the fall (on either side) count towards the combat result. Otherwise, it will instead use the Stomp (2D6) special rule this turn instead of its normal Stomp. A Giant that starts to Jump Up and Down will therefore continue to do so on the same target until it falls over, the target is destroyed, or the combat ends. ", {"strong": "- Swing with Club:"}, " The Giant fights using the Random Attacks (2D6) special rule this round. ", {"strong": "- Thump with Club:"}, " The Giant chooses a single model from the target unit that is in base contact. The target may attempt to avoid the blow by passing an Initiative test (use the lowest if the model has several different values). If the test is failed, the model takes 2D3 Wounds which Ignores Armour Saves. If a double is rolled the Giant cannot attack at all in the following round of the same combat. ", {"strong": "- Yell and Bawl:"}, " Neither the Giant nor models in contact with it fight if they have not already done so this round. The Giant automatically wins the combat by 2 points. ", {"strong": "- Pick Up and...:"}, " The Giant stoops down and grabs a single Character in base contact from the target unit (Giant player's choice). The Giant grabs the model and the player rolls a D6 to see what happens next:"],
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Stuff into Bag: The model is effectively removed as a casualty and can do nothing whilst in the\nbag, but if the Giant should be slain, any enemy trapped in its bag are freed at the end of the\nbattle, and no longer counts as casualties."],
+                ["2", "Throw Back into Combat: The victim is hurled into its own unit like a living missile. The\nvictim suffers D3 Strength 6 Hits which Ignores Armour saves, and D6 Strength 3 hits are\ninflicted on the unit (save as normal)."],
+                ["3", "Hurl: The victim is hurled into an enemy unit within 12\" of the Giant – randomly determine\nwhich. The victim is removed as a casualty, and the unit takes D6 Strength 3 hits. Unsaved\nWounds from these hits count towards the Giant's combat result. If no enemy units are in range,\ntreat this as a Throw Back into Combat result instead."],
+                ["4-5", "Squash or Eat: The model is removed as a casualty."],
+                ["6", "Pick Another: Treat the attack as if the Giant had rolled the Stuff into Bag result, above, and\nthen choose another victim. Roll again on this table to see what the Giant does with it."]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "GORTHOR THE CRUEL",
+          "subtitle": "The Favoured of Chaos, Scion of the Dark Gods",
+          "profiles": [
+            {"name": "Gorthor the Cruel", "m": 5, "ws": 7, "bs": 3, "s": 5, "t": 5, "w": 3, "i": 5, "a": 5, "ld": 9, "points": 300},
+            {"name": "Bagrar the Tamer", "m": 5, "ws": 4, "bs": 3, "s": 4, "t": "-", "w": "-", "i": 4, "a": 2, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Light lance (Bagrar only)"],
+          "magic-items": [
+            {
+              "rule": "The Impaler",
+              "body": [
+                "Magic Weapon. Light lance/spear. The Impaler gives Gorthor the Multiple Wounds (D3) special rule. If Gorthor rolls any doubles or triples of successful rolls To Hit, these attacks automatically Wound."
+              ]
+            },
+            {
+              "rule": "Skull of Mugrar",
+              "body": [
+                "Enchanted Item. Chariot only. When rolling for the chariot's impact hits, the Skull of Mugrar allows an extra dice to be rolled, and the highest result to be chosen. In addition, it gives Gorthor the Immunity (Multiple Wounds) special rule."
+              ]
+            },
+            {
+              "rule": "Cloak of the Beastlord",
+              "body": [
+                "Talisman. The Cloak of the Beastlord gives Gorthor a Ward save equal to the Strength of the attack that hit him, to a minimum of 6+. For example, a Strength 3 hit would grant a Magical Ward (3+) and a Strength 5 hit would grant a Magical Ward (5+). Against Attacks that do not have a Strength value, it provides a Ward Save (6+). In addition, he gains the Inspiring Presence (6) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Bagrar the Tamer",
+              "body": [
+                "If Gorthor is mounted on a Chariot, he may re-roll all Charge, Flee and Pursuit distance rolls. If Gorthor is on foot, Bagrar is not included in the game."
+              ]
+            },
+            {
+              "rule": "Chariot Master",
+              "body": [
+                "If Gorthor is included in your army, you may take Tuskgor Chariots as Core Units instead of Special Units."
+              ]
+            },
+            {
+              "rule": "The Favoured of Chaos",
+              "body": [
+                "Gorthor must be the Army General. Gorthor, and any unit he joins, may re-roll failed Psychology and Break tests."
+              ]
+            },
+            {
+              "rule": "Scion of the Dark Gods",
+              "body": [
+                "At the start of each friendly Magic phase, randomly generate a spell from the Lore of Chaos up to Level 2. Gorthor may use this spell during this Magic phase as a Bound Spell, with a Power Level equal to half the casting value of the spell, rounding up."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Tuskgor Chariot (replacing the Bestigor)", "cost": 75}
+          ]
+        },
+        {
+          "name": "KHAZRAK ONE-EYE",
+          "profiles": [
+            {"name": "Khazrak One-Eye", "m": 5, "ws": 7, "bs": 1, "s": 5, "t": 5, "w": 3, "i": 5, "a": 4, "ld": 9, "points": 250},
+            {"name": "Redmaw (Chaos Warhound)", "m": 7, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": ""}
+          ],
+          "troop-type": "Infantry (Special Character, Beastman, Gor). Redmaw is a War Beast (Chaos Beast)",
+          "base-size": "25x25 or 30x30 (Khazrak), 25x50 (Redmaw)",
+          "magic-items": [
+            {
+              "rule": "Scourge",
+              "body": [
+                "Magic Weapon. Two hand weapons. Each enemy model in base contact with Khazrak gives him an additional Attack. This has no effect in a challenge."
+              ]
+            },
+            {
+              "rule": "The Dark Mail",
+              "body": [
+                "Magic Armour. Medium armour. The Dark Mail gives Khazrak an additional +3 to his armour save. In addition, it negates the power of any magic or runic weapons carried by models in base contact – treat them as ordinary non-magical weapons of their type."
+              ]
+            }
+          ],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Bestial Cunning",
+              "body": [
+                "All units using the Ambushers special rule in the same army as Khazrak may choose to re- roll the dice to see when they enter play."
+              ]
+            },
+            {
+              "rule": "Packmaster",
+              "body": [
+                "All Warhounds in an army led by Khazrak have +1 Leadership and the Ambushers special rule."
+              ]
+            },
+            {
+              "rule": "Redmaw",
+              "body": [
+                "If Redmaw is included in your army he forms a unit with Khazrak, though they may both join other units as normal. If Khazrak is slain, Redmaw is subject to Hatred and Frenzy for the remainder of the game."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be accompanied by Redmaw", "cost": 15}
+          ]
+        },
+        {
+          "name": "MORGHUR THE SHADOWGAVE",
+          "subtitle": "Master of Skulls",
+          "profiles": [
+            {"name": "Morghur", "m": "*", "ws": 6, "bs": 3, "s": 4, "t": 5, "w": 3, "i": 4, "a": 3, "ld": 8, "points": 335}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Gor"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon"],
+          "magic-items": [
+            {
+              "rule": "Bray-Staff of Morghur & the Stones of the Skull Cave",
+              "body": [
+                "Arcane Item. If any Wizard (friend or foe) within 12\" of Morghur rolls a 6 when rolling on the Miscast table, then the unfortunate Wizard is instantly turned into a Spawn of Chaos under the control of the Beastmen player, and the rolled result on the Miscast table is ignored. The Spawn has as many wounds as the Wizard did when he Miscast. If you do not have a Spawn model to replace the Wizard then he simply counts as slain. If the Wizard is within an enemy unit, follow the same rules described under the Spirit-Essence of Chaos, above. This newly created unit does not award Victory points. In addition, Morghur generates two Dispel dice to be added to the Beastmen player's Dispel dice pool."
+              ]
+            },
+            {
+              "rule": "Skull-Weave",
+              "body": [
+                "Talisman. Morghur causes Terror. Any model attempting to attack Morghur in close combat suffers -1 to Hit."
+              ]
+            }
+          ],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Random Movement (2D6)", "Unbreakable"],
+          "special-rules-body": [
+            {
+              "rule": "Aura of Transmutation",
+              "body": [
+                "Morghur cannot be harmed in any way by missile attacks or spells, unless the model which is the source of the attack is within 12\" of him. Furthermore, at the beginning of each round of close combat, all enemy models in base contact take a Strength 3 hit with no armour save allowed."
+              ]
+            },
+            {
+              "rule": "The Beast-Roar",
+              "body": [
+                "All friendly Beastmen models within 12\" of Morghur may re-roll failed Rally Tests."
+              ]
+            },
+            {
+              "rule": "The Hordes of Morghur",
+              "body": [
+                "A Beastmen army containing Morghur must re-roll all successful Unruly tests. In addition, you may upgrade any Gor Herds or Gor Raiders to Warped Gors for +1 point per model. Warped Gors have the Mutations & Traits special rule (see Mutants)."
+              ]
+            },
+            {
+              "rule": "Spirit-essence of Chaos",
+              "body": [
+                "At the beginning of your Magic phase, all units within 8\" of Morghur must pass a Leadership test or suffer D6 Strength 4 Hits which Ignores Armour Saves. If one or more Wounds are inflicted, you may place a Chaos Spawn within 3\" of the spot vacated, provided there is space, and you have the appropriate model available. When the Spawn appears it must be placed more than 1\" away from other models."
+              ]
+            },
+            {
+              "rule": "The Taint",
+              "body": [
+                "If Morghur is within 12\" of a forest, all enemy units even partially within that forest suffer -1 to their Leadership."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MALAGOR THE DARK OMEN",
+          "subtitle": "Crowfather, Despoiler of the Sacred, Harbinger of Disaster",
+          "profiles": [
+            {"name": "Malagor", "m": 5, "ws": 5, "bs": 3, "s": 3, "t": 4, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 320}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "magic": "Malagor is a Level 4 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Chaos",
+                "Death",
+                "Shadow",
+                "Wild"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Icons of Vilification",
+              "body": [
+                "Enchanted Item. All friendly units within 6\" of Malagor may re-roll failed Primal Fury tests."
+              ]
+            }
+          ],
+          "special-rules": ["Forest Strider", "Fly (10)", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Something Wicked This Way Comes",
+              "body": [
+                "Enemy units within 6\" of Malagor may not use the Inspiring Presence special rule."
+              ]
+            },
+            {
+              "rule": "Unholy Power",
+              "body": [
+                "Malagor has a dread agenda given unto him by the Dark Gods themselves, and every spell Malagor casts brings his unholy mission that much closer to fruition. For every spell Malagor casts that is not dispelled he gets a cumulative +1 on subsequent casting attempts for the rest of the Magic phase."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KRALMAW",
+          "subtitle": "The Prophet of Ruin",
+          "profiles": [
+            {"name": "Kralmaw", "m": 5, "ws": 5, "bs": 3, "s": 3, "t": 4, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 295}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "magic": "Kralmaw is a Level 4 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Chaos",
+                "Wild"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Grisly Totem",
+              "body": [
+                "Arcane Item. Relic. All enemy units within 12\" of Kralmaw suffer a -1 modifier to their Leadership."
+              ]
+            }
+          ],
+          "special-rules": ["Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Future Sight:"}, " Kralmaw has a 4+ invulnerable save."],
+                [{"strong": "Leering Spirit:"}, " When Kralmaw is deployed, place a Leering Spirit marker anywhere on the battlefield that is not within 12\" of an enemy unit. Once placed, a Leering Spirit marker does not move but has a 360° line of sight. The marker cannot be charged, targeted or attacked in any way. However, if Kralmaw is removed from play as a casualty, the Leering Spirit marker is also removed from play. During the Shooting phase of each of Kralmaw’s turns, the Leering Spirit marker may cast the Devolve spell from the Lore of the Wild as a Bound Spell, Power Level 3."]
+              ]
+            },
+            "Note that the Leering Spirit marker is ignored for the purposes of movement, combat and line of sight, as if it was not there. Should the presence of it interfere with the position of units, simply make note of its position and move it aside, replacing it when convenient to do so."
+          ]
+        },
+        {
+          "name": "MOLOKH SLUGTONGUE",
+          "subtitle": "The Famine-Fiend, the Barren One, Lord of the Black Harvest",
+          "profiles": [
+            {"name": "Molokh Slugtongue", "m": 5, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Gor"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "magic": "Molokh Slugtongue is a Level 2 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Wild"
+              ]
+            }
+          ],
+          "special-rules": ["Forest Strider", "Poisoned Attacks", "Primal Fury", "Regeneration (4+)"],
+          "special-rules-body": [
+            {
+              "rule": "Curse of the Famine-fiend",
+              "body": [
+                "At the start of each of your turns, all enemy units within 18\" of Slugtongue must pass D3 Toughness tests or suffer a Wound which Ignores Armour Saves for every failed Toughness test."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TAUROX THE BRASS BULL",
+          "subtitle": "Slaughterhorn, Bloodbeast, The Brazen One",
+          "profiles": [
+            {"name": "Taurox", "m": 6, "ws": 6, "bs": 3, "s": 6, "t": 6, "w": 5, "i": 5, "a": 6, "ld": 8, "points": 325}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Minotaur"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "Rune-tortured Axes",
+              "body": [
+                "Magic Weapon. Two hand weapons. Attacks with these weapons have the Ignore Armour Saves and Flaming Attacks special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Bloodgreed", "Frenzy", "Impact Hits (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Brass Body",
+              "body": [
+                "Taurox has a 3+ armour save. However, if Taurox suffers an unsaved Wound from an attack that rolls a natural 6 To Hit and then a natural 6 To Wound then he will be slain outright."
+              ]
+            },
+            {
+              "rule": "Slaughterer's Call",
+              "body": [
+                "Any friendly unit of Minotaurs that is joined by Taurox gains the Frenzy special rule. In addition, if Taurox is included in your army, you may take one unit of Minotaurs as a Core Unit instead of a Special Unit."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GHORROS WARHOOF",
+          "subtitle": "Sire of a Thousand Young",
+          "profiles": [
+            {"name": "Ghorros Warhoof", "m": 8, "ws": 5, "bs": 3, "s": 4, "t": 5, "w": 2, "i": 3, "a": 4, "ld": 8, "points": 160}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Character", "Beastman", "Centigor"]
+          },
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "Mansmasher",
+              "body": [
+                "Magic Weapon. The Mansmasher gives Ghorros the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "rule": "Skull of the Unicorn Lord",
+              "body": [
+                "Talisman. The Skull gives Ghorros Magic Resistance (2). However, all Wood Elves and Forest Spirits have the Hatred special rule against Ghorros and his unit."
+              ]
+            }
+          ],
+          "special-rules": ["Drunken", "Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Father of Beasts",
+              "body": [
+                "Should Ghorros be killed, all Beastmen units in the army receive a +1 bonus to their Leadership when taking Primal Fury tests."
+              ]
+            },
+            {
+              "rule": "The Sons of Ghorros",
+              "body": [
+                "Ghorros must be accompanied by a unit of Centigors chosen from the army list at a cost of +1 point per model. This unit has +1 Weapon Skill. Ghorros can always use the 'Look Out, Sir!' rule as long as there is at least one other Centigor in his unit still alive."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "UNGROL FOUR-HORN",
+          "subtitle": "Blackheart, Hornsthief, the Spurned One",
+          "profiles": [
+            {"name": "Ungrol Four-horn", "m": 5, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 7, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman", "Ungor"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons"],
+          "magic-items": [
+            {
+              "rule": "The Stolen Crowns",
+              "body": [
+                "Enchanted Item. Take a Leadership test for Ungrol at the beginning of each of his turns. If he passes the test, he gains +2 Weapon Skill and +1 Strength until the start of his next turn. If he fails he is treated as a Level 1 Wizard instead – roll a D3 to randomly generate a Level 1 spell from the Lore of the Wild each time."
+              ]
+            }
+          ],
+          "special-rules": ["Ambushers", "Forest Strider", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Bruised and Bitter",
+              "body": [
+                "Ungrol must deploy with a unit of Ungors, and may never leave it. Ungrol and his unit may re-roll failed Primal Fury tests when in combat against Humans and Beastmen. However, Ungrol's unit may not use the Army General's Leadership, and no other characters may join the unit."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MOONCLAW, SON OF MORRSLIEB",
+          "subtitle": "The Lunatic Prince, Child of the Gravid Orb",
+          "profiles": [
+            {"name": "Moonclaw", "m": 5, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 3, "a": 3, "ld": 7, "points": 200},
+            {"name": "Umbralok", "m": 7, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 3, "a": 3, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Character", "Beastman"]
+          },
+          "mount": "Umbralok (Chaos Beast)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Hand weapon"],
+          "magic": "Moonclaw is a Level 1 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Shadow",
+                "Wild"
+              ]
+            }
+          ],
+          "special-rules": ["Forest Strider", "Independent", "Primal Fury"],
+          "special-rules-body": [
+            {
+              "rule": "Unholy Zenith",
+              "body": [
+                "At the beginning of the game, secretly roll a D3 and record the number. In the turn that corresponds to this number, Moonclaw has a +2 casting bonus. In addition, he may make D3 shooting attacks as if he were a Stone Thrower for that turn only (even if he moved or marched during the Movement phase). Any results of a misfire cause a single wound upon Moonclaw with no saves allowed."
+              ]
+            },
+            {
+              "rule": "Ward of Morrslieb",
+              "body": [
+                "Moonclaw has the Magical Ward (5+) and Magic Resistance (2) special rules."
+              ]
+            },
+            {
+              "rule": "Wave of Insanity",
+              "body": [
+                "Every enemy unit within 12\" of Moonclaw must take a Stupidity test at the start of their turn."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop"
+      ]
+    },
+    {
+      "head": "Additional Material:",
+      "lines": [
+        "Stefan Wolf",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}
