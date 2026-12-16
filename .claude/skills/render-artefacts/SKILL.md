@@ -21,7 +21,7 @@ visible:
 ## When to use it
 
 - After changing prose that came out of the importer, or the escaping in
-  `extract/to_book.py`, `to_records.py`, `to_upgrades.py` or any script that
+  `extract/to_book.py`, `to_records.py` or any script that
   writes Typst.
 - After a hand edit to a book that touched markup rather than words.
 - Alongside `render-text` when a change was meant to restate: the two see
