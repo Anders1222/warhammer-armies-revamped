@@ -3834,7 +3834,7 @@
               ]
             },
             {"text": "May take medium armour", "cost": 6, "kind": "equipment", "name": "medium armour"},
-            {"text": "May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster)", "cost": 95, "kind": "mount", "name": "Chaos Warshrine of Khorne", "condition": "replacing the Shrinemaster"},
+            {"text": "May be mounted upon a Chaos Warshrine of Khorne (replacing the Shrinemaster)", "cost": 95, "kind": "mount", "name": "Chaos Warshrine of Khorne", "condition": "replacing the Shrinemaster", "unit": null},
             {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["GIFTS OF THE GODS"]}
           ]
         }
@@ -4452,7 +4452,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Dorghar", "cost": 50, "kind": "mount", "name": "Dorghar"}
+            {"text": "May be mounted on Dorghar", "cost": 50, "kind": "mount", "name": "Dorghar", "unit": null}
           ]
         },
         {
@@ -5292,7 +5292,7 @@
             "If no eligible model is available or the possession attack fails, Tamurkhan is killed outright. Also, Tamurkhan's power cannot save him if he is destroyed by an attack which causes a model to be slain outright rather than causing wounds."
           ],
           "options": [
-            {"text": "May be mounted on Bubebolos", "cost": 375, "kind": "mount", "name": "Bubebolos"}
+            {"text": "May be mounted on Bubebolos", "cost": 375, "kind": "mount", "name": "Bubebolos", "unit": null}
           ]
         },
         {
@@ -5543,7 +5543,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Gathoblyt", "cost": 40, "kind": "mount", "name": "Gathoblyt"}
+            {"text": "May be mounted on Gathoblyt", "cost": 40, "kind": "mount", "name": "Gathoblyt", "unit": null}
           ]
         },
         {

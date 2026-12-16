@@ -3131,6 +3131,8 @@
   rule: ("special-rule", "upgrade"),
 )
 #let _OPTION_ROLES = ("champion", "musician", "standard-bearer")
+// The kinds whose line on its own has a name by default, its kind's or its role's.
+#let _OPTION_NAMED = ("battle-standard", "magic-standard", "magic-items", "command")
 #let _OPTION_SLOTS = ("melee-weapon", "missile-weapon", "armour", "shields", "equipment")
 // A unit's limits, each type and the keys it takes (docs/faction-source.md).
 #let _LIMIT_KEYS = (
@@ -3335,6 +3337,37 @@
       panic(at + ": families must name upgrades chapters of the book (" + ctx.families.join(", ") + ")")
     }
   }
+  if "level" in o and o.level > 4 { panic(at + ": level must be from 1 to 4, not " + repr(o.level)) }
+  if kind == "wizard-level" and place != "head" and "level" not in o and "level-delta" not in o {
+    panic(at + ": a wizard-level line needs level, the level reached, or level-delta, the levels added")
+  }
+  // Only these kinds name a line on its own; any other writes its name, or its rule as its name.
+  if place == "single" and kind not in _OPTION_NAMED and "name" not in o and "rule" not in o {
+    panic(at + ": needs name, the thing offered, or rule; " + kind + " lines have no name of their own")
+  }
+  if place == "choice" and "choices" in o { panic(at + ": a menu's choice takes no choices of its own") }
+  // The counts: a menu's head against its choices, a line on its own against itself.
+  let n = if place == "head" { o.choices.len() } else { 1 }
+  let select = o.at("select", default: "one")
+  let most = o.at("max", default: if place == "single" or select == "one" { 1 } else { n })
+  if place == "head" and select == "one" and most != 1 {
+    panic(at + ": max must be 1 on a menu that selects one, not " + repr(most))
+  }
+  if place == "head" and most > n {
+    panic(at + ": max " + repr(most) + " is more than the menu's " + str(n) + " choices")
+  }
+  if place != "choice" and "every-models" not in o and o.at("min", default: 0) > most {
+    panic(at + ": min " + repr(o.min) + " is more than max " + repr(most))
+  }
+  // A mount is the unit of the book its name names, case aside, unless `unit` names one or is null.
+  if kind == "mount" and place != "head" and "unit" not in o {
+    let name = if "name" in o { o.name } else if "condition" in o or "applies-to" in o {
+      o.text.replace(regex("\\s*\\([^()]*\\)\\s*$"), "") } else { o.text }
+    if lower(name) not in ctx.units.map(lower) {
+      panic(at + ": mount " + repr(name) + " names no unit of the book; write unit, the name of "
+        + "the unit it is, or unit: null for none")
+    }
+  }
   kind
 }
 
@@ -3406,8 +3439,8 @@
         for k in ("requires", "requires-names", "requires-any").filter(k => k in l) {
           panic(at + ": requires-rule or " + k + ", not both")
         }
-      } else if "requires" not in l and "requires-names" not in l {
-        panic(at + ": needs requires, requires-names or requires-rule")
+      } else if l.at("requires", default: ()) == () {
+        panic(at + ": needs requires, one or more units of the book, or requires-rule")
       }
       for n in _names(l.at("requires", default: ()), "requires", at).filter(n => n not in units) {
         panic(at + ": requires " + repr(n) + " names no unit of the book")
@@ -3415,9 +3448,9 @@
       if "requires-names" in l { let _ = _names(l.at("requires-names"), "requires-names", at) }
       if "requires-any" in l { _need(l, "requires-any", bool, "true or false", at) }
     }
-    let must = l.at("must-be-general", default: none) == true
-    let may-not = l.at("may-be-general", default: none) == false
-    if l.type == "general" and must == may-not {
+    if l.type == "general" and (("must-be-general" in l) == ("may-be-general" in l)
+        or l.at("must-be-general", default: true) != true
+        or l.at("may-be-general", default: false) != false) {
       panic(at + ": needs must-be-general: true or may-be-general: false, one of the two")
     }
     if l.type == "handlers" {

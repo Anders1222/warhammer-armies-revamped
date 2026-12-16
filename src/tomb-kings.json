@@ -1931,7 +1931,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Chariot of the Liche King", "cost": 85, "kind": "mount", "name": "Chariot of the Liche King"}
+            {"text": "May be mounted on a Chariot of the Liche King", "cost": 85, "kind": "mount", "name": "Chariot of the Liche King", "unit": null}
           ]
         },
         {

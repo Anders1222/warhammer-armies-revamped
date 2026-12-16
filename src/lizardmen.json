@@ -1106,7 +1106,7 @@
               "choices": [
                 {"text": "Terradon", "cost": 35},
                 {"text": "Troglodon (High Priest only, replacing the Skink Oracle)", "cost": 150, "applies-to": "High Priest", "condition": "High Priest only, replacing the Skink Oracle"},
-                {"text": "Stegadon with an Engine of the Gods (High Priest, replacing one of the crew)", "cost": 240, "applies-to": "High Priest", "condition": "High Priest, replacing one of the crew"},
+                {"text": "Stegadon with an Engine of the Gods (High Priest, replacing one of the crew)", "cost": 240, "applies-to": "High Priest", "condition": "High Priest, replacing one of the crew", "unit": null},
                 {"text": "Coatl (High Priest only)", "cost": 270, "applies-to": "High Priest"}
               ]
             },
@@ -2426,7 +2426,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Stegadon with an Engine of the Gods (replacing one of the crew)", "cost": 265, "kind": "mount", "name": "Stegadon with an Engine of the Gods", "condition": "replacing one of the crew"}
+            {"text": "May be mounted on a Stegadon with an Engine of the Gods (replacing one of the crew)", "cost": 265, "kind": "mount", "name": "Stegadon with an Engine of the Gods", "condition": "replacing one of the crew", "unit": null}
           ],
           "notes": [
             {

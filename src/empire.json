@@ -3434,7 +3434,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Daisy (with barding)", "cost": 20, "kind": "mount", "name": "Daisy", "condition": "with barding"},
+            {"text": "May be mounted on Daisy (with barding)", "cost": 20, "kind": "mount", "name": "Daisy", "condition": "with barding", "unit": null},
             {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ]
         },
@@ -3518,7 +3518,7 @@
             }
           ],
           "options": [
-            {"text": "May take Stormlance and be mounted on Reaper", "cost": 110, "kind": "mount", "name": "Reaper"},
+            {"text": "May take Stormlance and be mounted on Reaper", "cost": 110, "kind": "mount", "name": "Reaper", "unit": null},
             {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ],
           "notes": [
@@ -3686,7 +3686,7 @@
               "kind": "mount",
               "choices": [
                 {"text": "Warhorse", "cost": 15},
-                {"text": "Carmine Dragon", "cost": 320}
+                {"text": "Carmine Dragon", "cost": 320, "unit": null}
               ]
             }
           ]
@@ -3832,7 +3832,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on the War Altar of Ulric", "cost": 150, "kind": "mount", "name": "War Altar of Ulric"}
+            {"text": "May be mounted on the War Altar of Ulric", "cost": 150, "kind": "mount", "name": "War Altar of Ulric", "unit": null}
           ],
           "notes": [
             {
@@ -3983,7 +3983,7 @@
               "condition": "if armed with Ghal Maraz",
               "choices": [
                 {"text": "Warhorse (with barding)", "cost": 20, "condition": "with barding"},
-                {"text": "Althandin (with barding)", "cost": 25, "condition": "with barding"}
+                {"text": "Althandin (with barding)", "cost": 25, "condition": "with barding", "unit": null}
               ]
             }
           ],

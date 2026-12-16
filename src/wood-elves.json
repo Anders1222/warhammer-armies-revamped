@@ -2475,8 +2475,8 @@
               "kind": "mount",
               "min": 1,
               "choices": [
-                {"text": "Gwindalor", "cost": 100},
-                {"text": "Ceithin-Har", "cost": 320}
+                {"text": "Gwindalor", "cost": 100, "unit": null},
+                {"text": "Ceithin-Har", "cost": 320, "unit": null}
               ]
             }
           ]

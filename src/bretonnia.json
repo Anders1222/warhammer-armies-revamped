@@ -1907,7 +1907,7 @@
                 {"text": "Warhorse", "cost": 18},
                 {"text": "Pegasus", "cost": 30},
                 {"text": "Royal Pegasus", "cost": 45},
-                {"text": "Beaquis", "cost": 155}
+                {"text": "Beaquis", "cost": 155, "unit": null}
               ]
             }
           ],
@@ -2045,7 +2045,7 @@
               "kind": "mount",
               "choices": [
                 {"text": "Warhorse", "cost": 18},
-                {"text": "Tempete", "cost": 150}
+                {"text": "Tempete", "cost": 150, "unit": null}
               ]
             },
             {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}

@@ -1043,7 +1043,7 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Oathstone", "cost": 25},
+                {"text": "Oathstone", "cost": 25, "unit": null},
                 {"text": "Shieldbearers (King only)", "cost": 25, "applies-to": "King"}
               ]
             },

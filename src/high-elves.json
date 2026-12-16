@@ -2291,7 +2291,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Stormwing", "cost": 115, "kind": "mount", "name": "Stormwing"}
+            {"text": "May be mounted on Stormwing", "cost": 115, "kind": "mount", "name": "Stormwing", "unit": null}
           ],
           "labels": {"options": "MAGIC ITEMS"}
         },
@@ -2500,7 +2500,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Sharpclaw", "cost": 125, "kind": "mount", "name": "Sharpclaw"},
+            {"text": "May be mounted on Sharpclaw", "cost": 125, "kind": "mount", "name": "Sharpclaw", "unit": null},
             {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
@@ -2624,7 +2624,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Ashtari", "cost": 260, "kind": "mount", "name": "Ashtari"}
+            {"text": "May be mounted on Ashtari", "cost": 260, "kind": "mount", "name": "Ashtari", "unit": null}
           ]
         },
         {

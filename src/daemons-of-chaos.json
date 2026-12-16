@@ -2035,7 +2035,7 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Palanquin", "cost": 30},
+                {"text": "Palanquin", "cost": 30, "unit": null},
                 {"text": "Plague Toad", "cost": 35},
                 {"text": "Rot Fly", "cost": 45}
               ]
@@ -2162,7 +2162,7 @@
               "choices": [
                 {"text": "Steed of Slaanesh", "cost": 25},
                 {"text": "Serpent of Slaanesh", "cost": 40},
-                {"text": "Exalted Chariot (replacing one of the crew)", "cost": 190, "condition": "replacing one of the crew"}
+                {"text": "Exalted Chariot (replacing one of the crew)", "cost": 190, "condition": "replacing one of the crew", "unit": null}
               ]
             },
             {"text": "One Viceleader may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Viceleader"},

@@ -193,13 +193,17 @@ assumed:
   a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
 - Changed a record's metadata in `template.typ`, `export.py`, anything under
-  `exporter/`, or `schema/` → `python export.py --check` after the build,
+  `exporter/`, or `schema/`, or a book's option keys or `limits` →
+  `python export.py --check` after the build,
   and confirm `check: ok`. Read the build report under it: a new
   `unclassified` line or a jump in suffixed ids is a regression the gate does
   not fail on.
 - Renamed a unit, option, item or upgrade in a book → its id in the bundle,
   and its name in `build/war/`, change with it. There is nothing to update
-  here; the builder reconciles the old one at release time.
+  here; the builder reconciles the old one at release time. A renamed unit
+  or profile is renamed too wherever a `unit`, `applies-to`, `requires` or a
+  limit's `profile` names it; a mount that named the unit by default now
+  fails the build until it writes `unit` or the name matches again.
 - Changed anything under `extract/` → the gates need the source PDFs, which are
   not in the repo. If you don't have them, say so rather than reporting the
   change as verified.

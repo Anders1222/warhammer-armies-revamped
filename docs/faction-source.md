@@ -178,9 +178,9 @@ unit of a chapter is first, unless it is `compact`.
     { "text": "May take a Blessed Spawning", "cost": 1, "per": "model",
       "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS" },
     { "text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command",
-      "role": "champion", "applies-to": "Saurus Warrior" },
+      "role": "champion" },
     { "text": "May upgrade one Saurus Warrior to a Standard Bearer", "cost": 10,
-      "kind": "command", "role": "standard-bearer", "applies-to": "Saurus Warrior",
+      "kind": "command", "role": "standard-bearer",
       "options": [
         { "text": "May take a Magic Standard worth up to 50 points",
           "kind": "magic-standard", "limit": 50 }
@@ -259,8 +259,9 @@ And these, for every body here:
 
 ### Options
 
-OPTIONS is a tree of priced lines, 3,868 of them, written as markup in 17
-books and as `opt(..)` records in Bretonnia. Each line holds what it prints
+OPTIONS is a tree of priced lines, 3,868 of them, which the markup books
+wrote as nested bullets and Bretonnia as `opt(..)` records before the
+conversion; here every book writes them alike. Each line holds what it prints
 and, under the typed keys below, what kind of thing it offers, which the page
 does not print.
 
@@ -310,8 +311,8 @@ every default is structural: none reads the line's wording.
 | `select` | a menu | `"one"` or `"any"` | `"one"` |
 | `min` | a group | how many must be taken | 0 |
 | `max` | a menu | how many of its choices may be taken | 1 for `one`, all of them for `any` |
-| `max` | a line on its own, a choice | how many times it may be taken, "up to 7 additional Crew"; its group is then `count` | once |
-| `every-models` | a line on its own, a choice | taken once per so many models in the unit; its group is then `count` | |
+| `max` | a line on its own, a choice | how many times it may be taken, "up to 7 additional Crew"; on a line on its own, and only there, it makes the group `count` | once |
+| `every-models` | a line on its own, a choice | taken once per so many models in the unit; on a line on its own, and only there, it makes the group `count` | |
 | `name` | a line on its own, a choice | the thing offered, without the verb phrase or the price | below |
 | `applies-to` | any line | the profile it is restricted to, its `name` in the unit's `profiles`; on a `command` group, `null` for none | a `command` group the unit's first profile, any other line none |
 | `condition` | any line | a bracketed qualifier that names no profile, as printed | none |
@@ -331,13 +332,24 @@ A choice's `name` defaults to its `rule`; on a line on its own, a
 `battle-standard`, `magic-standard` or `magic-items` line to "Battle
 Standard", "Magic Standard" and "Magic Items", and a `command` line to its
 role's word, "Leader", "Musician" or "Standard Bearer"; otherwise to its
-`text`, less the closing bracket a `condition` or an `applies-to` came from.
+`text`, less any closing bracket when the line has a `condition` or an
+`applies-to`, whichever bracket it is. So a choice given either whose name
+ends in a bracket of its own, "Magical Ward (5+)" with an `applies-to` and no
+bracket for it, must write `name`, or it is named "Magical Ward". A line
+on its own of any other kind than those four writes `name`, or `rule` as its
+name: the template refuses one with neither (837 lines, all of which do).
 On a line on its own, `applies-to` and `condition` are its group's, and the
 condition its choice's too. A mount's default `unit` compares the choice's
 `name`, its own or its default, with every unit's `name` in the book,
 ignoring case and nothing else: "Cold One" is COLD ONE, but "Deathclaw
-(Imperial Griffon)" and "The War Altar of Sigmar" write theirs. A `null`
-says the default would name a profile or a unit the line does not mean. A `special-rule` group's rule is its one choice's,
+(Imperial Griffon)" and "The War Altar of Sigmar" write theirs.
+`applies-to: null` says a command line applies to no profile, and `unit:
+null` that a mount is no unit of the book. A mount line or choice whose name
+is no unit of the book writes `unit`, naming its unit, or `unit: null`;
+without either it is a compile error, so renaming a unit that a mount names
+by default fails the build rather than dropping the link. The 23 mounts that
+are no unit, Beaquis or Stormwing, write `null`. A `special-rule`
+group's rule is its one choice's,
 none on a menu of several; a `battle-standard` group's points are its `cost`.
 
 ```json
@@ -365,7 +377,11 @@ only on `command`, `slot` only on an `equipment` menu, `unit` only under
 `mount`, `applies-to: null` only on a `command` group), and every name naming
 a profile of the unit, a unit of the book or an `upgrades` chapter of the
 book. A unit has at least one profile, so a command line's default always
-names one. `rule` is held by the export gate, to a
+names one. The counts must agree: `min` no more than `max` (a menu's own or
+its default, 1 on a line on its own unless it says `every-models`), `max` 1
+on a menu that selects one and no more than its choices; a `wizard-level`
+line or choice writes `level`, from 1 to 4, or `level-delta`; and a menu's
+choice takes no `choices` of its own. `rule` is held by the export gate, to a
 rule the rulebook, the book's ARMY SPECIAL RULES or the unit's own field
 bodies define, case, a bracketed value, a leading "The" and a plural aside.
 
@@ -377,14 +393,14 @@ line it cannot place it would report `unclassified` and store as
 `upgrade`; today it places all of them.
 
 As written: 2,415 groups, 194 of them with `kind` alone, and 1,453 choices,
-1,176 with no key. Besides `kind` on every group: `role` 677, `name` 660,
+1,169 with no key. Besides `kind` on every group: `role` 677, `name` 660,
 `limit` 397, `applies-to` 317 (47 of them `null`, on command lines), `rule`
 299, `slot` 239,
 `condition` 154, `replaces` 96, `families` 82, `family` 38, `level` 38,
-`level-delta` 27, `min` 15, `max` 12, `select` 12, `unit` 9, `every-models`
-5; `item-types` none, and no `limit` or `unit` is `null`. Of the 677 command
-lines, 607 apply to the first profile and say nothing; of the 278 mounts
-linked to a unit, 269 are named as it is.
+`level-delta` 27, `unit` 32 (23 of them `null`), `min` 15, `max` 12,
+`select` 12, `every-models` 5; `item-types` none, and no `limit` is `null`.
+Of the 677 command lines, 607 apply to the first profile and say nothing; of
+the 301 mounts, 269 are named as their unit is and say nothing.
 
 ### Limits
 
@@ -400,8 +416,8 @@ name, and applies to the unit it is on:
 | `max` | `max`; `profile`, when it counts one profile | "You may not have more than 2 Arch Lectors in your army" |
 | `limited` | `max`, `min` (0 by default), `per-points` | "0-1", "0-1 per 1000 points"; no book has one |
 | `per-slot` | `per-slot`, `{"min": .., "max": ..}`, and `section`, `core`, `special` or `rare` | "You may take 1-2 Ballistas as a single Rare choice" |
-| `ratio` | `requires`, unit names; `requires-names`, the names as printed where one is no unit; `requires-any`, `true` when any one will do; or `requires-rule`, a rule's name | "You may not have more units of X than you have units of Y": one X per Y |
-| `general` | `must-be-general: true` or `may-be-general: false` | "X must be the Army General", "X may never be the Army General" |
+| `ratio` | `requires`, one or more unit names; `requires-names`, the names as printed where one is no unit; `requires-any`, `true` when any one will do; or `requires-rule`, a rule's name, alone | "You may not have more units of X than you have units of Y": one X per Y |
+| `general` | `must-be-general: true` or `may-be-general: false`, one, never both | "X must be the Army General", "X may never be the Army General" |
 | `handlers` | `handlers`, `{"name": .., "per": ..}`; `profile` | "One Hunt Master must be included for every 10 Hunting Hounds in the unit" |
 
 ```json
@@ -411,7 +427,9 @@ name, and applies to the unit it is on:
 ```
 
 The template checks each limit closed and typed, and its `profile` and
-`requires` naming a profile of the unit and units of the book; the gate holds
+`requires` naming a profile of the unit and units of the book: a `ratio`
+needs a unit in `requires` or a `requires-rule`, `requires-names` alone not
+sufficing, and a `general` exactly one of its two keys; the gate holds
 the limits to what `exporter/composition.py` reads, as it holds the option
 keys. 50 units carry one each: 21 `general`, 11 `per-slot`, 6 each `max`,
 `ratio` and `handlers`.
