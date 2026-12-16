@@ -1234,6 +1234,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spear", "cost": 0},
                 {"text": "Additional hand weapon", "cost": 5},
@@ -1246,6 +1248,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbow", "cost": 4},
                 {"text": "Pistol", "cost": 5},
@@ -1256,6 +1260,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
@@ -1264,6 +1270,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "shields",
               "choices": [
                 {"text": "Buckler", "cost": 3},
                 {"text": "Shield", "cost": 5}
@@ -1271,14 +1279,15 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15},
-                {"text": "Pegasus", "cost": 25},
-                {"text": "Griffon (Mercenary General only)", "cost": 125}
+                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
+                {"text": "Griffon (Mercenary General only)", "cost": 125, "applies-to": "Mercenary General", "unit": "GRIFFON"}
               ]
             },
-            {"text": "A Mercenary Captain may take Quirks of Character and/or Magic Items up to a total of 50 points"},
-            {"text": "A Mercenary General may take Quirks of Character and/or Magic Items up to a total of 100 points"}
+            {"text": "A Mercenary Captain may take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Mercenary Captain", "limit": 50, "families": ["QUIRKS OF CHARACTER"]},
+            {"text": "A Mercenary General may take Quirks of Character and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Mercenary General", "limit": 100, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1311,17 +1320,18 @@
           ],
           "special-rules": ["Mercenaries"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15},
-                {"text": "Pegasus", "cost": 25},
-                {"text": "Griffon (Hireling Wizard Lord only)", "cost": 125}
+                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
+                {"text": "Griffon (Hireling Wizard Lord only)", "cost": 125, "applies-to": "Hireling Wizard Lord", "unit": "GRIFFON"}
               ]
             },
-            {"text": "A Hireling Wizard may take Quirks of Character and/or Magic Items up to a total of 50 points"},
-            {"text": "A Hireling Wizard Lord may take Quirks of Character and/or Magic Items up to a total of 100 points"}
+            {"text": "A Hireling Wizard may take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Hireling Wizard", "limit": 50, "families": ["QUIRKS OF CHARACTER"]},
+            {"text": "A Hireling Wizard Lord may take Quirks of Character and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Hireling Wizard Lord", "limit": 100, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1354,6 +1364,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Polearm", "cost": 5},
@@ -1362,6 +1374,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbow", "cost": 3},
                 {"text": "Pistol", "cost": 4},
@@ -1372,6 +1386,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
@@ -1380,20 +1396,23 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "shields",
               "choices": [
                 {"text": "Buckler", "cost": 3},
                 {"text": "Shield", "cost": 5}
               ]
             },
-            {"text": "May take a Money Lender", "cost": 10},
+            {"text": "May take a Money Lender", "cost": 10, "kind": "upgrade", "rule": "Money Lender"},
             {
               "text": "May take one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Paychest", "cost": 30},
                 {"text": "Paycart", "cost": 60}
               ]
             },
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1411,6 +1430,8 @@
           "options": [
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "select": "any",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Throwing weapons", "cost": 5},
@@ -1418,8 +1439,8 @@
                 {"text": "Crossbow", "cost": 8}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1437,6 +1458,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
@@ -1444,6 +1467,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Dwarfen pistol", "cost": 5},
                 {"text": "Dwarfen crossbow", "cost": 7}
@@ -1451,14 +1476,16 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1476,6 +1503,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1484,6 +1513,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Elven shortbow", "cost": 6},
                 {"text": "Elven longbow", "cost": 8}
@@ -1491,14 +1522,16 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1524,6 +1557,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spear", "cost": 0},
                 {"text": "Additional hand weapon", "cost": 5},
@@ -1533,21 +1568,25 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Throwing weapons", "cost": 4},
                 {"text": "Shortbow", "cost": 5},
                 {"text": "Sling", "cost": 6}
               ]
             },
-            {"text": "May take light armour", "cost": 2},
+            {"text": "May take light armour", "cost": 2, "kind": "equipment", "name": "light armour"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "shields",
               "choices": [
                 {"text": "Buckler", "cost": 3},
                 {"text": "Shield", "cost": 5}
               ]
             },
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1565,6 +1604,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1574,13 +1615,15 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Ogre pistol", "cost": 6},
                 {"text": "Brace of Ogre pistols", "cost": 9}
               ]
             },
-            {"text": "May take light armour", "cost": 12},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take light armour", "cost": 12, "kind": "equipment", "name": "light armour"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1598,6 +1641,9 @@
           "options": [
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "select": "any",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
@@ -1605,13 +1651,15 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         },
         {
@@ -1639,21 +1687,25 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Light lance", "cost": 5}
               ]
             },
-            {"text": "May take a shortbow", "cost": 5},
+            {"text": "May take a shortbow", "cost": 5, "kind": "equipment", "name": "shortbow"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points"}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["QUIRKS OF CHARACTER"]}
           ]
         }
       ]
@@ -1674,7 +1726,7 @@
           },
           "base-size": "25x50 or 30x60",
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -1703,8 +1755,8 @@
             }
           ],
           "options": [
-            {"text": "May take Iron-hard Hooves", "cost": 5},
-            {"text": "May take Swift as the Wind", "cost": 5}
+            {"text": "May take Iron-hard Hooves", "cost": 5, "kind": "upgrade", "rule": "Iron-hard Hooves"},
+            {"text": "May take Swift as the Wind", "cost": 5, "kind": "upgrade", "rule": "Swift as the Wind"}
           ]
         },
         {
@@ -1733,8 +1785,8 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Swooping Strike", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Swooping Strike", "cost": 5, "kind": "upgrade", "rule": "Swooping Strike"}
           ]
         },
         {
@@ -1803,19 +1855,24 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Pikeman to a Leader", "cost": 5},
-            {"text": "May upgrade one Pikeman to a Musician", "cost": 5},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "bucklers"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Pikeman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pikeman"},
+            {"text": "May upgrade one Pikeman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pikeman"},
             {
               "text": "May upgrade one Pikeman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Pikeman",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1833,16 +1890,19 @@
           "equipment": ["Hand weapon", "crossbow"],
           "special-rules": ["Mercenaries"],
           "options": [
-            {"text": "May replace crossbows with handguns", "cost": 0},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take pavises", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5},
-            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5},
+            {"text": "May replace crossbows with handguns", "cost": 0, "kind": "equipment", "name": "handguns", "replaces": "crossbows"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take pavises", "cost": 1, "per": "model", "kind": "equipment", "name": "pavises"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crossbowman"},
+            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Crossbowman"},
             {
               "text": "May upgrade one Crossbowman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Crossbowman",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1869,6 +1929,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0},
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
@@ -1879,6 +1941,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Javelins", "cost": 2, "per": "model"},
                 {"text": "Shortbows", "cost": 2, "per": "model"}
@@ -1886,19 +1950,24 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with two hand weapons, flails, great weapons or shortbows)", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Sellsword to a Leader", "cost": 5},
-            {"text": "May upgrade one Sellsword to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with two hand weapons, flails, great weapons or shortbows)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with two hand weapons, flails, great weapons or shortbows"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Sellsword to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sellsword"},
+            {"text": "May upgrade one Sellsword to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sellsword"},
             {
               "text": "May upgrade one Sellsword to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Sellsword",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1925,6 +1994,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Bucklers", "cost": 0.5, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
@@ -1932,9 +2002,9 @@
                 {"text": "Pistols", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Duellist to a Leader", "cost": 5}
+            {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Duellist to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Duellist"}
           ]
         },
         {
@@ -1953,9 +2023,11 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Fast Cavalry", "Mercenaries"],
           "options": [
-            {"text": "May take light lances", "cost": 1, "per": "model"},
+            {"text": "May take light lances", "cost": 1, "per": "model", "kind": "equipment", "name": "light lances"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbows", "cost": 1, "per": "model"},
                 {"text": "Crossbows", "cost": 2, "per": "model"},
@@ -1963,15 +2035,18 @@
                 {"text": "Javelins", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Stradiot to a Leader", "cost": 5},
-            {"text": "May upgrade one Stradiot to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Stradiot to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Stradiot"},
+            {"text": "May upgrade one Stradiot to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Stradiot"},
             {
               "text": "May upgrade one Stradiot to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Stradiot",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         }
@@ -2004,15 +2079,18 @@
             }
           ],
           "options": [
-            {"text": "May take heavy armour", "cost": 1.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Paymaster's Bodyguard to a Leader", "cost": 5},
-            {"text": "May upgrade one Paymaster's Bodyguard to a Musician", "cost": 5},
+            {"text": "May take heavy armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Paymaster's Bodyguard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Paymaster's Bodyguard"},
+            {"text": "May upgrade one Paymaster's Bodyguard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Paymaster's Bodyguard"},
             {
               "text": "May upgrade one Paymaster's Bodyguard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Paymaster's Bodyguard",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "notes": [
@@ -2021,6 +2099,9 @@
                 "You may not include more than one unit of Paymaster's Bodyguard in your army."
               ]
             }
+          ],
+          "limits": [
+            {"type": "max", "max": 1}
           ]
         },
         {
@@ -2039,15 +2120,18 @@
           "equipment": ["Heavy lance", "medium armour", "shield"],
           "special-rules": ["Mercenaries"],
           "options": [
-            {"text": "May take heavy armour", "cost": 2, "per": "model"},
-            {"text": "May take barding", "cost": 1.5, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Freelancer to a Leader", "cost": 5},
-            {"text": "May upgrade one Freelancer to a Musician", "cost": 5},
+            {"text": "May take heavy armour", "cost": 2, "per": "model", "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take barding", "cost": 1.5, "per": "model", "kind": "equipment", "name": "barding"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Freelancer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Freelancer"},
+            {"text": "May upgrade one Freelancer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Freelancer"},
             {
               "text": "May upgrade one Freelancer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Freelancer",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2075,15 +2159,17 @@
           "options": [
             {
               "text": "May replace bucklers with one of the following:",
+              "kind": "equipment",
+              "replaces": "bucklers",
               "choices": [
                 {"text": "Shields", "cost": 0.5, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 0.5, "per": "model"},
                 {"text": "Nets & spears", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Gladiator to a Leader", "cost": 5}
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Gladiator to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gladiator"}
           ]
         },
         {
@@ -2118,23 +2204,28 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
-                {"text": "Replace shields with additional hand weapons", "cost": 0},
+                {"text": "Replace shields with additional hand weapons", "cost": 0, "name": "additional hand weapons", "replaces": "shields"},
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Flails", "cost": 1, "per": "model"},
-                {"text": "Replace shields with great weapons", "cost": 2, "per": "model"}
+                {"text": "Replace shields with great weapons", "cost": 2, "per": "model", "name": "great weapons", "replaces": "shields"}
               ]
             },
-            {"text": "May take throwing axes", "cost": 2, "per": "model"},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take fur cloaks", "cost": 0.5, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Norseman to a Leader", "cost": 5},
-            {"text": "May upgrade one Norseman to a Musician", "cost": 5},
+            {"text": "May take throwing axes", "cost": 2, "per": "model", "kind": "equipment", "name": "throwing axes"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take fur cloaks", "cost": 0.5, "per": "model", "kind": "equipment", "name": "fur cloaks"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Norseman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Norseman"},
+            {"text": "May upgrade one Norseman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Norseman"},
             {
               "text": "May upgrade one Norseman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Norseman",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2154,27 +2245,34 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 1, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take Dwarfen crossbows", "cost": 6, "per": "model"},
+            {"text": "May take Dwarfen crossbows", "cost": 6, "per": "model", "kind": "equipment", "name": "Dwarfen crossbows"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Medium armour", "cost": 1, "per": "model"},
                 {"text": "Heavy armour", "cost": 2.5, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Dwarf to a Leader", "cost": 5},
-            {"text": "May upgrade one Dwarf to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Dwarf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dwarf"},
+            {"text": "May upgrade one Dwarf to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Dwarf"},
             {
               "text": "May upgrade one Dwarf to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Dwarf",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2194,6 +2292,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"}
@@ -2201,6 +2301,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Elven shortbow", "cost": 4, "per": "model"},
                 {"text": "Elven longbow", "cost": 6, "per": "model"}
@@ -2208,20 +2310,24 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model"},
-            {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Elf to a Leader", "cost": 5},
-            {"text": "May upgrade one Elf to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with additional hand weapons"},
+            {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "if armed with missile weapons", "rule": "Skirmishers"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Elf to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Elf to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Elf to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2241,21 +2347,25 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Spears", "cost": 0},
                 {"text": "Shortbows", "cost": 3, "per": "model"},
                 {"text": "Slings", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with missile weapons)", "cost": 1, "per": "model"},
-            {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Halfling to a Leader", "cost": 5},
-            {"text": "May upgrade one Halfling to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with missile weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with missile weapons"},
+            {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "if armed with missile weapons", "rule": "Skirmishers"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Halfling to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Halfling"},
+            {"text": "May upgrade one Halfling to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Halfling"},
             {
               "text": "May upgrade one Halfling to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Halfling",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2275,6 +2385,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Ironfists", "cost": 3, "per": "model"},
@@ -2283,19 +2395,23 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Gut-plates", "cost": 2, "per": "model"},
                 {"text": "Light armour", "cost": 3, "per": "model"},
                 {"text": "Light armour & gut plates", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Ogre",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2340,6 +2456,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Spears", "cost": 1, "per": "model"},
@@ -2347,15 +2465,18 @@
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model"},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Orc to a Leader", "cost": 5},
-            {"text": "May upgrade one Orc to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Orc to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Orc"},
+            {"text": "May upgrade one Orc to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Orc"},
             {
               "text": "May upgrade one Orc to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Orc",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2394,17 +2515,20 @@
             }
           ],
           "options": [
-            {"text": "May take light lances", "cost": 1, "per": "model"},
-            {"text": "May take shortbows", "cost": 1, "per": "model"},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Hobgoblin to a Leader", "cost": 5},
-            {"text": "May upgrade one Hobgoblin to a Musician", "cost": 5},
+            {"text": "May take light lances", "cost": 1, "per": "model", "kind": "equipment", "name": "light lances"},
+            {"text": "May take shortbows", "cost": 1, "per": "model", "kind": "equipment", "name": "shortbows"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Hobgoblin to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hobgoblin"},
+            {"text": "May upgrade one Hobgoblin to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Hobgoblin"},
             {
               "text": "May upgrade one Hobgoblin to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Hobgoblin",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2419,8 +2543,8 @@
           "base-size": "40x40 or 50x50 (Ballista), 20x20 or 25x25 (Crew)",
           "equipment": ["Hand weapon", "bolt thrower"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "crew"},
-            {"text": "May take an additional crew", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take an additional crew", "cost": 5, "kind": "upgrade", "name": "additional crew"}
           ]
         },
         {
@@ -2448,7 +2572,7 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "crew"}
+            {"text": "May take light armour", "cost": 0.5, "per": "crew", "kind": "equipment", "name": "light armour"}
           ],
           "notes": [
             {
@@ -2456,6 +2580,9 @@
                 "You may take 1-2 Scorpions as a single Special choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "special"}
           ]
         }
       ]
@@ -2489,6 +2616,8 @@
           "options": [
             {
               "text": "Any model may be armed with one of the following (different models may have different weapons):",
+              "kind": "equipment",
+              "condition": "different models may have different weapons",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Ironfists", "cost": 3, "per": "model"},
@@ -2499,14 +2628,17 @@
                 {"text": "Brace of Ogre pistols", "cost": 9, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 3, "per": "model"},
-            {"text": "May take Quirks of Character no points limit"},
-            {"text": "May upgrade one Maneater to a Leader", "cost": 5},
-            {"text": "May upgrade one Maneater to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
+            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Maneater"},
+            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Maneater"},
             {
               "text": "May upgrade one Maneater to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Maneater",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "notes": [
@@ -2528,8 +2660,8 @@
           "base-size": "50x75 (Serpentine), 20x20 or 25x25 (Crew)",
           "equipment": ["Hand weapon", "cannon"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "crew"},
-            {"text": "May take an additional crew", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take an additional crew", "cost": 5, "kind": "upgrade", "name": "additional crew"}
           ]
         },
         {
@@ -2543,8 +2675,8 @@
           "base-size": "50x75 (Onager), 20x20 or 25x25 (Crew)",
           "equipment": ["Hand weapon", "stone thrower"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "crew"},
-            {"text": "May take an additional crew", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take an additional crew", "cost": 5, "kind": "upgrade", "name": "additional crew"}
           ]
         },
         {
@@ -2558,8 +2690,8 @@
           "base-size": "50x75 (Ribault), 20x20 or 25x25 (Crew)",
           "equipment": ["Hand weapon", "organ gun"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "crew"},
-            {"text": "May take an additional crew", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "crew", "kind": "equipment", "name": "light armour"},
+            {"text": "May take an additional crew", "cost": 5, "kind": "upgrade", "name": "additional crew"}
           ]
         },
         {
@@ -2705,6 +2837,9 @@
                 "You may not have more than 3 Marienburg Land Ships in your army."
               ]
             }
+          ],
+          "limits": [
+            {"type": "max", "max": 3, "profile": "Land Ship"}
           ]
         }
       ]
@@ -2787,7 +2922,7 @@
             }
           ],
           "special-rules": ["Poisoned Attacks"],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "LORENZO LUPO",
@@ -2838,7 +2973,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "MARCO COLOMBO",
@@ -2888,8 +3023,8 @@
             }
           ],
           "options": [
-            {"text": "May take a crossbow", "cost": 7},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take a crossbow", "cost": 7, "kind": "equipment", "name": "crossbow"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -3087,7 +3222,7 @@
               ]
             }
           ],
-          "options": [{"text": "Marquand may take Magic Items up to a total of 50 points"}, {"text": "Ulli may take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "Marquand may take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}, {"text": "Ulli may take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "NICODEMUS",
@@ -3103,7 +3238,7 @@
           "equipment": ["Hand weapon"],
           "magic": "Nicodemus is a Level 2 Wizard who uses the Lore of Battle Magic.",
           "special-rules": ["Fear", "Loremaster (Lore of Battle Magic)", "Mercenaries"],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "SIMIUS GANTT",
@@ -3141,7 +3276,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "JOHANN THE KNIFE",

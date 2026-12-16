@@ -1400,14 +1400,17 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "wizard-level",
               "choices": [
-                {"text": "Level 1 Wizard", "cost": 35},
-                {"text": "Level 2 Wizard", "cost": 70},
-                {"text": "Level 3 Wizard (Count only)", "cost": 105}
+                {"text": "Level 1 Wizard", "cost": 35, "level": 1},
+                {"text": "Level 2 Wizard", "cost": 70, "level": 2},
+                {"text": "Level 3 Wizard (Count only)", "cost": 105, "applies-to": "Count", "level": 3}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Heavy lance", "cost": 10},
@@ -1417,6 +1420,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
@@ -1425,16 +1430,17 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 15},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Abyssal Terror (Count only)", "cost": 125},
-                {"text": "Zombie Dragon (Count only)", "cost": 245}
+                {"text": "Nightmare", "cost": 15, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Abyssal Terror (Count only)", "cost": 125, "applies-to": "Count", "unit": "ABYSSAL TERROR"},
+                {"text": "Zombie Dragon (Count only)", "cost": 245, "applies-to": "Count", "unit": "ZOMBIE DRAGON"}
               ]
             },
-            {"text": "One Scion may carry the Battle Standard", "cost": 25},
-            {"text": "A Scion may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
-            {"text": "A Count may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+            {"text": "One Scion may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Scion"},
+            {"text": "A Scion may take Vampiric Powers and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Scion", "limit": 50, "families": ["VAMPIRIC POWERS"]},
+            {"text": "A Count may take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Count", "limit": 100, "families": ["VAMPIRIC POWERS"]}
           ],
           "notes": [
             {
@@ -1470,20 +1476,21 @@
           ],
           "special-rules": ["The Red Thirst", "Vampiric"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May be upgraded to a Master of the Dead", "cost": 20},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May be upgraded to a Master of the Dead", "cost": 20, "kind": "special-rule", "rule": "Master of the Dead"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 15},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Abyssal Terror (Master only)", "cost": 125},
-                {"text": "Zombie Dragon (Master only)", "cost": 245}
+                {"text": "Nightmare", "cost": 15, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Abyssal Terror (Master only)", "cost": 125, "applies-to": "Master", "unit": "ABYSSAL TERROR"},
+                {"text": "Zombie Dragon (Master only)", "cost": 245, "applies-to": "Master", "unit": "ZOMBIE DRAGON"}
               ]
             },
-            {"text": "One Acolyte may carry the Battle Standard", "cost": 25},
-            {"text": "An Acolyte may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
-            {"text": "A Master may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+            {"text": "One Acolyte may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Acolyte"},
+            {"text": "An Acolyte may take Vampiric Powers and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Acolyte", "limit": 50, "families": ["VAMPIRIC POWERS"]},
+            {"text": "A Master may take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Master", "limit": 100, "families": ["VAMPIRIC POWERS"]}
           ],
           "notes": [
             {
@@ -1518,29 +1525,31 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "wizard-level",
               "choices": [
-                {"text": "Level 1 Wizard", "cost": 35},
-                {"text": "Level 2 Wizard", "cost": 70},
-                {"text": "Level 3 Wizard (Lady only)", "cost": 105}
+                {"text": "Level 1 Wizard", "cost": 35, "level": 1},
+                {"text": "Level 2 Wizard", "cost": 70, "level": 2},
+                {"text": "Level 3 Wizard (Lady only)", "cost": 105, "applies-to": "Lady", "level": 3}
               ]
             },
-            {"text": "May take an additional hand weapon", "cost": 5},
-            {"text": "May take throwing weapons", "cost": 6},
-            {"text": "May take a shortbow", "cost": 4},
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May have Poisoned Attacks", "cost": 10},
+            {"text": "May take an additional hand weapon", "cost": 5, "kind": "equipment", "name": "additional hand weapon"},
+            {"text": "May take throwing weapons", "cost": 6, "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May take a shortbow", "cost": 4, "kind": "equipment", "name": "shortbow"},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May have Poisoned Attacks", "cost": 10, "kind": "special-rule", "rule": "Poisoned Attacks"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 15},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Coven Throne (Lady only, replacing one of the crew)", "cost": 200}
+                {"text": "Nightmare", "cost": 15, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Coven Throne (Lady only, replacing one of the crew)", "cost": 200, "applies-to": "Lady", "condition": "Lady only, replacing one of the crew", "unit": "COVEN THRONE"}
               ]
             },
-            {"text": "May take Vampiric Powers and/or Magic Items up to a total of 100 points"},
-            {"text": "One Courtesan may carry the Battle Standard", "cost": 25},
-            {"text": "A Courtesan may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
-            {"text": "A Lady may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+            {"text": "May take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["VAMPIRIC POWERS"]},
+            {"text": "One Courtesan may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Courtesan"},
+            {"text": "A Courtesan may take Vampiric Powers and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Courtesan", "limit": 50, "families": ["VAMPIRIC POWERS"]},
+            {"text": "A Lady may take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Lady", "limit": 100, "families": ["VAMPIRIC POWERS"]}
           ],
           "notes": [
             {
@@ -1584,33 +1593,37 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "wizard-level",
               "choices": [
-                {"text": "Level 1 Wizard", "cost": 35},
-                {"text": "Level 2 Wizard (Lord only)", "cost": 70}
+                {"text": "Level 1 Wizard", "cost": 35, "level": 1},
+                {"text": "Level 2 Wizard (Lord only)", "cost": 70, "applies-to": "Lord", "level": 2}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Heavy lance", "cost": 10},
                 {"text": "Great weapon", "cost": 10}
               ]
             },
-            {"text": "May take heavy armour", "cost": 18},
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take heavy armour", "cost": 18, "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 20},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Abyssal Terror", "cost": 125},
-                {"text": "Zombie Dragon", "cost": 245}
+                {"text": "Nightmare", "cost": 20, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Abyssal Terror", "cost": 125, "unit": "ABYSSAL TERROR"},
+                {"text": "Zombie Dragon", "cost": 245, "unit": "ZOMBIE DRAGON"}
               ]
             },
-            {"text": "One Kastellan may carry the Battle Standard", "cost": 25},
-            {"text": "A Kastellan may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
-            {"text": "A Lord may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+            {"text": "One Kastellan may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Kastellan"},
+            {"text": "A Kastellan may take Vampiric Powers and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Kastellan", "limit": 50, "families": ["VAMPIRIC POWERS"]},
+            {"text": "A Lord may take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Lord", "limit": 100, "families": ["VAMPIRIC POWERS"]}
           ],
           "notes": [
             {
@@ -1645,15 +1658,16 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "wizard-level",
               "choices": [
-                {"text": "Level 1 Wizard", "cost": 35},
-                {"text": "Level 2 Wizard (Ghoul King only)", "cost": 70}
+                {"text": "Level 1 Wizard", "cost": 35, "level": 1},
+                {"text": "Level 2 Wizard (Ghoul King only)", "cost": 70, "applies-to": "Ghoul King", "level": 2}
               ]
             },
-            {"text": "May be mounted on a Terrorgheist (Ghoul King only)", "cost": 225},
-            {"text": "One Ghoul Prince may carry the Battle Standard", "cost": 25},
-            {"text": "A Ghoul Prince may take Vampiric Powers and/or Magic Items up to a total of 50 points"},
-            {"text": "A Ghoul King may take Vampiric Powers and/or Magic Items up to a total of 100 points"}
+            {"text": "May be mounted on a Terrorgheist (Ghoul King only)", "cost": 225, "kind": "mount", "name": "Terrorgheist", "applies-to": "Ghoul King", "unit": "TERRORGHEIST"},
+            {"text": "One Ghoul Prince may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Ghoul Prince"},
+            {"text": "A Ghoul Prince may take Vampiric Powers and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Ghoul Prince", "limit": 50, "families": ["VAMPIRIC POWERS"]},
+            {"text": "A Ghoul King may take Vampiric Powers and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Ghoul King", "limit": 100, "families": ["VAMPIRIC POWERS"]}
           ],
           "notes": [
             {
@@ -1685,19 +1699,20 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May be upgraded to a Master of the Dead", "cost": 20},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May be upgraded to a Master of the Dead", "cost": 20, "kind": "special-rule", "rule": "Master of the Dead"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 20},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Corpse Cart (replacing the Corpsemaster)", "cost": 100},
-                {"text": "Abyssal Terror (Master Necromancer only)", "cost": 125}
+                {"text": "Nightmare", "cost": 20, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Corpse Cart (replacing the Corpsemaster)", "cost": 100, "condition": "replacing the Corpsemaster", "unit": "CORPSE CART"},
+                {"text": "Abyssal Terror (Master Necromancer only)", "cost": 125, "applies-to": "Master Necromancer", "unit": "ABYSSAL TERROR"}
               ]
             },
-            {"text": "A Necromancer may take Magic Items up to a total of 50 points"},
-            {"text": "A Master Necromancer may take Magic Items up to a total of 100 points"}
+            {"text": "A Necromancer may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Necromancer", "limit": 50},
+            {"text": "A Master Necromancer may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Master Necromancer", "limit": 100}
           ]
         },
         {
@@ -1724,13 +1739,15 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May be mounted on a Mortis Engine replacing the (Corpsemaster)", "cost": 200},
-            {"text": "May take Magic Items up to a total of 100 points"}
+            {"text": "May be mounted on a Mortis Engine replacing the (Corpsemaster)", "cost": 200, "kind": "mount", "name": "Mortis Engine replacing the (Corpsemaster)"},
+            {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ],
           "order": ["troop-type", "base-size", "magic", "equipment", "special-rules", "options"]
         },
@@ -1750,6 +1767,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Heavy lance", "cost": 10},
@@ -1758,22 +1777,25 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 12},
-                {"text": "Barrow Chariot", "cost": 50}
+                {"text": "Skeletal Steed", "cost": 12, "unit": "SKELETAL STEED"},
+                {"text": "Barrow Chariot", "cost": 50, "unit": "BARROW CHARIOT"}
               ]
             },
-            {"text": "One Wight Lord may carry the Battle Standard", "cost": 25},
-            {"text": "A Wight Lord may take Magic Items up to a total of 50 points"},
-            {"text": "A Wight King may take Magic Items up to a total of 100 points"}
+            {"text": "One Wight Lord may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Wight Lord"},
+            {"text": "A Wight Lord may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Wight Lord", "limit": 50},
+            {"text": "A Wight King may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Wight King", "limit": 100}
           ],
           "notes": [
             {
@@ -1812,13 +1834,15 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 2},
                 {"text": "Great weapon", "cost": 4}
               ]
             },
-            {"text": "May be mounted on a Skeletal Steed", "cost": 12},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May be mounted on a Skeletal Steed", "cost": 12, "kind": "mount", "name": "Skeletal Steed", "unit": "SKELETAL STEED"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1858,23 +1882,27 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Polearm", "cost": 10},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take a pistol", "cost": 5},
+            {"text": "May take a pistol", "cost": 5, "kind": "equipment", "name": "pistol"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9},
                 {"text": "Heavy armour", "cost": 18}
               ]
             },
-            {"text": "May take a shield", "cost": 2},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take a shield", "cost": 2, "kind": "equipment", "name": "shield"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -1899,14 +1927,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Polearm", "cost": 10},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "One Crypt Ghast may carry the Battle Standard", "cost": 25},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "One Crypt Ghast may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Crypt Ghast"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -1938,8 +1968,8 @@
           ],
           "special-rules": ["Expendable"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -1969,7 +1999,7 @@
           "base-size": "25x50 or 30x60",
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -1984,7 +2014,7 @@
           "base-size": "25x50 or 30x60",
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2017,8 +2047,8 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take scythes", "cost": 5},
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"},
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2047,8 +2077,8 @@
             }
           ],
           "options": [
-            {"text": "May take Poisonous Tail", "cost": 10},
-            {"text": "May take Sword-claws", "cost": 5}
+            {"text": "May take Poisonous Tail", "cost": 10, "kind": "upgrade", "rule": "Poisonous Tail"},
+            {"text": "May take Sword-claws", "cost": 5, "kind": "equipment", "name": "Sword-claws"}
           ]
         }
       ]
@@ -2074,6 +2104,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"},
@@ -2082,18 +2114,23 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless they are armed with great weapons)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5},
+            {"text": "May take shields (unless they are armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless they are armed with great weapons"},
+            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Warrior"},
+            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Warrior"},
             {
               "text": "May upgrade one Skeleton Warrior to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Warrior",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2113,6 +2150,9 @@
           "options": [
             {
               "text": "May replace shortbows with one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
+              "replaces": "shortbows",
               "choices": [
                 {"text": "Longbows", "cost": 1, "per": "model"},
                 {"text": "Crossbows", "cost": 2, "per": "model"}
@@ -2120,17 +2160,22 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skeleton Archer to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Archer to a Musician", "cost": 5},
+            {"text": "May upgrade one Skeleton Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Archer"},
+            {"text": "May upgrade one Skeleton Archer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Archer"},
             {
               "text": "May upgrade one Skeleton Archer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Archer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -2159,18 +2204,22 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
-                {"text": "Replace shields with bows", "cost": 0},
+                {"text": "Replace shields with bows", "cost": 0, "name": "bows", "replaces": "shields"},
                 {"text": "Light lances", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Skeleton Horseman to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Horseman to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 1, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Skeleton Horseman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Horseman"},
+            {"text": "May upgrade one Skeleton Horseman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Horseman"},
             {
               "text": "May upgrade one Skeleton Horseman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Horseman",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -2203,8 +2252,8 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Zombie to a Musician", "cost": 5},
-            {"text": "May upgrade one Zombie to a Standard Bearer", "cost": 10}
+            {"text": "May upgrade one Zombie to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Zombie"},
+            {"text": "May upgrade one Zombie to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Zombie"}
           ]
         },
         {
@@ -2221,8 +2270,8 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Fear", "Poisoned Attacks"],
           "options": [
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Crypt Ghoul to a Leader", "cost": 5}
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Crypt Ghoul to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crypt Ghoul"}
           ]
         },
         {
@@ -2241,15 +2290,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Longbows", "cost": 4, "per": "model"},
                 {"text": "Crossbows", "cost": 5, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Peasant to a Leader", "cost": 5},
-            {"text": "May upgrade one Peasant to a Musician", "cost": 5},
-            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10}
+            {"text": "May upgrade one Peasant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Peasant"},
+            {"text": "May upgrade one Peasant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Peasant"},
+            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Peasant"}
           ],
           "notes": [
             {
@@ -2273,11 +2323,11 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Expendable"],
           "options": [
-            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Strigany to a Leader", "cost": 5},
-            {"text": "May upgrade one Strigany to a Musician", "cost": 5},
-            {"text": "May upgrade one Strigany to a Standard Bearer", "cost": 10}
+            {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Strigany to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Strigany"},
+            {"text": "May upgrade one Strigany to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Strigany"},
+            {"text": "May upgrade one Strigany to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Strigany"}
           ],
           "notes": [
             {
@@ -2300,7 +2350,7 @@
           "base-size": "25x50",
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May upgrade one Dire Wolf to a Leader", "cost": 5}
+            {"text": "May upgrade one Dire Wolf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dire Wolf"}
           ]
         },
         {
@@ -2388,19 +2438,24 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Polearms", "cost": 2, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take heavy armour", "cost": 1.5, "per": "model"},
-            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Grave Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Grave Guard to a Musician", "cost": 5},
+            {"text": "May take heavy armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons"},
+            {"text": "May upgrade one Grave Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Grave Guard"},
+            {"text": "May upgrade one Grave Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Grave Guard"},
             {
               "text": "May upgrade one Grave Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Grave Guard",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2420,14 +2475,17 @@
           "equipment": ["Heavy lance", "medium armour", "shield"],
           "special-rules": ["Killing Blow", "Magical Attacks", "Spectral Steeds", "Undead"],
           "options": [
-            {"text": "May take heavy armour", "cost": 2, "per": "model"},
-            {"text": "May take barding", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Black Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Black Knight to a Musician", "cost": 5},
+            {"text": "May take heavy armour", "cost": 2, "per": "model", "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take barding", "cost": 2, "per": "model", "kind": "equipment", "name": "barding"},
+            {"text": "May upgrade one Black Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Black Knight"},
+            {"text": "May upgrade one Black Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Black Knight"},
             {
               "text": "May upgrade one Black Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Black Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2453,13 +2511,16 @@
             }
           ],
           "options": [
-            {"text": "May take polearms", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Crypt Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Crypt Guard to a Musician", "cost": 5},
+            {"text": "May take polearms", "cost": 2, "per": "model", "kind": "equipment", "name": "polearms"},
+            {"text": "May upgrade one Crypt Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crypt Guard"},
+            {"text": "May upgrade one Crypt Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Crypt Guard"},
             {
               "text": "May upgrade one Crypt Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Crypt Guard",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2476,7 +2537,7 @@
           "base-size": "40x40",
           "special-rules": ["Poisoned Attacks", "Regeneration (5+)"],
           "options": [
-            {"text": "May upgrade one Crypt Horror to a Leader", "cost": 5}
+            {"text": "May upgrade one Crypt Horror to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crypt Horror"}
           ]
         },
         {
@@ -2492,7 +2553,7 @@
           "base-size": "40x40",
           "special-rules": ["Fly (8)", "Frenzy", "The Red Thirst", "Vampiric"],
           "options": [
-            {"text": "May upgrade one Vargheist to a Leader", "cost": 5}
+            {"text": "May upgrade one Vargheist to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Vargheist"}
           ]
         },
         {
@@ -2527,11 +2588,11 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take light lances", "cost": 2},
-            {"text": "May take bows", "cost": 2},
-            {"text": "May take shields", "cost": 8},
-            {"text": "May take barding", "cost": 4},
-            {"text": "May take scythes", "cost": 5}
+            {"text": "May take light lances", "cost": 2, "kind": "equipment", "name": "light lances"},
+            {"text": "May take bows", "cost": 2, "kind": "equipment", "name": "bows"},
+            {"text": "May take shields", "cost": 8, "kind": "equipment", "name": "shields"},
+            {"text": "May take barding", "cost": 4, "kind": "equipment", "name": "barding"},
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"}
           ]
         },
         {
@@ -2575,9 +2636,10 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Balefire", "cost": 20},
-                {"text": "Unholy Lodestone", "cost": 20}
+                {"text": "Balefire", "cost": 20, "rule": "Balefire"},
+                {"text": "Unholy Lodestone", "cost": 20, "rule": "Unholy Lodestone"}
               ]
             }
           ]
@@ -2598,6 +2660,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"},
@@ -2605,12 +2668,15 @@
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Wraithwisp to a Leader", "cost": 5},
-            {"text": "May upgrade one Wraithwisp to a Musician", "cost": 5},
+            {"text": "May upgrade one Wraithwisp to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wraithwisp"},
+            {"text": "May upgrade one Wraithwisp to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wraithwisp"},
             {
               "text": "May upgrade one Wraithwisp to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Wraithwisp",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2638,7 +2704,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Hexwraith to a Leader", "cost": 5}
+            {"text": "May upgrade one Hexwraith to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hexwraith"}
           ]
         },
         {
@@ -2704,12 +2770,15 @@
           "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
           "special-rules": ["Vampiric"],
           "options": [
-            {"text": "May upgrade one Blood Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Blood Knight to a Musician", "cost": 5},
+            {"text": "May upgrade one Blood Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Blood Knight"},
+            {"text": "May upgrade one Blood Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Blood Knight"},
             {
               "text": "May upgrade one Blood Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Blood Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
         },
@@ -2727,9 +2796,9 @@
           "equipment": ["Two hand weapons", "light armour"],
           "special-rules": ["Dodge (6+)", "Scouts", "Skirmishers", "Vampiric"],
           "options": [
-            {"text": "May take throwing weapons", "cost": 3, "per": "model"},
-            {"text": "May have Poisoned Attacks", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Handmaiden to a Leader", "cost": 5}
+            {"text": "May take throwing weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May have Poisoned Attacks", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Poisoned Attacks"},
+            {"text": "May upgrade one Handmaiden to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Handmaiden"}
           ]
         },
         {
@@ -2756,12 +2825,15 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Morbheg Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Morbheg Knight to a Musician", "cost": 5},
+            {"text": "May upgrade one Morbheg Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Morbheg Knight"},
+            {"text": "May upgrade one Morbheg Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Morbheg Knight"},
             {
               "text": "May upgrade one Morbheg Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Morbheg Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2791,8 +2863,8 @@
             }
           ],
           "options": [
-            {"text": "May take Infested", "cost": 10},
-            {"text": "May take Rancid Maw", "cost": 10}
+            {"text": "May take Infested", "cost": 10, "kind": "upgrade", "rule": "Infested"},
+            {"text": "May take Rancid Maw", "cost": 10, "kind": "upgrade", "rule": "Rancid Maw"}
           ]
         },
         {
@@ -2875,10 +2947,10 @@
             }
           ],
           "options": [
-            {"text": "May take Scythes and Barbs", "cost": 10},
-            {"text": "May take Vampire Blood", "cost": 10},
-            {"text": "May take Corpse Killers", "cost": 20},
-            {"text": "May take Dark Soul", "cost": 45}
+            {"text": "May take Scythes and Barbs", "cost": 10, "kind": "equipment", "name": "Scythes and Barbs"},
+            {"text": "May take Vampire Blood", "cost": 10, "kind": "upgrade", "rule": "Vampire Blood"},
+            {"text": "May take Corpse Killers", "cost": 20, "kind": "upgrade", "rule": "Corpse Killers"},
+            {"text": "May take Dark Soul", "cost": 45, "kind": "upgrade", "rule": "Dark Soul"}
           ]
         },
         {
@@ -2893,7 +2965,7 @@
           "equipment": ["Hand weapon", "stone thrower"],
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take light armour", "cost": 3}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"}
           ]
         },
         {
@@ -2932,8 +3004,8 @@
             }
           ],
           "options": [
-            {"text": "May take two additional Nightmares", "cost": 6},
-            {"text": "May take Spectres", "cost": 5}
+            {"text": "May take two additional Nightmares", "cost": 6, "kind": "upgrade", "name": "two additional Nightmares"},
+            {"text": "May take Spectres", "cost": 5, "kind": "upgrade", "name": "Spectres"}
           ]
         },
         {
@@ -3187,11 +3259,12 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 20},
-                {"text": "Hellsteed", "cost": 25},
-                {"text": "Abyssal Terror", "cost": 125},
-                {"text": "Zombie Dragon", "cost": 245}
+                {"text": "Nightmare", "cost": 20, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 25, "unit": "HELLSTEED"},
+                {"text": "Abyssal Terror", "cost": 125, "unit": "ABYSSAL TERROR"},
+                {"text": "Zombie Dragon", "cost": 245, "unit": "ZOMBIE DRAGON"}
               ]
             }
           ]
@@ -3373,14 +3446,15 @@
             }
           ],
           "options": [
-            {"text": "May take medium armour", "cost": 9},
+            {"text": "May take medium armour", "cost": 9, "kind": "equipment", "name": "medium armour"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Nightmare", "cost": 21},
-                {"text": "Hellsteed", "cost": 30},
-                {"text": "Abyssal Terror", "cost": 125},
-                {"text": "Coven Throne (replacing one of the crew)", "cost": 200}
+                {"text": "Nightmare", "cost": 21, "unit": "NIGHTMARE"},
+                {"text": "Hellsteed", "cost": 30, "unit": "HELLSTEED"},
+                {"text": "Abyssal Terror", "cost": 125, "unit": "ABYSSAL TERROR"},
+                {"text": "Coven Throne (replacing one of the crew)", "cost": 200, "condition": "replacing one of the crew", "unit": "COVEN THRONE"}
               ]
             }
           ],
@@ -3675,7 +3749,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Corpse Cart (replacing the Corpsemaster)", "cost": 100}
+            {"text": "May be mounted on a Corpse Cart (replacing the Corpsemaster)", "cost": 100, "kind": "mount", "name": "Corpse Cart", "condition": "replacing the Corpsemaster", "unit": "CORPSE CART"}
           ],
           "order": ["troop-type", "base-size", "magic", "equipment", "magic-items", "special-rules", "options"]
         },

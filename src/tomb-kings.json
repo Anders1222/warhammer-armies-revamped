@@ -705,6 +705,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spear", "cost": 0},
                 {"text": "Additional hand weapon", "cost": 5},
@@ -714,20 +716,21 @@
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 10},
-                {"text": "Necroserpent", "cost": 40},
-                {"text": "Skeleton Chariot", "cost": 45},
-                {"text": "Khemrian Warsphinx (Tomb King only, replacing the crew)", "cost": 225},
-                {"text": "Necrolith Bone Dragon (Tomb King only)", "cost": 235}
+                {"text": "Skeletal Steed", "cost": 10, "unit": "SKELETAL STEED"},
+                {"text": "Necroserpent", "cost": 40, "unit": "NECROSERPENT"},
+                {"text": "Skeleton Chariot", "cost": 45, "unit": "SKELETON CHARIOT"},
+                {"text": "Khemrian Warsphinx (Tomb King only, replacing the crew)", "cost": 225, "applies-to": "Tomb King", "condition": "Tomb King only, replacing the crew", "unit": "KHEMRIAN WARSPHINX"},
+                {"text": "Necrolith Bone Dragon (Tomb King only)", "cost": 235, "applies-to": "Tomb King", "unit": "NECROLITH BONE DRAGON"}
               ]
             },
-            {"text": "A Tomb Prince may take Magic Items up to a total of 50 points"},
-            {"text": "A Tomb King may take Magic Items up to a total of 100 points"}
+            {"text": "A Tomb Prince may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Tomb Prince", "limit": 50},
+            {"text": "A Tomb King may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Tomb King", "limit": 100}
           ]
         },
         {
@@ -754,19 +757,20 @@
           ],
           "special-rules": ["Indomitable", "Undead"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May take light armour", "cost": 3},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 10},
-                {"text": "Tomb Barque (Liche High Priest only, replacing one of the crew)", "cost": 120},
-                {"text": "Casket of Souls (Liche High Priest only, replacing the Keeper of the Casket)", "cost": 130},
-                {"text": "Necrolith Bone Dragon (Liche High Priest only)", "cost": 235}
+                {"text": "Skeletal Steed", "cost": 10, "unit": "SKELETAL STEED"},
+                {"text": "Tomb Barque (Liche High Priest only, replacing one of the crew)", "cost": 120, "applies-to": "Liche High Priest", "condition": "Liche High Priest only, replacing one of the crew", "unit": "TOMB BARQUE"},
+                {"text": "Casket of Souls (Liche High Priest only, replacing the Keeper of the Casket)", "cost": 130, "applies-to": "Liche High Priest", "condition": "Liche High Priest only, replacing the Keeper of the Casket", "unit": "CASKET OF SOULS"},
+                {"text": "Necrolith Bone Dragon (Liche High Priest only)", "cost": 235, "applies-to": "Liche High Priest", "unit": "NECROLITH BONE DRAGON"}
               ]
             },
-            {"text": "A Liche Priest may take Magic Items up to a total of 50 points"},
-            {"text": "A Liche High Priest may take Magic Items up to a total of 100 points"}
+            {"text": "A Liche Priest may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Liche Priest", "limit": 50},
+            {"text": "A Liche High Priest may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Liche High Priest", "limit": 100}
           ]
         },
         {
@@ -792,6 +796,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spear", "cost": 0},
                 {"text": "Additional hand weapon", "cost": 5},
@@ -801,18 +807,19 @@
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 10},
-                {"text": "Necroserpent", "cost": 40},
-                {"text": "Skeleton Chariot", "cost": 45}
+                {"text": "Skeletal Steed", "cost": 10, "unit": "SKELETAL STEED"},
+                {"text": "Necroserpent", "cost": 40, "unit": "NECROSERPENT"},
+                {"text": "Skeleton Chariot", "cost": 45, "unit": "SKELETON CHARIOT"}
               ]
             },
-            {"text": "One Tomb Herald may carry the Battle Standard", "cost": 25},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "One Tomb Herald may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Tomb Herald"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -849,8 +856,8 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "order": ["troop-type", "base-size", "equipment", "options", "special-rules"]
         }
@@ -873,7 +880,7 @@
           "base-size": "25x50 or 30x60",
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -890,8 +897,8 @@
           "base-size": "50x100",
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take scythes", "cost": 5},
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"},
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -954,14 +961,17 @@
           "equipment": ["Hand weapon", "shield"],
           "special-rules": ["Undead"],
           "options": [
-            {"text": "May take spears", "cost": 0},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5},
+            {"text": "May take spears", "cost": 0, "kind": "equipment", "name": "spears"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Warrior"},
+            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Warrior"},
             {
               "text": "May upgrade one Skeleton Warrior to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Warrior",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -979,13 +989,15 @@
           "equipment": ["Hand weapon", "shortbow"],
           "special-rules": ["Arrows of Asaph", "Undead"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Skeleton Warrior to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1003,10 +1015,10 @@
           "equipment": ["Hand weapon", "javelins"],
           "special-rules": ["Arrows of Asaph", "Skirmishers", "Undead"],
           "options": [
-            {"text": "May replace javelins with slings", "cost": 0},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Skeleton Skirmisher to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Skirmisher to a Musician", "cost": 5}
+            {"text": "May replace javelins with slings", "cost": 0, "kind": "equipment", "name": "slings", "replaces": "javelins"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Skeleton Skirmisher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Skirmisher"},
+            {"text": "May upgrade one Skeleton Skirmisher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Skirmisher"}
           ]
         },
         {
@@ -1027,19 +1039,23 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Light lances", "cost": 1, "per": "model"},
                 {"text": "Javelins", "cost": 1, "per": "model"},
-                {"text": "Replace shields with shortbows", "cost": 2, "per": "model"}
+                {"text": "Replace shields with shortbows", "cost": 2, "per": "model", "name": "shortbows", "replaces": "shields"}
               ]
             },
-            {"text": "May take light armour", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Skeleton Horseman to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Horseman to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 1, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Skeleton Horseman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Horseman"},
+            {"text": "May upgrade one Skeleton Horseman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Horseman"},
             {
               "text": "May upgrade one Skeleton Horseman to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Horseman",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1061,14 +1077,17 @@
           "equipment": ["Light lance", "shortbow", "javelins"],
           "special-rules": ["Arrows of Asaph", "Undead"],
           "options": [
-            {"text": "May take light armour", "cost": 4, "per": "model"},
-            {"text": "May take scythes", "cost": 5, "per": "model"},
-            {"text": "May upgrade one Skeleton Chariot to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Chariot to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 4, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take scythes", "cost": 5, "per": "model", "kind": "equipment", "name": "scythes"},
+            {"text": "May upgrade one Skeleton Chariot to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Chariot"},
+            {"text": "May upgrade one Skeleton Chariot to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Chariot"},
             {
               "text": "May upgrade one Skeleton Chariot to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Chariot",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1107,13 +1126,16 @@
           "equipment": ["Hand weapon", "light armour", "shield"],
           "special-rules": ["Killing Blow", "Magical Attacks", "Undead"],
           "options": [
-            {"text": "May take polearms", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Tomb Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Tomb Guard to a Musician", "cost": 5},
+            {"text": "May take polearms", "cost": 2, "per": "model", "kind": "equipment", "name": "polearms"},
+            {"text": "May upgrade one Tomb Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Tomb Guard"},
+            {"text": "May upgrade one Tomb Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Tomb Guard"},
             {
               "text": "May upgrade one Tomb Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Tomb Guard",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1137,19 +1159,24 @@
           "options": [
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Light lances", "cost": 2},
                 {"text": "Polearms", "cost": 2}
               ]
             },
-            {"text": "May take barding", "cost": 4, "per": "model"},
-            {"text": "May take scythes", "cost": 5, "per": "model"},
-            {"text": "May upgrade one Skeleton Chariot to a Leader", "cost": 5},
-            {"text": "May upgrade one Skeleton Chariot to a Musician", "cost": 5},
+            {"text": "May take barding", "cost": 4, "per": "model", "kind": "equipment", "name": "barding"},
+            {"text": "May take scythes", "cost": 5, "per": "model", "kind": "equipment", "name": "scythes"},
+            {"text": "May upgrade one Skeleton Chariot to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skeleton Chariot"},
+            {"text": "May upgrade one Skeleton Chariot to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skeleton Chariot"},
             {
               "text": "May upgrade one Skeleton Chariot to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Skeleton Chariot",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1216,6 +1243,8 @@
           "options": [
             {
               "text": "May replace one hand weapon with one of the following:",
+              "kind": "equipment",
+              "replaces": "one hand weapon",
               "choices": [
                 {"text": "Greatbows", "cost": 3, "per": "model"},
                 {"text": "Polearms", "cost": 3, "per": "model"},
@@ -1224,15 +1253,16 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Aspect of Asaph", "cost": 3, "per": "model"},
-                {"text": "Aspect of Djaf", "cost": 3, "per": "model"},
-                {"text": "Aspect of Geheb", "cost": 3, "per": "model"},
-                {"text": "Aspect of Phakth", "cost": 3, "per": "model"},
-                {"text": "Aspect of Sobk", "cost": 3, "per": "model"}
+                {"text": "Aspect of Asaph", "cost": 3, "per": "model", "rule": "Aspect of Asaph"},
+                {"text": "Aspect of Djaf", "cost": 3, "per": "model", "rule": "Aspect of Djaf"},
+                {"text": "Aspect of Geheb", "cost": 3, "per": "model", "rule": "Aspect of Geheb"},
+                {"text": "Aspect of Phakth", "cost": 3, "per": "model", "rule": "Aspect of Phakth"},
+                {"text": "Aspect of Sobk", "cost": 3, "per": "model", "rule": "Aspect of Sobk"}
               ]
             },
-            {"text": "May upgrade one Ushabti to a Leader", "cost": 5}
+            {"text": "May upgrade one Ushabti to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ushabti"}
           ]
         },
         {
@@ -1350,7 +1380,7 @@
           "equipment": ["Hand weapon", "bolt thrower"],
           "special-rules": ["Arrows of Asaph", "Undead"],
           "options": [
-            {"text": "May take light armour", "cost": 3}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"}
           ]
         },
         {
@@ -1373,7 +1403,7 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 3}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"}
           ]
         }
       ]
@@ -1399,13 +1429,16 @@
           "equipment": ["Light lance", "light armour"],
           "special-rules": ["Killing Blow", "Magical Attacks", "Natural Armour (5+)", "Poisoned Attacks (Necroserpent only)", "Undead"],
           "options": [
-            {"text": "May take shields", "cost": 6, "per": "model"},
-            {"text": "May upgrade one Necropolis Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Necropolis Knight to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 6, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Necropolis Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Necropolis Knight"},
+            {"text": "May upgrade one Necropolis Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Necropolis Knight"},
             {
               "text": "May upgrade one Necropolis Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Necropolis Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1497,8 +1530,8 @@
             }
           ],
           "options": [
-            {"text": "May take Envenomed Sting", "cost": 10},
-            {"text": "May take Fiery Roar", "cost": 30}
+            {"text": "May take Envenomed Sting", "cost": 10, "kind": "upgrade", "rule": "Envenomed Sting"},
+            {"text": "May take Fiery Roar", "cost": 30, "kind": "upgrade", "rule": "Fiery Roar"}
           ],
           "order": ["troop-type", "base-size", "crew", "equipment", "special-rules", "upgrades", "options"]
         },
@@ -1523,7 +1556,7 @@
             }
           ],
           "options": [
-            {"text": "May take Envenomed Sting", "cost": 10}
+            {"text": "May take Envenomed Sting", "cost": 10, "kind": "upgrade", "rule": "Envenomed Sting"}
           ]
         },
         {
@@ -1549,6 +1582,8 @@
           "options": [
             {
               "text": "May replace one hand weapon with one of the following:",
+              "kind": "equipment",
+              "replaces": "one hand weapon",
               "choices": [
                 {"text": "Shield", "cost": 0},
                 {"text": "Great weapon", "cost": 0},
@@ -1736,8 +1771,8 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Necroserpent", "cost": 40},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May be mounted on a Necroserpent", "cost": 40, "kind": "mount", "name": "Necroserpent", "unit": "NECROSERPENT"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1762,8 +1797,8 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Skeleton Chariot", "cost": 45},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May be mounted on a Skeleton Chariot", "cost": 45, "kind": "mount", "name": "Skeleton Chariot", "unit": "SKELETON CHARIOT"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1839,11 +1874,12 @@
           "options": [
             {
               "text": "May be mounted on one of the following",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 10},
-                {"text": "Tomb Barque (replacing one of the crew)", "cost": 120},
-                {"text": "Casket of Souls (replacing the Keeper of the Casket)", "cost": 145},
-                {"text": "Necrolith Bone Dragon", "cost": 235}
+                {"text": "Skeletal Steed", "cost": 10, "unit": "SKELETAL STEED"},
+                {"text": "Tomb Barque (replacing one of the crew)", "cost": 120, "condition": "replacing one of the crew", "unit": "TOMB BARQUE"},
+                {"text": "Casket of Souls (replacing the Keeper of the Casket)", "cost": 145, "condition": "replacing the Keeper of the Casket", "unit": "CASKET OF SOULS"},
+                {"text": "Necrolith Bone Dragon", "cost": 235, "unit": "NECROLITH BONE DRAGON"}
               ]
             }
           ]
@@ -1900,7 +1936,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Chariot of the Liche King", "cost": 85}
+            {"text": "May be mounted on a Chariot of the Liche King", "cost": 85, "kind": "mount", "name": "Chariot of the Liche King"}
           ]
         },
         {
@@ -1935,13 +1971,14 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Skeletal Steed", "cost": 10},
-                {"text": "Necroserpent", "cost": 40},
-                {"text": "Skeleton Chariot", "cost": 45}
+                {"text": "Skeletal Steed", "cost": 10, "unit": "SKELETAL STEED"},
+                {"text": "Necroserpent", "cost": 40, "unit": "NECROSERPENT"},
+                {"text": "Skeleton Chariot", "cost": 45, "unit": "SKELETON CHARIOT"}
               ]
             },
-            {"text": "May take Magic Items up to a total of 25 points"}
+            {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ]
         },
         {
@@ -2002,7 +2039,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         }
       ]
     }

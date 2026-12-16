@@ -845,34 +845,39 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Heavy lance", "cost": 10},
-                {"text": "Polearm (on foot only)", "cost": 10},
+                {"text": "Polearm (on foot only)", "cost": 10, "condition": "on foot only"},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take heavy armour", "cost": 18},
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take heavy armour", "cost": 18, "kind": "equipment", "name": "heavy armour"},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15},
-                {"text": "Pegasus", "cost": 25},
-                {"text": "Royal Pegasus", "cost": 40},
-                {"text": "Royal Hippogryph (Baron only)", "cost": 150}
+                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
+                {"text": "Royal Pegasus", "cost": 40, "unit": "ROYAL PEGASUS"},
+                {"text": "Royal Hippogryph (Baron only)", "cost": 150, "applies-to": "Baron", "unit": "ROYAL HIPPOGRYPH"}
               ]
             },
             {
               "text": "May replace the Knights Vow with one of the following:",
+              "kind": "special-rule",
+              "replaces": "Knights Vow",
               "choices": [
-                {"text": "The Crusader's Vow", "cost": 15},
-                {"text": "The Questing Vow", "cost": 15},
-                {"text": "The Grail Vow", "cost": 45}
+                {"text": "The Crusader's Vow", "cost": 15, "rule": "The Crusader's Vow"},
+                {"text": "The Questing Vow", "cost": 15, "rule": "The Questing Vow"},
+                {"text": "The Grail Vow", "cost": 45, "rule": "The Grail Vow"}
               ]
             },
-            {"text": "One Paladin may carry the Battle Standard", "cost": 25},
-            {"text": "A Paladin may take one Virtue and/or Magic Items up to a total of 50 points"},
-            {"text": "A Baron may take one Virtue and/or Magic Items up to a total of 100 points"}
+            {"text": "One Paladin may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Paladin"},
+            {"text": "A Paladin may take one Virtue and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Paladin", "limit": 50, "families": ["VIRTUES OF THE CHIVALRIC KNIGHT"]},
+            {"text": "A Baron may take one Virtue and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Baron", "limit": 100, "families": ["VIRTUES OF THE CHIVALRIC KNIGHT"]}
           ],
           "notes": [
             {
@@ -908,17 +913,18 @@
           ],
           "special-rules": ["Blessing of the Lady", "Magic Resistance (1)"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15},
-                {"text": "Pegasus", "cost": 25},
-                {"text": "Unicorn (Prophetess only)", "cost": 25}
+                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
+                {"text": "Unicorn (Prophetess only)", "cost": 25, "applies-to": "Prophetess", "unit": "UNICORN"}
               ]
             },
-            {"text": "A Grail Damsel may take Magic Items up to a total of 50 points"},
-            {"text": "A Prophetess may take Magic Items up to a total of 100 points"}
+            {"text": "A Grail Damsel may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Grail Damsel", "limit": 50},
+            {"text": "A Prophetess may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Prophetess", "limit": 100}
           ]
         },
         {
@@ -944,14 +950,18 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Light lance", "cost": 5},
-                {"text": "Polearm (on foot only)", "cost": 5},
+                {"text": "Polearm (on foot only)", "cost": 5, "condition": "on foot only"},
                 {"text": "Great weapon", "cost": 10}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbow", "cost": 3},
                 {"text": "Longbow", "cost": 5},
@@ -960,13 +970,15 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 5},
                 {"text": "Medium armour", "cost": 10}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May be mounted on a Horse", "cost": 15}
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May be mounted on a Horse", "cost": 15, "kind": "mount", "name": "Horse", "unit": "HORSE"}
           ],
           "notes": [
             {
@@ -974,6 +986,9 @@
                 "A Sergeant-at-Arms may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -989,8 +1004,8 @@
           "equipment": ["Hand weapon", "longbow"],
           "special-rules": ["Independent", "Scouts", "Sniper"],
           "options": [
-            {"text": "May take an additional hand weapon", "cost": 5},
-            {"text": "May take light armour", "cost": 5}
+            {"text": "May take an additional hand weapon", "cost": 5, "kind": "equipment", "name": "additional hand weapon"},
+            {"text": "May take light armour", "cost": 5, "kind": "equipment", "name": "light armour"}
           ],
           "notes": [
             {
@@ -998,6 +1013,9 @@
                 "A Faceless may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -1026,13 +1044,16 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}],
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}],
           "notes": [
             {
               "list": [
                 "A Priestess of Shallya may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         }
       ]
@@ -1066,7 +1087,7 @@
           "base-size": "25x50 or 30x60",
           "special-rules": ["Purebred Warhorse"],
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -1107,9 +1128,9 @@
             }
           ],
           "options": [
-            {"text": "May take Iron-hard Hooves", "cost": 5},
-            {"text": "May take Swift as the Wind", "cost": 5},
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take Iron-hard Hooves", "cost": 5, "kind": "upgrade", "rule": "Iron-hard Hooves"},
+            {"text": "May take Swift as the Wind", "cost": 5, "kind": "upgrade", "rule": "Swift as the Wind"},
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -1138,9 +1159,9 @@
             }
           ],
           "options": [
-            {"text": "May take Iron-hard Hooves", "cost": 5},
-            {"text": "May take Swift as the Wind", "cost": 5},
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take Iron-hard Hooves", "cost": 5, "kind": "upgrade", "rule": "Iron-hard Hooves"},
+            {"text": "May take Swift as the Wind", "cost": 5, "kind": "upgrade", "rule": "Swift as the Wind"},
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -1181,11 +1202,11 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Serrated Maw", "cost": 15},
-            {"text": "May take Swooping Strike", "cost": 15},
-            {"text": "May take Bloodrage", "cost": 30},
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Serrated Maw", "cost": 15, "kind": "upgrade", "rule": "Serrated Maw"},
+            {"text": "May take Swooping Strike", "cost": 15, "kind": "upgrade", "rule": "Swooping Strike"},
+            {"text": "May take Bloodrage", "cost": 30, "kind": "upgrade", "rule": "Bloodrage"},
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         }
       ]
@@ -1219,13 +1240,16 @@
             }
           ],
           "options": [
-            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Knight Errant to a Leader", "cost": 5},
-            {"text": "May upgrade one Knight Errant to a Musician", "cost": 5},
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model", "kind": "special-rule", "replaces": "Knight's Vow", "rule": "Crusader's Vow"},
+            {"text": "May upgrade one Knight Errant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Knight Errant"},
+            {"text": "May upgrade one Knight Errant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Knight Errant"},
             {
               "text": "May upgrade one Knight Errant to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Knight Errant",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1245,13 +1269,16 @@
           "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
           "special-rules": ["Blessing of the Lady", "The Knight's Vow", "Lance Formation", "Purebred Warhorse"],
           "options": [
-            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Knight of the Realm to a Leader", "cost": 5},
-            {"text": "May upgrade one Knight of the Realm to a Musician", "cost": 5},
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model", "kind": "special-rule", "replaces": "Knight's Vow", "rule": "Crusader's Vow"},
+            {"text": "May upgrade one Knight of the Realm to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Knight of the Realm"},
+            {"text": "May upgrade one Knight of the Realm to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Knight of the Realm"},
             {
               "text": "May upgrade one Knight of the Realm to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Knight of the Realm",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1279,16 +1306,18 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Man-at-Arms to a Grail Monk", "cost": 5},
-            {"text": "May upgrade one Man-at-Arms to a Leader", "cost": 5},
-            {"text": "May upgrade one Man-at-Arms to a Musician", "cost": 5},
-            {"text": "May upgrade one Man-at-Arms to a Standard Bearer", "cost": 10}
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Man-at-Arms to a Grail Monk", "cost": 5, "kind": "upgrade", "applies-to": "Man-at-Arms", "rule": "Grail Monk"},
+            {"text": "May upgrade one Man-at-Arms to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Man-at-Arms"},
+            {"text": "May upgrade one Man-at-Arms to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Man-at-Arms"},
+            {"text": "May upgrade one Man-at-Arms to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Man-at-Arms"}
           ]
         },
         {
@@ -1314,13 +1343,13 @@
             "Defensive Stakes are treated as Defended Obstacles and remain on the table during the game. All Troop Types apart from Infantry and Swarms suffer D6 Strength 4 hits on the turn that they charge a unit behind Defensive stakes. In addition, enemy models in base contact with the Defensive Stakes suffer -1 to Hit in the first round of close combat. These rules only apply when fighting the unit’s front."
           ],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
-            {"text": "May take braziers", "cost": 0.5, "per": "model"},
-            {"text": "May take defensive stakes", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Longbowman to a Leader", "cost": 5},
-            {"text": "May upgrade one Longbowman to a Musician", "cost": 5},
-            {"text": "May upgrade one Longbowman to a Standard Bearer", "cost": 10}
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "bucklers"},
+            {"text": "May take braziers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "braziers"},
+            {"text": "May take defensive stakes", "cost": 1, "per": "model", "kind": "equipment", "name": "defensive stakes"},
+            {"text": "May upgrade one Longbowman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Longbowman"},
+            {"text": "May upgrade one Longbowman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Longbowman"},
+            {"text": "May upgrade one Longbowman to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Longbowman"}
           ]
         },
         {
@@ -1339,16 +1368,18 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Flails", "cost": 2, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take shields (if armed with spears)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Peasant to a Leader", "cost": 5},
-            {"text": "May upgrade one Peasant to a Musician", "cost": 5},
-            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10}
+            {"text": "May take shields (if armed with spears)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with spears"},
+            {"text": "May upgrade one Peasant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Peasant"},
+            {"text": "May upgrade one Peasant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Peasant"},
+            {"text": "May upgrade one Peasant to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Peasant"}
           ]
         },
         {
@@ -1365,10 +1396,10 @@
           "equipment": ["Hand weapon", "javelin"],
           "special-rules": ["The Peasant's Duty", "Skirmishers"],
           "options": [
-            {"text": "May replace javelins with slings", "cost": 0},
-            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Bidower to a Leader", "cost": 5},
-            {"text": "May upgrade one Bidower to a Musician", "cost": 5}
+            {"text": "May replace javelins with slings", "cost": 0, "kind": "equipment", "name": "slings", "replaces": "javelins"},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "bucklers"},
+            {"text": "May upgrade one Bidower to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bidower"},
+            {"text": "May upgrade one Bidower to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bidower"}
           ]
         }
       ]
@@ -1394,12 +1425,15 @@
           "equipment": ["Great weapon", "heavy armour", "shield", "barding"],
           "special-rules": ["Blessing of the Lady", "The Questing Vow", "Lance Formation", "Purebred Warhorse"],
           "options": [
-            {"text": "May upgrade one Questing Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Questing Knight to a Musician", "cost": 5},
+            {"text": "May upgrade one Questing Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Questing Knight"},
+            {"text": "May upgrade one Questing Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Questing Knight"},
             {
               "text": "May upgrade one Questing Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Questing Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1419,13 +1453,16 @@
           "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
           "special-rules": ["Blessing of the Lady", "Fly (9)", "The Knight's Vow"],
           "options": [
-            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Pegasus Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Pegasus Knight to a Musician", "cost": 5},
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 2, "per": "model", "kind": "special-rule", "replaces": "Knight's Vow", "rule": "Crusader's Vow"},
+            {"text": "May upgrade one Pegasus Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pegasus Knight"},
+            {"text": "May upgrade one Pegasus Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pegasus Knight"},
             {
               "text": "May upgrade one Pegasus Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Pegasus Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1443,22 +1480,27 @@
           "equipment": ["Hand weapon", "heavy armour"],
           "special-rules": ["Blessing of the Lady", "The Knight's Vow"],
           "options": [
-            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model"},
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 1, "per": "model", "kind": "special-rule", "replaces": "Knight's Vow", "rule": "Crusader's Vow"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Foot Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Foot Knight to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Foot Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Foot Knight"},
+            {"text": "May upgrade one Foot Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Foot Knight"},
             {
               "text": "May upgrade one Foot Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Foot Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1485,11 +1527,11 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May take bucklers", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Squire to a Leader", "cost": 5},
-            {"text": "May upgrade one Squire to a Musician", "cost": 5},
-            {"text": "May upgrade one Squire to a Standard Bearer", "cost": 10}
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take bucklers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "bucklers"},
+            {"text": "May upgrade one Squire to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Squire"},
+            {"text": "May upgrade one Squire to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Squire"},
+            {"text": "May upgrade one Squire to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Squire"}
           ]
         },
         {
@@ -1508,9 +1550,11 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Fast Cavalry", "The Peasant's Duty"],
           "options": [
-            {"text": "May take light lances", "cost": 1, "per": "model"},
+            {"text": "May take light lances", "cost": 1, "per": "model", "kind": "equipment", "name": "light lances"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbows", "cost": 1, "per": "model"},
                 {"text": "Crossbows", "cost": 2, "per": "model"}
@@ -1518,15 +1562,17 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Yeoman to a Leader", "cost": 5},
-            {"text": "May upgrade one Yeoman to a Musician", "cost": 5},
-            {"text": "May upgrade one Yeoman to a Standard Bearer", "cost": 10}
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Yeoman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Yeoman"},
+            {"text": "May upgrade one Yeoman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Yeoman"},
+            {"text": "May upgrade one Yeoman to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Yeoman"}
           ]
         },
         {
@@ -1552,11 +1598,11 @@
             }
           ],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Battle Pilgrim to a Leader", "cost": 5},
-            {"text": "May upgrade one Battle Pilgrim to a Musician", "cost": 5},
-            {"text": "May upgrade one Battle Pilgrim to a Standard Bearer", "cost": 10},
-            {"text": "May upgrade six Battle Pilgrim to a Grail Reliquae", "cost": 30}
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Battle Pilgrim to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Battle Pilgrim"},
+            {"text": "May upgrade one Battle Pilgrim to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Battle Pilgrim"},
+            {"text": "May upgrade one Battle Pilgrim to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Battle Pilgrim"},
+            {"text": "May upgrade six Battle Pilgrim to a Grail Reliquae", "cost": 30, "kind": "upgrade", "applies-to": "Battle Pilgrim", "rule": "Grail Reliquae"}
           ]
         },
         {
@@ -1573,9 +1619,9 @@
           "equipment": ["Hand weapon", "longbow"],
           "special-rules": ["Independent", "Scouts", "Skirmishers"],
           "options": [
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Herrimault to a Leader", "cost": 5},
-            {"text": "May upgrade one Herrimault to a Musician", "cost": 5}
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Herrimault to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Herrimault"},
+            {"text": "May upgrade one Herrimault to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Herrimault"}
           ]
         },
         {
@@ -1592,18 +1638,21 @@
           "equipment": ["Great weapon", "light armour"],
           "special-rules": ["Independent"],
           "options": [
-            {"text": "May be upgraded to Ambushers (unless armed with missile weapons)", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Ambushers (unless armed with missile weapons)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "unless armed with missile weapons", "rule": "Ambushers"},
             {
               "text": "May replace great weapons with one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
+              "replaces": "great weapons",
               "choices": [
                 {"text": "Crossbows", "cost": 2, "per": "model"},
                 {"text": "Handguns", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Brigand to a Leader", "cost": 5},
-            {"text": "May upgrade one Brigand to a Musician", "cost": 5},
-            {"text": "May upgrade one Brigand to a Standard Bearer", "cost": 10}
+            {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May upgrade one Brigand to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Brigand"},
+            {"text": "May upgrade one Brigand to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Brigand"},
+            {"text": "May upgrade one Brigand to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Brigand"}
           ]
         }
       ]
@@ -1629,12 +1678,15 @@
           "equipment": ["Heavy lance", "heavy armour", "shield", "barding"],
           "special-rules": ["Blessing of the Lady", "The Grail Vow", "Lance Formation", "Purebred Warhorse"],
           "options": [
-            {"text": "May upgrade one Grail Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Grail Knight to a Musician", "cost": 5},
+            {"text": "May upgrade one Grail Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Grail Knight"},
+            {"text": "May upgrade one Grail Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Grail Knight"},
             {
               "text": "May upgrade one Grail Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Grail Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
         },
@@ -1654,14 +1706,17 @@
           "equipment": ["Heavy lance", "heavy armour", "shield"],
           "special-rules": ["Blessing of the Lady", "Fly (8)", "The Knight's Vow"],
           "options": [
-            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 3, "per": "model"},
-            {"text": "May take barding", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Hippogryph Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Hippogryph Knight to a Musician", "cost": 5},
+            {"text": "May replace the Knight's Vow with the Crusader's Vow", "cost": 3, "per": "model", "kind": "special-rule", "replaces": "Knight's Vow", "rule": "Crusader's Vow"},
+            {"text": "May take barding", "cost": 3, "per": "model", "kind": "equipment", "name": "barding"},
+            {"text": "May upgrade one Hippogryph Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hippogryph Knight"},
+            {"text": "May upgrade one Hippogryph Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Hippogryph Knight"},
             {
               "text": "May upgrade one Hippogryph Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Hippogryph Knight",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -1686,8 +1741,8 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Peasant Crew", "cost": 5},
-            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+            {"text": "May take an additional Peasant Crew", "cost": 5, "kind": "upgrade", "name": "additional Peasant Crew"},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10, "kind": "upgrade", "applies-to": "Peasant Crew", "rule": "Wall Warden"}
           ],
           "notes": [
             {
@@ -1695,6 +1750,9 @@
                 "You may take 1-2 Ballistas as a single Rare choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "rare"}
           ]
         },
         {
@@ -1732,8 +1790,8 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Peasant Crew", "cost": 5},
-            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+            {"text": "May take an additional Peasant Crew", "cost": 5, "kind": "upgrade", "name": "additional Peasant Crew"},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10, "kind": "upgrade", "applies-to": "Peasant Crew", "rule": "Wall Warden"}
           ]
         },
         {
@@ -1772,8 +1830,8 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Peasant Crew", "cost": 5},
-            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10}
+            {"text": "May take an additional Peasant Crew", "cost": 5, "kind": "upgrade", "name": "additional Peasant Crew"},
+            {"text": "May upgrade one Peasant Crew to a Wall Warden", "cost": 10, "kind": "upgrade", "applies-to": "Peasant Crew", "rule": "Wall Warden"}
           ]
         }
       ]
@@ -1851,10 +1909,11 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 18},
-                {"text": "Pegasus", "cost": 30},
-                {"text": "Royal Pegasus", "cost": 45},
+                {"text": "Warhorse", "cost": 18, "unit": "WARHORSE"},
+                {"text": "Pegasus", "cost": 30, "unit": "PEGASUS"},
+                {"text": "Royal Pegasus", "cost": 45, "unit": "ROYAL PEGASUS"},
                 {"text": "Beaquis", "cost": 155}
               ]
             }
@@ -1865,6 +1924,9 @@
                 "Louen Leoncoeur must be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "must-be-general": true}
           ]
         },
         {
@@ -1987,12 +2049,13 @@
           "options": [
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 18},
+                {"text": "Warhorse", "cost": 18, "unit": "WARHORSE"},
                 {"text": "Tempete", "cost": 150}
               ]
             },
-            {"text": "May take Magic Items up to a total of 25 points"}
+            {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ]
         },
         {
@@ -2059,9 +2122,9 @@
           ],
           "special-rules": ["Blessing of the Lady", "Lance Formation", "Magic Resistance (3)", "The Knight’s Vow", "Purebred Warhorse", "Terror"],
           "options": [
-            {"text": "May take a heavy lance", "cost": 4},
-            {"text": "May take a shield", "cost": 2},
-            {"text": "May be mounted on a Warhorse", "cost": 12}
+            {"text": "May take a heavy lance", "cost": 4, "kind": "equipment", "name": "heavy lance"},
+            {"text": "May take a shield", "cost": 2, "kind": "equipment", "name": "shield"},
+            {"text": "May be mounted on a Warhorse", "cost": 12, "kind": "mount", "name": "Warhorse", "unit": "WARHORSE"}
           ],
           "order": ["troop-type", "base-size", "equipment", "magic-items", "options", "special-rules"]
         },
@@ -2095,7 +2158,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}],
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}],
           "notes": [
             {
               "list": [
@@ -2136,7 +2199,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "THE HERMIT KNIGHT OF MALMONT",
@@ -2238,7 +2301,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Silvaron (Unicorn)", "cost": 25}
+            {"text": "May be mounted on Silvaron (Unicorn)", "cost": 25, "kind": "mount", "name": "Silvaron (Unicorn)", "unit": "UNICORN"}
           ],
           "order": ["troop-type", "base-size", "magic", "equipment", "magic-items", "special-rules", "options"]
         },
@@ -2329,6 +2392,9 @@
                 "The Green Knight may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {

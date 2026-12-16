@@ -1029,6 +1029,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1040,27 +1042,30 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Ogre pistol", "cost": 8},
                 {"text": "Brace of Ogre pistols", "cost": 11}
               ]
             },
-            {"text": "May take a gut-plate", "cost": 5},
-            {"text": "May take light armour", "cost": 10},
-            {"text": "May take up to 2 Name-Gnoblars", "cost": 3, "per": "Gnoblar"},
-            {"text": "May take up to 2 Sword-Gnoblars", "cost": 3, "per": "Gnoblar"},
-            {"text": "May take a Luck-Gnoblar", "cost": 5},
+            {"text": "May take a gut-plate", "cost": 5, "kind": "special-rule", "rule": "gut-plate"},
+            {"text": "May take light armour", "cost": 10, "kind": "equipment", "name": "light armour"},
+            {"text": "May take up to 2 Name-Gnoblars", "cost": 3, "per": "Gnoblar", "kind": "special-rule", "max": 2, "rule": "Name-Gnoblars"},
+            {"text": "May take up to 2 Sword-Gnoblars", "cost": 3, "per": "Gnoblar", "kind": "equipment", "name": "Sword-Gnoblars", "max": 2},
+            {"text": "May take a Luck-Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Luck-Gnoblar"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Mournfang", "cost": 40},
-                {"text": "Grimhorn Rhinox", "cost": 80},
-                {"text": "Rhinox Chariot (replacing the crew)", "cost": 90}
+                {"text": "Mournfang", "cost": 40, "unit": "MOURNFANG"},
+                {"text": "Grimhorn Rhinox", "cost": 80, "unit": "GRIMHORN RHINOX"},
+                {"text": "Rhinox Chariot (replacing the crew)", "cost": 90, "condition": "replacing the crew", "unit": "RHINOX CHARIOT"}
               ]
             },
-            {"text": "One Bruiser may carry the Battle Standard", "cost": 25},
-            {"text": "A Bruiser may take Big Names and/or Magic Items up to a total of 50 points"},
-            {"text": "A Tyrant may take Big Names and/or Magic Items up to a total of 100 points"}
+            {"text": "One Bruiser may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Bruiser"},
+            {"text": "A Bruiser may take Big Names and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Bruiser", "limit": 50, "families": ["BIG NAMES OF THE OGRES"]},
+            {"text": "A Tyrant may take Big Names and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Tyrant", "limit": 100, "families": ["BIG NAMES OF THE OGRES"]}
           ],
           "notes": [
             {
@@ -1097,20 +1102,22 @@
           ],
           "special-rules": ["Natural Armour (6+)", "Ogre Charge", "Immunity (Poisoned Attacks)"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take a gut-plate", "cost": 5},
-            {"text": "May take up to 2 Scalp-Gnoblars", "cost": 5, "per": "Gnoblar"},
-            {"text": "May take up to 2 Tooth-Gnoblars", "cost": 5, "per": "Gnoblar"},
-            {"text": "May take a Great Mawpot (Slaughtermaster only)", "cost": 100},
-            {"text": "A Butcher may take Magic Items up to a total of 50 points"},
-            {"text": "A Slaughtermaster may take Magic Items up to a total of 100 points"}
+            {"text": "May take a gut-plate", "cost": 5, "kind": "special-rule", "rule": "gut-plate"},
+            {"text": "May take up to 2 Scalp-Gnoblars", "cost": 5, "per": "Gnoblar", "kind": "special-rule", "max": 2, "rule": "Scalp-Gnoblars"},
+            {"text": "May take up to 2 Tooth-Gnoblars", "cost": 5, "per": "Gnoblar", "kind": "special-rule", "max": 2, "rule": "Tooth-Gnoblars"},
+            {"text": "May take a Great Mawpot (Slaughtermaster only)", "cost": 100, "kind": "upgrade", "name": "Great Mawpot", "applies-to": "Slaughtermaster"},
+            {"text": "A Butcher may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Butcher", "limit": 50},
+            {"text": "A Slaughtermaster may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Slaughtermaster", "limit": 100}
           ]
         },
         {
@@ -1136,6 +1143,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1145,22 +1154,24 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "special-rule",
               "choices": [
-                {"text": "Blood Vulture", "cost": 6},
-                {"text": "Chaintrap", "cost": 6},
+                {"text": "Blood Vulture", "cost": 6, "rule": "Blood Vulture"},
+                {"text": "Chaintrap", "cost": 6, "rule": "Chaintrap"},
                 {"text": "Javelins", "cost": 6},
                 {"text": "Harpoon launcher", "cost": 10}
               ]
             },
-            {"text": "May take a gut-plate", "cost": 5},
+            {"text": "May take a gut-plate", "cost": 5, "kind": "special-rule", "rule": "gut-plate"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Thundertusk (replacing the Beast Rider)", "cost": 210},
-                {"text": "Stonehorn (replacing the Beast Rider)", "cost": 225}
+                {"text": "Thundertusk (replacing the Beast Rider)", "cost": 210, "condition": "replacing the Beast Rider", "unit": "THUNDERTUSK"},
+                {"text": "Stonehorn (replacing the Beast Rider)", "cost": 225, "condition": "replacing the Beast Rider", "unit": "STONEHORN"}
               ]
             },
-            {"text": "May take Big Names and/or Magic Items up to a total of 50 points"}
+            {"text": "May take Big Names and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["BIG NAMES OF THE OGRES"]}
           ],
           "notes": [
             {
@@ -1169,6 +1180,9 @@
                 "A Huntmaster mounted on a Stonehorn or Thundertusk has Unit Strength 14 and a Line of Sight value of 6. However, they lose the Natural Armour (6+) and Scouts special rules. They may not take any additional Beast Riders."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -1193,16 +1207,18 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take a gut-plate", "cost": 5},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take a gut-plate", "cost": 5, "kind": "special-rule", "rule": "gut-plate"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1235,6 +1251,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 10}
@@ -1247,6 +1265,9 @@
                 "A Rimespeaker may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -1264,6 +1285,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Shield", "cost": 5},
@@ -1272,13 +1294,15 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Throwing weapons", "cost": 3},
                 {"text": "Sling", "cost": 5}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take Magic Items up to a total of 25 points"}
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ],
           "notes": [
             {
@@ -1286,6 +1310,9 @@
                 "A Honcho may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         }
       ]
@@ -1385,19 +1412,24 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Ironfists", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Bull to a Leader", "cost": 5},
-            {"text": "May upgrade one Bull to a Musician", "cost": 5},
+            {"text": "May upgrade one Bull to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bull"},
+            {"text": "May upgrade one Bull to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bull"},
             {
               "text": "May upgrade one Bull to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Bull",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 25 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
               ]
             }
           ]
@@ -1424,14 +1456,17 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Irongut to a Leader", "cost": 5},
-            {"text": "May upgrade one Irongut to a Musician", "cost": 5},
+            {"text": "May upgrade one Irongut to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Irongut"},
+            {"text": "May upgrade one Irongut to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Irongut"},
             {
               "text": "May upgrade one Irongut to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Irongut",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 50 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}
               ]
             }
           ]
@@ -1452,15 +1487,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Groinbiter to a Leader", "cost": 5},
-            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5},
-            {"text": "May upgrade one Groinbiter to a Standard Bearer", "cost": 10}
+            {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May upgrade one Groinbiter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Groinbiter"},
+            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Groinbiter"},
+            {"text": "May upgrade one Groinbiter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Groinbiter"}
           ]
         },
         {
@@ -1477,9 +1513,9 @@
           "equipment": ["Spear", "shield"],
           "special-rules": ["Beneath Contempt", "Bicker"],
           "options": [
-            {"text": "May upgrade one Pigback Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Pigback Rider to a Musician", "cost": 5},
-            {"text": "May upgrade one Pigback Rider to a Standard Bearer", "cost": 10}
+            {"text": "May upgrade one Pigback Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pigback Rider"},
+            {"text": "May upgrade one Pigback Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pigback Rider"},
+            {"text": "May upgrade one Pigback Rider to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Pigback Rider"}
           ]
         },
         {
@@ -1496,9 +1532,9 @@
           "equipment": ["Hand weapon", "sling"],
           "special-rules": ["Beneath Contempt", "Bicker"],
           "options": [
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Flinger to a Leader", "cost": 5},
-            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5}
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Flinger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flinger"},
+            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         }
       ]
@@ -1536,14 +1572,17 @@
           ],
           "special-rules": ["Natural Armour (6+)", "Ogre Charge"],
           "options": [
-            {"text": "May upgrade one Leadbelcher to a Leader", "cost": 5},
-            {"text": "May upgrade one Leadbelcher to a Musician", "cost": 5},
+            {"text": "May upgrade one Leadbelcher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Leadbelcher"},
+            {"text": "May upgrade one Leadbelcher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Leadbelcher"},
             {
               "text": "May upgrade one Leadbelcher to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Leadbelcher",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 25 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
               ]
             }
           ]
@@ -1565,8 +1604,11 @@
             {
               "text": "May upgrade one Hunter to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
+              "applies-to": "Hunter",
               "options": [
-                {"text": "May take a Blood Vulture", "cost": 4}
+                {"text": "May take a Blood Vulture", "cost": 4, "kind": "special-rule", "rule": "Blood Vulture"}
               ]
             }
           ]
@@ -1595,6 +1637,8 @@
           "options": [
             {
               "text": "Any model may be armed with one of the following (different models may have different weapons):",
+              "kind": "equipment",
+              "condition": "different models may have different weapons",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Ironfists", "cost": 3, "per": "model"},
@@ -1607,26 +1651,31 @@
             },
             {
               "text": "Any model may choose one of the following (different models may have different special rules):",
+              "kind": "special-rule",
+              "condition": "different models may have different special rules",
               "choices": [
                 {"text": "Armour Piercing (1)", "cost": 1, "per": "model"},
-                {"text": "Devastating Charge", "cost": 1, "per": "model"},
-                {"text": "Killing Blow", "cost": 2, "per": "model"},
-                {"text": "Mighty Blow (1)", "cost": 2, "per": "model"},
-                {"text": "Multiple Wounds (2)", "cost": 2, "per": "model"},
-                {"text": "Parry (6+)", "cost": 2, "per": "model"},
-                {"text": "Poisoned Attacks (close combat only)", "cost": 2, "per": "model"},
-                {"text": "Hatred", "cost": 3, "per": "model"}
+                {"text": "Devastating Charge", "cost": 1, "per": "model", "rule": "Devastating Charge"},
+                {"text": "Killing Blow", "cost": 2, "per": "model", "rule": "Killing Blow"},
+                {"text": "Mighty Blow (1)", "cost": 2, "per": "model", "rule": "Mighty Blow (1)"},
+                {"text": "Multiple Wounds (2)", "cost": 2, "per": "model", "rule": "Multiple Wounds (2)"},
+                {"text": "Parry (6+)", "cost": 2, "per": "model", "rule": "Parry (6+)"},
+                {"text": "Poisoned Attacks (close combat only)", "cost": 2, "per": "model", "condition": "close combat only", "rule": "Poisoned Attacks"},
+                {"text": "Hatred", "cost": 3, "per": "model", "rule": "Hatred"}
               ]
             },
-            {"text": "May take light armour", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Maneater to a Leader", "cost": 5},
-            {"text": "May upgrade one Maneater to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Maneater"},
+            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Maneater"},
             {
               "text": "May upgrade one Maneater to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Maneater",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 50 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}
               ]
             }
           ]
@@ -1649,6 +1698,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Ironfists", "cost": 3, "per": "model"},
                 {"text": "Light lances", "cost": 3, "per": "model"},
@@ -1659,18 +1709,24 @@
             {
               "text": "May upgrade one Ogre to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
+              "applies-to": "Ogre",
               "options": [
-                {"text": "May take a Blood Vulture", "cost": 4},
-                {"text": "May take a brace of Ogre Pistols", "cost": 6}
+                {"text": "May take a Blood Vulture", "cost": 4, "kind": "special-rule", "rule": "Blood Vulture"},
+                {"text": "May take a brace of Ogre Pistols", "cost": 6, "kind": "equipment", "name": "brace of Ogre Pistols"}
               ]
             },
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Ogre",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 25 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
               ]
             }
           ],
@@ -1696,7 +1752,7 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Flammable", "Forest Strider", "Hill Strider", "Ice Attacks", "Independent", "Magical Attacks"],
           "options": [
-            {"text": "May upgrade one Yhetee to a Leader", "cost": 5}
+            {"text": "May upgrade one Yhetee to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Yhetee"}
           ]
         },
         {
@@ -1714,12 +1770,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 10, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Gorger to a Leader", "cost": 5}
+            {"text": "May upgrade one Gorger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gorger"}
           ]
         },
         {
@@ -1737,10 +1795,11 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "special-rule",
               "choices": [
-                {"text": "Ambushers", "cost": 1, "per": "model"},
-                {"text": "Killing Blow", "cost": 1, "per": "model"},
-                {"text": "Scouts", "cost": 1, "per": "model"}
+                {"text": "Ambushers", "cost": 1, "per": "model", "rule": "Ambushers"},
+                {"text": "Killing Blow", "cost": 1, "per": "model", "rule": "Killing Blow"},
+                {"text": "Scouts", "cost": 1, "per": "model", "rule": "Scouts"}
               ]
             }
           ]
@@ -1805,7 +1864,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Trapper to a Leader", "cost": 5}
+            {"text": "May upgrade one Trapper to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Trapper"}
           ]
         },
         {
@@ -1933,8 +1992,8 @@
             }
           ],
           "options": [
-            {"text": "May take additional hand weapons", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Cleaver to a Leader", "cost": 5}
+            {"text": "May take additional hand weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
+            {"text": "May upgrade one Cleaver to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cleaver"}
           ]
         },
         {
@@ -1955,6 +2014,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Ironfists", "cost": 3, "per": "model"},
@@ -1964,17 +2025,23 @@
             {
               "text": "May upgrade one Ogre to a Leader",
               "cost": 5,
+              "kind": "command",
+              "role": "champion",
+              "applies-to": "Ogre",
               "options": [
-                {"text": "May take a brace of Ogre Pistols", "cost": 6}
+                {"text": "May take a brace of Ogre Pistols", "cost": 6, "kind": "equipment", "name": "brace of Ogre Pistols"}
               ]
             },
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Ogre",
               "options": [
-                {"text": "May take a Look-out Gnoblar", "cost": 5},
-                {"text": "May take a Magic Standard worth up to 50 points"}
+                {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
+                {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}
               ]
             }
           ],
@@ -2081,15 +2148,18 @@
           "options": [
             {
               "text": "Each Beast Rider may replace light lance with one of the following:",
+              "kind": "equipment",
+              "applies-to": "Beast Rider",
+              "replaces": "light lance",
               "choices": [
                 {"text": "Chaintrap", "cost": 2},
                 {"text": "Blood Vulture", "cost": 4},
                 {"text": "Harpoon launcher", "cost": 6}
               ]
             },
-            {"text": "May take an additional Beast Rider", "cost": 10},
-            {"text": "May take Belligerent Charger", "cost": 15},
-            {"text": "May take Rockmane Elder", "cost": 25}
+            {"text": "May take an additional Beast Rider", "cost": 10, "kind": "upgrade", "name": "additional Beast Rider"},
+            {"text": "May take Belligerent Charger", "cost": 15, "kind": "upgrade", "rule": "Belligerent Charger"},
+            {"text": "May take Rockmane Elder", "cost": 25, "kind": "upgrade", "rule": "Rockmane Elder"}
           ],
           "notes": [
             {
@@ -2147,15 +2217,18 @@
           "options": [
             {
               "text": "Each Beast Rider may replace light lance with one of the following:",
+              "kind": "equipment",
+              "applies-to": "Beast Rider",
+              "replaces": "light lance",
               "choices": [
                 {"text": "Chaintrap", "cost": 2},
                 {"text": "Blood Vulture", "cost": 4},
                 {"text": "Harpoon launcher", "cost": 6}
               ]
             },
-            {"text": "May take an additional Beast Rider", "cost": 10},
-            {"text": "May take Fleshgreed", "cost": 15},
-            {"text": "May take Rimefrost Hide", "cost": 15}
+            {"text": "May take an additional Beast Rider", "cost": 10, "kind": "upgrade", "name": "additional Beast Rider"},
+            {"text": "May take Fleshgreed", "cost": 15, "kind": "upgrade", "rule": "Fleshgreed"},
+            {"text": "May take Rimefrost Hide", "cost": 15, "kind": "upgrade", "rule": "Rimefrost Hide"}
           ],
           "notes": [
             {
@@ -2210,13 +2283,15 @@
           "options": [
             {
               "text": "Each Beast Rider may choose one of the following:",
+              "kind": "special-rule",
+              "applies-to": "Beast Rider",
               "choices": [
-                {"text": "Chaintrap", "cost": 2},
-                {"text": "Blood Vulture", "cost": 4},
+                {"text": "Chaintrap", "cost": 2, "rule": "Chaintrap"},
+                {"text": "Blood Vulture", "cost": 4, "rule": "Blood Vulture"},
                 {"text": "Harpoon launcher", "cost": 6}
               ]
             },
-            {"text": "May take an additional Beast Rider", "cost": 10}
+            {"text": "May take an additional Beast Rider", "cost": 10, "kind": "upgrade", "name": "additional Beast Rider"}
           ],
           "notes": [
             {
@@ -2376,7 +2451,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 75 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75}]
         },
         {
           "name": "SKRAG THE SLAUGHTERER",
@@ -2432,10 +2507,10 @@
             }
           ],
           "options": [
-            {"text": "May take up to 2 Scalp-Gnoblars", "cost": 5, "per": "Gnoblar"},
-            {"text": "May take up to 2 Tooth-Gnoblars", "cost": 5, "per": "Gnoblar"},
-            {"text": "May take a Great Mawpot", "cost": 100},
-            {"text": "May take Magic Items up to a total of 75 points"}
+            {"text": "May take up to 2 Scalp-Gnoblars", "cost": 5, "per": "Gnoblar", "kind": "special-rule", "max": 2, "rule": "Scalp-Gnoblars"},
+            {"text": "May take up to 2 Tooth-Gnoblars", "cost": 5, "per": "Gnoblar", "kind": "special-rule", "max": 2, "rule": "Tooth-Gnoblars"},
+            {"text": "May take a Great Mawpot", "cost": 100, "kind": "upgrade", "name": "Great Mawpot"},
+            {"text": "May take Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75}
           ]
         },
         {
@@ -2489,7 +2564,7 @@
             }
           ],
           "special-rules": ["Natural Armour (6+)", "Ogre Charge"],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "BRAUGH SLAVELORD",
@@ -2545,7 +2620,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         }
       ]
     }

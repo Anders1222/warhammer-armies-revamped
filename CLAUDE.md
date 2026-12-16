@@ -43,8 +43,9 @@ python emit.py
 # (docs/faction-files.md), mapped from the formatVersion 2 bundle
 # (docs/format.md), which --bundle path.json also writes. --check is its gate:
 # the bundle holds every record the source declares, string fields
-# byte-identical, every option line in optionGroups once, every line on the
-# rendered page in out/ (so build first), and conforms to
+# byte-identical, every option line in optionGroups once, the option lines'
+# typed keys and units' limits rebuilding what the classifier derives, every
+# line on the rendered page in out/ (so build first), and conforms to
 # schema/war.schema.json; the builder's files hold all of it, conform to
 # schema/builder.schema.json and pass the builder's own data tests. It then
 # prints the build report. Needs pymupdf.
@@ -134,7 +135,10 @@ Four things read *out* of that, none write back into it:
   The formatVersion 2 additions live in **`exporter/`**: `options.py`
   classifies each printed option line into a typed `optionGroups` entry by
   wording and vocabulary, `composition.py` reads CHOOSING YOUR ARMY and unit
-  NOTES into data, `ids.py` mints the ids, `schema.py` validates against
+  NOTES into data; the army books store both results as the option lines'
+  typed keys and units' `limits`, and the gate rebuilds the groups and unit
+  constraints from those alone (`typed_faction`) and fails where they differ
+  from the classifier's, which still makes the bundle. `ids.py` mints the ids, `schema.py` validates against
   `schema/war.schema.json` and `schema/builder.schema.json`. `builder.py`
   maps the bundle onto the builder's files: a generic character entry
   split into one unit per priced profile, option groups into the builder's
@@ -231,7 +235,10 @@ value the template prints: `unit-size` is `{"min": .., "max": ..}`,
 `troop-type` `{"type": .., "keywords": [..]}` (a string for the five that fit
 no core type), `equipment` and `special-rules` lists of names, the others
 strings as printed; `magic-items`, `upgrades` and `notes` are bodies, and
-`options` a tree of lines whose price the template writes in one wording. A
+`options` a tree of lines whose price the template writes in one wording,
+each line also holding what kind of line it is — `kind` on every group line,
+the rest of `optionGroups` only off its default (`docs/faction-source.md`) —
+which prints nothing, as a unit's `limits`, its NOTES as data, does not. A
 field needing a block under its label as well — SPECIAL RULES naming four
 rules inline and explaining a fifth — puts it in the companion `<field>-body`,
 whose named bullets are `{"rule": .., "body": [..]}` blocks.

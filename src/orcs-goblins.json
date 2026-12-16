@@ -1781,13 +1781,17 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Black Orc", "cost": 20},
-                {"text": "Savage Orc", "cost": 20}
+                {"text": "Black Orc", "cost": 20, "rule": "Black Orc"},
+                {"text": "Savage Orc", "cost": 20, "rule": "Savage Orc"}
               ]
             },
             {
               "text": "May choose any of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "select": "any",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1798,27 +1802,30 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
-                {"text": "Medium armour (Common and Black Orc only)", "cost": 9},
-                {"text": "Heavy armour (Black Orc only)", "cost": 18}
+                {"text": "Medium armour (Common and Black Orc only)", "cost": 9, "condition": "Common and Black Orc only"},
+                {"text": "Heavy armour (Black Orc only)", "cost": 18, "condition": "Black Orc only"}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "War Boar", "cost": 20},
-                {"text": "Grunta (Common Orc only)", "cost": 40},
-                {"text": "Boar Chariot (Common or Black Orc only, replacing one of the crew)", "cost": 70},
-                {"text": "Wyvern (Warboss only)", "cost": 160},
-                {"text": "Maw-grunta (Common Orc Warboss only, replacing one of the crew)", "cost": 235},
-                {"text": "Maw-krusha (Warboss only)", "cost": 250}
+                {"text": "War Boar", "cost": 20, "unit": "WAR BOAR"},
+                {"text": "Grunta (Common Orc only)", "cost": 40, "condition": "Common Orc only", "unit": "GRUNTA"},
+                {"text": "Boar Chariot (Common or Black Orc only, replacing one of the crew)", "cost": 70, "condition": "Common or Black Orc only, replacing one of the crew", "unit": "BOAR CHARIOT"},
+                {"text": "Wyvern (Warboss only)", "cost": 160, "condition": "Warboss only", "unit": "WYVERN"},
+                {"text": "Maw-grunta (Common Orc Warboss only, replacing one of the crew)", "cost": 235, "applies-to": "Orc Warboss", "condition": "Common Orc Warboss only, replacing one of the crew", "unit": "MAW-GRUNTA"},
+                {"text": "Maw-krusha (Warboss only)", "cost": 250, "condition": "Warboss only", "unit": "MAW-KRUSHA"}
               ]
             },
-            {"text": "One Orc Big Boss may carry the Battle Standard", "cost": 25},
-            {"text": "An Orc Big Boss may take Magic Items up to a total of 50 points"},
-            {"text": "An Orc Warboss may take Magic Items up to a total of 100 points"}
+            {"text": "One Orc Big Boss may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Orc Big Boss"},
+            {"text": "An Orc Big Boss may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Orc Big Boss", "limit": 50},
+            {"text": "An Orc Warboss may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Orc Warboss", "limit": 100}
           ],
           "notes": [
             {
@@ -1851,18 +1858,19 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to a Savage Orc", "cost": 15},
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May be upgraded to a Savage Orc", "cost": 15, "kind": "upgrade", "rule": "Savage Orc"},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "War Boar", "cost": 20},
-                {"text": "Boar Chariot (Common Orc only, replacing one of the crew)", "cost": 70},
-                {"text": "Wyvern (Weirdnob only)", "cost": 160}
+                {"text": "War Boar", "cost": 20, "unit": "WAR BOAR"},
+                {"text": "Boar Chariot (Common Orc only, replacing one of the crew)", "cost": 70, "condition": "Common Orc only, replacing one of the crew", "unit": "BOAR CHARIOT"},
+                {"text": "Wyvern (Weirdnob only)", "cost": 160, "applies-to": "Weirdnob", "unit": "WYVERN"}
               ]
             },
-            {"text": "A Weirdboy may take Magic Items up to a total of 50 points"},
-            {"text": "A Weirdnob may take Magic Items up to a total of 100 points"}
+            {"text": "A Weirdboy may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Weirdboy", "limit": 50},
+            {"text": "A Weirdnob may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Weirdnob", "limit": 100}
           ]
         },
         {
@@ -1895,13 +1903,16 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Night Goblin", "cost": 0},
-                {"text": "Forest Goblin", "cost": 0}
+                {"text": "Night Goblin", "cost": 0, "rule": "Night Goblin"},
+                {"text": "Forest Goblin", "cost": 0, "rule": "Forest Goblin"}
               ]
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1910,30 +1921,33 @@
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take a shortbow", "cost": 4},
+            {"text": "May take a shortbow", "cost": 4, "kind": "equipment", "name": "shortbow"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
-                {"text": "Medium armour (Common and Night Goblin only)", "cost": 9}
+                {"text": "Medium armour (Common and Night Goblin only)", "cost": 9, "condition": "Common and Night Goblin only"}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Giant Wolf (Common Goblin only)", "cost": 15},
-                {"text": "Giant Spider (Forest Goblin only)", "cost": 15},
-                {"text": "Snarlfang (Common Goblin only)", "cost": 40},
-                {"text": "Gigantic Spider (Forest Goblin only)", "cost": 40},
-                {"text": "Great Cave Squig (Night Goblin only)", "cost": 40},
-                {"text": "Wolf Chariot (Common Goblin only, replacing one of the crew)", "cost": 45},
-                {"text": "Arachnarok Spider (Forest Goblin Warboss only, replacing one of the crew)", "cost": 255}
+                {"text": "Giant Wolf (Common Goblin only)", "cost": 15, "condition": "Common Goblin only", "unit": "GIANT WOLF"},
+                {"text": "Giant Spider (Forest Goblin only)", "cost": 15, "condition": "Forest Goblin only", "unit": "GIANT SPIDER"},
+                {"text": "Snarlfang (Common Goblin only)", "cost": 40, "condition": "Common Goblin only", "unit": "SNARLFANG"},
+                {"text": "Gigantic Spider (Forest Goblin only)", "cost": 40, "condition": "Forest Goblin only", "unit": "GIGANTIC SPIDER"},
+                {"text": "Great Cave Squig (Night Goblin only)", "cost": 40, "condition": "Night Goblin only", "unit": "GREAT CAVE SQUIG"},
+                {"text": "Wolf Chariot (Common Goblin only, replacing one of the crew)", "cost": 45, "condition": "Common Goblin only, replacing one of the crew", "unit": "WOLF CHARIOT"},
+                {"text": "Arachnarok Spider (Forest Goblin Warboss only, replacing one of the crew)", "cost": 255, "applies-to": "Goblin Warboss", "condition": "Forest Goblin Warboss only, replacing one of the crew", "unit": "ARACHNAROK SPIDER"}
               ]
             },
-            {"text": "One Goblin Big Boss may carry the Battle Standard", "cost": 25},
-            {"text": "A Goblin Big Boss may take Magic Items up to a total of 50 points"},
-            {"text": "A Goblin Warboss may take Magic Items up to a total of 100 points"}
+            {"text": "One Goblin Big Boss may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Goblin Big Boss"},
+            {"text": "A Goblin Big Boss may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Goblin Big Boss", "limit": 50},
+            {"text": "A Goblin Warboss may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Goblin Warboss", "limit": 100}
           ],
           "notes": [
             {
@@ -1974,24 +1988,26 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Night Goblin", "cost": 10},
-                {"text": "Forest Goblin", "cost": 15}
+                {"text": "Night Goblin", "cost": 10, "rule": "Night Goblin"},
+                {"text": "Forest Goblin", "cost": 15, "rule": "Forest Goblin"}
               ]
             },
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Giant Wolf (Common Goblin only)", "cost": 18},
-                {"text": "Giant Spider (Forest Goblin only)", "cost": 21},
-                {"text": "Wolf Chariot (Common Goblin only, replacing one of the crew)", "cost": 45},
-                {"text": "Gigantic Spider (Forest Goblin only)", "cost": 48},
-                {"text": "Arachnarok Spider (Forest Goblin only, replacing one of the crew)", "cost": 255}
+                {"text": "Giant Wolf (Common Goblin only)", "cost": 18, "condition": "Common Goblin only", "unit": "GIANT WOLF"},
+                {"text": "Giant Spider (Forest Goblin only)", "cost": 21, "condition": "Forest Goblin only", "unit": "GIANT SPIDER"},
+                {"text": "Wolf Chariot (Common Goblin only, replacing one of the crew)", "cost": 45, "condition": "Common Goblin only, replacing one of the crew", "unit": "WOLF CHARIOT"},
+                {"text": "Gigantic Spider (Forest Goblin only)", "cost": 48, "condition": "Forest Goblin only", "unit": "GIGANTIC SPIDER"},
+                {"text": "Arachnarok Spider (Forest Goblin only, replacing one of the crew)", "cost": 255, "condition": "Forest Goblin only, replacing one of the crew", "unit": "ARACHNAROK SPIDER"}
               ]
             },
-            {"text": "An Oddgit may take Magic Items up to a total of 50 points"},
-            {"text": "An Oddnob may take Magic Items up to a total of 100 points"}
+            {"text": "An Oddgit may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Oddgit", "limit": 50},
+            {"text": "An Oddnob may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Oddnob", "limit": 100}
           ]
         },
         {
@@ -2066,8 +2082,8 @@
             }
           ],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May take Magic Items up to a total of 100 points"}
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
           ]
         },
         {
@@ -2106,15 +2122,17 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to a Savage Orc", "cost": 20},
+            {"text": "May be upgraded to a Savage Orc", "cost": 20, "kind": "upgrade", "rule": "Savage Orc"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Orc only)", "cost": 2},
-                {"text": "Medium armour (Common Orc only)", "cost": 6}
+                {"text": "Light armour (Common Orc only)", "cost": 2, "condition": "Common Orc only"},
+                {"text": "Medium armour (Common Orc only)", "cost": 6, "condition": "Common Orc only"}
               ]
             },
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "notes": [
             {
@@ -2122,6 +2140,9 @@
                 "A Warchanter may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -2154,8 +2175,8 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Great Cave Squig (replacing the Gnasha-Squig)", "cost": 30},
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May be mounted on a Great Cave Squig (replacing the Gnasha-Squig)", "cost": 30, "kind": "mount", "name": "Great Cave Squig", "applies-to": "Gnasha-Squig", "condition": "replacing the Gnasha-Squig", "unit": "GREAT CAVE SQUIG"},
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -2181,12 +2202,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take Magic Items up to a total of 50 points"}
+            {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         }
       ]
@@ -2208,7 +2231,7 @@
           "base-size": "25x50 or 30x60",
           "special-rules": ["Natural Armour (6+)", "Tusker Charge"],
           "options": [
-            {"text": "May take barding (Common or Black orc Only)", "cost": 0}
+            {"text": "May take barding (Common or Black orc Only)", "cost": 0, "kind": "equipment", "name": "barding", "condition": "Common or Black orc Only"}
           ]
         },
         {
@@ -2223,7 +2246,7 @@
           "base-size": "50x75",
           "special-rules": ["Natural Armour (6+)", "Tusker Charge"],
           "options": [
-            {"text": "May take barding", "cost": 0}
+            {"text": "May take barding", "cost": 0, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2263,7 +2286,7 @@
           },
           "base-size": "25x50",
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2277,7 +2300,7 @@
           },
           "base-size": "50x75",
           "options": [
-            {"text": "May take barding", "cost": 5}
+            {"text": "May take barding", "cost": 5, "kind": "equipment", "name": "barding"}
           ]
         },
         {
@@ -2361,28 +2384,35 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model"},
+            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Spears", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model"},
+            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Orcs only)", "cost": 0.5, "per": "model"}
+                {"text": "Light armour (Common Orcs only)", "cost": 0.5, "per": "model", "applies-to": "Orc"}
               ]
             },
-            {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba"},
-            {"text": "May upgrade one Orc Boy to a Leader", "cost": 5},
-            {"text": "May upgrade one Orc Boy to a Musician", "cost": 5},
+            {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba", "kind": "upgrade", "name": "Big Stabba for every 10 models in the unit +10 points/Big Stabba", "every-models": 10, "applies-to": "Orc"},
+            {"text": "May upgrade one Orc Boy to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Orc"},
+            {"text": "May upgrade one Orc Boy to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Orc"},
             {
               "text": "May upgrade one Orc Boy to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Orc",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2410,27 +2440,33 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model"},
+            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
-                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model"},
+                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc"},
                 {"text": "Light lances", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model"},
+            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with additional hand weapons"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Orcs only)", "cost": 1, "per": "model"}
+                {"text": "Light armour (Common Orcs only)", "cost": 1, "per": "model", "applies-to": "Orc"}
               ]
             },
-            {"text": "May upgrade one Boar Boy to a Leader", "cost": 5},
-            {"text": "May upgrade one Boar Boy to a Musician", "cost": 5},
+            {"text": "May upgrade one Boar Boy to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Boar Boy to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Boar Boy to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2456,14 +2492,16 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to Savage Orcs", "cost": 2, "per": "model"},
-            {"text": "May take light armour (Common Orcs only)", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Arrer Boy to a Leader", "cost": 5},
-            {"text": "May upgrade one Arrer Boy to a Musician", "cost": 5},
+            {"text": "May be upgraded to Savage Orcs", "cost": 2, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
+            {"text": "May take light armour (Common Orcs only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Orc"},
+            {"text": "May upgrade one Arrer Boy to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Arrer Boy to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Arrer Boy to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2508,33 +2546,38 @@
           "options": [
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Night Goblin", "cost": 0},
                 {"text": "Forest Goblin", "cost": 0}
               ]
             },
-            {"text": "May be upgraded to Little Big 'Uns", "cost": 2, "per": "model"},
+            {"text": "May be upgraded to Little Big 'Uns", "cost": 2, "per": "model", "kind": "upgrade", "name": "Little Big 'Uns"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Spears", "cost": 0.5, "per": "model"},
-                {"text": "Polearms (Common and Night Little Big 'Uns only)", "cost": 2, "per": "model"},
+                {"text": "Polearms (Common and Night Little Big 'Uns only)", "cost": 2, "per": "model", "condition": "Common and Night Little Big 'Uns only"},
                 {"text": "Shortbows", "cost": 2, "per": "model"},
-                {"text": "Great weapons (Little Big 'Uns only)", "cost": 3, "per": "model"}
+                {"text": "Great weapons (Little Big 'Uns only)", "cost": 3, "per": "model", "condition": "Little Big 'Uns only"}
               ]
             },
-            {"text": "May take shields (unless armed with great weapons, bows or shortbows)", "cost": 0.5, "per": "model"},
-            {"text": "May take light armour (Common and Night Goblins only)", "cost": 0.5, "per": "model"},
-            {"text": "May include one Nasty Skulker for every 10 models in the unit (Common Goblins only)", "cost": 6, "per": "model"},
-            {"text": "May upgrade one Goblin Git to a Jester (Common Goblins only)", "cost": 20},
-            {"text": "May upgrade one Goblin Git to a Netter for every 5 models in the unit (Night Goblins only)", "cost": 2, "per": "Netter"},
-            {"text": "May include one Fanatic for every 10 models in the unit (Night Goblins only)", "cost": 25, "per": "model"},
-            {"text": "May upgrade one Goblin Git to a Leader", "cost": 5},
-            {"text": "May upgrade one Goblin Git to a Musician", "cost": 5},
+            {"text": "May take shields (unless armed with great weapons, bows or shortbows)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons, bows or shortbows"},
+            {"text": "May take light armour (Common and Night Goblins only)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour", "applies-to": "Goblin"},
+            {"text": "May include one Nasty Skulker for every 10 models in the unit (Common Goblins only)", "cost": 6, "per": "model", "kind": "upgrade", "name": "Nasty Skulker for every 10 models in the unit", "every-models": 10, "applies-to": "Goblin"},
+            {"text": "May upgrade one Goblin Git to a Jester (Common Goblins only)", "cost": 20, "kind": "upgrade", "name": "Jester", "applies-to": "Goblin"},
+            {"text": "May upgrade one Goblin Git to a Netter for every 5 models in the unit (Night Goblins only)", "cost": 2, "per": "Netter", "kind": "upgrade", "name": "Netter for every 5 models in the unit", "every-models": 5, "applies-to": "Goblin"},
+            {"text": "May include one Fanatic for every 10 models in the unit (Night Goblins only)", "cost": 25, "per": "model", "kind": "upgrade", "name": "Fanatic for every 10 models in the unit", "every-models": 10, "applies-to": "Goblin"},
+            {"text": "May upgrade one Goblin Git to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Goblin"},
+            {"text": "May upgrade one Goblin Git to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Goblin"},
             {
               "text": "May upgrade one Goblin Git to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Goblin",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2579,7 +2622,7 @@
             }
           ],
           "options": [
-            {"text": "Each individual Fanatic may replace giant ball and chain with Twackwheezer Puffshrooms", "cost": 0}
+            {"text": "Each individual Fanatic may replace giant ball and chain with Twackwheezer Puffshrooms", "cost": 0, "kind": "upgrade", "name": "replace giant ball and chain with Twackwheezer Puffshrooms", "applies-to": "Fanatic"}
           ],
           "notes": [
             {
@@ -2608,19 +2651,23 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Light lances", "cost": 1, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"},
                 {"text": "Shortbows", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Wolf Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Wolf Rider to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Wolf Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Wolf Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Wolf Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2649,18 +2696,22 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Light lances", "cost": 1, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"},
                 {"text": "Shortbows", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Spider Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Spider Rider to a Musician", "cost": 5},
+            {"text": "May upgrade one Spider Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Spider Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Spider Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -2713,7 +2764,7 @@
             }
           ],
           "options": [
-            {"text": "May take Explodin' Spores", "cost": 5, "per": "model"}
+            {"text": "May take Explodin' Spores", "cost": 5, "per": "model", "kind": "upgrade", "name": "Explodin' Spores"}
           ]
         }
       ]
@@ -2757,31 +2808,38 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model"},
+            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Spears", "cost": 1, "per": "model"},
-                {"text": "Polearms (Common Big 'Uns only)", "cost": 2, "per": "model"},
+                {"text": "Polearms (Common Big 'Uns only)", "cost": 2, "per": "model", "applies-to": "Big 'Un"},
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model"},
+            {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Big 'Uns only)", "cost": 0.5, "per": "model"},
-                {"text": "Medium armour (Common Big 'Uns only)", "cost": 1.5, "per": "model"}
+                {"text": "Light armour (Common Big 'Uns only)", "cost": 0.5, "per": "model", "applies-to": "Big 'Un"},
+                {"text": "Medium armour (Common Big 'Uns only)", "cost": 1.5, "per": "model", "applies-to": "Big 'Un"}
               ]
             },
-            {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba"},
-            {"text": "May upgrade one Big 'Un to a Leader", "cost": 5},
-            {"text": "May upgrade one Big 'Un to a Musician", "cost": 5},
+            {"text": "May upgrade two Savage Orcs to a Big Stabba for every 10 models in the unit", "cost": 10, "per": "Big Stabba", "kind": "upgrade", "name": "Big Stabba for every 10 models in the unit +10 points/Big Stabba", "every-models": 10},
+            {"text": "May upgrade one Big 'Un to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Big 'Un"},
+            {"text": "May upgrade one Big 'Un to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Big 'Un"},
             {
               "text": "May upgrade one Big 'Un to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Big 'Un",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2815,28 +2873,35 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model"},
+            {"text": "May be upgraded to Savage Orcs", "cost": 3, "per": "model", "kind": "upgrade", "name": "Savage Orcs", "rule": "Savage Orc"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
-                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model"},
+                {"text": "Additional hand weapons (Savage Orcs only)", "cost": 1, "per": "model", "condition": "Savage Orcs only"},
                 {"text": "Light lances", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model"},
+            {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with additional hand weapons"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
-                {"text": "Light armour (Common Big Un's only)", "cost": 1, "per": "model"},
-                {"text": "Medium armour (Common Big Un's only)", "cost": 2, "per": "model"}
+                {"text": "Light armour (Common Big Un's only)", "cost": 1, "per": "model", "condition": "Common Big Un's only"},
+                {"text": "Medium armour (Common Big Un's only)", "cost": 2, "per": "model", "condition": "Common Big Un's only"}
               ]
             },
-            {"text": "May upgrade one Boar Boy Big 'Un to a Leader", "cost": 5},
-            {"text": "May upgrade one Boar Boy Big 'Un to a Musician", "cost": 5},
+            {"text": "May upgrade one Boar Boy Big 'Un to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Big 'Un"},
+            {"text": "May upgrade one Boar Boy Big 'Un to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Big 'Un"},
             {
               "text": "May upgrade one Boar Boy Big 'Uns to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Big 'Un",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2864,12 +2929,15 @@
           "options": [
             {
               "text": "May replace hand weapons with one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "replaces": "hand weapons",
               "choices": [
                 {"text": "Polearms", "cost": 2, "per": "model"},
                 {"text": "Great weapons", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Brute to a Leader", "cost": 5}
+            {"text": "May upgrade one Brute to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Brute"}
           ]
         },
         {
@@ -2889,10 +2957,10 @@
           "equipment": ["Hand weapon", "light armour"],
           "special-rules": ["Mighty Blow (1) (Orc only)", "Natural Armour (6+)", "Size Matters", "Tusker Charge (War Boar only)"],
           "options": [
-            {"text": "May take an additional Orc", "cost": 5},
-            {"text": "May take light lances", "cost": 2},
-            {"text": "May take scythes", "cost": 5},
-            {"text": "May be upgraded to a standard bearer", "cost": 10}
+            {"text": "May take an additional Orc", "cost": 5, "kind": "upgrade", "name": "additional Orc"},
+            {"text": "May take light lances", "cost": 2, "kind": "equipment", "name": "light lances"},
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"},
+            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
           ]
         },
         {
@@ -2911,6 +2979,8 @@
           "options": [
             {
               "text": "Must take one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Shields", "cost": 0},
                 {"text": "Spears", "cost": 0},
@@ -2920,6 +2990,7 @@
             },
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Great weapons", "cost": 2, "per": "model"},
@@ -2927,12 +2998,15 @@
                 {"text": "Spears", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Black Orc to a Leader", "cost": 5},
-            {"text": "May upgrade one Black Orc to a Musician", "cost": 5},
+            {"text": "May upgrade one Black Orc to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Black Orc"},
+            {"text": "May upgrade one Black Orc to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Black Orc"},
             {
               "text": "May upgrade one Black Orc to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Black Orc",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -2964,7 +3038,7 @@
             }
           ],
           "options": [
-            {"text": "May take throwing weapons", "cost": 1, "per": "model"}
+            {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
         },
@@ -2984,12 +3058,15 @@
           "equipment": ["Light lance", "light armour", "shield", "barding"],
           "special-rules": ["Animosity", "Fear Elves"],
           "options": [
-            {"text": "May upgrade one Snarlfang Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Snarlfang Rider to a Musician", "cost": 5},
+            {"text": "May upgrade one Snarlfang Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Snarlfang"},
+            {"text": "May upgrade one Snarlfang Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Snarlfang"},
             {
               "text": "May upgrade one Snarlfang Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Snarlfang",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "notes": [
@@ -3018,12 +3095,12 @@
           "equipment": ["Hand weapon", "light armour"],
           "special-rules": ["Fear Elves"],
           "options": [
-            {"text": "May take an additional Goblin", "cost": 3},
-            {"text": "May take an additional Giant Wolf", "cost": 3},
-            {"text": "May take light lances", "cost": 2},
-            {"text": "May take shortbows", "cost": 2},
-            {"text": "May take scythes", "cost": 5},
-            {"text": "May upgrade one Wolf Chariot to a standard bearer", "cost": 10}
+            {"text": "May take an additional Goblin", "cost": 3, "kind": "upgrade", "name": "additional Goblin"},
+            {"text": "May take an additional Giant Wolf", "cost": 3, "kind": "upgrade", "name": "additional Giant Wolf"},
+            {"text": "May take light lances", "cost": 2, "kind": "equipment", "name": "light lances"},
+            {"text": "May take shortbows", "cost": 2, "kind": "equipment", "name": "shortbows"},
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"},
+            {"text": "May upgrade one Wolf Chariot to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer", "applies-to": "Wolf Chariot"}
           ]
         },
         {
@@ -3055,7 +3132,7 @@
             }
           ],
           "options": [
-            {"text": "May take an Orc Bully", "cost": 10}
+            {"text": "May take an Orc Bully", "cost": 10, "kind": "upgrade", "rule": "Orc Bully"}
           ],
           "notes": [
             {
@@ -3063,6 +3140,9 @@
                 "You may take 1-2 Spear Chukkas as a single Special choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "special"}
           ]
         },
         {
@@ -3086,7 +3166,7 @@
             }
           ],
           "options": [
-            {"text": "May take an Orc Bully", "cost": 10}
+            {"text": "May take an Orc Bully", "cost": 10, "kind": "upgrade", "rule": "Orc Bully"}
           ]
         },
         {
@@ -3113,13 +3193,16 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "min": 1,
               "choices": [
                 {"text": "Clubs", "cost": 1, "per": "model"},
                 {"text": "Nets", "cost": 1, "per": "model"},
                 {"text": "Prodders", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Squig Hunter to a Leader", "cost": 5}
+            {"text": "May upgrade one Squig Hunter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Squig Hunter"}
           ]
         },
         {
@@ -3179,6 +3262,9 @@
                 "One Herder must be included for every five Cave Squigs in the unit."
               ]
             }
+          ],
+          "limits": [
+            {"type": "handlers", "handlers": {"name": "Herder", "per": 5}, "profile": "Herder"}
           ]
         },
         {
@@ -3197,9 +3283,9 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Hatred (Dwarfs)", "Immunity (Psychology)", "Random Movement (3D6)", "Skirmishers"],
           "options": [
-            {"text": "May take light lances", "cost": 1, "per": "model"},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Squig Hopper to a Leader", "cost": 5}
+            {"text": "May take light lances", "cost": 1, "per": "model", "kind": "equipment", "name": "light lances"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Squig Hopper to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Squig Hopper"}
           ]
         },
         {
@@ -3220,18 +3306,23 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "equipment",
+              "min": 1,
               "choices": [
                 {"text": "Light lances", "cost": 1, "per": "model"},
                 {"text": "Shields", "cost": 1, "per": "model"},
                 {"text": "Shortbows", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Forest Goblin Gigantic Spider Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Forest Goblin Gigantic Spider Rider to a Musician", "cost": 5},
+            {"text": "May upgrade one Forest Goblin Gigantic Spider Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gigantic Spider"},
+            {"text": "May upgrade one Forest Goblin Gigantic Spider Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Gigantic Spider"},
             {
               "text": "May upgrade one Forest Goblin Gigantic Spider Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Gigantic Spider",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -3273,6 +3364,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
@@ -3280,9 +3373,10 @@
             },
             {
               "text": "May be upgraded to one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "River Trolls", "cost": 8, "per": "model"},
-                {"text": "Stone Trolls", "cost": 8, "per": "model"}
+                {"text": "River Trolls", "cost": 8, "per": "model", "rule": "River Trolls"},
+                {"text": "Stone Trolls", "cost": 8, "per": "model", "rule": "Stone Trolls"}
               ]
             }
           ]
@@ -3311,6 +3405,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Bucklers", "cost": 3, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
@@ -3319,17 +3414,22 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 1.5, "per": "model"},
                 {"text": "Medium armour", "cost": 4.5, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Ogre",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         }
@@ -3372,13 +3472,16 @@
           "options": [
             {
               "text": "Must choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "min": 1,
               "choices": [
                 {"text": "Flails", "cost": 4, "per": "model"},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May be upgraded to Weirdbrute Wrekkaz", "cost": 5, "per": "model"},
-            {"text": "May upgrade one Brute Rager to a Leader", "cost": 5}
+            {"text": "May be upgraded to Weirdbrute Wrekkaz", "cost": 5, "per": "model", "kind": "upgrade", "rule": "Weirdbrute Wrekkaz"},
+            {"text": "May upgrade one Brute Rager to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Brute Rager"}
           ]
         },
         {
@@ -3397,14 +3500,17 @@
           "equipment": ["Hand weapon", "medium armour"],
           "special-rules": ["Animosity", "Mighty Blow (1)", "Natural Armour (6+)", "Size Matters", "Tusker Charge (Grunta only)"],
           "options": [
-            {"text": "May take light lances", "cost": 2, "per": "model"},
-            {"text": "May take barding", "cost": 0},
-            {"text": "May upgrade one Gore-grunta to a Leader", "cost": 5},
-            {"text": "May upgrade one Gore-grunta to a Musician", "cost": 5},
+            {"text": "May take light lances", "cost": 2, "per": "model", "kind": "equipment", "name": "light lances"},
+            {"text": "May take barding", "cost": 0, "kind": "equipment", "name": "barding"},
+            {"text": "May upgrade one Gore-grunta to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Grunta"},
+            {"text": "May upgrade one Gore-grunta to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Grunta"},
             {
               "text": "May upgrade one Gore-grunta to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Grunta",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
         },
@@ -3423,7 +3529,7 @@
           "equipment": ["Two hand weapons (Brute only)", "medium armour", "barding"],
           "special-rules": ["Mighty Blow (1) (Orc brute only)", "Impact Hits (D6)", "Natural Armour (5+)", "Size Matters", "Tusker Charge (Maw-grunta only)"],
           "options": [
-            {"text": "May take two additional crew armed with great weapons", "cost": 10}
+            {"text": "May take two additional crew armed with great weapons", "cost": 10, "kind": "equipment", "name": "two additional crew armed with great weapons"}
           ]
         },
         {
@@ -3471,7 +3577,7 @@
             }
           ],
           "options": [
-            {"text": "May take an Orc Bully", "cost": 10}
+            {"text": "May take an Orc Bully", "cost": 10, "kind": "upgrade", "rule": "Orc Bully"}
           ]
         },
         {
@@ -3614,6 +3720,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Flinger", "cost": 20},
                 {"text": "Catchweb Spidershrine", "cost": 40}
@@ -3676,12 +3783,12 @@
             }
           ],
           "options": [
-            {"text": "May take up to 6 additional Snotlings", "cost": 1, "per": "model"},
-            {"text": "May take scythes", "cost": 5},
-            {"text": "May take Flappas", "cost": 5},
-            {"text": "May take Out-rigga", "cost": 10},
-            {"text": "May take Spiky Roller", "cost": 15},
-            {"text": "May take Giant Explodin' Spores", "cost": 20}
+            {"text": "May take up to 6 additional Snotlings", "cost": 1, "per": "model", "kind": "upgrade", "name": "additional Snotlings", "max": 6},
+            {"text": "May take scythes", "cost": 5, "kind": "equipment", "name": "scythes"},
+            {"text": "May take Flappas", "cost": 5, "kind": "upgrade", "rule": "Flappas"},
+            {"text": "May take Out-rigga", "cost": 10, "kind": "upgrade", "rule": "Out-rigga"},
+            {"text": "May take Spiky Roller", "cost": 15, "kind": "upgrade", "rule": "Spiky Roller"},
+            {"text": "May take Giant Explodin' Spores", "cost": 20, "kind": "upgrade", "rule": "Giant Explodin' Spores"}
           ],
           "notes": [
             {
@@ -3690,6 +3797,9 @@
                 "For every 3 additional Snotling Crew, the model's Unit Strength is increased by 1."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "rare"}
           ]
         },
         {
@@ -3715,6 +3825,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 4},
                 {"text": "Great weapon", "cost": 8}
@@ -3813,7 +3925,7 @@
             }
           ],
           "options": [
-            {"text": "May have a Magical Ward (6+) (if Savage Orc Wizard is included in your army)", "cost": 20}
+            {"text": "May have a Magical Ward (6+) (if Savage Orc Wizard is included in your army)", "cost": 20, "kind": "special-rule", "condition": "if Savage Orc Wizard is included in your army", "rule": "Magical Ward (6+)"}
           ]
         },
         {
@@ -3906,7 +4018,7 @@
             }
           ],
           "options": [
-            {"text": "May have a Magical Ward (6+) (if Savage Orc Wizard is included in your army)", "cost": 35}
+            {"text": "May have a Magical Ward (6+) (if Savage Orc Wizard is included in your army)", "cost": 35, "kind": "special-rule", "condition": "if Savage Orc Wizard is included in your army", "rule": "Magical Ward (6+)"}
           ],
           "notes": [
             {
@@ -4030,7 +4142,7 @@
           "equipment": ["Medium armour"],
           "magic": "Gazbag is a Level 2 Wizard who uses the Lore of da Bad Moon.",
           "special-rules": ["Hatred (Dwarfs) (Gazbag only)", "Magic Mushrooms (see Night Goblin Oddnobs)", "Mighty Blow (1) (Grumlok only)", "Size Matters", "Waaagh!"],
-          "options": [{"text": "May take Magic Items up to a total of 100 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}]
         },
         {
           "name": "GRIMGOR IRONHIDE",
@@ -4289,7 +4401,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on Spleenrippa (War Boar)", "cost": 20}
+            {"text": "May be mounted on Spleenrippa (War Boar)", "cost": 20, "kind": "mount", "name": "Spleenrippa (War Boar)", "unit": "WAR BOAR"}
           ]
         },
         {
@@ -4346,7 +4458,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Wolf Chariot (replacing one of the crew)", "cost": 100}
+            {"text": "May be mounted on a Wolf Chariot (replacing one of the crew)", "cost": 100, "kind": "mount", "name": "Wolf Chariot", "condition": "replacing one of the crew", "unit": "WOLF CHARIOT"}
           ],
           "notes": [
             {
@@ -4399,7 +4511,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "GITILLA DA HUNTER",
@@ -4444,7 +4556,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "SKARSNIK",
@@ -4488,7 +4600,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 50 points"}],
+          "options": [{"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}],
           "notes": [
             {
               "list": [
@@ -4547,6 +4659,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 3},
                 {"text": "Shield", "cost": 3}
@@ -4633,7 +4746,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+          "options": [{"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}]
         },
         {
           "name": "TRUGG THE TROLL KING",

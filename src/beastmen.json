@@ -1323,6 +1323,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Spear", "cost": 3},
                 {"text": "Additional hand weapon", "cost": 5},
@@ -1332,6 +1334,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Throwing axes", "cost": 6},
                 {"text": "Javelins", "cost": 6}
@@ -1339,15 +1343,18 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5, "kind": "special-rule", "condition": "model on foot only", "rule": "Ambushers"},
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 15},
                 {"text": "Mark of Slaanesh", "cost": 15},
@@ -1357,14 +1364,15 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70},
-                {"text": "Ramhorn (replacing one of the crew)", "cost": 250}
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew", "unit": "RAMHORN"}
               ]
             },
-            {"text": "One Wargor may carry the Battle Standard", "cost": 25},
-            {"text": "A Wargor may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
-            {"text": "A Beastlord may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+            {"text": "One Wargor may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Wargor"},
+            {"text": "A Wargor may take Mutations & Traits and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Wargor", "limit": 50, "families": ["MUTATIONS & TRAITS"]},
+            {"text": "A Beastlord may take Mutations & Traits and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Beastlord", "limit": 100, "families": ["MUTATIONS & TRAITS"]}
           ],
           "notes": [
             {
@@ -1401,10 +1409,11 @@
           ],
           "special-rules": ["Forest Strider", "Primal Fury"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
-            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
+            {"text": "May have the Ambushers special rule (model on foot only)", "cost": 5, "kind": "special-rule", "condition": "model on foot only", "rule": "Ambushers"},
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Slaanesh", "cost": 15},
                 {"text": "Mark of Nurgle", "cost": 20},
@@ -1413,13 +1422,14 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70},
-                {"text": "Ramhorn (replacing one of the crew)", "cost": 250}
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew", "unit": "RAMHORN"}
               ]
             },
-            {"text": "A Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
-            {"text": "A Great Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+            {"text": "A Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Bray-Shaman", "limit": 50, "families": ["MUTATIONS & TRAITS"]},
+            {"text": "A Great Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Great Bray-Shaman", "limit": 100, "families": ["MUTATIONS & TRAITS"]}
           ]
         },
         {
@@ -1438,6 +1448,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Great weapon", "cost": 10}
@@ -1445,14 +1457,17 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 5},
                 {"text": "Medium armour", "cost": 15}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 15},
                 {"text": "Mark of Slaanesh", "cost": 15},
@@ -1460,9 +1475,9 @@
                 {"text": "Mark of Tzeentch", "cost": 20}
               ]
             },
-            {"text": "One Gorebull may carry the Battle Standard", "cost": 25},
-            {"text": "A Gorebull may take Mutations & Traits and/or Magic Items up to a total of 50 points"},
-            {"text": "A Doombull may take Mutations & Traits and/or Magic Items up to a total of 100 points"}
+            {"text": "One Gorebull may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Gorebull"},
+            {"text": "A Gorebull may take Mutations & Traits and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Gorebull", "limit": 50, "families": ["MUTATIONS & TRAITS"]},
+            {"text": "A Doombull may take Mutations & Traits and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Doombull", "limit": 100, "families": ["MUTATIONS & TRAITS"]}
           ],
           "notes": [
             {
@@ -1487,6 +1502,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 2},
                 {"text": "Light lance", "cost": 4},
@@ -1495,6 +1512,8 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Javelins", "cost": 2},
                 {"text": "Throwing axes", "cost": 2}
@@ -1502,15 +1521,18 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 3},
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May have the Ambushers special rule", "cost": 5},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May have the Ambushers special rule", "cost": 5, "kind": "special-rule", "rule": "Ambushers"},
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 15},
                 {"text": "Mark of Slaanesh", "cost": 15},
@@ -1518,7 +1540,7 @@
                 {"text": "Mark of Tzeentch", "cost": 20}
               ]
             },
-            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 50 points"}
+            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["MUTATIONS & TRAITS"]}
           ],
           "notes": [
             {
@@ -1526,6 +1548,9 @@
                 "A Warhoof may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -1543,6 +1568,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 2},
                 {"text": "Spear", "cost": 2}
@@ -1550,14 +1577,16 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Shortbow", "cost": 3},
                 {"text": "Javelins", "cost": 4}
               ]
             },
-            {"text": "May take light armour", "cost": 2},
-            {"text": "May take a shield", "cost": 2},
-            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 25 points"}
+            {"text": "May take light armour", "cost": 2, "kind": "equipment", "name": "light armour"},
+            {"text": "May take a shield", "cost": 2, "kind": "equipment", "name": "shield"},
+            {"text": "May take Mutations & Traits and/or Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25, "families": ["MUTATIONS & TRAITS"]}
           ],
           "notes": [
             {
@@ -1565,6 +1594,9 @@
                 "A Halfhorn may never be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         }
       ]
@@ -1588,14 +1620,17 @@
           "equipment": ["Hand weapon", "shield"],
           "special-rules": ["Forest Strider", "Primal Fury", "Unruly"],
           "options": [
-            {"text": "May replace shields with additional hand weapons", "cost": 0},
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Gor to a Leader", "cost": 5},
-            {"text": "May upgrade one Gor to a Musician", "cost": 5},
+            {"text": "May replace shields with additional hand weapons", "cost": 0, "kind": "equipment", "name": "additional hand weapons", "replaces": "shields"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Gor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gor"},
+            {"text": "May upgrade one Gor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Gor"},
             {
               "text": "May upgrade one Gor to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Gor",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1613,14 +1648,17 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
           "options": [
-            {"text": "May replace one hand weapon with shields", "cost": 0},
-            {"text": "May take throwing axes", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Gor Raider to a Leader", "cost": 5},
-            {"text": "May upgrade one Gor Raider to a Musician", "cost": 5},
+            {"text": "May replace one hand weapon with shields", "cost": 0, "kind": "equipment", "name": "shields", "replaces": "one hand weapon"},
+            {"text": "May take throwing axes", "cost": 2, "per": "model", "kind": "equipment", "name": "throwing axes"},
+            {"text": "May upgrade one Gor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gor Raider"},
+            {"text": "May upgrade one Gor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Gor Raider"},
             {
               "text": "May upgrade one Gor Raider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Gor Raider",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1638,14 +1676,17 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Forest Strider", "Primal Fury", "Unruly"],
           "options": [
-            {"text": "May take spears", "cost": 0.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Ungor to a Leader", "cost": 5},
-            {"text": "May upgrade one Ungor to a Musician", "cost": 5},
+            {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ungor"},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ungor"},
             {
               "text": "May upgrade one Ungor to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Ungor",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
         },
@@ -1663,10 +1704,10 @@
           "equipment": ["Hand weapon", "shield"],
           "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
           "options": [
-            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Ungor to a Leader", "cost": 5},
-            {"text": "May upgrade one Ungor to a Musician", "cost": 5},
-            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10}
+            {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -1683,10 +1724,10 @@
           "equipment": ["Hand weapon", "shortbow"],
           "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
           "options": [
-            {"text": "May be upgraded to Scouts", "cost": 1, "per": "model"},
-            {"text": "May replace shortbows with javelins & shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5},
-            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5}
+            {"text": "May be upgraded to Scouts", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Scouts"},
+            {"text": "May replace shortbows with javelins & shields", "cost": 1, "per": "model", "kind": "equipment", "name": "javelins & shields", "replaces": "shortbows"},
+            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ],
           "notes": [
             {
@@ -1694,6 +1735,9 @@
                 "You may not have more units of Ungor Archers than you have units of Ungor Herds or Ungor Raiders."
               ]
             }
+          ],
+          "limits": [
+            {"type": "ratio", "requires": ["UNGOR HERD", "UNGOR RAIDERS"], "requires-any": true}
           ]
         },
         {
@@ -1740,8 +1784,8 @@
           },
           "base-size": "25x50",
           "options": [
-            {"text": "May have Natural Armour (6+)", "cost": 0.5, "per": "model"},
-            {"text": "May have Poisoned Attacks", "cost": 1, "per": "model"}
+            {"text": "May have Natural Armour (6+)", "cost": 0.5, "per": "model", "kind": "equipment", "name": "Natural Armour (6+)"},
+            {"text": "May have Poisoned Attacks", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Poisoned Attacks"}
           ]
         },
         {
@@ -1757,7 +1801,7 @@
           "base-size": "20x20 or 25x25",
           "special-rules": ["Expendable", "Independent", "Fly (10)"],
           "options": [
-            {"text": "May upgrade one Harpy to a Leader", "cost": 5}
+            {"text": "May upgrade one Harpy to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Harpy"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
         }
@@ -1792,6 +1836,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 2, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 2, "per": "model"},
@@ -1801,6 +1846,8 @@
             },
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"},
                 {"text": "Polearms", "cost": 2, "per": "model"},
@@ -1809,18 +1856,23 @@
             },
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "armour",
               "choices": [
                 {"text": "Light armour", "cost": 0.5, "per": "model"},
                 {"text": "Medium armour", "cost": 1.5, "per": "model"}
               ]
             },
-            {"text": "May take shields (if armed with hand weapons or polearms)", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Bestigor to a Leader", "cost": 5},
-            {"text": "May upgrade one Bestigor to a Musician", "cost": 5},
+            {"text": "May take shields (if armed with hand weapons or polearms)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with hand weapons or polearms"},
+            {"text": "May upgrade one Bestigor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bestigor"},
+            {"text": "May upgrade one Bestigor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bestigor"},
             {
               "text": "May upgrade one Bestigor to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Bestigor",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
@@ -1841,6 +1893,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
                 {"text": "Mark of Khorne", "cost": 4.5, "per": "model"},
                 {"text": "Mark of Tzeentch", "cost": 4.5, "per": "model"},
@@ -1850,18 +1903,24 @@
             },
             {
               "text": "May replace shields with one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
+              "replaces": "shields",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 0},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Minotaur to a Leader", "cost": 5},
-            {"text": "May upgrade one Minotaur to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Minotaur to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Minotaur"},
+            {"text": "May upgrade one Minotaur to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Minotaur"},
             {
               "text": "May upgrade one Minotaur to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Minotaur",
+              "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
           "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
@@ -1882,25 +1941,31 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
-                {"text": "Replace bucklers with shields", "cost": 0.5, "per": "model"},
-                {"text": "Replace light lance and bucklers with great weapons", "cost": 1, "per": "model"}
+                {"text": "Replace bucklers with shields", "cost": 0.5, "per": "model", "name": "shields", "replaces": "bucklers"},
+                {"text": "Replace light lance and bucklers with great weapons", "cost": 1, "per": "model", "name": "great weapons", "replaces": "light lance and bucklers"}
               ]
             },
             {
               "text": "May take one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Javelins", "cost": 2, "per": "model"},
                 {"text": "Throwing axes", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 0.5, "per": "model"},
-            {"text": "May upgrade one Centigor to a Leader", "cost": 5},
-            {"text": "May upgrade one Centigor to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May upgrade one Centigor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Centigor"},
+            {"text": "May upgrade one Centigor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Centigor"},
             {
               "text": "May upgrade one Centigor to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Centigor",
+              "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
           "notes": [
@@ -1939,8 +2004,8 @@
             }
           ],
           "options": [
-            {"text": "May replace Tuskgors with Razorgor", "cost": 20},
-            {"text": "May be upgraded to a standard bearer", "cost": 10}
+            {"text": "May replace Tuskgors with Razorgor", "cost": 20, "kind": "equipment", "name": "Razorgor", "replaces": "Tuskgors"},
+            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
           ],
           "order": ["troop-type", "crew", "drawn-by", "base-size", "equipment", "upgrades", "options", "special-rules"]
         },
@@ -1996,12 +2061,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 3, "per": "model"},
                 {"text": "Great weapons", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 3, "per": "model"}
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"}
           ]
         },
         {
@@ -2045,11 +2112,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Spawn of Nurgle", "cost": 10},
-                {"text": "Spawn of Slaanesh", "cost": 10},
-                {"text": "Spawn of Khorne", "cost": 15},
-                {"text": "Spawn of Tzeentch", "cost": 20}
+                {"text": "Spawn of Nurgle", "cost": 10, "rule": "Spawn of Nurgle"},
+                {"text": "Spawn of Slaanesh", "cost": 10, "rule": "Spawn of Slaanesh"},
+                {"text": "Spawn of Khorne", "cost": 15, "rule": "Spawn of Khorne"},
+                {"text": "Spawn of Tzeentch", "cost": 20, "rule": "Spawn of Tzeentch"}
               ]
             }
           ],
@@ -2059,6 +2127,9 @@
                 "You may take 1-2 lone Spawn of Chaos as a single Special choice."
               ]
             }
+          ],
+          "limits": [
+            {"type": "per-slot", "per-slot": {"min": 1, "max": 2}, "section": "special"}
           ]
         },
         {
@@ -2107,9 +2178,9 @@
             }
           ],
           "options": [
-            {"text": "May take Forest Stalker", "cost": 5},
-            {"text": "May take Filth-Encrusted Scales", "cost": 10},
-            {"text": "May take Insane Bloodlust", "cost": 15}
+            {"text": "May take Forest Stalker", "cost": 5, "kind": "upgrade", "rule": "Forest Stalker"},
+            {"text": "May take Filth-Encrusted Scales", "cost": 10, "kind": "upgrade", "rule": "Filth-Encrusted Scales"},
+            {"text": "May take Insane Bloodlust", "cost": 15, "kind": "upgrade", "rule": "Insane Bloodlust"}
           ]
         },
         {
@@ -2177,10 +2248,10 @@
             }
           ],
           "options": [
-            {"text": "May take Rending Fangs", "cost": 5},
-            {"text": "May take Bloodrage", "cost": 15},
-            {"text": "May take Iron-hard Skin", "cost": 15},
-            {"text": "May take Venom Tail", "cost": 15}
+            {"text": "May take Rending Fangs", "cost": 5, "kind": "upgrade", "rule": "Rending Fangs"},
+            {"text": "May take Bloodrage", "cost": 15, "kind": "upgrade", "rule": "Bloodrage"},
+            {"text": "May take Iron-hard Skin", "cost": 15, "kind": "upgrade", "rule": "Iron-hard Skin"},
+            {"text": "May take Venom Tail", "cost": 15, "kind": "upgrade", "rule": "Venom Tail"}
           ],
           "order": ["troop-type", "base-size", "special-rules", "options", "upgrades"]
         }
@@ -2215,14 +2286,16 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 4, "per": "model"},
                 {"text": "Polearm", "cost": 6, "per": "model"},
                 {"text": "Great weapons", "cost": 9, "per": "model"}
               ]
             },
-            {"text": "May take medium armour", "cost": 8, "per": "model"},
-            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5}
+            {"text": "May take medium armour", "cost": 8, "per": "model", "kind": "equipment", "name": "medium armour"},
+            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dragon Ogre"}
           ],
           "notes": [
             {
@@ -2256,12 +2329,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapons", "cost": 6},
                 {"text": "Great weapons", "cost": 15}
               ]
             },
-            {"text": "May take medium armour", "cost": 12}
+            {"text": "May take medium armour", "cost": 12, "kind": "equipment", "name": "medium armour"}
           ],
           "order": ["troop-type", "base-size", "equipment", "options", "special-rules"]
         },
@@ -2370,8 +2445,8 @@
             }
           ],
           "options": [
-            {"text": "May take Lash Tail", "cost": 10},
-            {"text": "May take Sinisterly Skulking", "cost": 15}
+            {"text": "May take Lash Tail", "cost": 10, "kind": "upgrade", "rule": "Lash Tail"},
+            {"text": "May take Sinisterly Skulking", "cost": 15, "kind": "upgrade", "rule": "Sinisterly Skulking"}
           ],
           "order": ["troop-type", "base-size", "options", "special-rules", "upgrades"]
         },
@@ -2436,11 +2511,12 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "upgrade",
               "choices": [
-                {"text": "Spawn of Nurgle", "cost": 10},
-                {"text": "Spawn of Slaanesh", "cost": 15},
-                {"text": "Spawn of Khorne", "cost": 15},
-                {"text": "Spawn of Tzeentch", "cost": 20}
+                {"text": "Spawn of Nurgle", "cost": 10, "rule": "Spawn of Nurgle"},
+                {"text": "Spawn of Slaanesh", "cost": 15, "rule": "Spawn of Slaanesh"},
+                {"text": "Spawn of Khorne", "cost": 15, "rule": "Spawn of Khorne"},
+                {"text": "Spawn of Tzeentch", "cost": 20, "rule": "Spawn of Tzeentch"}
               ]
             }
           ]
@@ -2489,11 +2565,11 @@
             }
           ],
           "options": [
-            {"text": "May take Venomous Ooze", "cost": 10},
-            {"text": "May take Fiend Tail", "cost": 15},
-            {"text": "May take Iron-hard Skin", "cost": 25},
-            {"text": "May take Flaming Breath", "cost": 30},
-            {"text": "May take Regenerating Flesh", "cost": 40}
+            {"text": "May take Venomous Ooze", "cost": 10, "kind": "upgrade", "rule": "Venomous Ooze"},
+            {"text": "May take Fiend Tail", "cost": 15, "kind": "upgrade", "rule": "Fiend Tail"},
+            {"text": "May take Iron-hard Skin", "cost": 25, "kind": "upgrade", "rule": "Iron-hard Skin"},
+            {"text": "May take Flaming Breath", "cost": 30, "kind": "upgrade", "rule": "Flaming Breath"},
+            {"text": "May take Regenerating Flesh", "cost": 40, "kind": "upgrade", "rule": "Regenerating Flesh"}
           ],
           "order": ["troop-type", "base-size", "options", "special-rules", "upgrades"]
         },
@@ -2646,7 +2722,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Tuskgor Chariot (replacing the Bestigor)", "cost": 75}
+            {"text": "May be mounted on a Tuskgor Chariot (replacing the Bestigor)", "cost": 75, "kind": "mount", "name": "Tuskgor Chariot", "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"}
           ]
         },
         {
@@ -2693,7 +2769,7 @@
             }
           ],
           "options": [
-            {"text": "May be accompanied by Redmaw", "cost": 15}
+            {"text": "May be accompanied by Redmaw", "cost": 15, "kind": "upgrade", "rule": "Redmaw"}
           ]
         },
         {

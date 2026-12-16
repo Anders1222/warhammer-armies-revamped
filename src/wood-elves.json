@@ -1041,6 +1041,8 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Spear", "cost": 5},
@@ -1050,15 +1052,18 @@
             },
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Elven shortbow", "cost": 6},
                 {"text": "Elven longbow", "cost": 8}
               ]
             },
-            {"text": "May take light armour", "cost": 3},
-            {"text": "May take a shield", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1},
                 {"text": "Moonfire Shot", "cost": 1},
@@ -1070,18 +1075,19 @@
             },
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Elven Steed", "cost": 15},
-                {"text": "Warhawk", "cost": 25},
-                {"text": "Great Eagle", "cost": 40},
-                {"text": "Great Stag", "cost": 50},
-                {"text": "Meadow Chariot (replacing one of the crew)", "cost": 70},
-                {"text": "Forest Dragon (Glade Lord only)", "cost": 325}
+                {"text": "Elven Steed", "cost": 15, "unit": "ELVEN STEED"},
+                {"text": "Warhawk", "cost": 25, "unit": "WARHAWK"},
+                {"text": "Great Eagle", "cost": 40, "unit": "GREAT EAGLE"},
+                {"text": "Great Stag", "cost": 50, "unit": "GREAT STAG"},
+                {"text": "Meadow Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew", "unit": "MEADOW CHARIOT"},
+                {"text": "Forest Dragon (Glade Lord only)", "cost": 325, "applies-to": "Glade Lord", "unit": "FOREST DRAGON"}
               ]
             },
-            {"text": "One Glade Captain may carry the Battle Standard", "cost": 25},
-            {"text": "A Glade Captain may take one Spite and/or Magic Items up to a total of 50 points"},
-            {"text": "A Glade Lord may take one Spite and/or Magic Items up to a total of 100 points"}
+            {"text": "One Glade Captain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Glade Captain"},
+            {"text": "A Glade Captain may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Glade Captain", "limit": 50},
+            {"text": "A Glade Lord may take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Glade Lord", "limit": 100}
           ],
           "notes": [
             {
@@ -1118,18 +1124,19 @@
           ],
           "special-rules": ["Blessings of the Ancients", "Elven Grace", "Forest Strider"],
           "options": [
-            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take an additional Wizard Level", "cost": 35, "kind": "wizard-level", "name": "additional Wizard Level", "level-delta": 1},
             {
               "text": "May be mounted on one of the following:",
+              "kind": "mount",
               "choices": [
-                {"text": "Elven Steed", "cost": 15},
-                {"text": "Warhawk", "cost": 25},
-                {"text": "Unicorn", "cost": 25},
-                {"text": "Great Eagle", "cost": 40}
+                {"text": "Elven Steed", "cost": 15, "unit": "ELVEN STEED"},
+                {"text": "Warhawk", "cost": 25, "unit": "WARHAWK"},
+                {"text": "Unicorn", "cost": 25, "unit": "UNICORN"},
+                {"text": "Great Eagle", "cost": 40, "unit": "GREAT EAGLE"}
               ]
             },
-            {"text": "A Spellsinger may take one Spite and/or Magic Items up to a total of 50 points"},
-            {"text": "A Spellweaver take one Spite and/or Magic Items up to a total of 100 points"}
+            {"text": "A Spellsinger may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Spellsinger", "limit": 50},
+            {"text": "A Spellweaver take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Spellweaver", "limit": 100}
           ]
         },
         {
@@ -1146,16 +1153,18 @@
           "magic": "A Shadowdancer who is a Wizard who chooses spells from the Lore of Shadow.",
           "special-rules": ["Blessings of the Ancients", "Elven Grace", "Forest Strider", "Magical Ward (6+)", "Magic Resistance (1)", "Shadow Dances of Loec"],
           "options": [
-            {"text": "May be upgraded to a Level 1 Wizard", "cost": 35},
+            {"text": "May be upgraded to a Level 1 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 1 Wizard", "level": 1},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "melee-weapon",
               "choices": [
                 {"text": "Additional hand weapon", "cost": 5},
                 {"text": "Saerath", "cost": 5},
                 {"text": "Great weapon", "cost": 15}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points"}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "order": ["troop-type", "base-size", "equipment", "magic", "options", "special-rules"]
         },
@@ -1174,16 +1183,18 @@
           "equipment": ["Light lance"],
           "special-rules": ["Devastating Charge", "Elven Grace", "Forest Spirit", "Frenzy"],
           "options": [
-            {"text": "May take a shield", "cost": 5},
-            {"text": "May take light armour", "cost": 3},
+            {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+            {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
             {
               "text": "May replace Elven Steed with one of the following:",
+              "kind": "upgrade",
+              "replaces": "Elven Steed",
               "choices": [
                 {"text": "Steed of Kurnous", "cost": 5},
                 {"text": "Great Stag", "cost": 25}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points"}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ],
           "order": ["troop-type", "base-size", "mount", "equipment", "special-rules", "options"]
         },
@@ -1200,10 +1211,11 @@
           "equipment": ["Hand weapon", "Elven shortbow"],
           "special-rules": ["Asrai Archery", "Elven Grace", "Forest Strider", "Forest Stalker", "Lethal Shot", "Scouts", "Sniper"],
           "options": [
-            {"text": "May take an additional hand weapon", "cost": 3},
-            {"text": "May replace Elven shortbow with Elven longbow", "cost": 2},
+            {"text": "May take an additional hand weapon", "cost": 3, "kind": "equipment", "name": "additional hand weapon"},
+            {"text": "May replace Elven shortbow with Elven longbow", "cost": 2, "kind": "equipment", "name": "Elven longbow", "replaces": "Elven shortbow"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1},
                 {"text": "Moonfire Shot", "cost": 1},
@@ -1213,7 +1225,7 @@
                 {"text": "Trueflight Arrows", "cost": 2}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 50 points"}
+            {"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
         {
@@ -1236,7 +1248,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points"}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}]
         },
         {
           "name": "WARSONG REVENANT",
@@ -1267,7 +1279,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points"}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}]
         },
         {
           "name": "TREELORD ANCIENT",
@@ -1305,9 +1317,9 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to a Level 2 Wizard", "cost": 35},
-            {"text": "May take Strangleroots", "cost": 10},
-            {"text": "May take Spites up to a total of 100 points"}
+            {"text": "May be upgraded to a Level 2 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 2 Wizard", "level": 2},
+            {"text": "May take Strangleroots", "cost": 10, "kind": "upgrade", "name": "Strangleroots"},
+            {"text": "May take Spites up to a total of 100 points", "kind": "upgrade", "name": "Spites up to a total of 100 points"}
           ]
         },
         {
@@ -1336,7 +1348,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Spites up to a total of 100 points"}]
+          "options": [{"text": "May take Spites up to a total of 100 points", "kind": "upgrade", "name": "Spites up to a total of 100 points"}]
         },
         {
           "name": "BRANCHWRAITH",
@@ -1360,9 +1372,9 @@
           ],
           "special-rules": ["Blessings of the Ancients", "Flammable", "Forest Spirit", "Hatred", "Natural Armour (6+)", "Tree Aspects"],
           "options": [
-            {"text": "May be upgraded to a Level 1 Wizard", "cost": 35},
-            {"text": "May take a great weapon", "cost": 15},
-            {"text": "May take Spites up to a total of 50 points"}
+            {"text": "May be upgraded to a Level 1 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 1 Wizard", "level": 1},
+            {"text": "May take a great weapon", "cost": 15, "kind": "equipment", "name": "great weapon"},
+            {"text": "May take Spites up to a total of 50 points", "kind": "upgrade", "name": "Spites up to a total of 50 points"}
           ]
         }
       ]
@@ -1455,12 +1467,15 @@
           "equipment": ["Spear", "shield"],
           "special-rules": ["Elven Grace", "Forest Strider"],
           "options": [
-            {"text": "May upgrade one Glade Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Glade Guard to a Musician", "cost": 5},
+            {"text": "May upgrade one Glade Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Guard"},
+            {"text": "May upgrade one Glade Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Guard"},
             {
               "text": "May upgrade one Glade Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Glade Guard",
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1480,6 +1495,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1, "per": "model"},
                 {"text": "Moonfire Shot", "cost": 1, "per": "model"},
@@ -1489,12 +1505,15 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Glade Archer to a Leader", "cost": 5},
-            {"text": "May upgrade one Glade Archer to a Musician", "cost": 5},
+            {"text": "May upgrade one Glade Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Archer"},
+            {"text": "May upgrade one Glade Archer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Archer"},
             {
               "text": "May upgrade one Glade Archer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Glade Archer",
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1512,9 +1531,10 @@
           "equipment": ["Hand weapon", "Elven shortbow"],
           "special-rules": ["Asrai Archery", "Elven Grace", "Forest Strider", "Scouts", "Skirmishers"],
           "options": [
-            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model"},
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model", "kind": "equipment", "name": "Elven longbows", "replaces": "Elven shortbows"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1, "per": "model"},
                 {"text": "Moonfire Shot", "cost": 1, "per": "model"},
@@ -1524,12 +1544,15 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Deepwood Scout to a Leader", "cost": 5},
-            {"text": "May upgrade one Deepwood Scout to a Musician", "cost": 5},
+            {"text": "May upgrade one Deepwood Scout to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Deepwood Scout"},
+            {"text": "May upgrade one Deepwood Scout to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Deepwood Scout"},
             {
               "text": "May upgrade one Deepwood Scout to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Deepwood Scout",
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ],
           "notes": [
@@ -1538,6 +1561,9 @@
                 "You may not have more units of Deepwood Scouts than you have units of Glade Archers."
               ]
             }
+          ],
+          "limits": [
+            {"type": "ratio", "requires": ["GLADE ARCHERS"]}
           ]
         },
         {
@@ -1556,18 +1582,21 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Asrai Archery", "Elven Grace", "Fast Cavalry", "Forest Strider"],
           "options": [
-            {"text": "May take light lances", "cost": 1, "per": "model"},
+            {"text": "May take light lances", "cost": 1, "per": "model", "kind": "equipment", "name": "light lances"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
+              "slot": "missile-weapon",
               "choices": [
                 {"text": "Elven longbows", "cost": 3, "per": "model"},
                 {"text": "Elven shortbows", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May take light armour", "cost": 1.5, "per": "model"},
-            {"text": "May take shields (if armed with light lances)", "cost": 1, "per": "model"},
+            {"text": "May take light armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take shields (if armed with light lances)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with light lances"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1, "per": "model"},
                 {"text": "Moonfire Shot", "cost": 1, "per": "model"},
@@ -1577,12 +1606,15 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Glade Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Glade Rider to a Musician", "cost": 5},
+            {"text": "May upgrade one Glade Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Rider"},
+            {"text": "May upgrade one Glade Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Rider"},
             {
               "text": "May upgrade one Glade Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 25 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Glade Rider",
+              "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1599,8 +1631,8 @@
           "base-size": "25x25 or 30x30",
           "special-rules": ["Flammable", "Forest Spirit", "Hatred", "Natural Armour (6+)", "Tree Aspects"],
           "options": [
-            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Dryad to a Leader", "cost": 5}
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
+            {"text": "May upgrade one Dryad to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dryad"}
           ]
         },
         {
@@ -1646,13 +1678,16 @@
             }
           ],
           "options": [
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May upgrade one Eternal Guard to a Leader", "cost": 5},
-            {"text": "May upgrade one Eternal Guard to a Musician", "cost": 5},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Eternal Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Eternal Guard"},
+            {"text": "May upgrade one Eternal Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Eternal Guard"},
             {
               "text": "May upgrade one Eternal Guard to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Eternal Guard",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ],
           "notes": [
@@ -1685,12 +1720,15 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Wildwood Ranger to a Leader", "cost": 5},
-            {"text": "May upgrade one Wildwood Ranger to a Musician", "cost": 5},
+            {"text": "May upgrade one Wildwood Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wildwood Ranger"},
+            {"text": "May upgrade one Wildwood Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wildwood Ranger"},
             {
               "text": "May upgrade one Wildwood Ranger to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Wildwood Ranger",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1710,17 +1748,22 @@
           "options": [
             {
               "text": "Must choose at least one of the following:",
+              "kind": "upgrade",
+              "min": 1,
               "choices": [
                 {"text": "Saeraths", "cost": 0.5, "per": "model"},
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Wardancer to a Leader", "cost": 5},
-            {"text": "May upgrade one Wardancer to a Musician", "cost": 5},
+            {"text": "May upgrade one Wardancer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wardancer"},
+            {"text": "May upgrade one Wardancer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wardancer"},
             {
               "text": "May upgrade one Wardancer to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Wardancer",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1752,7 +1795,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Alter to a Leader", "cost": 5}
+            {"text": "May upgrade one Alter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Alter"}
           ]
         },
         {
@@ -1772,15 +1815,18 @@
           "equipment": ["Light lance"],
           "special-rules": ["Devastating Charge", "Elven Grace", "Fast Cavalry", "Forest Spirit", "Frenzy"],
           "options": [
-            {"text": "May take light armour", "cost": 1.5, "per": "model"},
-            {"text": "May take shields", "cost": 1, "per": "model"},
-            {"text": "May replace Elven Steeds with Steeds of Kurnous", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Wild Rider to a Leader", "cost": 5},
-            {"text": "May upgrade one Wild Rider to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May replace Elven Steeds with Steeds of Kurnous", "cost": 2, "per": "model", "kind": "equipment", "name": "Steeds of Kurnous", "replaces": "Elven Steeds"},
+            {"text": "May upgrade one Wild Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wild Rider"},
+            {"text": "May upgrade one Wild Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wild Rider"},
             {
               "text": "May upgrade one Wild Rider to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Wild Rider",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1800,10 +1846,11 @@
           "equipment": ["Light lance", "Elven shortbow"],
           "special-rules": ["Asrai Archery", "Elven Grace", "Fast Cavalry", "Fly (10)"],
           "options": [
-            {"text": "May replace Elven shortbows with Elven longbows", "cost": 0},
-            {"text": "May take shields", "cost": 2, "per": "model"},
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 0, "kind": "equipment", "name": "Elven longbows", "replaces": "Elven shortbows"},
+            {"text": "May take shields", "cost": 2, "per": "model", "kind": "equipment", "name": "shields"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1, "per": "model"},
                 {"text": "Moonfire Shot", "cost": 1, "per": "model"},
@@ -1813,7 +1860,7 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Warhawk Rider to a Leader", "cost": 5}
+            {"text": "May upgrade one Warhawk Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warhawk Rider"}
           ]
         },
         {
@@ -1833,9 +1880,9 @@
           "equipment": ["Light lance", "Elven shortbow"],
           "special-rules": ["Asrai Archery", "Elven Grace"],
           "options": [
-            {"text": "May replace Elven shortbows with Elven longbows", "cost": 0},
-            {"text": "May take two additional Elven Steeds", "cost": 5},
-            {"text": "May take two additional Charioteers", "cost": 10}
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 0, "kind": "equipment", "name": "Elven longbows", "replaces": "Elven shortbows"},
+            {"text": "May take two additional Elven Steeds", "cost": 5, "kind": "upgrade", "name": "two additional Elven Steeds"},
+            {"text": "May take two additional Charioteers", "cost": 10, "kind": "upgrade", "name": "two additional Charioteers"}
           ]
         },
         {
@@ -1860,12 +1907,15 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Tree Revenant to a Leader", "cost": 5},
-            {"text": "May upgrade one Tree Revenant to a Musician", "cost": 5},
+            {"text": "May upgrade one Tree Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Tree Revenant"},
+            {"text": "May upgrade one Tree Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Tree Revenant"},
             {
               "text": "May upgrade one Tree Revenant to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Tree Revenant",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -1890,7 +1940,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Spite Revenant to a Leader", "cost": 5}
+            {"text": "May upgrade one Spite Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Spite Revenant"}
           ]
         },
         {
@@ -1908,13 +1958,14 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Greatbows", "cost": 6, "per": "model"},
                 {"text": "Polearms", "cost": 6, "per": "model"},
                 {"text": "Great weapons", "cost": 9, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Tree Kin to a Leader", "cost": 5}
+            {"text": "May upgrade one Tree Kin to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Tree Kin"}
           ]
         },
         {
@@ -1968,11 +2019,12 @@
             }
           ],
           "options": [
-            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model"},
-            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
-            {"text": "May take traps", "cost": 15},
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model", "kind": "equipment", "name": "Elven longbows", "replaces": "Elven shortbows"},
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
+            {"text": "May take traps", "cost": 15, "kind": "upgrade", "name": "traps"},
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1, "per": "model"},
                 {"text": "Moonfire Shot", "cost": 1, "per": "model"},
@@ -1982,7 +2034,7 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Waywatcher to a Leader", "cost": 5}
+            {"text": "May upgrade one Waywatcher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Waywatcher"}
           ]
         },
         {
@@ -2019,12 +2071,15 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Sister of the Thorn to a Leader", "cost": 5},
-            {"text": "May upgrade one Sister of the Thorn to a Musician", "cost": 5},
+            {"text": "May upgrade one Sister of the Thorn to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sister of the Thorn"},
+            {"text": "May upgrade one Sister of the Thorn to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sister of the Thorn"},
             {
               "text": "May upgrade one Sister of the Thorn to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Sister of the Thorn",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -2044,14 +2099,17 @@
           "equipment": ["Light lance"],
           "special-rules": ["Devastating Charge", "Elven Grace", "Forest Spirit", "Forest Strider", "Frenzy", "Impact Hits (D3)"],
           "options": [
-            {"text": "May take light armour", "cost": 3, "per": "model"},
-            {"text": "May take shields", "cost": 3, "per": "model"},
-            {"text": "May upgrade one Great Stag Knight to a Leader", "cost": 5},
-            {"text": "May upgrade one Great Stag Knight to a Musician", "cost": 5},
+            {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
+            {"text": "May take shields", "cost": 3, "per": "model", "kind": "equipment", "name": "shields"},
+            {"text": "May upgrade one Great Stag Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Great Stag"},
+            {"text": "May upgrade one Great Stag Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Great Stag"},
             {
               "text": "May upgrade one Great Stag Knight to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Great Stag",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -2082,8 +2140,8 @@
             }
           ],
           "options": [
-            {"text": "May take Shredding Talons", "cost": 5},
-            {"text": "May take Swiftsense", "cost": 5}
+            {"text": "May take Shredding Talons", "cost": 5, "kind": "upgrade", "rule": "Shredding Talons"},
+            {"text": "May take Swiftsense", "cost": 5, "kind": "upgrade", "rule": "Swiftsense"}
           ]
         },
         {
@@ -2114,7 +2172,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Gossamid Archer to a Leader", "cost": 5}
+            {"text": "May upgrade one Gossamid Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gossamid Archer"}
           ]
         },
         {
@@ -2133,13 +2191,16 @@
           "equipment": ["Hand weapon", "shields"],
           "special-rules": ["Devastating Charge", "Fast Cavalry", "Fly (9)", "Forest Spirit", "Martial Memories", "Natural Armour (5+)", "Regeneration (5+)"],
           "options": [
-            {"text": "May take light lances", "cost": 2, "per": "model"},
-            {"text": "May upgrade one Spiterider Revenant to a Leader", "cost": 5},
-            {"text": "May upgrade one Spiterider Revenant to a Musician", "cost": 5},
+            {"text": "May take light lances", "cost": 2, "per": "model", "kind": "equipment", "name": "light lances"},
+            {"text": "May upgrade one Spiterider Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Spiterider Revenant"},
+            {"text": "May upgrade one Spiterider Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Spiterider Revenant"},
             {
               "text": "May upgrade one Spiterider Revenant to a Standard Bearer",
               "cost": 10,
-              "options": [{"text": "May take a Magic Standard worth up 50 points"}]
+              "kind": "command",
+              "role": "standard-bearer",
+              "applies-to": "Spiterider Revenant",
+              "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
         },
@@ -2171,7 +2232,7 @@
             }
           ],
           "options": [
-            {"text": "May be upgraded to a Level 2 Wizard", "cost": 35}
+            {"text": "May be upgraded to a Level 2 Wizard", "cost": 35, "kind": "wizard-level", "name": "Level 2 Wizard", "level": 2}
           ]
         },
         {
@@ -2200,7 +2261,7 @@
             }
           ],
           "options": [
-            {"text": "May take Strangleroots", "cost": 20}
+            {"text": "May take Strangleroots", "cost": 20, "kind": "upgrade", "name": "Strangleroots"}
           ]
         },
         {
@@ -2292,7 +2353,7 @@
             }
           ],
           "options": [
-            {"text": "May take two Hounds of Orion", "cost": 20}
+            {"text": "May take two Hounds of Orion", "cost": 20, "kind": "upgrade", "name": "two Hounds of Orion"}
           ]
         },
         {
@@ -2422,6 +2483,8 @@
           "options": [
             {
               "text": "Must be mounted on one of the following:",
+              "kind": "mount",
+              "min": 1,
               "choices": [
                 {"text": "Gwindalor", "cost": 100},
                 {"text": "Ceithin-Har", "cost": 320}
@@ -2467,7 +2530,7 @@
             },
             "Rather than rolling to Hit using Ballistic Skill, the target must pass a Weapon Skill test to avoid being Hit. If the Wound is unsaved, and the To Wound roll was a 6, the model suffers a -5 penalty to Weapon Skill, Ballistics Skill, and Initiative (to a minimum of 1) for the rest of the game. A model can only suffer this penalty once."
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 75 points"}],
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 75 points", "kind": "magic-items", "limit": 75}],
           "notes": [
             {
               "list": [
@@ -2500,6 +2563,7 @@
           "options": [
             {
               "text": "May choose one of the following:",
+              "kind": "equipment",
               "choices": [
                 {"text": "Arcane Bodkins", "cost": 1},
                 {"text": "Moonfire Shot", "cost": 1},
@@ -2509,7 +2573,7 @@
                 {"text": "Trueflight Arrows", "cost": 2}
               ]
             },
-            {"text": "May take one Spite and/or Magic Items up to a total of 25 points"}
+            {"text": "May take one Spite and/or Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ]
         },
         {
@@ -2696,7 +2760,7 @@
             },
             "Any enemy units that suffer Wounds from any of these attacks suffer -1 To Hit and To Wound as well as -1 to their armour saves until the start of your next turn."
           ],
-          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 50 points"}]
+          "options": [{"text": "May take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}]
         },
         {
           "name": "BELTHANOS",
@@ -2799,7 +2863,7 @@
               ]
             }
           ],
-          "options": [{"text": "May take Spites up to a total of 50 points"}]
+          "options": [{"text": "May take Spites up to a total of 50 points", "kind": "upgrade", "name": "Spites up to a total of 50 points"}]
         }
       ]
     }
