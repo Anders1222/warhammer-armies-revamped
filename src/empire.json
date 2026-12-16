@@ -1366,7 +1366,7 @@
                 {"text": "Demigryph", "cost": 40}
               ]
             },
-            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
+            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "limit": null, "family": "KNIGHTLY ORDERS"},
             {"text": "One Chapter Master may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Chapter Master"},
             {"text": "A Chapter Master may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Chapter Master", "limit": 50},
             {"text": "A Grand Master may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Grand Master", "limit": 100}
@@ -2233,7 +2233,7 @@
             },
             {"text": "May take shields (if armed with heavy lances)", "cost": 3, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with heavy lances"},
             {"text": "May be upgraded to Inner Circle Knights", "cost": 2, "per": "model", "kind": "upgrade", "rule": "Inner Circle Knights"},
-            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
+            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "limit": null, "family": "KNIGHTLY ORDERS"},
             {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
@@ -2278,7 +2278,7 @@
               ]
             },
             {"text": "May be upgraded to Inner Circle Knights (see notes)", "cost": 2, "per": "model", "kind": "upgrade", "condition": "see notes", "rule": "Inner Circle Knights"},
-            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
+            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "limit": null, "family": "KNIGHTLY ORDERS"},
             {
               "text": "May upgrade one Knight to a Leader",
               "cost": 5,
@@ -2735,7 +2735,7 @@
           "equipment": ["Polearm", "heavy armour", "shield"],
           "special-rules": ["Mighty Blow (1) (Demigryph only)"],
           "options": [
-            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
+            {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "limit": null, "family": "KNIGHTLY ORDERS"},
             {"text": "May replace polearms with heavy lances", "cost": 6, "per": "model", "kind": "equipment", "name": "heavy lances", "replaces": "polearms"},
             {"text": "May take barding", "cost": 6, "per": "model", "kind": "equipment", "name": "barding"},
             {"text": "May upgrade one Inner Circle Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},

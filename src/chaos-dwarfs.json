@@ -928,6 +928,9 @@
                 "A Bull Centaur Taur'ruk may not be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -972,6 +975,9 @@
                 "A Hobgoblin Chieftain may not be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         }
       ]
@@ -1186,14 +1192,13 @@
               ]
             },
             {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Blunderbusser to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Blunderbusser to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Blunderbusser to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Blunderbusser to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Blunderbusser to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2105,7 +2110,7 @@
             }
           ],
           "options": [
-            {"text": "May take medium armour (Handlers only)", "cost": 3, "kind": "equipment", "name": "medium armour", "condition": "Handlers only"}
+            {"text": "May take medium armour (Handlers only)", "cost": 3, "kind": "equipment", "name": "medium armour", "applies-to": "Chaos Dwarf Handler"}
           ]
         },
         {
@@ -2598,6 +2603,9 @@
                 "Shar'tor the Executioner may not be your Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         },
         {
@@ -2637,6 +2645,9 @@
                 "Gorduz Backstabber may not be the Army General."
               ]
             }
+          ],
+          "limits": [
+            {"type": "general", "may-be-general": false}
           ]
         }
       ]

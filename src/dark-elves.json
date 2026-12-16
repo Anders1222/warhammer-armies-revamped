@@ -1692,7 +1692,7 @@
             }
           ],
           "limits": [
-            {"type": "handlers", "handlers": {"name": "Slave Master", "per": 20}, "profile": "Slave"}
+            {"type": "handlers", "handlers": {"name": "Slave Master", "per": 20}, "profile": "Slavemaster"}
           ]
         },
         {

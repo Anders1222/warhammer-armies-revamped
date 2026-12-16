@@ -13,8 +13,9 @@ Procedure:
    few lines around it. Never read whole files.
 2. Search every naming variant the brief implies (case, underscores,
    hyphens, prefixes, plural) before concluding something is absent.
-   Books live in `src/*.typ`; Python in `build.py`, `emit.py`,
-   `export.py`, `exporter/`, `extract/`.
+   Books live in `src/*.json` (the rulebook in `src/rulebook.typ` and
+   `src/core-rules.json`); Python in `build.py`, `emit.py`,
+   `check_books.py`, `extract/`.
 
 Rules for your answer:
 

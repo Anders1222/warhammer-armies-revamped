@@ -1,5 +1,41 @@
 # Changelog
 
+## The export leaves for the army builder — 2026-12-16
+
+The army builder reads `src/<slug>.json` and `src/core-rules.json` itself and
+converts them in its own repository, so this one exports nothing: no
+formatVersion 2 bundle, no `build/war/`. What the export's gate held in the
+source stays held, by the template where a build can see it and by
+`check_books.py` where only the rendered page can.
+
+Added:
+
+- `extract/to_typed.py`, the step after `to_faction.py`: it classifies a
+  newly converted book's option lines by their wording and reads its units'
+  NOTES, from the JSON alone, and writes the typed keys and `limits` in. Its
+  classifier, `extract/classify.py`, is the export's, moved. On the 18 books
+  as they stood it wrote every key back byte for byte.
+- `check_books.py`: every string an army book's JSON and `core-rules.json`
+  print is on the rendered page, and the rulebook's data sections are each
+  set once, in their chapter, with none left in its markup.
+- Compile errors for a stored rule name that no rule answers to, a magic
+  standard or magic-item allowance with no `limit`, a field's line wrapped
+  into its body, a special rule whose bracket does not close, and a DUPLICATE
+  CHOICES example that allows what the formula does not.
+
+Changed:
+
+- `limit` is a number, or `null` for a line that prints "no points limit",
+  and a magic standard or allowance always states one.
+- The option keys and limits the classifier misread are corrected by hand:
+  riders' command lines, the Spites, "at least one" menus, names, four
+  generals, two Skeleton ratios and a handler.
+
+Removed:
+
+- `export.py`, `exporter/`, `schema/`, `docs/format.md` and
+  `docs/faction-files.md`.
+
 ## Twelve armies leave the edition — 2026-11-14
 
 The edition supports eighteen armies and the rulebook, not thirty. Albion,

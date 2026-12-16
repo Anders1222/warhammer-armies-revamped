@@ -1702,9 +1702,9 @@
           "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
           "options": [
             {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
-            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
-            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -1723,8 +1723,8 @@
           "options": [
             {"text": "May be upgraded to Scouts", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Scouts"},
             {"text": "May replace shortbows with javelins & shields", "cost": 1, "per": "model", "kind": "equipment", "name": "javelins & shields", "replaces": "shortbows"},
-            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null}
+            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ],
           "notes": [
             {

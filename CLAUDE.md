@@ -16,7 +16,7 @@ repo without re-deriving it.
 ## Commands
 
 Requires the `typst` CLI on `PATH` (or `TYPST=` pointing at it) and, for
-anything under `extract/`, Python 3.11+ with `pymupdf`. There is no package
+`check_books.py` and anything under `extract/`, Python 3.11+ with `pymupdf`. There is no package
 manifest and no test suite; the verification scripts below are the tests.
 
 ```bash
@@ -37,26 +37,11 @@ typst compile --ignore-system-fonts --root . src/lizardmen.typ out/lizardmen.pdf
 # that is not in it.
 python emit.py
 
-# Export the whole edition for the army builder
-# (dkma26709/Warhammer_Calculator_Edition) as the folder it reads a system
-# from, into build/war/: three system files and two per army
-# (docs/faction-files.md), mapped from the formatVersion 2 bundle
-# (docs/format.md), which --bundle path.json also writes. --check is its gate:
-# the bundle holds every record the source declares, string fields
-# byte-identical, every option line in optionGroups once, the option lines'
-# typed keys and units' limits rebuilding what the classifier derives, every
-# line on the rendered page in out/ (so build first), and conforms to
-# schema/war.schema.json; the builder's files hold all of it, conform to
-# schema/builder.schema.json and pass the builder's own data tests. It then
-# prints the build report. Needs pymupdf.
-python export.py --check
-
-# The files ship by copy, on a release, not from here: build/ is gitignored
-# and the builder commits its copy so its tests run against the files it
-# ships. --out overwrites only the files the export writes; the builder's own
-# core-rules.json and troop-types.json stay. One command, so the gate always
-# runs with the copy:
-python export.py --check --out ../Warhammer_Calculator_Edition/Warhammer/wwwroot/data/war
+# What a build cannot check, run after one: every string an army book's JSON
+# and core-rules.json print is on its page in out/, and the rulebook's data
+# sections are each set once, in their chapter, none left in rulebook.typ's
+# markup to print twice. Needs pymupdf.
+python check_books.py
 
 # Import a new book (one-off, needs the source PDF; see "Never re-import").
 python extract/batch.py "path/to/Rules" "path/to/Warhammer - Lizardmen 3.0.pdf"
@@ -71,6 +56,18 @@ python extract/to_records.py src/lizardmen.typ
 # build/faction-src/normalised.txt every line it changed by design. It
 # refuses a book whose JSON exists unless --force (see Invariants).
 python extract/to_faction.py albion
+# Then what each option line is and what each unit's NOTES limit: reads the
+# new JSON, core-rules.json and rulebook.typ's ARTILLERY heads as text, runs no
+# Typst, and writes the typed keys and limits in (docs/faction-source.md). It
+# writes the classifier's reading, not the truth, so read every line through;
+# on the 18 books it gave a rider unit's command line the mount's profile, read
+# "Must choose at least one" as one, missed a family beside Magic Items ("one
+# Spite and/or") and a limit worded "worth up 25", kept "for every 10 models",
+# a price or a verb in names, missed a profile a bracket names by another word
+# ("Handlers") and NOTES worded "may not be your Army General", and misread
+# "any single Core Unit type". It refuses a book whose lines have a kind unless
+# --force.
+python extract/to_typed.py albion
 
 # The three verification gates. Zero tolerance on all of them.
 python extract/coverage.py "path/to/book.pdf" build/lizardmen.json   # words lost
@@ -99,7 +96,10 @@ to-wound and save charts, as formulas, under `rolls` and its army composition
 limits and duplicate choices under `composition` — which the book reads once
 with `json()`. Those files are hand-edited source too, not generated output.
 
-Four things read *out* of that, none write back into it:
+The army builder (dkma26709/Warhammer_Calculator_Edition, its own repository)
+reads `src/<slug>.json` and `src/core-rules.json` as they are and converts
+them there; nothing here exports. Three things read *out* of `src/` here, none
+write back into it:
 
 - **`emit.py`** runs `typst eval` against every `src/*.typ`, querying each
   book's `<book-meta>` and counting its own headings, and writes
@@ -119,42 +119,19 @@ Four things read *out* of that, none write back into it:
   lines in `src/*.typ`, which no book has had since items became records, so
   it finds none. They preserve hand-written `## Traps` sections across
   regeneration — don't clobber those.
-- **`export.py`** runs `typst eval` against every book, builds the edition
-  as one formatVersion 2 bundle in memory, and writes it for the army
-  builder as the builder's own per-army files. It parses no Typst: every record
-  (`unit`, `magic-item`, `upgrade`, `spell`, a `namecost` head) drops a
-  `<meta>` metadata element as it renders, and `balanced-columns` and
-  `two-columns` drop their body, so the chapters with no record form (an
-  army's special rules, the rulebook's prose) are cut at their heads from
-  that. The template is the schema: a new `UNIT_FIELDS` key is exported
-  without touching the script. The metadata is invisible on the page, and
-  a template change there must stay so — prove it with `render_glyphs.py`.
-  The gate holds an army book's records to its source, `src/<slug>.json`:
-  each string field as the template prints it, each option line in its stock
-  wording. The export proper still reads the rendered metadata, not the JSON.
-  The formatVersion 2 additions live in **`exporter/`**: `options.py`
-  classifies each printed option line into a typed `optionGroups` entry by
-  wording and vocabulary, `composition.py` reads CHOOSING YOUR ARMY and unit
-  NOTES into data; the army books store both results as the option lines'
-  typed keys and units' `limits`, and the gate rebuilds the groups and unit
-  constraints from those alone (`typed_faction`) and fails where they differ
-  from the classifier's, which still makes the bundle. `ids.py` mints the ids, `schema.py` validates against
-  `schema/war.schema.json` and `schema/builder.schema.json`. `builder.py`
-  maps the bundle onto the builder's files: a generic character entry
-  split into one unit per priced profile, option groups into the builder's
-  option types, the builder's types throughout. Nothing there parses Typst
-  either.
-- **Ids are minted, not stored.** `exporter/ids.py` derives every id from
-  the source names on each run — the slug of the printed name, then a
-  numeric suffix where two names in one parent collide, by the order the
-  source encounters them. Nothing is read from or written to disk, so a
-  name corrected in `src/` changes its id; reconciling that against saved
-  army lists is the builder's job at release time.
+- **`check_books.py`**, after a build, holds every string the JSON prints to
+  the PDF in `out/`, and the rulebook's data sections to `rulebook.typ`'s
+  markup. Every record still drops an invisible `<meta>` metadata element as
+  it renders, which nothing here reads; a `typst query` on them answers a
+  structural question, and a template change must keep them invisible —
+  prove it with `render_glyphs.py`.
 
 **`extract/`** is the one-way import path: `extract.py` recovers structure from
 the PDFs, `batch.py` orchestrates extract → coverage → welds into `build/`, and
 `to_book.py` is the separate deliberate step that writes Typst, escaping the PDF
-prose as it goes.
+prose as it goes; `to_faction.py` moves a Typst book into JSON, and
+`to_typed.py`, with `classify.py`, the wording classifier, writes its option
+kinds and limits in.
 
 ## Invariants worth not breaking
 
@@ -165,6 +142,10 @@ prose as it goes.
   `src/<slug>.json` exists.** The JSON is hand-owned from the moment it is
   written; without `--force` the script refuses, and with it every edit since
   is overwritten from the Typst at `--ref`.
+- **IMPORTANT: never run `to_typed.py --force` against a book whose option
+  lines have a `kind`.** The typed keys and `limits` are hand-corrected from
+  the moment they are written, and `--force` replaces them with the
+  classifier's reading again.
 - **Smart quotes stay off** (`set smartquote(enabled: false)` in `book()`), and
   hyphens before digits are handled at import. Typst would otherwise curl every
   apostrophe and turn `-1` into a minus sign in text the colophon promises is
@@ -186,24 +167,21 @@ There is no test suite, so verification is per-change and must be run, not
 assumed:
 
 - Changed a book's `src/<slug>.json`, `src/core-rules.json` or `template.typ` →
-  `python build.py` and confirm exit 0.
+  `python build.py` and confirm exit 0. For a book's JSON, its option keys
+  and `limits` included, that is the whole check: the template refuses a key,
+  a reference or a rule name that does not resolve.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
+- Changed `template.typ`, `src/rulebook.typ` or `src/core-rules.json` → also
+  `python check_books.py` after the build, and confirm `check_books: ok`.
 - Changed a book's `meta` (the rulebook's `#book-meta`), or added/removed/renamed
   a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
-- Changed a record's metadata in `template.typ`, `export.py`, anything under
-  `exporter/`, or `schema/`, or a book's option keys or `limits` →
-  `python export.py --check` after the build,
-  and confirm `check: ok`. Read the build report under it: a new
-  `unclassified` line or a jump in suffixed ids is a regression the gate does
-  not fail on.
-- Renamed a unit, option, item or upgrade in a book → its id in the bundle,
-  and its name in `build/war/`, change with it. There is nothing to update
-  here; the builder reconciles the old one at release time. A renamed unit
-  or profile is renamed too wherever a `unit`, `applies-to`, `requires` or a
-  limit's `profile` names it; a mount that named the unit by default now
-  fails the build until it writes `unit` or the name matches again.
+- Renamed a unit or profile in a book → rename it too wherever a `unit`,
+  `applies-to`, `requires` or a limit's `profile` names it; a mount that
+  named the unit by default fails the build until it writes `unit` or the
+  name matches again. The army builder mints its ids from the names, so a
+  rename changes an id there; reconciling saved army lists is its job.
 - Changed anything under `extract/` → the gates need the source PDFs, which are
   not in the repo. If you don't have them, say so rather than reporting the
   change as verified.
@@ -241,7 +219,7 @@ no core type), `equipment` and `special-rules` lists of names, the others
 strings as printed; `magic-items`, `upgrades` and `notes` are bodies, and
 `options` a tree of lines whose price the template writes in one wording,
 each line also holding what kind of line it is — `kind` on every group line,
-the rest of `optionGroups` only off its default (`docs/faction-source.md`) —
+the rest of what it offers only off its default (`docs/faction-source.md`) —
 which prints nothing, as a unit's `limits`, its NOTES as data, does not. A
 field needing a block under its label as well — SPECIAL RULES naming four
 rules inline and explaining a fifth — puts it in the companion `<field>-body`,
@@ -341,8 +319,9 @@ prints its two ladders, with `ladder: "second-roll"` or `"re-roll"`. The
 composition is six keys, all required, from which the template writes the
 limits' sentences and the chart's cells under CHOOSING YOUR ARMY's heads,
 which stay in the book with the chapter's other prose. So does the example
-under the chart, and the gate holds each figure it gives to the formula: a
-changed formula fails the gate until the example says what the chart says.
+under the chart, set with `#duplicates-example(core.composition)[..]`, which
+holds each figure it gives to the formula: a changed formula fails the
+rulebook's compile until the example says what the chart says.
 `characters`, `core`, `special` and `rare` are each the share of the army's
 points the category takes, `min` and `max`, both optional, whole percentages
 from 1 to 100, and a category with no `max` prints that it has none; the
@@ -406,8 +385,8 @@ words had to change". No conventional-commit prefixes, no bullet lists.
   more than a one-file fix. Diagnosis, exploration, math and
   unverifiable changes stay in the session.
 - Locate with `scout` (Haiku) before reading files yourself; condense
-  logs with `log-summarizer` (Haiku). Never paste build output or the
-  export build report into the session: redirect to a log, grep it.
+  logs with `log-summarizer` (Haiku). Never paste build output or a
+  check's report into the session: redirect to a log, grep it.
 - Unpinned subagents run on Opus (`CLAUDE_CODE_SUBAGENT_MODEL` in
   `.claude/settings.json`); spawn one on Fable only deliberately and
   say so.
@@ -416,7 +395,8 @@ words had to change". No conventional-commit prefixes, no bullet lists.
   delegated change is delivered as a PR into `main`: committing and
   pushing on its feature branch to open that PR is the one exception;
   merging is the user's.
-- Build: `python build.py`. Checks: `python export.py --check` after
-  the build, `python emit.py` when a book's meta changed. Never
-  unattended: `to_book.py` against an existing slug, and `export.py
-  --out` into the builder repo, which is a release step.
+- Build: `python build.py`. Checks: `python check_books.py` after the
+  build when the template, the rulebook or core-rules.json changed,
+  `python emit.py` when a book's meta changed. Never unattended:
+  `to_book.py` against an existing slug, `to_faction.py --force` or
+  `to_typed.py --force` against a book that has them.

@@ -43,8 +43,8 @@
 
 #let namecost(name, cost, above: RUNIN_GAP) = block(above: above, below: 0.2em, sticky: true, {
   // The head as data, for a reader that walks the chapter it opens: an army
-  // special rule is this name and everything under it to the next head, and
-  // `export.py` reads the chapters that way. Invisible on the page.
+  // special rule is this name and everything under it to the next head, and a
+  // `typst query` on <meta> reads the chapters that way. Invisible on the page.
   [#metadata((kind: "head", name: name, cost: cost))<meta>]
   // Justification would stretch a two-word name across the whole column, so it
   // is switched off here and the name column sized to its content.
@@ -1036,7 +1036,7 @@
 // A comma-separated list of rules as one rule to a line. Only a comma outside
 // brackets separates, so "Multiple Shots (2, Flaming)" would stay whole. The
 // cell keeps the list as written in an invisible `cell` metadata element for
-// the export, which cannot tell these breaks from the ones typed into prose.
+// a query, which cannot tell these breaks from the ones typed into prose.
 #let rule-lines(s) = {
   let rules = ("",)
   let depth = 0
@@ -1596,7 +1596,7 @@
 #let two-columns(body) = {
   set page(columns: 2)
   set columns(gutter: COLUMN_GUTTER)
-  // As `balanced-columns` does: the chapter as data, for `export.py`.
+  // As `balanced-columns` does: the chapter as data, for a query on <meta>.
   [#metadata((kind: "prose", body: body))<meta>]
   _subsections(body)
 }
@@ -1740,7 +1740,7 @@
     _need(b, "list", array, "an array of items", where)
     if b.list.len() == 0 { panic(where + ": list needs at least one item") }
     // Each item a `list.item`, as a markup `- ` line makes one, so the page
-    // groups them into the list it set and `export.py` reads the same items.
+    // groups them into the list it set and a query reads the same items.
     b.list.enumerate().map(((i, it)) => {
       let at = where + ": list item " + str(i + 1)
       if _typeof(it) == str {
@@ -1776,7 +1776,7 @@
 }
 
 // Two list blocks in a row would print as one list: the page groups list items
-// across the paragraph break between them, and `export.py` reads them so. Every
+// across the paragraph break between them, and a query reads them so. Every
 // body's blocks are checked here before they are set. `kinds` are the blocks
 // that print as a list: `list`, and `whole-model` in a troop type's.
 #let _lists-apart(blocks, where, kinds: ("list",)) = {
@@ -1801,7 +1801,7 @@
 // It emits what the markup it replaced did - headings, the same helpers, a
 // paragraph break between blocks as a blank line was - and as plain content,
 // not under a `context`: `two-columns` cuts the chapter at these heads and
-// `export.py` reads the rules from the same body. The blank line after the
+// a query reads the rules from the same body. The blank line after the
 // call in the book is the break after the last block.
 #let _SPECIAL_RULES_KEYS = ("rules", "groups")
 #let _SPECIAL_GROUP_KEYS = ("name", "rules")
@@ -2451,7 +2451,7 @@
       _need(item, "name", str, "a string", where)
       if item.name.trim() == "" { panic(at + ": name is empty") }
       _troop-spacing(item.name, "name", where)
-      // Written as the page prints it; the export's gear words keep only capitals.
+      // Written as the page prints it; extract/to_typed.py's gear words keep only capitals.
       if item.name != upper(item.name) { panic(where + ": name must be in capitals") }
       // A name set twice would print two profiles for one item.
       if item.name in seen { panic(where + ": the name is already a weapon or armour") }
@@ -2961,6 +2961,39 @@
   chart(rows)
 }
 
+// Content as the plain text it prints, for a check that reads a sentence the book writes.
+#let _plain(c) = {
+  if _typeof(c) == str { c } else if c.has("text") { c.text }
+  else if c.has("children") { c.children.map(_plain).sum(default: "") }
+  else if c.has("body") { _plain(c.body) } else if c.has("child") { _plain(c.child) }
+  else if c.func() == [ ].func() { " " } else { "" }
+}
+
+// The example under the DUPLICATE CHOICES chart, set as a note: the book writes it, and
+// at each points level it names, the one special and one rare unit it allows must be
+// what `composition` gives, or the rulebook does not compile.
+#let duplicates-example(data, body) = {
+  _composition-check(data)
+  let d = data.duplicates
+  let text = _plain(body)
+  let levels = text.matches(regex("\\b(\\d+) points\\b"))
+  for (i, m) in levels.enumerate() {
+    let part = text.slice(m.end, if i + 1 < levels.len() { levels.at(i + 1).start } else { text.len() })
+    let points = int(m.captures.first())
+    for key in _COMPOSITION_COLUMNS {
+      let want = _composition-limit(d.at(key), calc.quo(points, d.band))
+      let f = part.match(regex("(?i)\\b(\\w+) of (?:the same|each) " + key + " unit\\b"))
+      let got = if f != none { _NUMBER_WORDS.position(w => w == lower(f.captures.first())) }
+      if got != want {
+        panic("rulebook, the DUPLICATE CHOICES example: at " + str(points) + " points it allows "
+          + (if f == none { "no number" } else { f.captures.first() }) + " of one " + key
+          + " unit, where core-rules.json's composition gives " + _word(want))
+      }
+    }
+  }
+  note(body)
+}
+
 // --- document ---------------------------------------------------------------
 
 // `side` and `size` are the two dials of the measure, and every book in the
@@ -3111,7 +3144,7 @@
 #let _OPTION_KEYS = ("text", "cost", "per", "choices", "options", "kind", "name", "role",
   "slot", "select", "min", "max", "every-models", "applies-to", "condition", "replaces",
   "rule", "unit", "level", "level-delta", "limit", "item-types", "families", "family")
-// The `optionGroups` kinds of docs/format.md in kebab-case, one on every group line.
+// What an option group is (docs/faction-source.md), one on every group line.
 #let OPTION_KINDS = ("equipment", "mount", "command", "magic-standard", "magic-items",
   "battle-standard", "wizard-level", "faction-upgrade", "special-rule", "upgrade")
 // The keys a menu's head, a line on its own and a menu's choice each may not take.
@@ -3131,6 +3164,17 @@
   rule: ("special-rule", "upgrade"),
 )
 #let _OPTION_ROLES = ("champion", "musician", "standard-bearer")
+// A rule's name as a reference to it: a bracketed parameter, case and a leading "The" aside.
+#let _rule-key(name) = {
+  lower(name.replace(regex("\\s*\\([^)]*\\)"), "").trim()).replace(regex("^the\\s+"), "")
+}
+// Whether `name` is one of the folded rule names `rules`, read singular or plural too.
+#let _rule-known(name, rules) = {
+  let b = _rule-key(name)
+  let one = if b.ends-with("ies") { b.slice(0, -3) + "y" }
+    else if b.ends-with("s") and not b.ends-with("ss") { b.slice(0, -1) } else { b }
+  (b, one, b + "s").any(k => k in rules)
+}
 // The kinds whose line on its own has a name by default, its kind's or its role's.
 #let _OPTION_NAMED = ("battle-standard", "magic-standard", "magic-items", "command")
 #let _OPTION_SLOTS = ("melee-weapon", "missile-weapon", "armour", "shields", "equipment")
@@ -3310,6 +3354,10 @@
     panic(at + ": limit must be a whole number of points, or null for no points limit, not "
       + repr(o.limit))
   }
+  // A standard's or an allowance's limit is always stated, if only as none.
+  if place != "choice" and kind in ("magic-standard", "magic-items") and "limit" not in o {
+    panic(at + ": needs limit, the points limit, or null for a line that prints no points limit")
+  }
   if "item-types" in o {
     let ts = _names(o.at("item-types"), "item-types", at)
     if ts.len() == 0 or ts.any(t => t not in MAGIC_ITEM_KINDS) {
@@ -3336,6 +3384,10 @@
     if fs.len() == 0 or fs.any(f => f not in ctx.families) {
       panic(at + ": families must name upgrades chapters of the book (" + ctx.families.join(", ") + ")")
     }
+  }
+  if "rule" in o and not _rule-known(o.rule, ctx.rules) {
+    panic(at + ": rule " + repr(o.rule) + " is no rule the rulebook, the book's ARMY SPECIAL "
+      + "RULES or the unit defines")
   }
   if "level" in o and o.level > 4 { panic(at + ": level must be from 1 to 4, not " + repr(o.level)) }
   if kind == "wizard-level" and place != "head" and "level" not in o and "level-delta" not in o {
@@ -3404,8 +3456,8 @@
   }).join()
 }
 
-// A unit's limits: data the export reads, printed nowhere; the NOTES line says each.
-#let _f-limits(ls, profiles, units, where) = {
+// A unit's limits: data the army builder reads, printed nowhere; the NOTES line says each.
+#let _f-limits(ls, profiles, units, rules, where) = {
   if _typeof(ls) != array or ls.len() == 0 {
     panic(where + ": limits must be an array of limits, at least one")
   }
@@ -3436,6 +3488,10 @@
     if l.type == "ratio" {
       if "requires-rule" in l {
         _need(l, "requires-rule", str, "a rule's name", at)
+        if not _rule-known(l.at("requires-rule"), rules) {
+          panic(at + ": requires-rule " + repr(l.at("requires-rule")) + " is no rule the "
+            + "rulebook, the book's ARMY SPECIAL RULES or the unit defines")
+        }
         for k in ("requires", "requires-names", "requires-any").filter(k => k in l) {
           panic(at + ": requires-rule or " + k + ", not both")
         }
@@ -3493,7 +3549,12 @@
     let _ = profile-row(r, where)
   }
   let profiles = u.profiles.map(r => r.name)
-  if "limits" in u { _f-limits(u.limits, profiles, known.units, where + ", limits") }
+  // The rules a name may refer to: the rulebook's, the book's and the unit's own field bodies'.
+  let rules = known.rules + (u.pairs().filter(((k, v)) => (k in _BODY_FIELDS
+    or k.ends-with("-body")) and _typeof(v) == array and v.len() > 0
+    and v.all(b => _is-block(b, "rule"))).map(((k, v)) => v.map(b => _rule-key(b.rule)))
+    .flatten())
+  if "limits" in u { _f-limits(u.limits, profiles, known.units, rules, where + ", limits") }
   let compact = u.at("compact", default: false)
   if "compact" in u { _need(u, "compact", bool, "true or false", where) }
   let args = (:)
@@ -3539,6 +3600,11 @@
       }
     } else if key in _NAME_FIELDS {
       let names = _names(v, key, at)
+      for n in names {
+        let depth = n.clusters().fold(0, (d, c) => if d < 0 { d } else if c == "(" { d + 1 }
+          else if c == ")" { d - 1 } else { d })
+        if depth != 0 { panic(at + ": " + repr(n) + " has a bracket that does not close") }
+      }
       if names.len() == 0 and body == none {
         panic(at + ": no names and no " + key + "-body would print an empty label")
       }
@@ -3551,10 +3617,18 @@
     } else if key in _BODY_FIELDS {
       _f-field-body(v, at)
     } else if key == "options" {
-      _f-options(v, at, (profiles: profiles, units: known.units, families: known.families))
+      _f-options(v, at, (profiles: profiles, units: known.units, families: known.families,
+        rules: rules))
     } else {
       _need(u, key, str, "a string, as printed", where)
       v
+    }
+    // A field printed on its label's line has a body that opens on a list, a table or a
+    // record: a paragraph there is the line itself wrapped into it, as the import left it.
+    if (body != none and _typeof(value) == str and key != "unit-size" and _typeof(body) == array
+        and body.len() > 0 and (_typeof(body.first()) in (str, array) or _is-block(body.first(), "note"))) {
+      panic(at + "-body: opens on a paragraph, which is the field's own line wrapped into it; "
+        + "the field's value holds the line")
     }
     args.insert(key, value)
     if body != none { args.insert(key + "-body", _f-field-body(body, at + "-body")) }
@@ -3749,8 +3823,9 @@
   for (i, t) in titles.enumerate() {
     if t != none and t in titles.slice(0, i) { panic("chapter " + t + ": no two chapters share a title") }
   }
+  let core = json("core-rules.json")
   // The core troop types in the singular, as `troop-types` names a model.
-  let singulars = json("core-rules.json").at("troop-types").types.map(t => {
+  let singulars = core.at("troop-types").types.map(t => {
     let p = t.name.split(" ").map(w => upper(w.first()) + lower(w.slice(w.first().len()))).join(" ")
     if "singular" in t { t.singular } else if p.ends-with("s") { p.slice(0, -1) } else { p }
   })
@@ -3760,7 +3835,13 @@
   let known = (singulars: singulars,
     units: of-kind("units").map(c => c.at("units", default: ())).filter(us => _typeof(us) == array)
       .flatten().filter(u => _typeof(u) == dictionary).map(u => u.at("name", default: none)),
-    families: of-kind("upgrades").map(c => c.at("title", default: none)))
+    families: of-kind("upgrades").map(c => c.at("title", default: none)),
+    // The rules a stored rule may name: the rulebook's and the book's ARMY SPECIAL RULES.
+    rules: (core.at("special-rules").rules + core.at("special-rules").groups.map(g => g.rules)
+      .flatten() + of-kind("special-rules").filter(c => upper(c.at("title", default: "")) ==
+      "ARMY SPECIAL RULES").map(c => c.at("rules", default: ())).flatten())
+      .filter(r => _typeof(r) == dictionary and _typeof(r.at("name", default: none)) == str)
+      .map(r => _rule-key(r.name)))
   let army = m.army
   [#book-meta(slug: m.slug, army: army, version: m.version, layout: "army",
     ..(if "cover" in m { (cover: m.cover) } else { (:) }),

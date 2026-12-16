@@ -13,7 +13,7 @@ implementer reads the tree to find them.
 ## Fit test
 
 Delegate a change whose scope is known, that has a mechanical oracle
-(`python build.py`, `python export.py --check`, `python emit.py`), and
+(`python build.py`, `python check_books.py`, `python emit.py`), and
 that is more than a one-file fix. Keep in this session: diagnosis and
 investigation where the plan emerges from exploring, analysis and math,
 changes nothing can verify mechanically, one-file fixes. Changes to a
@@ -24,7 +24,7 @@ baseline render this session makes before the branch is cut.
 
 1. Spawn `scout` (in parallel if several areas) with the search terms
    the change implies: field names, `UNIT_FIELDS` keys, template
-   functions, exporter symbols, schema properties, unit names. Its
+   functions, option keys, unit names. Its
    `path:line` lines become the brief's scope; the session reads a file
    itself only when a design call needs it.
 2. If the reserved verification is a render comparison (`render-text`,
@@ -39,10 +39,10 @@ baseline render this session makes before the branch is cut.
 |---|---|
 | Goal | One paragraph: the change and why, as a PR body would say it |
 | Repository, branch | Absolute path of the clone; the feature branch to work on (created, checked out) and `main` as the branch the PR will target |
-| Orientation | `CLAUDE.md`, the relevant section of `src/template.typ`, `docs/format.md` for export changes, plus the files the change depends on |
+| Orientation | `CLAUDE.md`, the relevant section of `src/template.typ`, `docs/faction-source.md` for a change to a book's data, plus the files the change depends on |
 | Scope | Files or areas to change, one line each (from the scout hits); everything else is out of scope |
-| Acceptance criteria | Observable, checkable statements: build exit 0, `check: ok`, no new `unclassified` line |
-| Verification the implementer runs | Exact commands: `python build.py` (whole corpus for a template change), `python export.py --check`, `python emit.py` when a book or its meta changed |
+| Acceptance criteria | Observable, checkable statements: build exit 0, `check_books: ok` |
+| Verification the implementer runs | Exact commands: `python build.py` (whole corpus for a template change), `python check_books.py` after a template, rulebook or core-rules change, `python emit.py` when a book or its meta changed |
 | Verification reserved for the session | `render-text`/`render-glyphs` against the baseline, `check-site`, the `extract/` gates that need the source PDFs |
 | Decisions already taken | Design choices from the planning phase, so the implementer does not re-derive them differently |
 | Constraints | Do-not-touch list; `site/index.html` is generated, never hand-edited; smart quotes stay off; no `to_book.py` on an existing slug |
@@ -65,9 +65,9 @@ Read the diff (`git diff`), not the implementer's narrative, and check:
    nothing outside the scope changed.
 2. Correctness against the sources the brief cited.
 3. Verification evidence — the named commands ran and their result
-   lines are in the report; an error line or a missing `check: ok` is a
-   finding. Read the export build report for new ids and `unclassified`
-   lines: the gate does not fail on them.
+   lines are in the report; an error line or a missing `check_books: ok`
+   is a finding. For a book imported with `to_typed.py`, read the lines it
+   listed as unclassified: nothing fails on them.
 4. Deviations and open questions — each accepted (recorded in the
    commit message) or sent back.
 5. Conventions — one line per comment, no unrelated edits, generated

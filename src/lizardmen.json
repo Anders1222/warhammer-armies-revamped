@@ -1453,14 +1453,13 @@
             {"text": "May replace light lances with javelins", "cost": 1, "per": "model", "kind": "equipment", "name": "javelins", "replaces": "light lances"},
             {"text": "May take Firefly Frog Venom", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Firefly Frog Venom"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Raptadon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Raptadon"},
-            {"text": "May upgrade one Raptadon Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Raptadon"},
+            {"text": "May upgrade one Raptadon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Raptadon Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Raptadon Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Raptadon",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1558,14 +1557,13 @@
           "options": [
             {"text": "May take light lances", "cost": 2, "per": "model", "kind": "equipment", "name": "light lances"},
             {"text": "May take a Blessed Spawning", "cost": 2, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Cold One Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cold One"},
-            {"text": "May upgrade one Cold One Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Cold One"},
+            {"text": "May upgrade one Cold One Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Cold One Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Cold One Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Cold One",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1690,7 +1688,7 @@
             {"text": "May take Firefly Frog Venom", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Firefly Frog Venom"},
             {"text": "May take an additional Skink", "cost": 5, "per": "model", "kind": "upgrade", "name": "additional Skink"},
             {"text": "May take a Blessed Spawning", "cost": 2, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Terradon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Terradon"}
+            {"text": "May upgrade one Terradon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -1724,7 +1722,7 @@
           ],
           "options": [
             {"text": "May take a Blessed Spawning", "cost": 2, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Ripperdactyl Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ripperdactyl"}
+            {"text": "May upgrade one Ripperdactyl Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1813,14 +1811,13 @@
           "options": [
             {"text": "May take light lances", "cost": 2, "per": "model", "kind": "equipment", "name": "light lances"},
             {"text": "May take a Blessed Spawning", "cost": 3, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Aggradon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Aggradon"},
-            {"text": "May upgrade one Aggradon Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Aggradon"},
+            {"text": "May upgrade one Aggradon Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Aggradon Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Aggradon Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Aggradon",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]

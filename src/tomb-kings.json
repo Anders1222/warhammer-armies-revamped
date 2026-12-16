@@ -989,14 +989,13 @@
           "special-rules": ["Arrows of Asaph", "Undead"],
           "options": [
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
-            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Skeleton Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skeleton Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Skeleton Warrior to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]

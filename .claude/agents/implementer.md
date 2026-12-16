@@ -29,12 +29,13 @@ everything you know about the task is in the brief.
 - FORBIDDEN — report it as out of scope instead: `git commit`, `push`,
   `stash`, `reset`, `checkout`/`switch` to another branch, rebase;
   `extract/to_book.py` against a slug that already has a file in `src/`
-  (it overwrites a hand-owned book); `export.py --out` into any other
-  repository; editing any file outside this repository.
+  (it overwrites a hand-owned book); `extract/to_faction.py --force` or
+  `extract/to_typed.py --force` against a book that has its JSON or its
+  option kinds; editing any file outside this repository.
 - Run only the builds and checks the brief names, with output redirected
   to a log (`> <log> 2>&1; echo EXIT=$?`); read the log with `grep` and
   `tail`, never whole. There is no test suite here: `python build.py`
-  and `python export.py --check` are the oracle, and the brief says
+  and `python check_books.py` are the oracle, and the brief says
   which apply.
 - If the brief conflicts with what the code says, do not reconcile it
   silently: implement the unambiguous part and report the conflict as an

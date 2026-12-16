@@ -1,24 +1,19 @@
-"""The typed view of a unit's OPTIONS: `optionGroups`.
+"""The wording classifier: what an option line is, and what a unit's NOTES limit.
 
-The formatVersion 1 `options` tree keeps every line as printed, with the
-price parsed off the end. This module reads that tree and says what kind of
-thing each line is - a weapon, a mount, a command upgrade, a magic-item
-allowance - and whether its choices are exclusive, so that a list builder
-needs no wording of its own. Every group and choice keeps the printed line in
-`raw`, so the gate can hold it to the source like any other string, and a
-line the classifier cannot place is still emitted, as `kind: "upgrade"` with
-`unclassified: true`. No line is dropped.
+Moved here from the export, which read the rendered books, for
+`extract/to_typed.py`, which reads the JSON: a freshly converted book's option
+lines are classified by their wording and vocabulary, the rulebook's weapons
+and special rules, the book's own rules and upgrade chapters, the unit's own
+upgrades and profile names, and its NOTES read for the limits they state. The
+output is a reading, not the truth: `to_typed.py` writes it into the book once
+and it is corrected by hand from then on.
 
 A group is one top-level line. A line that ends in "the following:" heads a
 menu, and its children are the choices; any other line is a group of one
-choice, itself. A choice with children of its own - the Standard Bearer and
-the magic standard it may carry, a mount and its barding - carries them as
-nested `options`, groups again.
-
-Classification is by wording and by vocabulary: the rulebook's weapons and
-special rules, the faction's own rules and upgrade chapters, the unit's own
-upgrades and profile names. The order of the checks matters and is the order
-of `classify`.
+choice, itself. A choice with children of its own carries them as nested
+`options`, groups again. The order of the checks matters and is the order of
+`classify`. A line the classifier cannot place is still a group, `upgrade`
+with `unclassified: true`.
 """
 
 from __future__ import annotations
@@ -26,7 +21,6 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .ids import Ids, slug
 
 # --- the printed line, parsed --------------------------------------------------
 
@@ -167,18 +161,18 @@ def norm_rule(s: str) -> str:
 @dataclass
 class Context:
     """What the classifier knows about the book and the unit."""
-    profiles: list[tuple[str, str]]                 # (name, id), longest name first
+    profiles: list[str]                             # profile names, longest first
     rules: set[str] = field(default_factory=set)    # rule names, norm_rule'd
     unit_rules: dict[str, str] = field(default_factory=dict)  # norm -> printed, the unit's own
     gear: set[str] = field(default_factory=set)     # casefolded gear names from the rulebook
     families: list[tuple[re.Pattern, str]] = field(default_factory=list)
-    upgrade_names: dict[str, str] = field(default_factory=dict)  # norm name -> family id
+    upgrade_names: dict[str, str] = field(default_factory=dict)  # norm name -> family title
 
     def profile_in(self, text: str) -> str | None:
-        """The id of the profile the text names, the longest name first."""
-        for name, id_ in self.profiles:
+        """The profile the text names, the longest name first."""
+        for name in self.profiles:
             if re.search(r"\b" + re.escape(name) + r"s?\b", text, re.I):
-                return id_
+                return name
         return None
 
     def rule_in(self, name: str) -> str | None:
@@ -216,14 +210,14 @@ def family_patterns(upgrades: list[dict]) -> tuple[list[tuple[re.Pattern, str]],
 
     "KNIGHTLY ORDERS" matches "knightly order(s)"; "VIRTUES OF THE CHIVALRIC
     KNIGHT" matches "virtue(s)"; "MUTATIONS & TRAITS" matches either word.
-    The family id is the chapter's slug. Each upgrade's own name matches too,
+    The family is the chapter's title. Each upgrade's own name matches too,
     so "Mark of Khorne" as a choice is placed under MARKS OF CHAOS.
     """
     pats: list[tuple[re.Pattern, str]] = []
     names: dict[str, str] = {}
     seen: set[str] = set()
     for up in upgrades:
-        fam = slug(up["chapter"])
+        fam = up["chapter"]
         names[norm_rule(up["name"])] = fam
         for title in (up["chapter"], up.get("group") or ""):
             if not title or title in seen:
@@ -239,40 +233,10 @@ def family_patterns(upgrades: list[dict]) -> tuple[list[tuple[re.Pattern, str]],
     return pats, names
 
 
-# --- the tree ------------------------------------------------------------------
+# --- menus ---------------------------------------------------------------------
 
 def is_menu(text: str) -> bool:
     return bool(re.search(r"\bfollowing\b\s*(?:\([^)]*\))?\s*:?\s*$", text, re.I))
-
-
-def tree_of_text(text: str) -> list[dict]:
-    """OPTIONS that arrived as text (two entries): one node per printed line."""
-    items: list[dict] = []
-    for ln in text.split("\n"):
-        if not ln.strip():
-            continue
-        if ln.startswith("  - ") and items:
-            items[-1].setdefault("sub", []).append({"raw": ln[4:], "text": ln[4:]})
-        elif ln.startswith("• "):
-            items.append({"raw": ln[2:], "text": ln[2:]})
-        else:
-            # Not a bullet: prose or a table row the field carried. Kept, as
-            # an unclassified line, never read as an option.
-            items.append({"raw": ln, "text": ln, "prose": True})
-    return items
-
-
-def lines_of(options) -> list[str]:
-    """Every printed line of a v1 options value, the multiset the gate compares."""
-    items = tree_of_text(options) if isinstance(options, str) else (options or [])
-    out: list[str] = []
-
-    def walk(items):
-        for it in items:
-            out.append(it["raw"])
-            walk(it.get("sub", []))
-    walk(items)
-    return out
 
 
 # --- classification ------------------------------------------------------------
@@ -446,7 +410,7 @@ def select_of(text: str, n_choices: int) -> tuple[str, int, int | None]:
 
 
 def choice_of(ln: Line, k: Kind, ctx: Context) -> dict:
-    ch: dict = {"id": None, "name": k.name, "points": ln.points,
+    ch: dict = {"name": k.name, "points": ln.points,
                 "perModel": ln.per_model, "raw": ln.raw}
     if ln.per:
         ch["per"] = ln.per
@@ -470,49 +434,13 @@ def choice_of(ln: Line, k: Kind, ctx: Context) -> dict:
     return ch
 
 
-def group_base(k: Kind, applies: str | None, menu: bool) -> str:
-    """The slug a group's id is derived from."""
-    if k.kind == "equipment":
-        return (k.sub or "equipment") if menu else slug(k.name)
-    if k.kind == "mount":
-        return "mount"
-    if k.kind == "command":
-        return {"champion": "champion", "musician": "musician",
-                "standardBearer": "standard-bearer"}[k.extra["role"]]
-    if k.kind == "magicStandard":
-        return "magic-standard"
-    if k.kind == "magicItems":
-        return "magic-items" + (f"-{applies}" if applies else "")
-    if k.kind == "battleStandard":
-        return "battle-standard"
-    if k.kind == "wizardLevel":
-        return "wizard-level"
-    if k.kind == "factionUpgrade":
-        return k.extra["family"]
-    if k.kind == "specialRule" and k.extra.get("rule"):
-        return slug(norm_rule(k.extra["rule"]))
-    if menu:
-        return k.extra.get("replacesSlug") or "upgrade"
-    return slug(" ".join(k.name.split()[:5])) if k.name else "upgrade"
+def option_groups(items: list[dict], ctx: Context) -> list[dict]:
+    """The typed view of a unit's OPTIONS: `items` are {raw, sub}, the printed
+    line and the lines under it."""
+    def build(items: list[dict]) -> list[dict]:
+        return [group_of(it) for it in items]
 
-
-def option_groups(options, ctx: Context, ids: Ids, unit_name: str,
-                  report: dict) -> list[dict]:
-    """The typed view of a unit's OPTIONS, ids minted from the names in this run."""
-    if options is None:
-        return []
-    items = tree_of_text(options) if isinstance(options, str) else options
-    seen_keys: dict[str, int] = {}
-
-    def key_for(path: str) -> str:
-        n = seen_keys.get(path, 0) + 1
-        seen_keys[path] = n
-        return path if n == 1 else f"{path} #{n}"
-
-    def build(items: list[dict], path: str) -> list[dict]:
-        return [group_of(it, path) for it in items]
-
-    def group_of(it: dict, path: str) -> dict:
+    def group_of(it: dict) -> dict:
         ln = parse_line(it["raw"])
         subs = it.get("sub") or []
         menu = is_menu(ln.text)
@@ -548,23 +476,20 @@ def option_groups(options, ctx: Context, ids: Ids, unit_name: str,
                 if kind.kind == "specialRule" and len(kinds) > 1:
                     kind.extra["rule"] = None
                 kind.extra.pop("who", None)
-                if replaces and kind.kind not in ("equipment", "mount"):
-                    kind.extra["replacesSlug"] = slug(replaces)
                 # A choice keeps a `rule` only when it is of the menu's kind.
                 for k in kinds:
                     if k.kind != kind.kind:
                         k.extra.pop("rule", None)
             else:
                 # A menu head with nothing under it is a fault in the source,
-                # flagged so the report shows it until the book is fixed.
+                # flagged so the tool lists it.
                 kind = Kind(head_kind.kind, head_kind.name, dict(head_kind.extra),
                             unclassified=True)
             choices = [choice_of(p, k, ctx) for p, k in zip(parsed, kinds)]
             select, mn, mx = select_of(ln.core, len(choices))
             sources = subs
         else:
-            kind = Kind("upgrade", ln.core, unclassified=True) if it.get("prose") \
-                else classify(ln, ctx)
+            kind = classify(ln, ctx)
             choices = [choice_of(ln, kind, ctx)]
             select, mn, mx = "any", 0, 1
             if "max" in choices[0] or re.search(r"\bfor every\s+\w+\s+models?\b", ln.core, re.I):
@@ -574,11 +499,7 @@ def option_groups(options, ctx: Context, ids: Ids, unit_name: str,
             sources = [it]
         if applies is None and kind.extra.get("who"):
             applies = ctx.profile_in(kind.extra["who"])
-        # The map key is the line without its price, so a price correction
-        # in the source keeps the id.
-        key = key_for(path + ln.text)
-        gid = ids.assign(("groups", unit_name), key, group_base(kind, applies, menu))
-        group: dict = {"id": gid, "kind": kind.kind, "select": select, "min": mn, "max": mx,
+        group: dict = {"kind": kind.kind, "select": select, "min": mn, "max": mx,
                        "appliesTo": applies, "raw": ln.raw}
         if kind.kind == "command":
             group["role"] = kind.extra["role"]
@@ -605,37 +526,114 @@ def option_groups(options, ctx: Context, ids: Ids, unit_name: str,
                 group["condition"] = ln.qualifier
         if kind.unclassified:
             group["unclassified"] = True
-            report["unclassified"] += 1
-        report["groups"] += 1
         for ch, src in zip(choices, sources):
-            ch["id"] = ids.assign(("choices", unit_name, gid), ch["name"])
-            report["choices"] += 1
             nested = src.get("sub") or []
             if nested:
-                ch["options"] = build(nested, path + ln.text + " > " + ch["name"] + " > ")
+                ch["options"] = build(nested)
         group["choices"] = choices
         return group
 
-    return build(items, "")
+    return build(items)
 
 
-def raws_of_groups(groups: list[dict]) -> list[str]:
-    """Every printed line the typed view holds, the multiset the gate compares."""
-    out: list[str] = []
-    for g in groups:
-        out.append(g["raw"])
-        for ch in g["choices"]:
-            if ch["raw"] != g["raw"]:
-                out.append(ch["raw"])
-            out.extend(raws_of_groups(ch.get("options", [])))
-    return out
+
+# --- unit limits, from NOTES -----------------------------------------------------
+
+NOTE_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+                "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 
 
-def choices_of_groups(groups: list[dict]) -> list[dict]:
-    """Every choice the typed view holds, nested options included."""
+def note_count(s: str) -> int | None:
+    s = s.lower().replace(",", "")
+    return int(s) if s.isdigit() else NOTE_NUMBERS.get(s)
+
+
+def unit_constraints(unit: dict, units: list[dict], notes: list[str]) -> list[dict]:
+    """The composition constraints a unit's NOTES state, the note kept in `raw`.
+    `unit` and `units` are {name, profiles}; a unit or profile is named, not id'd."""
     out: list[dict] = []
-    for g in groups:
-        for ch in g["choices"]:
-            out.append(ch)
-            out.extend(choices_of_groups(ch.get("options", [])))
+    uid = unit["name"]
+    profiles = sorted(unit.get("profiles", []), key=lambda r: -len(r["name"]))
+
+    def profile_named(text: str) -> str | None:
+        """The profile row the text names, unless the row is the unit itself."""
+        for row in profiles:
+            if row["name"].casefold() == unit["name"].casefold():
+                continue
+            if re.search(r"\b" + re.escape(row["name"]) + r"s?\b", text, re.I):
+                return row["name"]
+        return None
+
+    def unit_named(text: str) -> str | None:
+        t = text.strip().casefold()
+        for cand in (t, t[:-1] if t.endswith("s") else t + "s", re.sub(r"^the\s+", "", t)):
+            for u in units:
+                if u["name"].casefold() == cand:
+                    return u["name"]
+        return None
+
+    for raw in notes:
+        s = raw.strip()
+        m = re.search(r"^you may not (?:have|field|include|take) more than (\w+) (.+?) in your army",
+                      s, re.I)
+        if m and note_count(m.group(1)) is not None:
+            c: dict = {"type": "max", "unitIds": [uid], "max": note_count(m.group(1)), "raw": raw}
+            who = profile_named(m.group(2))
+            if who:
+                c["profileId"] = who
+            out.append(c)
+            continue
+        m = re.search(r"^you may not (?:have|field|include|take) more units of (.+?) than you have "
+                      r"units (?:of|with) (.+?)\.?$", s, re.I)
+        if m:
+            # One X per Y: the limit is 1 per required unit, stated so a
+            # builder can apply it as any other max.
+            c = {"type": "ratio", "unitIds": [uid], "max": 1, "perUnit": True, "raw": raw}
+            other = re.sub(r"\s+in your army$", "", m.group(2), flags=re.I)
+            r = re.match(r"^the (.+?) special rule$", other, re.I)
+            if r:
+                c["requiresRule"] = r.group(1)
+            else:
+                names = [n.strip() for n in re.split(r"\s*(?:,|\bor\b|\band/or\b|\band\b)\s*", other)
+                         if n.strip()]
+                ids = [unit_named(n) for n in names]
+                c["requires"] = [i for i in ids if i]
+                if not all(ids):
+                    c["requiresNames"] = names
+                c["requiresAny"] = len(names) > 1
+            out.append(c)
+            continue
+        m = re.search(r"^you may take (\d+)\s*-\s*(\d+) (.+?) (?:as )?a single (\w+) choice", s, re.I)
+        if m:
+            out.append({"type": "perSlot", "unitIds": [uid],
+                        "perSlot": {"min": int(m.group(1)), "max": int(m.group(2))},
+                        "section": m.group(4).lower(), "raw": raw})
+            continue
+        m = re.search(r"^0\s*-\s*(\d+)(?:\s+per\s+(?:(\d[\d,]*)\s+points|army))?", s, re.I)
+        if m:
+            c = {"type": "limited", "unitIds": [uid], "min": 0, "max": int(m.group(1)), "raw": raw}
+            if m.group(2):
+                c["perPoints"] = int(m.group(2).replace(",", ""))
+            out.append(c)
+            continue
+        m = re.search(r"^(.+?) must be the army general\.?$", s, re.I)
+        if m:
+            out.append({"type": "general", "unitIds": [uid], "mustBeGeneral": True, "raw": raw})
+            continue
+        m = re.search(r"^(.+?) may never be the army general\.?$", s, re.I)
+        if m:
+            out.append({"type": "general", "unitIds": [uid], "mayBeGeneral": False, "raw": raw})
+            continue
+        m = re.search(r"^(?:one|1) (.+?) must be included for every (\w+) (.+?) in the unit"
+                      r"|^you must include (?:one|1) (.+?) for every (\w+) (.+?) in the unit", s, re.I)
+        if m:
+            name, per = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(5))
+            if note_count(per):
+                c = {"type": "handlers", "unitIds": [uid],
+                     "handlers": {"name": name, "per": note_count(per)}, "raw": raw}
+                who = profile_named(name)
+                if who:
+                    c["profileId"] = who
+                out.append(c)
+            continue
     return out
