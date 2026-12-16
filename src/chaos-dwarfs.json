@@ -752,11 +752,11 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Palanquin", "cost": 25, "unit": "PALANQUIN"},
-                {"text": "Great Taurus", "cost": 95, "unit": "GREAT TAURUS"},
-                {"text": "Altar of Hashut (Sorcerer-Prophet only)", "cost": 100, "applies-to": "Sorcerer-Prophet", "unit": "ALTAR OF HASHUT"},
-                {"text": "Lammasu (Sorcerer-Prophet only)", "cost": 155, "applies-to": "Sorcerer-Prophet", "unit": "LAMMASU"},
-                {"text": "Bale Taurus (Sorcerer-Prophet only)", "cost": 175, "applies-to": "Sorcerer-Prophet", "unit": "BALE TAURUS"}
+                {"text": "Palanquin", "cost": 25},
+                {"text": "Great Taurus", "cost": 95},
+                {"text": "Altar of Hashut (Sorcerer-Prophet only)", "cost": 100, "applies-to": "Sorcerer-Prophet"},
+                {"text": "Lammasu (Sorcerer-Prophet only)", "cost": 155, "applies-to": "Sorcerer-Prophet"},
+                {"text": "Bale Taurus (Sorcerer-Prophet only)", "cost": 175, "applies-to": "Sorcerer-Prophet"}
               ]
             },
             {"text": "A Sorcerer-Priest may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Sorcerer-Priest", "limit": 50},
@@ -818,8 +818,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Great Taurus", "cost": 95, "unit": "GREAT TAURUS"},
-                {"text": "Bale Taurus (Overlord only)", "cost": 175, "applies-to": "Overlord", "unit": "BALE TAURUS"}
+                {"text": "Great Taurus", "cost": 95},
+                {"text": "Bale Taurus (Overlord only)", "cost": 175, "applies-to": "Overlord"}
               ]
             },
             {"text": "One Overseer may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Overseer"},
@@ -963,7 +963,7 @@
               ]
             },
             {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
-            {"text": "May be mounted on a Giant Wolf", "cost": 15, "kind": "mount", "name": "Giant Wolf", "unit": "GIANT WOLF"},
+            {"text": "May be mounted on a Giant Wolf", "cost": 15, "kind": "mount", "name": "Giant Wolf"},
             {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ],
           "notes": [
@@ -1151,14 +1151,13 @@
               ]
             },
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warrior"},
-            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Warrior"},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warrior to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Warrior",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1187,13 +1186,14 @@
               ]
             },
             {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Blunderbusser to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Blunderbusser to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Blunderbusser to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Blunderbusser to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Blunderbusser to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1215,14 +1215,13 @@
             {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
             {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Cutthroat to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cutthroat"},
-            {"text": "May upgrade one Cutthroat to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Cutthroat"},
+            {"text": "May upgrade one Cutthroat to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Cutthroat to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Cutthroat to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Cutthroat",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1242,14 +1241,13 @@
           "special-rules": ["Backstabbers", "Cowardly Despoilers", "Treacherous Gits"],
           "options": [
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Archer"},
-            {"text": "May upgrade one Archer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Archer"},
+            {"text": "May upgrade one Archer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Archer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Archer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Archer",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1275,14 +1273,13 @@
             {"text": "May take light armour", "cost": 1, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take shields", "cost": 0.5, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Ambushers"},
-            {"text": "May upgrade one Wolf Raider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wolf Raider"},
-            {"text": "May upgrade one Wolf Raider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wolf Raider"},
+            {"text": "May upgrade one Wolf Raider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Wolf Raider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Wolf Raider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Wolf Raider",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1415,14 +1412,13 @@
                 {"text": "Fireglaives", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Infernal Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Infernal Guard"},
-            {"text": "May upgrade one Infernal Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Infernal Guard"},
+            {"text": "May upgrade one Infernal Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Infernal Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Infernal Guard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Infernal Guard",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1442,14 +1438,13 @@
           "special-rules": ["Contempt", "Frenzy", "Hatred", "Relentless", "Resolute", "Vanguard"],
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Zealot Berzerker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Zealot Berzerker"},
-            {"text": "May upgrade one Zealot Berzerker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Zealot Berzerker"},
+            {"text": "May upgrade one Zealot Berzerker to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Zealot Berzerker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Zealot Berzerker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Zealot Berzerker",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1549,14 +1544,13 @@
             },
             {"text": "May take medium armour", "cost": 2, "per": "model", "kind": "equipment", "name": "medium armour"},
             {"text": "May take shields", "cost": 2, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Bull Centaur to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bull Centaur"},
-            {"text": "May upgrade one Bull Centaur to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bull Centaur"},
+            {"text": "May upgrade one Bull Centaur to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bull Centaur to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bull Centaur to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bull Centaur",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1621,7 +1615,7 @@
           "options": [
             {"text": "May be upgraded to Scouts", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Scouts"},
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Sneaky Git to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sneaky Git"}
+            {"text": "May upgrade one Sneaky Git to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1698,14 +1692,13 @@
               ]
             },
             {"text": "May take heavy armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "heavy armour"},
-            {"text": "May upgrade one Black Orc to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Black Orc"},
-            {"text": "May upgrade one Black Orc to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Black Orc"},
+            {"text": "May upgrade one Black Orc to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Black Orc to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Black Orc to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Black Orc",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1773,7 +1766,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one K'daai Fireborn to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "K'daai Fireborn"}
+            {"text": "May upgrade one K'daai Fireborn to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1919,14 +1912,13 @@
           "equipment": ["Great weapon", "heavy armour"],
           "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Stubborn"],
           "options": [
-            {"text": "May upgrade one Immortal to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Immortal"},
-            {"text": "May upgrade one Immortal to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Immortal"},
+            {"text": "May upgrade one Immortal to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Immortal to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Immortal to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Immortal",
               "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
@@ -1956,14 +1948,13 @@
               ]
             },
             {"text": "May take medium armour", "cost": 6, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Bull Centaur Render to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bull Centaur Render"},
-            {"text": "May upgrade one Bull Centaur Render to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bull Centaur Render"},
+            {"text": "May upgrade one Bull Centaur Render to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bull Centaur Render to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bull Centaur Render to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bull Centaur Render",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2638,7 +2629,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Giant Wolf", "cost": 15, "kind": "mount", "name": "Giant Wolf", "unit": "GIANT WOLF"}
+            {"text": "May be mounted on a Giant Wolf", "cost": 15, "kind": "mount", "name": "Giant Wolf"}
           ],
           "notes": [
             {

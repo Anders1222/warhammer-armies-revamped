@@ -986,10 +986,10 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Cold One", "cost": 25, "unit": "COLD ONE"},
-                {"text": "Horned One", "cost": 30, "unit": "HORNED ONE"},
-                {"text": "Aggradon", "cost": 65, "unit": "AGGRADON"},
-                {"text": "Carnosaur (Oldblood only)", "cost": 175, "applies-to": "Oldblood", "unit": "CARNOSAUR"}
+                {"text": "Cold One", "cost": 25},
+                {"text": "Horned One", "cost": 30},
+                {"text": "Aggradon", "cost": 65},
+                {"text": "Carnosaur (Oldblood only)", "cost": 175, "applies-to": "Oldblood"}
               ]
             },
             {"text": "May take Blessed Spawnings and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["BLESSED SPAWNINGS"]},
@@ -1047,11 +1047,11 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Raptadon", "cost": 25, "unit": "RAPTADON"},
-                {"text": "Horned One", "cost": 30, "unit": "HORNED ONE"},
-                {"text": "Terradon", "cost": 35, "unit": "TERRADON"},
-                {"text": "Ripperdactyl", "cost": 40, "unit": "RIPPERDACTYL"},
-                {"text": "Stegadon (High Chief only, replacing one of the crew)", "cost": 190, "applies-to": "High Chief", "condition": "High Chief only, replacing one of the crew", "unit": "STEGADON"}
+                {"text": "Raptadon", "cost": 25},
+                {"text": "Horned One", "cost": 30},
+                {"text": "Terradon", "cost": 35},
+                {"text": "Ripperdactyl", "cost": 40},
+                {"text": "Stegadon (High Chief only, replacing one of the crew)", "cost": 190, "applies-to": "High Chief", "condition": "High Chief only, replacing one of the crew"}
               ]
             },
             {"text": "A Chief may take Blessed Spawnings and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Chief", "limit": 50, "families": ["BLESSED SPAWNINGS"]},
@@ -1104,10 +1104,10 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Terradon", "cost": 35, "unit": "TERRADON"},
-                {"text": "Troglodon (High Priest only, replacing the Skink Oracle)", "cost": 150, "applies-to": "High Priest", "condition": "High Priest only, replacing the Skink Oracle", "unit": "TROGLODON"},
+                {"text": "Terradon", "cost": 35},
+                {"text": "Troglodon (High Priest only, replacing the Skink Oracle)", "cost": 150, "applies-to": "High Priest", "condition": "High Priest only, replacing the Skink Oracle"},
                 {"text": "Stegadon with an Engine of the Gods (High Priest, replacing one of the crew)", "cost": 240, "applies-to": "High Priest", "condition": "High Priest, replacing one of the crew"},
-                {"text": "Coatl (High Priest only)", "cost": 270, "applies-to": "High Priest", "unit": "COATL"}
+                {"text": "Coatl (High Priest only)", "cost": 270, "applies-to": "High Priest"}
               ]
             },
             {"text": "A Priest may take Blessed Spawnings and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Priest", "limit": 50, "families": ["BLESSED SPAWNINGS"]},
@@ -1349,14 +1349,13 @@
           "options": [
             {"text": "May take spears", "cost": 1, "per": "model", "kind": "equipment", "name": "spears"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Saurus Warrior"},
-            {"text": "May upgrade one Saurus Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Saurus Warrior"},
+            {"text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Saurus Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Saurus Warrior to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Saurus Warrior",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1386,14 +1385,13 @@
             },
             {"text": "May take Firefly Frog Venom", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Firefly Frog Venom"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Skink to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skink"},
-            {"text": "May upgrade one Skink to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skink"},
+            {"text": "May upgrade one Skink to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skink to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Skink to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Skink",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1432,8 +1430,8 @@
             },
             {"text": "May take Firefly Frog Venom", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Firefly Frog Venom"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Skink to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skink"},
-            {"text": "May upgrade one Skink to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skink"}
+            {"text": "May upgrade one Skink to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skink to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -1531,14 +1529,13 @@
           "options": [
             {"text": "May take light armour", "cost": 1, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Temple Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Temple Guard"},
-            {"text": "May upgrade one Temple Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Temple Guard"},
+            {"text": "May upgrade one Temple Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Temple Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Temple Guard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Temple Guard",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1589,7 +1586,7 @@
           "options": [
             {"text": "May replace great weapons with war gauntlets", "cost": 0, "kind": "equipment", "name": "war gauntlets", "replaces": "great weapons"},
             {"text": "May take a Blessed Spawning", "cost": 3, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Kroxigor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Kroxigor"}
+            {"text": "May upgrade one Kroxigor to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1609,8 +1606,8 @@
             {"text": "May replace blowpipes with slings & shields", "cost": 1, "per": "model", "kind": "equipment", "name": "slings & shields", "replaces": "blowpipes"},
             {"text": "May take Firefly Frog Venom", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Firefly Frog Venom"},
             {"text": "May take a Blessed Spawning", "cost": 1, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Chameleon Skink to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Chameleon Skink"},
-            {"text": "May upgrade one Chameleon Skink to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Chameleon Skink"}
+            {"text": "May upgrade one Chameleon Skink to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Chameleon Skink to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -1630,14 +1627,13 @@
           "special-rules": ["Cold-blooded", "Fast Cavalry", "Fear", "Natural Armour (5+)"],
           "options": [
             {"text": "May take a Blessed Spawning", "cost": 2, "per": "model", "kind": "faction-upgrade", "name": "Blessed Spawning", "family": "BLESSED SPAWNINGS"},
-            {"text": "May upgrade one Great Crested Skink to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Great Crested Skink"},
-            {"text": "May upgrade one Great Crested Skink to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Great Crested Skink"},
+            {"text": "May upgrade one Great Crested Skink to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Great Crested Skink to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Great Crested Skink to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Great Crested Skink",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]

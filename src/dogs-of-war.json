@@ -1281,9 +1281,9 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
-                {"text": "Griffon (Mercenary General only)", "cost": 125, "applies-to": "Mercenary General", "unit": "GRIFFON"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon (Mercenary General only)", "cost": 125, "applies-to": "Mercenary General"}
               ]
             },
             {"text": "A Mercenary Captain may take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Mercenary Captain", "limit": 50, "families": ["QUIRKS OF CHARACTER"]},
@@ -1325,9 +1325,9 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
-                {"text": "Griffon (Hireling Wizard Lord only)", "cost": 125, "applies-to": "Hireling Wizard Lord", "unit": "GRIFFON"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon (Hireling Wizard Lord only)", "cost": 125, "applies-to": "Hireling Wizard Lord"}
               ]
             },
             {"text": "A Hireling Wizard may take Quirks of Character and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Hireling Wizard", "limit": 50, "families": ["QUIRKS OF CHARACTER"]},
@@ -1864,14 +1864,13 @@
             },
             {"text": "May take bucklers", "cost": 0.5, "per": "model", "kind": "equipment", "name": "bucklers"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Pikeman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pikeman"},
-            {"text": "May upgrade one Pikeman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pikeman"},
+            {"text": "May upgrade one Pikeman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Pikeman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Pikeman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Pikeman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1894,14 +1893,13 @@
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take pavises", "cost": 1, "per": "model", "kind": "equipment", "name": "pavises"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crossbowman"},
-            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Crossbowman"},
+            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Crossbowman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Crossbowman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -1959,14 +1957,13 @@
             },
             {"text": "May take shields (unless armed with two hand weapons, flails, great weapons or shortbows)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with two hand weapons, flails, great weapons or shortbows"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Sellsword to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sellsword"},
-            {"text": "May upgrade one Sellsword to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sellsword"},
+            {"text": "May upgrade one Sellsword to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sellsword to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sellsword to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Sellsword",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -2004,7 +2001,7 @@
             },
             {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Duellist to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Duellist"}
+            {"text": "May upgrade one Duellist to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2038,14 +2035,13 @@
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Stradiot to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Stradiot"},
-            {"text": "May upgrade one Stradiot to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Stradiot"},
+            {"text": "May upgrade one Stradiot to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Stradiot to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Stradiot to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Stradiot",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2082,14 +2078,13 @@
             {"text": "May take heavy armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "heavy armour"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Paymaster's Bodyguard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Paymaster's Bodyguard"},
-            {"text": "May upgrade one Paymaster's Bodyguard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Paymaster's Bodyguard"},
+            {"text": "May upgrade one Paymaster's Bodyguard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Paymaster's Bodyguard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Paymaster's Bodyguard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Paymaster's Bodyguard",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
@@ -2123,14 +2118,13 @@
             {"text": "May take heavy armour", "cost": 2, "per": "model", "kind": "equipment", "name": "heavy armour"},
             {"text": "May take barding", "cost": 1.5, "per": "model", "kind": "equipment", "name": "barding"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Freelancer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Freelancer"},
-            {"text": "May upgrade one Freelancer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Freelancer"},
+            {"text": "May upgrade one Freelancer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Freelancer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Freelancer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Freelancer",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2169,7 +2163,7 @@
             },
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Gladiator to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gladiator"}
+            {"text": "May upgrade one Gladiator to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2217,14 +2211,13 @@
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take fur cloaks", "cost": 0.5, "per": "model", "kind": "equipment", "name": "fur cloaks"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Norseman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Norseman"},
-            {"text": "May upgrade one Norseman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Norseman"},
+            {"text": "May upgrade one Norseman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Norseman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Norseman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Norseman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2264,14 +2257,13 @@
             },
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Dwarf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dwarf"},
-            {"text": "May upgrade one Dwarf to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Dwarf"},
+            {"text": "May upgrade one Dwarf to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Dwarf to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Dwarf to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Dwarf",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2320,13 +2312,14 @@
             {"text": "May take shields (unless armed with additional hand weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with additional hand weapons"},
             {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "if armed with missile weapons", "rule": "Skirmishers"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Elf to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Elf to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Elf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Elf to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Elf to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2357,14 +2350,13 @@
             {"text": "May take shields (unless armed with missile weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with missile weapons"},
             {"text": "May be upgraded to Skirmishers (if armed with missile weapons)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "if armed with missile weapons", "rule": "Skirmishers"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Halfling to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Halfling"},
-            {"text": "May upgrade one Halfling to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Halfling"},
+            {"text": "May upgrade one Halfling to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Halfling to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Halfling to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Halfling",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2403,14 +2395,13 @@
               ]
             },
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ogre"},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ogre",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2468,14 +2459,13 @@
             {"text": "May take shields (unless armed with great weapons)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with great weapons"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Orc to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Orc"},
-            {"text": "May upgrade one Orc to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Orc"},
+            {"text": "May upgrade one Orc to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Orc to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Orc to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Orc",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2520,14 +2510,13 @@
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Hobgoblin to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hobgoblin"},
-            {"text": "May upgrade one Hobgoblin to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Hobgoblin"},
+            {"text": "May upgrade one Hobgoblin to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hobgoblin to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hobgoblin to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Hobgoblin",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2630,14 +2619,13 @@
             },
             {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take Quirks of Character no points limit", "kind": "faction-upgrade", "name": "Quirks of Character", "family": "QUIRKS OF CHARACTER"},
-            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Maneater"},
-            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Maneater"},
+            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Maneater to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Maneater",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],

@@ -1156,8 +1156,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "War-litter", "cost": 30, "unit": "WAR-LITTER"},
-                {"text": "Screaming Bell", "cost": 200, "unit": "SCREAMING BELL"}
+                {"text": "War-litter", "cost": 30},
+                {"text": "Screaming Bell", "cost": 200}
               ]
             },
             {"text": "May take Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100}
@@ -1221,11 +1221,11 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Great Pox Rat", "cost": 20, "unit": "GREAT POX RAT"},
-                {"text": "War-litter", "cost": 25, "unit": "WAR-LITTER"},
-                {"text": "Gnaw-beast", "cost": 35, "unit": "GNAW-BEAST"},
-                {"text": "Rat Ogre Bonebreaker", "cost": 75, "unit": "RAT OGRE BONEBREAKER"},
-                {"text": "Brood Horror (Clawlord only)", "cost": 150, "applies-to": "Clawlord", "unit": "BROOD HORROR"}
+                {"text": "Great Pox Rat", "cost": 20},
+                {"text": "War-litter", "cost": 25},
+                {"text": "Gnaw-beast", "cost": 35},
+                {"text": "Rat Ogre Bonebreaker", "cost": 75},
+                {"text": "Brood Horror (Clawlord only)", "cost": 150, "applies-to": "Clawlord"}
               ]
             },
             {"text": "One Clawleader may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Clawleader"},
@@ -1460,10 +1460,10 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Great Pox Rat", "cost": 20, "unit": "GREAT POX RAT"},
-                {"text": "Gnaw-beast", "cost": 36, "unit": "GNAW-BEAST"},
-                {"text": "Rat Ogre Bonebreaker", "cost": 75, "unit": "RAT OGRE BONEBREAKER"},
-                {"text": "Brood Horror (Master Mutator only)", "cost": 150, "applies-to": "Master Mutator", "unit": "BROOD HORROR"}
+                {"text": "Great Pox Rat", "cost": 20},
+                {"text": "Gnaw-beast", "cost": 36},
+                {"text": "Rat Ogre Bonebreaker", "cost": 75},
+                {"text": "Brood Horror (Master Mutator only)", "cost": 150, "applies-to": "Master Mutator"}
               ]
             },
             {"text": "A Master Moulder may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Master Moulder", "limit": 50},
@@ -1500,8 +1500,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Great Pox Rat", "cost": 20, "unit": "GREAT POX RAT"},
-                {"text": "Plague Furnace (Plaguelord only)", "cost": 150, "applies-to": "Plaguelord", "unit": "PLAGUE FURNACE"}
+                {"text": "Great Pox Rat", "cost": 20},
+                {"text": "Plague Furnace (Plaguelord only)", "cost": 150, "applies-to": "Plaguelord"}
               ]
             },
             {"text": "A Plague Priest may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Plague Priest", "limit": 50},
@@ -1778,14 +1778,13 @@
           "special-rules": ["Scurry Away", "Strength in Numbers"],
           "options": [
             {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
-            {"text": "May upgrade one Clanrat to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Clanrat"},
-            {"text": "May upgrade one Clanrat to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Clanrat"},
+            {"text": "May upgrade one Clanrat to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Clanrat to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Clanrat to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Clanrat",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -1829,18 +1828,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Stormvermin",
               "options": [
                 {"text": "May take a Warplock Pistol", "cost": 5, "kind": "equipment", "name": "Warplock Pistol"}
               ]
             },
-            {"text": "May upgrade one Stormvermin to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Stormvermin"},
+            {"text": "May upgrade one Stormvermin to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Stormvermin to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Stormvermin",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1879,7 +1876,7 @@
                 {"text": "Slings", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skavenslave to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skavenslave"}
+            {"text": "May upgrade one Skavenslave to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ],
           "notes": [
             {
@@ -1940,7 +1937,7 @@
               ]
             },
             {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "does not affect slings", "rule": "Poisoned Attacks"},
-            {"text": "May upgrade one Night Runner to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Night Runner"}
+            {"text": "May upgrade one Night Runner to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -1991,14 +1988,13 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Frenzy", "Scurry Away", "Strength in Numbers"],
           "options": [
-            {"text": "May upgrade one Plague Monk to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Plague Monk"},
-            {"text": "May upgrade one Plague Monk to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Plague Monk"},
+            {"text": "May upgrade one Plague Monk to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Plague Monk to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Plague Monk to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Plague Monk",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -2052,7 +2048,7 @@
             {"text": "May take snare-nets", "cost": 2, "per": "model", "kind": "equipment", "name": "snare-nets"},
             {"text": "May have Poisoned Attacks (does not affect slings)", "cost": 1, "per": "model", "kind": "special-rule", "condition": "does not affect slings", "rule": "Poisoned Attacks"},
             {"text": "May replace throwing weapons with slings", "cost": 1, "per": "model", "kind": "equipment", "name": "slings", "replaces": "throwing weapons"},
-            {"text": "May upgrade one Gutter Runner to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gutter Runner"}
+            {"text": "May upgrade one Gutter Runner to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2201,7 +2197,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Plague Censer Bearer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Plague Censer Bearer"}
+            {"text": "May upgrade one Plague Censer Bearer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2237,7 +2233,7 @@
           ],
           "special-rules": ["Scurry Away", "Strength in Numbers"],
           "options": [
-            {"text": "May upgrade one Warplock Jezzail to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warplock Jezzail"}
+            {"text": "May upgrade one Warplock Jezzail to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2270,7 +2266,7 @@
           "special-rules": ["Scurry Away", "Skirmishers", "Strength in Numbers"],
           "options": [
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Poisoned Wind Globadier to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Poisoned Wind Globadier"}
+            {"text": "May upgrade one Poisoned Wind Globadier to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "equipment", "options", "special-rules"]
         },

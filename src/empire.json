@@ -1258,10 +1258,10 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
-                {"text": "Griffon (General only)", "cost": 125, "applies-to": "General", "unit": "GRIFFON"},
-                {"text": "Imperial Griffon (General only)", "cost": 175, "applies-to": "General", "unit": "IMPERIAL GRIFFON"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon (General only)", "cost": 125, "applies-to": "General"},
+                {"text": "Imperial Griffon (General only)", "cost": 175, "applies-to": "General"}
               ]
             },
             {"text": "One Captain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Captain"},
@@ -1309,12 +1309,12 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
-                {"text": "Luminark of Hysh (Light Battle Wizard Lord only, replacing one of the crew)", "cost": 120, "applies-to": "Battle Wizard Lord", "condition": "Light Battle Wizard Lord only, replacing one of the crew", "unit": "LUMINARK OF HYSH"},
-                {"text": "Celestial Hurricanum (Heavens Battle Wizard Lord only, replacing one of the crew)", "cost": 125, "applies-to": "Battle Wizard Lord", "condition": "Heavens Battle Wizard Lord only, replacing one of the crew", "unit": "CELESTIAL HURRICANUM"},
-                {"text": "Griffon (Beast Battle Wizard Lord only)", "cost": 125, "applies-to": "Battle Wizard Lord", "unit": "GRIFFON"},
-                {"text": "Imperial Griffon (Beast Battle Wizard Lord only)", "cost": 175, "applies-to": "Battle Wizard Lord", "unit": "IMPERIAL GRIFFON"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Luminark of Hysh (Light Battle Wizard Lord only, replacing one of the crew)", "cost": 120, "applies-to": "Battle Wizard Lord", "condition": "Light Battle Wizard Lord only, replacing one of the crew"},
+                {"text": "Celestial Hurricanum (Heavens Battle Wizard Lord only, replacing one of the crew)", "cost": 125, "applies-to": "Battle Wizard Lord", "condition": "Heavens Battle Wizard Lord only, replacing one of the crew"},
+                {"text": "Griffon (Beast Battle Wizard Lord only)", "cost": 125, "applies-to": "Battle Wizard Lord"},
+                {"text": "Imperial Griffon (Beast Battle Wizard Lord only)", "cost": 175, "applies-to": "Battle Wizard Lord"}
               ]
             },
             {"text": "A Battle Wizard may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Battle Wizard", "limit": 50},
@@ -1362,8 +1362,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Demigryph", "cost": 40, "unit": "DEMIGRYPH"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Demigryph", "cost": 40}
               ]
             },
             {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
@@ -1432,7 +1432,7 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Warhorse", "cost": 15},
                 {"text": "The War Altar of Sigmar (Arch Lector only)", "cost": 150, "applies-to": "Arch Lector", "unit": "WAR ALTAR OF SIGMAR"}
               ]
             },
@@ -1510,7 +1510,7 @@
               ]
             },
             {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
-            {"text": "May be mounted on a Warhorse", "cost": 15, "kind": "mount", "name": "Warhorse", "unit": "WARHORSE"},
+            {"text": "May be mounted on a Warhorse", "cost": 15, "kind": "mount", "name": "Warhorse"},
             {"text": "A Witch Hunter Captain may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Witch Hunter Captain", "limit": 50},
             {"text": "A Witch Hunter General may take Magic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Witch Hunter General", "limit": 100}
           ],
@@ -1588,7 +1588,7 @@
             },
             {"text": "May take pigeon bombs", "cost": 15, "kind": "equipment", "name": "pigeon bombs"},
             {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
-            {"text": "May be mounted on a Mechanical Steed", "cost": 20, "kind": "mount", "name": "Mechanical Steed", "unit": "MECHANICAL STEED"},
+            {"text": "May be mounted on a Mechanical Steed", "cost": 20, "kind": "mount", "name": "Mechanical Steed"},
             {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         }
@@ -1825,18 +1825,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Halberdier",
               "options": [
                 {"text": "May take a pistol", "cost": 3, "kind": "equipment", "name": "pistol"}
               ]
             },
-            {"text": "May upgrade one Halberdier to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Halberdier"},
+            {"text": "May upgrade one Halberdier to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Halberdier to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Halberdier",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1869,18 +1867,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Spearman",
               "options": [
                 {"text": "May take a pistol", "cost": 3, "kind": "equipment", "name": "pistol"}
               ]
             },
-            {"text": "May upgrade one Spearman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Spearman"},
+            {"text": "May upgrade one Spearman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Spearman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Spearman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1905,18 +1901,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Swordsman",
               "options": [
                 {"text": "May take a pistol", "cost": 3, "kind": "equipment", "name": "pistol"}
               ]
             },
-            {"text": "May upgrade one Swordsman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Swordsman"},
+            {"text": "May upgrade one Swordsman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Swordsman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Swordsman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1941,7 +1935,6 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Handgunner",
               "options": [
                 {
                   "text": "May replace handgun with one of the following:",
@@ -1956,13 +1949,12 @@
                 }
               ]
             },
-            {"text": "May upgrade one Handgunner to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Handgunner"},
+            {"text": "May upgrade one Handgunner to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Handgunner to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Handgunner",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1982,14 +1974,13 @@
           "special-rules": ["State Troops"],
           "options": [
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Crossbowman"},
-            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Crossbowman"},
+            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Crossbowman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Crossbowman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2010,14 +2001,13 @@
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Archer"},
-            {"text": "May upgrade one Archer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Archer"},
+            {"text": "May upgrade one Archer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Archer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Archer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Archer",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2058,9 +2048,9 @@
               ]
             },
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Militia Fighter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Militia Fighter"},
-            {"text": "May upgrade one Militia Fighter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Militia Fighter"},
-            {"text": "May upgrade one Militia Fighter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Militia Fighter"}
+            {"text": "May upgrade one Militia Fighter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Militia Fighter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Militia Fighter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ],
           "notes": [
             {
@@ -2094,12 +2084,11 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Pistolier",
               "options": [
                 {"text": "May replace one pistol with a repeater pistol", "cost": 5, "kind": "equipment", "name": "repeater pistol", "replaces": "one pistol"}
               ]
             },
-            {"text": "May upgrade one Pistolier to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pistolier"}
+            {"text": "May upgrade one Pistolier to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -2120,14 +2109,13 @@
           "options": [
             {"text": "May take pistols", "cost": 3, "per": "model", "kind": "equipment", "name": "pistols"},
             {"text": "May take medium armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Demilancer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Demilancer"},
-            {"text": "May upgrade one Demilancer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Demilancer"},
+            {"text": "May upgrade one Demilancer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Demilancer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Demilancer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Demilancer",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2196,18 +2184,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Greatsword",
               "options": [
                 {"text": "May take a pistol", "cost": 3, "kind": "equipment", "name": "pistol"}
               ]
             },
-            {"text": "May upgrade one Greatsword to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Greatsword"},
+            {"text": "May upgrade one Greatsword to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Greatsword to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Greatsword",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2248,14 +2234,13 @@
             {"text": "May take shields (if armed with heavy lances)", "cost": 3, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with heavy lances"},
             {"text": "May be upgraded to Inner Circle Knights", "cost": 2, "per": "model", "kind": "upgrade", "rule": "Inner Circle Knights"},
             {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
-            {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Knight"},
-            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Knight"},
+            {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2299,18 +2284,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Knight",
               "options": [
                 {"text": "May take a pistol", "cost": 3, "kind": "equipment", "name": "pistol"}
               ]
             },
-            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Knight"},
+            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2337,7 +2320,6 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Outrider",
               "options": [
                 {
                   "text": "May replace repeater handgun with one of the following:",
@@ -2352,7 +2334,7 @@
                 }
               ]
             },
-            {"text": "May upgrade one Outrider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Outrider"}
+            {"text": "May upgrade one Outrider to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -2381,8 +2363,8 @@
           "options": [
             {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Ambushers"},
             {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Roadwarden to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Roadwarden"},
-            {"text": "May upgrade one Roadwarden to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Roadwarden"}
+            {"text": "May upgrade one Roadwarden to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Roadwarden to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -2399,8 +2381,8 @@
           "equipment": ["Hand weapon", "longbow"],
           "special-rules": ["Forest Strider", "Scouts", "Skirmishers"],
           "options": [
-            {"text": "May upgrade one Huntsman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Huntsman"},
-            {"text": "May upgrade one Huntsman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Huntsman"}
+            {"text": "May upgrade one Huntsman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Huntsman to a Musician", "cost": 5, "kind": "command", "role": "musician"}
           ]
         },
         {
@@ -2454,14 +2436,13 @@
               ]
             },
             {"text": "May upgrade one Sister of Sigmar to an Augur", "cost": 15, "kind": "upgrade", "applies-to": "Sister of Sigmar", "rule": "Augur"},
-            {"text": "May upgrade one Sister of Sigmar to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sister of Sigmar"},
-            {"text": "May upgrade one Sister of Sigmar to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sister of Sigmar"},
+            {"text": "May upgrade one Sister of Sigmar to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sister of Sigmar to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sister of Sigmar to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Sister of Sigmar",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2510,9 +2491,9 @@
                 {"text": "Flails", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Flagellant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flagellant"},
-            {"text": "May upgrade one Flagellant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Flagellant"},
-            {"text": "May upgrade one Flagellant to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Flagellant"}
+            {"text": "May upgrade one Flagellant to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Flagellant to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Flagellant to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -2564,14 +2545,13 @@
               ]
             },
             {"text": "May take shields (if armed with hand weapons, spears or polearms)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with hand weapons, spears or polearms"},
-            {"text": "May upgrade one Dwarf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dwarf"},
-            {"text": "May upgrade one Dwarf to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Dwarf"},
+            {"text": "May upgrade one Dwarf to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Dwarf to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Dwarf to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Dwarf",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2607,14 +2587,13 @@
               ]
             },
             {"text": "May take shields (unless armed with shortbows)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with shortbows"},
-            {"text": "May upgrade one Halfling to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Halfling"},
-            {"text": "May upgrade one Halfling to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Halfling"},
+            {"text": "May upgrade one Halfling to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Halfling to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Halfling to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Halfling",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2680,14 +2659,13 @@
               ]
             },
             {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ogre"},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ogre",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -2760,14 +2738,13 @@
             {"text": "May be upgraded to a Knightly Order no points limit", "kind": "faction-upgrade", "name": "Knightly Order", "family": "KNIGHTLY ORDERS"},
             {"text": "May replace polearms with heavy lances", "cost": 6, "per": "model", "kind": "equipment", "name": "heavy lances", "replaces": "polearms"},
             {"text": "May take barding", "cost": 6, "per": "model", "kind": "equipment", "name": "barding"},
-            {"text": "May upgrade one Inner Circle Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Inner Circle Knight"},
-            {"text": "May upgrade one Inner Circle Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Inner Circle Knight"},
+            {"text": "May upgrade one Inner Circle Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Inner Circle Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Inner Circle Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Inner Circle Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -3166,9 +3143,9 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Pegasus", "cost": 25, "unit": "PEGASUS"},
-                {"text": "Griffon", "cost": 125, "unit": "GRIFFON"},
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon", "cost": 125},
                 {"text": "Deathclaw (Imperial Griffon)", "cost": 210, "unit": "IMPERIAL GRIFFON"}
               ]
             }
@@ -3272,7 +3249,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding", "unit": "WARHORSE"}
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding"}
           ]
         },
         {
@@ -3312,7 +3289,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding", "unit": "WARHORSE"}
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding"}
           ]
         },
         {
@@ -3359,7 +3336,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding", "unit": "WARHORSE"},
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding"},
             {"text": "May take Magic Items up to a total of 25 points", "kind": "magic-items", "limit": 25}
           ]
         },
@@ -3408,7 +3385,7 @@
           ],
           "options": [
             {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
-            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding", "unit": "WARHORSE"}
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding"}
           ]
         },
         {
@@ -3656,7 +3633,7 @@
           ],
           "special-rules": ["Loremaster (Lore of Fire)"],
           "options": [
-            {"text": "May be mounted on a Warhorse", "cost": 18, "kind": "mount", "name": "Warhorse", "unit": "WARHORSE"}
+            {"text": "May be mounted on a Warhorse", "cost": 18, "kind": "mount", "name": "Warhorse"}
           ]
         },
         {
@@ -3708,7 +3685,7 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
+                {"text": "Warhorse", "cost": 15},
                 {"text": "Carmine Dragon", "cost": 320}
               ]
             }
@@ -3749,7 +3726,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on the War Altar of Sigmar", "cost": 150, "kind": "mount", "name": "War Altar of Sigmar", "unit": "WAR ALTAR OF SIGMAR"}
+            {"text": "May be mounted on the War Altar of Sigmar", "cost": 150, "kind": "mount", "name": "War Altar of Sigmar"}
           ]
         },
         {
@@ -3810,7 +3787,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding", "unit": "WARHORSE"},
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20, "kind": "mount", "name": "Warhorse", "condition": "with barding"},
             {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
           ]
         },
@@ -4005,7 +3982,7 @@
               "kind": "mount",
               "condition": "if armed with Ghal Maraz",
               "choices": [
-                {"text": "Warhorse (with barding)", "cost": 20, "condition": "with barding", "unit": "WARHORSE"},
+                {"text": "Warhorse (with barding)", "cost": 20, "condition": "with barding"},
                 {"text": "Althandin (with barding)", "cost": 25, "condition": "with barding"}
               ]
             }

@@ -3314,10 +3314,15 @@
       panic(at + ": item-types must name one or more of " + MAGIC_ITEM_KINDS.join(", "))
     }
   }
+  // Null overrides a default: a command line that applies to no profile, a mount that is no unit.
+  if o.at("applies-to", default: "") == none and (kind != "command" or place == "choice") {
+    panic(at + ": applies-to is null only on a command line, where it says the line applies to "
+      + "no profile; elsewhere leave it out")
+  }
   // A reference is a printed name: a profile of the unit, a unit or an upgrades chapter of the book.
   for (k, names, what) in (("applies-to", ctx.profiles, "profile of the unit"),
       ("unit", ctx.units, "unit of the book"), ("family", ctx.families, "upgrades chapter of the book")) {
-    if k in o {
+    if k in o and not (k in ("applies-to", "unit") and o.at(k) == none) {
       _need(o, k, str, "the name of a " + what, at)
       if o.at(k) not in names {
         panic(at + ": " + k + " " + repr(o.at(k)) + " names no " + what + " (" + names.join(", ") + ")")

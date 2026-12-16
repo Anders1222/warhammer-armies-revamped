@@ -1044,7 +1044,7 @@
               "kind": "mount",
               "choices": [
                 {"text": "Oathstone", "cost": 25},
-                {"text": "Shieldbearers (King only)", "cost": 25, "applies-to": "King", "unit": "SHIELDBEARERS"}
+                {"text": "Shieldbearers (King only)", "cost": 25, "applies-to": "King"}
               ]
             },
             {"text": "One Thane may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Thane"},
@@ -1087,7 +1087,7 @@
               ]
             },
             {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
-            {"text": "May be mounted on an Anvil of Doom (Runelord only)", "cost": 120, "kind": "mount", "name": "Anvil of Doom", "applies-to": "Runelord", "unit": "ANVIL OF DOOM"},
+            {"text": "May be mounted on an Anvil of Doom (Runelord only)", "cost": 120, "kind": "mount", "name": "Anvil of Doom", "applies-to": "Runelord"},
             {"text": "A Runesmith may take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Runesmith", "limit": 50, "families": ["RUNIC ITEMS"]},
             {"text": "A Runelord may take Magic Items and/or Runic Items up to a total of 100 points", "kind": "magic-items", "applies-to": "Runelord", "limit": 100, "families": ["RUNIC ITEMS"]}
           ]
@@ -1200,7 +1200,7 @@
                 {"text": "Medium armour", "cost": 9}
               ]
             },
-            {"text": "May be mounted on a Beer Cart", "cost": 25, "kind": "mount", "name": "Beer Cart", "unit": "BEER CART"},
+            {"text": "May be mounted on a Beer Cart", "cost": 25, "kind": "mount", "name": "Beer Cart"},
             {"text": "May take Magic Items and/or Runic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["RUNIC ITEMS"]}
           ]
         },
@@ -1370,14 +1370,13 @@
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warrior"},
-            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Warrior"},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warrior to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Warrior",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1407,14 +1406,13 @@
               ]
             },
             {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Quarreller to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Quarreller"},
-            {"text": "May upgrade one Quarreller to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Quarreller"},
+            {"text": "May upgrade one Quarreller to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Quarreller to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Quarreller to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Quarreller",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1448,18 +1446,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Thunderer",
               "options": [
                 {"text": "May replace Dwarfen handgun with brace of Dwarfen pistols", "cost": 0, "kind": "equipment", "name": "brace of Dwarfen pistols", "replaces": "Dwarfen handgun"}
               ]
             },
-            {"text": "May upgrade one Thunderer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Thunderer"},
+            {"text": "May upgrade one Thunderer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Thunderer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Thunderer",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1542,18 +1538,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Miner",
               "options": [
                 {"text": "May replace great weapon with steam drill", "cost": 10, "kind": "equipment", "name": "steam drill", "replaces": "great weapon"}
               ]
             },
-            {"text": "May upgrade one Miner to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Miner"},
+            {"text": "May upgrade one Miner to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Miner to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Miner",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1596,14 +1590,13 @@
                 {"text": "Great weapons", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Longbeard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Longbeard"},
-            {"text": "May upgrade one Longbeard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Longbeard"},
+            {"text": "May upgrade one Longbeard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Longbeard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Longbeard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Longbeard",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1650,18 +1643,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Ironbreaker",
               "options": [
                 {"text": "May take cinderblast bombs", "cost": 5, "kind": "equipment", "name": "cinderblast bombs"}
               ]
             },
-            {"text": "May upgrade one Ironbreaker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ironbreaker"},
+            {"text": "May upgrade one Ironbreaker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ironbreaker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ironbreaker",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1691,14 +1682,13 @@
               ]
             },
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Troll Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Troll Slayer"},
-            {"text": "May upgrade one Troll Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Troll Slayer"},
+            {"text": "May upgrade one Troll Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Troll Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Troll Slayer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Troll Slayer",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1730,14 +1720,13 @@
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take medium armour", "cost": 1, "per": "model", "kind": "equipment", "name": "medium armour"},
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ranger"},
-            {"text": "May upgrade one Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ranger"},
+            {"text": "May upgrade one Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ranger to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ranger",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1951,14 +1940,13 @@
           ],
           "options": [
             {"text": "May take shields", "cost": 1.5, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Hammerer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hammerer"},
-            {"text": "May upgrade one Hammerer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Hammerer"},
+            {"text": "May upgrade one Hammerer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hammerer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hammerer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Hammerer",
               "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
@@ -2020,7 +2008,6 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Irondrake",
               "options": [
                 {"text": "May take cinderblast bombs (see Ironbreakers)", "cost": 5, "kind": "equipment", "name": "cinderblast bombs", "condition": "see Ironbreakers"},
                 {
@@ -2034,13 +2021,12 @@
                 }
               ]
             },
-            {"text": "May upgrade one Irondrake to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Irondrake"},
+            {"text": "May upgrade one Irondrake to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Irondrake to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Irondrake",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2070,14 +2056,13 @@
               ]
             },
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Giant Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Giant Slayer"},
-            {"text": "May upgrade one Giant Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Giant Slayer"},
+            {"text": "May upgrade one Giant Slayer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Giant Slayer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Giant Slayer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Giant Slayer",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]

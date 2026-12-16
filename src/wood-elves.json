@@ -1077,12 +1077,12 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Elven Steed", "cost": 15, "unit": "ELVEN STEED"},
-                {"text": "Warhawk", "cost": 25, "unit": "WARHAWK"},
-                {"text": "Great Eagle", "cost": 40, "unit": "GREAT EAGLE"},
-                {"text": "Great Stag", "cost": 50, "unit": "GREAT STAG"},
-                {"text": "Meadow Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew", "unit": "MEADOW CHARIOT"},
-                {"text": "Forest Dragon (Glade Lord only)", "cost": 325, "applies-to": "Glade Lord", "unit": "FOREST DRAGON"}
+                {"text": "Elven Steed", "cost": 15},
+                {"text": "Warhawk", "cost": 25},
+                {"text": "Great Eagle", "cost": 40},
+                {"text": "Great Stag", "cost": 50},
+                {"text": "Meadow Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"},
+                {"text": "Forest Dragon (Glade Lord only)", "cost": 325, "applies-to": "Glade Lord"}
               ]
             },
             {"text": "One Glade Captain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Glade Captain"},
@@ -1129,10 +1129,10 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Elven Steed", "cost": 15, "unit": "ELVEN STEED"},
-                {"text": "Warhawk", "cost": 25, "unit": "WARHAWK"},
-                {"text": "Unicorn", "cost": 25, "unit": "UNICORN"},
-                {"text": "Great Eagle", "cost": 40, "unit": "GREAT EAGLE"}
+                {"text": "Elven Steed", "cost": 15},
+                {"text": "Warhawk", "cost": 25},
+                {"text": "Unicorn", "cost": 25},
+                {"text": "Great Eagle", "cost": 40}
               ]
             },
             {"text": "A Spellsinger may take one Spite and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Spellsinger", "limit": 50},
@@ -1467,14 +1467,13 @@
           "equipment": ["Spear", "shield"],
           "special-rules": ["Elven Grace", "Forest Strider"],
           "options": [
-            {"text": "May upgrade one Glade Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Guard"},
-            {"text": "May upgrade one Glade Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Guard"},
+            {"text": "May upgrade one Glade Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Glade Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Glade Guard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Glade Guard",
               "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
@@ -1505,14 +1504,13 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Glade Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Archer"},
-            {"text": "May upgrade one Glade Archer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Archer"},
+            {"text": "May upgrade one Glade Archer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Glade Archer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Glade Archer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Glade Archer",
               "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
@@ -1544,14 +1542,13 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Deepwood Scout to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Deepwood Scout"},
-            {"text": "May upgrade one Deepwood Scout to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Deepwood Scout"},
+            {"text": "May upgrade one Deepwood Scout to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Deepwood Scout to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Deepwood Scout to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Deepwood Scout",
               "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ],
@@ -1606,14 +1603,13 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Glade Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Glade Rider"},
-            {"text": "May upgrade one Glade Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Glade Rider"},
+            {"text": "May upgrade one Glade Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Glade Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Glade Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Glade Rider",
               "options": [{"text": "May take a Magic Standard worth up 25 points", "kind": "magic-standard"}]
             }
           ]
@@ -1632,7 +1628,7 @@
           "special-rules": ["Flammable", "Forest Spirit", "Hatred", "Natural Armour (6+)", "Tree Aspects"],
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Dryad to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dryad"}
+            {"text": "May upgrade one Dryad to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1679,14 +1675,13 @@
           ],
           "options": [
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Eternal Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Eternal Guard"},
-            {"text": "May upgrade one Eternal Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Eternal Guard"},
+            {"text": "May upgrade one Eternal Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Eternal Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Eternal Guard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Eternal Guard",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ],
@@ -1720,14 +1715,13 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Wildwood Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wildwood Ranger"},
-            {"text": "May upgrade one Wildwood Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wildwood Ranger"},
+            {"text": "May upgrade one Wildwood Ranger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Wildwood Ranger to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Wildwood Ranger to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Wildwood Ranger",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
@@ -1755,14 +1749,13 @@
                 {"text": "Additional hand weapons", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Wardancer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wardancer"},
-            {"text": "May upgrade one Wardancer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wardancer"},
+            {"text": "May upgrade one Wardancer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Wardancer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Wardancer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Wardancer",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
@@ -1795,7 +1788,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Alter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Alter"}
+            {"text": "May upgrade one Alter to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1818,14 +1811,13 @@
             {"text": "May take light armour", "cost": 1.5, "per": "model", "kind": "equipment", "name": "light armour"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May replace Elven Steeds with Steeds of Kurnous", "cost": 2, "per": "model", "kind": "equipment", "name": "Steeds of Kurnous", "replaces": "Elven Steeds"},
-            {"text": "May upgrade one Wild Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wild Rider"},
-            {"text": "May upgrade one Wild Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Wild Rider"},
+            {"text": "May upgrade one Wild Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Wild Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Wild Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Wild Rider",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
@@ -1860,7 +1852,7 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Warhawk Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warhawk Rider"}
+            {"text": "May upgrade one Warhawk Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1907,14 +1899,13 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Tree Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Tree Revenant"},
-            {"text": "May upgrade one Tree Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Tree Revenant"},
+            {"text": "May upgrade one Tree Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Tree Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Tree Revenant to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Tree Revenant",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
@@ -1940,7 +1931,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Spite Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Spite Revenant"}
+            {"text": "May upgrade one Spite Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1965,7 +1956,7 @@
                 {"text": "Great weapons", "cost": 9, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Tree Kin to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Tree Kin"}
+            {"text": "May upgrade one Tree Kin to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2034,7 +2025,7 @@
                 {"text": "Trueflight Arrows", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Waywatcher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Waywatcher"}
+            {"text": "May upgrade one Waywatcher to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2071,14 +2062,13 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Sister of the Thorn to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sister of the Thorn"},
-            {"text": "May upgrade one Sister of the Thorn to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sister of the Thorn"},
+            {"text": "May upgrade one Sister of the Thorn to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sister of the Thorn to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sister of the Thorn to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Sister of the Thorn",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]
@@ -2172,7 +2162,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Gossamid Archer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gossamid Archer"}
+            {"text": "May upgrade one Gossamid Archer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2192,14 +2182,13 @@
           "special-rules": ["Devastating Charge", "Fast Cavalry", "Fly (9)", "Forest Spirit", "Martial Memories", "Natural Armour (5+)", "Regeneration (5+)"],
           "options": [
             {"text": "May take light lances", "cost": 2, "per": "model", "kind": "equipment", "name": "light lances"},
-            {"text": "May upgrade one Spiterider Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Spiterider Revenant"},
-            {"text": "May upgrade one Spiterider Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Spiterider Revenant"},
+            {"text": "May upgrade one Spiterider Revenant to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Spiterider Revenant to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Spiterider Revenant to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Spiterider Revenant",
               "options": [{"text": "May take a Magic Standard worth up 50 points", "kind": "magic-standard"}]
             }
           ]

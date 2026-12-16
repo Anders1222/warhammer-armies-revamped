@@ -1058,9 +1058,9 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Mournfang", "cost": 40, "unit": "MOURNFANG"},
-                {"text": "Grimhorn Rhinox", "cost": 80, "unit": "GRIMHORN RHINOX"},
-                {"text": "Rhinox Chariot (replacing the crew)", "cost": 90, "condition": "replacing the crew", "unit": "RHINOX CHARIOT"}
+                {"text": "Mournfang", "cost": 40},
+                {"text": "Grimhorn Rhinox", "cost": 80},
+                {"text": "Rhinox Chariot (replacing the crew)", "cost": 90, "condition": "replacing the crew"}
               ]
             },
             {"text": "One Bruiser may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Bruiser"},
@@ -1167,8 +1167,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Thundertusk (replacing the Beast Rider)", "cost": 210, "condition": "replacing the Beast Rider", "unit": "THUNDERTUSK"},
-                {"text": "Stonehorn (replacing the Beast Rider)", "cost": 225, "condition": "replacing the Beast Rider", "unit": "STONEHORN"}
+                {"text": "Thundertusk (replacing the Beast Rider)", "cost": 210, "condition": "replacing the Beast Rider"},
+                {"text": "Stonehorn (replacing the Beast Rider)", "cost": 225, "condition": "replacing the Beast Rider"}
               ]
             },
             {"text": "May take Big Names and/or Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50, "families": ["BIG NAMES OF THE OGRES"]}
@@ -1419,14 +1419,13 @@
                 {"text": "Ironfists", "cost": 3, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Bull to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bull"},
-            {"text": "May upgrade one Bull to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bull"},
+            {"text": "May upgrade one Bull to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bull to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bull to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bull",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
@@ -1456,14 +1455,13 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Irongut to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Irongut"},
-            {"text": "May upgrade one Irongut to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Irongut"},
+            {"text": "May upgrade one Irongut to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Irongut to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Irongut to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Irongut",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}
@@ -1494,9 +1492,9 @@
               ]
             },
             {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
-            {"text": "May upgrade one Groinbiter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Groinbiter"},
-            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Groinbiter"},
-            {"text": "May upgrade one Groinbiter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Groinbiter"}
+            {"text": "May upgrade one Groinbiter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Groinbiter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -1513,9 +1511,9 @@
           "equipment": ["Spear", "shield"],
           "special-rules": ["Beneath Contempt", "Bicker"],
           "options": [
-            {"text": "May upgrade one Pigback Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pigback Rider"},
-            {"text": "May upgrade one Pigback Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pigback Rider"},
-            {"text": "May upgrade one Pigback Rider to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Pigback Rider"}
+            {"text": "May upgrade one Pigback Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Pigback Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Pigback Rider to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -1533,8 +1531,8 @@
           "special-rules": ["Beneath Contempt", "Bicker"],
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Flinger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flinger"},
-            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician"}
+            {"text": "May upgrade one Flinger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Groinbiter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null}
           ]
         }
       ]
@@ -1572,14 +1570,13 @@
           ],
           "special-rules": ["Natural Armour (6+)", "Ogre Charge"],
           "options": [
-            {"text": "May upgrade one Leadbelcher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Leadbelcher"},
-            {"text": "May upgrade one Leadbelcher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Leadbelcher"},
+            {"text": "May upgrade one Leadbelcher to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Leadbelcher to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Leadbelcher to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Leadbelcher",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
@@ -1606,7 +1603,6 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Hunter",
               "options": [
                 {"text": "May take a Blood Vulture", "cost": 4, "kind": "special-rule", "rule": "Blood Vulture"}
               ]
@@ -1665,14 +1661,13 @@
               ]
             },
             {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Maneater"},
-            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Maneater"},
+            {"text": "May upgrade one Maneater to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Maneater to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Maneater to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Maneater",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}
@@ -1711,19 +1706,17 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Ogre",
               "options": [
                 {"text": "May take a Blood Vulture", "cost": 4, "kind": "special-rule", "rule": "Blood Vulture"},
                 {"text": "May take a brace of Ogre Pistols", "cost": 6, "kind": "equipment", "name": "brace of Ogre Pistols"}
               ]
             },
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ogre",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}
@@ -1752,7 +1745,7 @@
           "equipment": ["Two hand weapons"],
           "special-rules": ["Flammable", "Forest Strider", "Hill Strider", "Ice Attacks", "Independent", "Magical Attacks"],
           "options": [
-            {"text": "May upgrade one Yhetee to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Yhetee"}
+            {"text": "May upgrade one Yhetee to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1777,7 +1770,7 @@
                 {"text": "Great weapons", "cost": 10, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Gorger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gorger"}
+            {"text": "May upgrade one Gorger to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1864,7 +1857,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Trapper to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Trapper"}
+            {"text": "May upgrade one Trapper to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1993,7 +1986,7 @@
           ],
           "options": [
             {"text": "May take additional hand weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
-            {"text": "May upgrade one Cleaver to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cleaver"}
+            {"text": "May upgrade one Cleaver to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2027,18 +2020,16 @@
               "cost": 5,
               "kind": "command",
               "role": "champion",
-              "applies-to": "Ogre",
               "options": [
                 {"text": "May take a brace of Ogre Pistols", "cost": 6, "kind": "equipment", "name": "brace of Ogre Pistols"}
               ]
             },
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ogre",
               "options": [
                 {"text": "May take a Look-out Gnoblar", "cost": 5, "kind": "special-rule", "rule": "Look-out Gnoblar"},
                 {"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}

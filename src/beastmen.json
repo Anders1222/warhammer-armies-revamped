@@ -1366,8 +1366,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"},
-                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew", "unit": "RAMHORN"}
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor"},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew"}
               ]
             },
             {"text": "One Wargor may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Wargor"},
@@ -1424,8 +1424,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"},
-                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew", "unit": "RAMHORN"}
+                {"text": "Tuskgor Chariot (replacing the Bestigor)", "cost": 70, "condition": "replacing the Bestigor"},
+                {"text": "Ramhorn (replacing one of the crew)", "cost": 250, "condition": "replacing one of the crew"}
               ]
             },
             {"text": "A Bray-Shaman may take Mutations & Traits and/or Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Bray-Shaman", "limit": 50, "families": ["MUTATIONS & TRAITS"]},
@@ -1622,14 +1622,13 @@
           "options": [
             {"text": "May replace shields with additional hand weapons", "cost": 0, "kind": "equipment", "name": "additional hand weapons", "replaces": "shields"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Gor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gor"},
-            {"text": "May upgrade one Gor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Gor"},
+            {"text": "May upgrade one Gor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Gor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Gor to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Gor",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1650,14 +1649,13 @@
           "options": [
             {"text": "May replace one hand weapon with shields", "cost": 0, "kind": "equipment", "name": "shields", "replaces": "one hand weapon"},
             {"text": "May take throwing axes", "cost": 2, "per": "model", "kind": "equipment", "name": "throwing axes"},
-            {"text": "May upgrade one Gor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Gor Raider"},
-            {"text": "May upgrade one Gor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Gor Raider"},
+            {"text": "May upgrade one Gor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Gor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Gor Raider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Gor Raider",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1678,14 +1676,13 @@
           "options": [
             {"text": "May take spears", "cost": 0.5, "per": "model", "kind": "equipment", "name": "spears"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ungor"},
-            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ungor"},
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ungor to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ungor",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1705,9 +1702,9 @@
           "special-rules": ["Ambushers", "Forest Strider", "Primal Fury", "Skirmishers", "Unruly"],
           "options": [
             {"text": "May take throwing weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "throwing weapons"},
-            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
-            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
+            {"text": "May upgrade one Ungor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Ungor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
+            {"text": "May upgrade one Ungor to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -1726,8 +1723,8 @@
           "options": [
             {"text": "May be upgraded to Scouts", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Scouts"},
             {"text": "May replace shortbows with javelins & shields", "cost": 1, "per": "model", "kind": "equipment", "name": "javelins & shields", "replaces": "shortbows"},
-            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician"}
+            {"text": "May upgrade one Ungor Raider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Ungor Raider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null}
           ],
           "notes": [
             {
@@ -1801,7 +1798,7 @@
           "base-size": "20x20 or 25x25",
           "special-rules": ["Expendable", "Independent", "Fly (10)"],
           "options": [
-            {"text": "May upgrade one Harpy to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Harpy"}
+            {"text": "May upgrade one Harpy to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
         }
@@ -1864,14 +1861,13 @@
               ]
             },
             {"text": "May take shields (if armed with hand weapons or polearms)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with hand weapons or polearms"},
-            {"text": "May upgrade one Bestigor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bestigor"},
-            {"text": "May upgrade one Bestigor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bestigor"},
+            {"text": "May upgrade one Bestigor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bestigor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bestigor to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bestigor",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
@@ -1912,14 +1908,13 @@
               ]
             },
             {"text": "May take light armour", "cost": 3, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Minotaur to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Minotaur"},
-            {"text": "May upgrade one Minotaur to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Minotaur"},
+            {"text": "May upgrade one Minotaur to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Minotaur to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Minotaur to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Minotaur",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ],
@@ -1957,14 +1952,13 @@
               ]
             },
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Centigor to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Centigor"},
-            {"text": "May upgrade one Centigor to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Centigor"},
+            {"text": "May upgrade one Centigor to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Centigor to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Centigor to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Centigor",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -2005,7 +1999,7 @@
           ],
           "options": [
             {"text": "May replace Tuskgors with Razorgor", "cost": 20, "kind": "equipment", "name": "Razorgor", "replaces": "Tuskgors"},
-            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
+            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer", "applies-to": null}
           ],
           "order": ["troop-type", "crew", "drawn-by", "base-size", "equipment", "upgrades", "options", "special-rules"]
         },
@@ -2295,7 +2289,7 @@
               ]
             },
             {"text": "May take medium armour", "cost": 8, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dragon Ogre"}
+            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -2722,7 +2716,7 @@
             }
           ],
           "options": [
-            {"text": "May be mounted on a Tuskgor Chariot (replacing the Bestigor)", "cost": 75, "kind": "mount", "name": "Tuskgor Chariot", "condition": "replacing the Bestigor", "unit": "TUSKGOR CHARIOT"}
+            {"text": "May be mounted on a Tuskgor Chariot (replacing the Bestigor)", "cost": 75, "kind": "mount", "name": "Tuskgor Chariot", "condition": "replacing the Bestigor"}
           ]
         },
         {

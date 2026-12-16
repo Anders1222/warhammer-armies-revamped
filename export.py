@@ -693,6 +693,8 @@ def typed_faction(src: dict) -> tuple[list[list[dict]], list[dict]]:
     ids = Ids()
     units = faction_units(src)
     unit_ids = {u["name"]: ids.assign(("units",), u["name"]) for u in units}
+    # A mount's unit by default: the book's unit named as the choice is, case aside.
+    unit_named = {u["name"].casefold(): unit_ids[u["name"]] for u in units}
     all_groups: list[list[dict]] = []
     constraints: list[dict] = []
     for u in units:
@@ -704,7 +706,7 @@ def typed_faction(src: dict) -> tuple[list[list[dict]], list[dict]]:
             profile_ids.setdefault(row["name"], ids.assign(("profiles", uname), key))
         keys: Counter = Counter()
 
-        def choice_of(o: dict, kind: str | None, replaces: str | None) -> dict:
+        def choice_of(o: dict, kind: str | None, replaces: str | None, mount: bool) -> dict:
             per = o.get("per")
             ch: dict = {"id": None, "name": option_name(o, kind), "points": o.get("cost"),
                         "perModel": per == "model", "raw": printed_options([o])[0]}
@@ -726,8 +728,11 @@ def typed_faction(src: dict) -> tuple[list[list[dict]], list[dict]]:
                 ch["min"], ch["max"] = 0, o["max"]
             if "every-models" in o:
                 ch["everyModels"] = o["every-models"]
-            if "unit" in o:
-                ch["unitId"] = unit_ids[o["unit"]]
+            if mount and "unit" in o:
+                if o["unit"] is not None:
+                    ch["unitId"] = unit_ids[o["unit"]]
+            elif mount and ch["name"].casefold() in unit_named:
+                ch["unitId"] = unit_named[ch["name"].casefold()]
             return ch
 
         def group_of(o: dict, path: str) -> dict:
@@ -735,15 +740,17 @@ def typed_faction(src: dict) -> tuple[list[list[dict]], list[dict]]:
             menu = "choices" in o
             replaces = o.get("replaces") if menu else None
             if menu:
-                choices = [choice_of(c, None, replaces) for c in o["choices"]]
+                choices = [choice_of(c, None, replaces, kind == "mount") for c in o["choices"]]
                 select = o.get("select", "one")
                 mn = o.get("min", 0)
                 mx = o.get("max", 1 if select == "one" else len(choices))
             else:
-                choices = [choice_of(o, o["kind"], None)]
+                choices = [choice_of(o, o["kind"], None, kind == "mount")]
                 count = "max" in o or "every-models" in o
                 select, mn, mx = ("count" if count else "any"), o.get("min", 0), (None if count else 1)
-            applies = profile_ids[o["applies-to"]] if "applies-to" in o else None
+            # A command line applies to the unit's first profile unless it names another or none.
+            who = o.get("applies-to", u["profiles"][0]["name"] if kind == "command" else None)
+            applies = profile_ids[who] if who is not None else None
             # The id's base, as exporter/options.py's `group_base` derives it.
             if kind == "equipment":
                 base = o.get("slot", "equipment") if menu else slug(choices[0]["name"])

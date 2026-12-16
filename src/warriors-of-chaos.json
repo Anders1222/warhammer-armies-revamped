@@ -2050,19 +2050,19 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warsteed", "cost": 20, "unit": "WARSTEED"},
-                {"text": "Steed of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 45, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only", "unit": "STEED OF SLAANESH"},
-                {"text": "Daemonic Steed (Warlord & Exalted Champion only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion only", "unit": "DAEMONIC STEED"},
-                {"text": "Rot Fly of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only", "unit": "ROT FLY OF NURGLE"},
-                {"text": "Disc of Tzeentch (Warlord & Exalted Champion with Mark of Tzeentch only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Tzeentch only", "unit": "DISC OF TZEENTCH"},
-                {"text": "Palanquin of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only", "unit": "PALANQUIN OF NURGLE"},
-                {"text": "Serpent of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only", "unit": "SERPENT OF SLAANESH"},
-                {"text": "Juggernaut of Khorne (Warlord & Exalted Champion with Mark of Khorne only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Khorne only", "unit": "JUGGERNAUT OF KHORNE"},
-                {"text": "Rot Beast of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only", "unit": "ROT BEAST OF NURGLE"},
-                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew", "unit": "WAR CHARIOT"},
-                {"text": "Karkadrak (Warlord only)", "cost": 150, "applies-to": "Warlord", "unit": "KARKADRAK"},
-                {"text": "Manticore (Warlord only)", "cost": 150, "applies-to": "Warlord", "unit": "MANTICORE"},
-                {"text": "Chaos Dragon (Warlord only)", "cost": 330, "applies-to": "Warlord", "unit": "CHAOS DRAGON"}
+                {"text": "Warsteed", "cost": 20},
+                {"text": "Steed of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 45, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only"},
+                {"text": "Daemonic Steed (Warlord & Exalted Champion only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion only"},
+                {"text": "Rot Fly of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "Disc of Tzeentch (Warlord & Exalted Champion with Mark of Tzeentch only)", "cost": 55, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Tzeentch only"},
+                {"text": "Palanquin of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "Serpent of Slaanesh (Warlord & Exalted Champion with Mark of Slaanesh only)", "cost": 65, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Slaanesh only"},
+                {"text": "Juggernaut of Khorne (Warlord & Exalted Champion with Mark of Khorne only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Khorne only"},
+                {"text": "Rot Beast of Nurgle (Warlord & Exalted Champion with Mark of Nurgle only)", "cost": 70, "applies-to": "Exalted Champion", "condition": "Warlord & Exalted Champion with Mark of Nurgle only"},
+                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
+                {"text": "Karkadrak (Warlord only)", "cost": 150, "applies-to": "Warlord"},
+                {"text": "Manticore (Warlord only)", "cost": 150, "applies-to": "Warlord"},
+                {"text": "Chaos Dragon (Warlord only)", "cost": 330, "applies-to": "Warlord"}
               ]
             },
             {"text": "One Aspiring Champion may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Aspiring Champion"},
@@ -2138,14 +2138,14 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warsteed", "cost": 20, "unit": "WARSTEED"},
-                {"text": "Steed of Slaanesh (Mark of Slaanesh only)", "cost": 45, "condition": "Mark of Slaanesh only", "unit": "STEED OF SLAANESH"},
-                {"text": "Daemonic Steed", "cost": 55, "unit": "DAEMONIC STEED"},
-                {"text": "Disc of Tzeentch (Mark of Tzeentch only)", "cost": 55, "condition": "Mark of Tzeentch only", "unit": "DISC OF TZEENTCH"},
-                {"text": "Palanquin of Nurgle (Mark of Nurgle only)", "cost": 65, "condition": "Mark of Nurgle only", "unit": "PALANQUIN OF NURGLE"},
-                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew", "unit": "WAR CHARIOT"},
-                {"text": "Manticore (Soulflayer only)", "cost": 150, "applies-to": "Soulflayer", "unit": "MANTICORE"},
-                {"text": "Chaos Dragon (Soulflayer only)", "cost": 330, "applies-to": "Soulflayer", "unit": "CHAOS DRAGON"}
+                {"text": "Warsteed", "cost": 20},
+                {"text": "Steed of Slaanesh (Mark of Slaanesh only)", "cost": 45, "condition": "Mark of Slaanesh only"},
+                {"text": "Daemonic Steed", "cost": 55},
+                {"text": "Disc of Tzeentch (Mark of Tzeentch only)", "cost": 55, "condition": "Mark of Tzeentch only"},
+                {"text": "Palanquin of Nurgle (Mark of Nurgle only)", "cost": 65, "condition": "Mark of Nurgle only"},
+                {"text": "War Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
+                {"text": "Manticore (Soulflayer only)", "cost": 150, "applies-to": "Soulflayer"},
+                {"text": "Chaos Dragon (Soulflayer only)", "cost": 330, "applies-to": "Soulflayer"}
               ]
             },
             {"text": "May take Gifts of the Gods and/or Magic Items up to a total of 100 points", "kind": "magic-items", "limit": 100, "families": ["GIFTS OF THE GODS"]}
@@ -2282,8 +2282,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Warhorse", "cost": 15, "unit": "WARHORSE"},
-                {"text": "Marauder Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew", "unit": "MARAUDER CHARIOT"}
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Marauder Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"}
               ]
             },
             {"text": "One Marauder Chieftain may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Marauder Chieftain"},
@@ -2474,14 +2474,13 @@
               ]
             },
             {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with flails or great weapons"},
-            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Warrior"},
-            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Warrior"},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Warrior to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Warrior",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2532,14 +2531,13 @@
                 {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model", "applies-to": "Marauder Champion"}
               ]
             },
-            {"text": "May upgrade one Marauder to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Marauder"},
-            {"text": "May upgrade one Marauder to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Marauder"},
+            {"text": "May upgrade one Marauder to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Marauder to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Marauder",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -2586,9 +2584,9 @@
               ]
             },
             {"text": "May take shields (if armed with javelins)", "cost": 1, "per": "model", "kind": "equipment", "name": "shields", "condition": "if armed with javelins"},
-            {"text": "May upgrade one Marauder Hunter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Marauder Hunter"},
-            {"text": "May upgrade one Marauder Hunter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Marauder Hunter"},
-            {"text": "May upgrade one Marauder Hunter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Marauder Hunter"}
+            {"text": "May upgrade one Marauder Hunter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder Hunter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Marauder Hunter to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -2647,14 +2645,13 @@
                 {"text": "Medium armour (Marauder Champions only)", "cost": 1.5, "per": "model", "applies-to": "Marauder Champion"}
               ]
             },
-            {"text": "May upgrade one Marauder Horseman to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Marauder Horseman"},
-            {"text": "May upgrade one Marauder Horseman to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Marauder Horseman"},
+            {"text": "May upgrade one Marauder Horseman to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Marauder Horseman to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Marauder Horseman to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Marauder Horseman",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ],
@@ -2704,9 +2701,9 @@
                 {"text": "Shields", "cost": 1, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Cultist to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cultist"},
-            {"text": "May upgrade one Cultist to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Cultist"},
-            {"text": "May upgrade one Cultist to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Cultist"}
+            {"text": "May upgrade one Cultist to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Cultist to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Cultist to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         }
       ]
@@ -2761,14 +2758,13 @@
               ]
             },
             {"text": "May take shields (unless armed with flails or great weapons)", "cost": 2, "per": "model", "kind": "equipment", "name": "shields", "condition": "unless armed with flails or great weapons"},
-            {"text": "May upgrade one Chosen to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Chosen"},
-            {"text": "May upgrade one Chosen to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Chosen"},
+            {"text": "May upgrade one Chosen to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Chosen to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Chosen to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Chosen",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2854,14 +2850,13 @@
               ]
             },
             {"text": "May take Chaos Armour", "cost": 1, "per": "model", "kind": "equipment", "name": "Chaos Armour"},
-            {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Knight"},
-            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Knight"},
+            {"text": "May upgrade one Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2895,7 +2890,7 @@
               ]
             },
             {"text": "May take light armour", "cost": 5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Marauder Chariot to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": "Marauder Chariot"}
+            {"text": "May upgrade one Marauder Chariot to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
           ]
         },
         {
@@ -2946,7 +2941,7 @@
             },
             {"text": "May take Chaos Armour", "cost": 3, "kind": "equipment", "name": "Chaos Armour"},
             {"text": "May replace Warsteeds with Gorebeast", "cost": 5, "kind": "equipment", "name": "Gorebeast", "replaces": "Warsteeds"},
-            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
+            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -2971,7 +2966,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Flayerkin to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flayerkin"}
+            {"text": "May upgrade one Flayerkin to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2997,7 +2992,7 @@
                 {"text": "Mark of Nurgle", "cost": 6, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skin Wolf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skin Wolf"}
+            {"text": "May upgrade one Skin Wolf to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -3042,14 +3037,13 @@
               ]
             },
             {"text": "May take medium armour", "cost": 3, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Ogre"},
-            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Ogre"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Ogre to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Ogre",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -3257,14 +3251,13 @@
                 {"text": "Heavy lances", "cost": 2, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Varanguard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Varanguard"},
-            {"text": "May upgrade one Varanguard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Varanguard"},
+            {"text": "May upgrade one Varanguard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Varanguard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Varanguard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Varanguard",
               "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
@@ -3355,7 +3348,7 @@
               ]
             },
             {"text": "May take medium armour", "cost": 8, "per": "model", "kind": "equipment", "name": "medium armour"},
-            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dragon Ogre"}
+            {"text": "May upgrade one Dragon Ogre to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "notes": [
             {
@@ -3965,13 +3958,12 @@
           "special-rules": ["Chaos Armour", "Mark of Khorne", "Will of Chaos"],
           "options": [
             {"text": "May take Ensorcelled Weapons", "cost": 3, "per": "model", "kind": "equipment", "name": "Ensorcelled Weapons"},
-            {"text": "May upgrade one Skullreaper to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skullreaper"},
+            {"text": "May upgrade one Skullreaper to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {
               "text": "May upgrade one Skullreaper to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Skullreaper",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -3998,14 +3990,13 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Putrid Blightking to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Putrid Blightking"},
-            {"text": "May upgrade one Putrid Blightking to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Putrid Blightking"},
+            {"text": "May upgrade one Putrid Blightking to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Putrid Blightking to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Putrid Blightking to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Putrid Blightking",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -4056,14 +4047,13 @@
           ],
           "options": [
             {"text": "May replace light lances with hellscourges", "cost": 1, "per": "model", "kind": "equipment", "name": "hellscourges", "replaces": "light lances"},
-            {"text": "May upgrade one Hellstrider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Hellstrider"},
-            {"text": "May upgrade one Hellstrider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Hellstrider"},
+            {"text": "May upgrade one Hellstrider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Hellstrider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Hellstrider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Hellstrider",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -4123,13 +4113,12 @@
           ],
           "special-rules": ["Chaos Armour", "Mark of Khorne", "Will of Chaos"],
           "options": [
-            {"text": "May upgrade one Wrathmonger to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Wrathmonger"},
+            {"text": "May upgrade one Wrathmonger to a Leader", "cost": 5, "kind": "command", "role": "champion"},
             {
               "text": "May upgrade one Wrathmonger to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Wrathmonger",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -4160,14 +4149,13 @@
                 {"text": "Heavy lances", "cost": 4, "per": "model"}
               ]
             },
-            {"text": "May upgrade one Skullcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Skullcrusher"},
-            {"text": "May upgrade one Skullcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Skullcrusher"},
+            {"text": "May upgrade one Skullcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Skullcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Skullcrusher to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Skullcrusher",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -4231,14 +4219,13 @@
               ]
             },
             {"text": "May take shields", "cost": 6, "per": "model", "kind": "equipment", "name": "shields"},
-            {"text": "May upgrade one Rot Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Rot Knight"},
-            {"text": "May upgrade one Rot Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Rot Knight"},
+            {"text": "May upgrade one Rot Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Rot Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Rot Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Rot Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -4275,7 +4262,7 @@
           "special-rules": ["Chaos Armour", "Daemon of Nurgle (Rot Fly only)", "Fly (6)", "Mark of Nurgle (included in profile)", "Poisoned Attacks (Rot Fly only)", "Will of Chaos"],
           "options": [
             {"text": "May take Death Heads", "cost": 5, "per": "model", "kind": "upgrade", "name": "Death Heads"},
-            {"text": "May upgrade one Pusgoyle Blightlord to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pusgoyle Blightlord"}
+            {"text": "May upgrade one Pusgoyle Blightlord to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -4327,7 +4314,7 @@
           "special-rules": ["Daemon of Slaanesh (Steed of Slaanesh only)", "Fast Cavalry", "Killing Blow", "Mark of Slaanesh", "Poisoned Attacks (Steed of Slaanesh only)"],
           "options": [
             {"text": "May replace polearms & Killing Blow with shortbows & Poisoned Attacks", "cost": 1, "per": "model", "kind": "equipment", "name": "shortbows & Poisoned Attacks", "replaces": "polearms & Killing Blow"},
-            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Seeker"}
+            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -4363,7 +4350,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Fatemaster to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Fatemaster"}
+            {"text": "May upgrade one Fatemaster to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -5806,8 +5793,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Steed of Slaanesh", "cost": 16, "unit": "STEED OF SLAANESH"},
-                {"text": "Serpent of Slaanesh", "cost": 32, "unit": "SERPENT OF SLAANESH"}
+                {"text": "Steed of Slaanesh", "cost": 16},
+                {"text": "Serpent of Slaanesh", "cost": 32}
               ]
             }
           ]

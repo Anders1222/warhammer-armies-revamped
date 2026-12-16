@@ -1001,12 +1001,12 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Dark Steed", "cost": 15, "unit": "DARK STEED"},
-                {"text": "Cold One", "cost": 20, "unit": "COLD ONE"},
-                {"text": "Dark Pegasus", "cost": 25, "unit": "DARK PEGASUS"},
-                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew", "unit": "COLD ONE CHARIOT"},
-                {"text": "Manticore (Dreadlord only)", "cost": 150, "applies-to": "Dreadlord", "unit": "MANTICORE"},
-                {"text": "Black Dragon (Dreadlord only)", "cost": 300, "applies-to": "Dreadlord", "unit": "BLACK DRAGON"}
+                {"text": "Dark Steed", "cost": 15},
+                {"text": "Cold One", "cost": 20},
+                {"text": "Dark Pegasus", "cost": 25},
+                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
+                {"text": "Manticore (Dreadlord only)", "cost": 150, "applies-to": "Dreadlord"},
+                {"text": "Black Dragon (Dreadlord only)", "cost": 300, "applies-to": "Dreadlord"}
               ]
             },
             {"text": "One Dreadmaster may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Dreadmaster"},
@@ -1057,11 +1057,11 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Dark Steed", "cost": 15, "unit": "DARK STEED"},
-                {"text": "Cold One", "cost": 20, "unit": "COLD ONE"},
-                {"text": "Dark Pegasus", "cost": 25, "unit": "DARK PEGASUS"},
-                {"text": "Manticore (Supreme Sorceress only)", "cost": 150, "applies-to": "Supreme Sorceress", "unit": "MANTICORE"},
-                {"text": "Black Dragon (Supreme Sorceress only)", "cost": 300, "applies-to": "Supreme Sorceress", "unit": "BLACK DRAGON"}
+                {"text": "Dark Steed", "cost": 15},
+                {"text": "Cold One", "cost": 20},
+                {"text": "Dark Pegasus", "cost": 25},
+                {"text": "Manticore (Supreme Sorceress only)", "cost": 150, "applies-to": "Supreme Sorceress"},
+                {"text": "Black Dragon (Supreme Sorceress only)", "cost": 300, "applies-to": "Supreme Sorceress"}
               ]
             },
             {"text": "A Sorceress may take Magic Items up to a total of 50 points", "kind": "magic-items", "applies-to": "Sorceress", "limit": 50},
@@ -1092,7 +1092,7 @@
               ]
             },
             {"text": "May take light armour", "cost": 3, "kind": "equipment", "name": "light armour"},
-            {"text": "May be mounted on a Cauldron of Blood (Hag Queen only, replacing the Keeper of the Cauldron)", "cost": 160, "kind": "mount", "name": "Cauldron of Blood", "applies-to": "Hag Queen", "condition": "Hag Queen only, replacing the Keeper of the Cauldron", "unit": "CAULDRON OF BLOOD"},
+            {"text": "May be mounted on a Cauldron of Blood (Hag Queen only, replacing the Keeper of the Cauldron)", "cost": 160, "kind": "mount", "name": "Cauldron of Blood", "applies-to": "Hag Queen", "condition": "Hag Queen only, replacing the Keeper of the Cauldron"},
             {"text": "One Death Hag may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Death Hag"},
             {"text": "A Death Hag may take Magic Items and/or Gifts of Khaine up to a total of 50 points", "kind": "magic-items", "applies-to": "Death Hag", "limit": 50, "families": ["GIFTS OF KHAINE"]},
             {"text": "A Hag Queen may take Magic Items and/or Gifts of Khaine up to a total of 100 points", "kind": "magic-items", "applies-to": "Hag Queen", "limit": 100, "families": ["GIFTS OF KHAINE"]}
@@ -1183,8 +1183,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Scourgerunner Chariot (replacing one of the crew)", "cost": 50, "condition": "replacing one of the crew", "unit": "SCOURGERUNNER CHARIOT"},
-                {"text": "Manticore", "cost": 150, "unit": "MANTICORE"}
+                {"text": "Scourgerunner Chariot (replacing one of the crew)", "cost": 50, "condition": "replacing one of the crew"},
+                {"text": "Manticore", "cost": 150}
               ]
             },
             {"text": "May take Magic Items up to a total of 50 points", "kind": "magic-items", "limit": 50}
@@ -1509,14 +1509,13 @@
           "equipment": ["Spear", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
           "options": [
-            {"text": "May upgrade one Dreadspear to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dreadspear"},
-            {"text": "May upgrade one Dreadspear to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Dreadspear"},
+            {"text": "May upgrade one Dreadspear to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Dreadspear to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Dreadspear to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Dreadspear",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1535,14 +1534,13 @@
           "equipment": ["Hand weapon", "medium armour", "shield"],
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
           "options": [
-            {"text": "May upgrade one Bleaksword to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bleaksword"},
-            {"text": "May upgrade one Bleaksword to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bleaksword"},
+            {"text": "May upgrade one Bleaksword to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bleaksword to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bleaksword to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bleaksword",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1561,14 +1559,13 @@
           "equipment": ["Hand weapon", "Deathrain crossbow", "medium armour"],
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Murderous Prowess"],
           "options": [
-            {"text": "May upgrade one Darkshard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Darkshard"},
-            {"text": "May upgrade one Darkshard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Darkshard"},
+            {"text": "May upgrade one Darkshard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Darkshard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Darkshard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Darkshard",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1597,14 +1594,13 @@
           "options": [
             {"text": "May replace one hand weapon with repeater handbows", "cost": 1, "per": "model", "kind": "equipment", "name": "repeater handbows", "replaces": "one hand weapon"},
             {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Ambushers"},
-            {"text": "May upgrade one Corsair to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Corsair"},
-            {"text": "May upgrade one Corsair to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Corsair"},
+            {"text": "May upgrade one Corsair to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Corsair to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Corsair to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Corsair",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1624,14 +1620,13 @@
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
           "options": [
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Witch Elf to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Witch Elf"},
-            {"text": "May upgrade one Witch Elf to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Witch Elf"},
+            {"text": "May upgrade one Witch Elf to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Witch Elf to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Witch Elf to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Witch Elf",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1655,14 +1650,13 @@
             {"text": "May take Deathrain crossbows", "cost": 3, "per": "model", "kind": "equipment", "name": "Deathrain crossbows"},
             {"text": "May take shields", "cost": 1, "per": "model", "kind": "equipment", "name": "shields"},
             {"text": "May take barding", "cost": 0, "kind": "equipment", "name": "barding"},
-            {"text": "May upgrade one Dark Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Dark Rider"},
-            {"text": "May upgrade one Dark Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Dark Rider"},
+            {"text": "May upgrade one Dark Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Dark Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Dark Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Dark Rider",
               "options": [{"text": "May take a Magic Standard worth up to 25 points", "kind": "magic-standard", "limit": 25}]
             }
           ]
@@ -1714,7 +1708,7 @@
           "base-size": "20x20 or 25x25",
           "special-rules": ["Expendable", "Independent", "Fly (10)"],
           "options": [
-            {"text": "May upgrade one Harpy to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Harpy"}
+            {"text": "May upgrade one Harpy to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         }
       ]
@@ -1738,14 +1732,13 @@
           "equipment": ["Great weapon", "heavy armour"],
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Killing Blow", "Khainite", "Murderous Prowess"],
           "options": [
-            {"text": "May upgrade one Executioner to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Executioner"},
-            {"text": "May upgrade one Executioner to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Executioner"},
+            {"text": "May upgrade one Executioner to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Executioner to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Executioner to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Executioner",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1764,14 +1757,13 @@
           "equipment": ["Polearm", "throwing weapons", "medium armour"],
           "special-rules": ["Elven Grace", "Hatred (High Elves)", "Frenzy", "Khainite", "Murderous Prowess", "Poisoned Attacks"],
           "options": [
-            {"text": "May upgrade one Blood Hag to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Blood Hag"},
-            {"text": "May upgrade one Blood Hag to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Blood Hag"},
+            {"text": "May upgrade one Blood Hag to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Blood Hag to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Blood Hag to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Blood Hag",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1805,14 +1797,13 @@
           ],
           "options": [
             {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model", "kind": "special-rule", "rule": "Skirmishers"},
-            {"text": "May upgrade one Sister of Slaughter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Sister of Slaughter"},
-            {"text": "May upgrade one Sister of Slaughter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Sister of Slaughter"},
+            {"text": "May upgrade one Sister of Slaughter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Sister of Slaughter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Sister of Slaughter to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Sister of Slaughter",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1833,7 +1824,7 @@
           "options": [
             {"text": "May take additional hand weapons", "cost": 1, "per": "model", "kind": "equipment", "name": "additional hand weapons"},
             {"text": "May take light armour", "cost": 0.5, "per": "model", "kind": "equipment", "name": "light armour"},
-            {"text": "May upgrade one Shade to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Shade"}
+            {"text": "May upgrade one Shade to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1852,14 +1843,13 @@
           "equipment": ["Heavy lance", "heavy armour", "shield"],
           "special-rules": ["Elven Grace", "Fear", "Hatred (High Elves)", "Murderous Prowess", "Natural Armour (6+)", "Stupidity"],
           "options": [
-            {"text": "May upgrade one Cold One Knight to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Cold One Knight"},
-            {"text": "May upgrade one Cold One Knight to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Cold One Knight"},
+            {"text": "May upgrade one Cold One Knight to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Cold One Knight to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Cold One Knight to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Cold One Knight",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -1881,7 +1871,7 @@
           "equipment": ["Light lance", "Deathrain crossbow", "heavy armour", "scythes"],
           "special-rules": ["Elven Grace", "Fear", "Hatred (High Elves)", "Murderous Prowess", "Natural Armour (6+)", "Stupidity"],
           "options": [
-            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer"}
+            {"text": "May be upgraded to a standard bearer", "cost": 10, "kind": "command", "name": "standard bearer", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -1961,7 +1951,7 @@
           "options": [
             {"text": "May take medium armour", "cost": 2, "per": "model", "kind": "equipment", "name": "medium armour"},
             {"text": "May replace Heartshard Glaives with Heartseeker Bows", "cost": 0, "kind": "equipment", "name": "Heartseeker Bows", "replaces": "Heartshard Glaives"},
-            {"text": "May upgrade one Melusai to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Melusai"}
+            {"text": "May upgrade one Melusai to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -1987,7 +1977,7 @@
           ],
           "options": [
             {"text": "May take javelins", "cost": 2, "per": "model", "kind": "equipment", "name": "javelins"},
-            {"text": "May upgrade one Khinerai to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Khinerai"}
+            {"text": "May upgrade one Khinerai to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2040,14 +2030,13 @@
           "equipment": ["Polearm", "heavy armour"],
           "special-rules": ["Elven Grace", "Eternal Hatred", "Immunity (Psychology)", "Murderous Prowess", "Stubborn"],
           "options": [
-            {"text": "May upgrade one Black Guard to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Black Guard"},
-            {"text": "May upgrade one Black Guard to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Black Guard"},
+            {"text": "May upgrade one Black Guard to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Black Guard to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Black Guard to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Black Guard",
               "options": [{"text": "May take a Magic Standard worth up to 75 points", "kind": "magic-standard", "limit": 75}]
             }
           ]
@@ -2081,7 +2070,7 @@
           ],
           "options": [
             {"text": "May replace throwing weapons with repeater handbows", "cost": 2, "per": "model", "kind": "equipment", "name": "repeater handbows", "replaces": "throwing weapons"},
-            {"text": "May upgrade one Shadowstalker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Shadowstalker"}
+            {"text": "May upgrade one Shadowstalker to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2119,7 +2108,7 @@
           ],
           "options": [
             {"text": "May take barding", "cost": 0, "kind": "equipment", "name": "barding"},
-            {"text": "May upgrade one Doomfire Warlock to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Doomfire Warlock"}
+            {"text": "May upgrade one Doomfire Warlock to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "mount", "base-size", "equipment", "magic", "options", "special-rules"]
         },
@@ -2383,8 +2372,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Cold One", "cost": 20, "unit": "COLD ONE"},
-                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew", "unit": "COLD ONE CHARIOT"},
+                {"text": "Cold One", "cost": 20},
+                {"text": "Cold One Chariot (replacing one of the crew)", "cost": 100, "condition": "replacing one of the crew"},
                 {"text": "Seraphon (Black Dragon)", "cost": 320, "unit": "BLACK DRAGON"}
               ]
             }
@@ -2552,8 +2541,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Manticore", "cost": 150, "unit": "MANTICORE"},
-                {"text": "Cauldron of Blood (replacing the Keeper of the Cauldron)", "cost": 160, "condition": "replacing the Keeper of the Cauldron", "unit": "CAULDRON OF BLOOD"}
+                {"text": "Manticore", "cost": 150},
+                {"text": "Cauldron of Blood (replacing the Keeper of the Cauldron)", "cost": 160, "condition": "replacing the Keeper of the Cauldron"}
               ]
             }
           ]

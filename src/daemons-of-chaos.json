@@ -1967,8 +1967,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Juggernaut", "cost": 50, "unit": "JUGGERNAUT"},
-                {"text": "Blood Throne", "cost": 150, "unit": "BLOOD THRONE"}
+                {"text": "Juggernaut", "cost": 50},
+                {"text": "Blood Throne", "cost": 150}
               ]
             },
             {"text": "One Bloodmaster may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Bloodmaster"},
@@ -2036,8 +2036,8 @@
               "kind": "mount",
               "choices": [
                 {"text": "Palanquin", "cost": 30},
-                {"text": "Plague Toad", "cost": 35, "unit": "PLAGUE TOAD"},
-                {"text": "Rot Fly", "cost": 45, "unit": "ROT FLY"}
+                {"text": "Plague Toad", "cost": 35},
+                {"text": "Rot Fly", "cost": 45}
               ]
             },
             {"text": "One Poxbringer may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Poxbringer"},
@@ -2160,8 +2160,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Steed of Slaanesh", "cost": 25, "unit": "STEED OF SLAANESH"},
-                {"text": "Serpent of Slaanesh", "cost": 40, "unit": "SERPENT OF SLAANESH"},
+                {"text": "Steed of Slaanesh", "cost": 25},
+                {"text": "Serpent of Slaanesh", "cost": 40},
                 {"text": "Exalted Chariot (replacing one of the crew)", "cost": 190, "condition": "replacing one of the crew"}
               ]
             },
@@ -2289,8 +2289,8 @@
               "text": "May be mounted on one of the following:",
               "kind": "mount",
               "choices": [
-                {"text": "Disc of Tzeentch", "cost": 25, "unit": "DISC OF TZEENTCH"},
-                {"text": "Burning Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew", "unit": "BURNING CHARIOT"}
+                {"text": "Disc of Tzeentch", "cost": 25},
+                {"text": "Burning Chariot (replacing one of the crew)", "cost": 70, "condition": "replacing one of the crew"}
               ]
             },
             {"text": "One Changecaster may carry the Battle Standard", "cost": 25, "kind": "battle-standard", "applies-to": "Changecaster"},
@@ -2514,14 +2514,13 @@
           "options": [
             {"text": "May take great weapons", "cost": 2, "per": "model", "kind": "equipment", "name": "great weapons"},
             {"text": "May be Summoned from Beyond", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Bloodletter to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Bloodletter"},
-            {"text": "May upgrade one Bloodletter to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Bloodletter"},
+            {"text": "May upgrade one Bloodletter to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Bloodletter to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Bloodletter to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Bloodletter",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2540,7 +2539,7 @@
           "special-rules": ["Daemon of Khorne", "Magic Resistance (2)", "Natural Armour (6+)"],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 3, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Flesh Hound to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flesh Hound"}
+            {"text": "May upgrade one Flesh Hound to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -2558,14 +2557,13 @@
           "special-rules": ["Daemon of Nurgle"],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Plaguebearer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Plaguebearer"},
-            {"text": "May upgrade one Plaguebearer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Plaguebearer"},
+            {"text": "May upgrade one Plaguebearer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Plaguebearer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Plaguebearer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Plaguebearer",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2623,14 +2621,13 @@
           "special-rules": ["Daemon of Slaanesh"],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Daemonette to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Daemonette"},
-            {"text": "May upgrade one Daemonette to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Daemonette"},
+            {"text": "May upgrade one Daemonette to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Daemonette to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Daemonette to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Daemonette",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2651,13 +2648,14 @@
           "special-rules": ["Daemon of Slaanesh", "Fast Cavalry", "Poisoned Attacks (Steed of Slaanesh only)"],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 3, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Seeker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Seeker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Seeker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Seeker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2707,14 +2705,13 @@
           ],
           "options": [
             {"text": "May be Summoned from Beyond", "cost": 2, "per": "model", "kind": "special-rule", "rule": "Summoned from Beyond"},
-            {"text": "May upgrade one Pink Horror to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Pink Horror"},
-            {"text": "May upgrade one Pink Horror to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Pink Horror"},
+            {"text": "May upgrade one Pink Horror to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Pink Horror to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Pink Horror to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Pink Horror",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2840,13 +2837,14 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Khorne", "Killing Blow", "Natural Armour (5+)"],
           "options": [
-            {"text": "May upgrade one Bloodcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Bloodcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Bloodcrusher to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Bloodcrusher to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Bloodcrusher to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2868,7 +2866,7 @@
           "equipment": ["Hand weapon", "scythes"],
           "special-rules": ["Daemon of Khorne", "Killing Blow (Bloodletter only)", "Natural Armour (5+)"],
           "options": [
-            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
+            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -2901,13 +2899,14 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Nurgle", "Marsh Strider"],
           "options": [
-            {"text": "May upgrade one Pox Rider to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Pox Rider to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Pox Rider to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Pox Rider to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Pox Rider to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -2956,7 +2955,7 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Nurgle", "*Random Attacks (D6+1) (Beast of Nurgle only)", "Regeneration (6+)", "Slime Trail"],
           "options": [
-            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer"}
+            {"text": "May be upgraded to a Standard Bearer", "cost": 10, "kind": "command", "role": "standard-bearer", "applies-to": null}
           ]
         },
         {
@@ -2975,13 +2974,14 @@
           "equipment": ["Hand weapon"],
           "special-rules": ["Daemon of Slaanesh", "Poisoned Attacks (Serpent of Slaanesh only)"],
           "options": [
-            {"text": "May upgrade one Pleasureseeker to a Leader", "cost": 5, "kind": "command", "role": "champion"},
-            {"text": "May upgrade one Pleasureseeker to a Musician", "cost": 5, "kind": "command", "role": "musician"},
+            {"text": "May upgrade one Pleasureseeker to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null},
+            {"text": "May upgrade one Pleasureseeker to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": null},
             {
               "text": "May upgrade one Pleasureseeker to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
+              "applies-to": null,
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -3026,7 +3026,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Fiend to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Fiend"}
+            {"text": "May upgrade one Fiend to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ]
         },
         {
@@ -3056,7 +3056,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Flamer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Flamer"}
+            {"text": "May upgrade one Flamer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
           ],
           "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
         },
@@ -3269,14 +3269,13 @@
           ],
           "options": [
             {"text": "May take Death Heads", "cost": 5, "per": "model", "kind": "upgrade", "name": "Death Heads"},
-            {"text": "May upgrade one Plaguebearer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": "Plaguebearer"},
-            {"text": "May upgrade one Plaguebearer to a Musician", "cost": 5, "kind": "command", "role": "musician", "applies-to": "Plaguebearer"},
+            {"text": "May upgrade one Plaguebearer to a Leader", "cost": 5, "kind": "command", "role": "champion"},
+            {"text": "May upgrade one Plaguebearer to a Musician", "cost": 5, "kind": "command", "role": "musician"},
             {
               "text": "May upgrade one Plaguebearer to a Standard Bearer",
               "cost": 10,
               "kind": "command",
               "role": "standard-bearer",
-              "applies-to": "Plaguebearer",
               "options": [{"text": "May take a Magic Standard worth up to 50 points", "kind": "magic-standard", "limit": 50}]
             }
           ]
@@ -3406,7 +3405,7 @@
             }
           ],
           "options": [
-            {"text": "May upgrade one Changebringer to a Leader", "cost": 5, "kind": "command", "role": "champion"}
+            {"text": "May upgrade one Changebringer to a Leader", "cost": 5, "kind": "command", "role": "champion", "applies-to": null}
           ],
           "order": ["unit-size", "troop-type", "base-size", "options", "special-rules"]
         },
@@ -3643,7 +3642,7 @@
               "kind": "mount",
               "choices": [
                 {"text": "Khul'tayran (Juggernaut)", "cost": 50, "unit": "JUGGERNAUT"},
-                {"text": "Blood Throne", "cost": 150, "unit": "BLOOD THRONE"}
+                {"text": "Blood Throne", "cost": 150}
               ]
             }
           ],

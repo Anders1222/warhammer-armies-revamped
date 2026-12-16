@@ -313,7 +313,7 @@ every default is structural: none reads the line's wording.
 | `max` | a line on its own, a choice | how many times it may be taken, "up to 7 additional Crew"; its group is then `count` | once |
 | `every-models` | a line on its own, a choice | taken once per so many models in the unit; its group is then `count` | |
 | `name` | a line on its own, a choice | the thing offered, without the verb phrase or the price | below |
-| `applies-to` | any line | the profile it is restricted to, its `name` in the unit's `profiles` | none |
+| `applies-to` | any line | the profile it is restricted to, its `name` in the unit's `profiles`; on a `command` group, `null` for none | a `command` group the unit's first profile, any other line none |
 | `condition` | any line | a bracketed qualifier that names no profile, as printed | none |
 | `replaces` | any line | what the choice replaces; on a menu's head, what each choice replaces that names nothing else | none |
 | `role` | a `command` group | `champion`, `musician`, `standard-bearer` | required |
@@ -323,7 +323,7 @@ every default is structural: none reads the line's wording.
 | `families` | a `magic-items` group | the titles of the book's `upgrades` chapters it also admits | none |
 | `family` | a `faction-upgrade` group | the title of the book's `upgrades` chapter | required |
 | `rule` | a `special-rule` or `upgrade` line or choice | the rule it gives, by name, as the rulebook, the book or the unit defines it | none |
-| `unit` | a `mount` line or choice | the `name` of the book's unit it is mounted on | none |
+| `unit` | a `mount` line or choice | the `name` of the book's unit it is mounted on; `null` for none | the book's unit whose `name` is the choice's, case aside |
 | `level` | a `wizard-level` line or choice | the Wizard level reached | |
 | `level-delta` | a `wizard-level` line or choice | the levels added, "an additional Wizard Level"; not with `level` | |
 
@@ -333,7 +333,11 @@ Standard", "Magic Standard" and "Magic Items", and a `command` line to its
 role's word, "Leader", "Musician" or "Standard Bearer"; otherwise to its
 `text`, less the closing bracket a `condition` or an `applies-to` came from.
 On a line on its own, `applies-to` and `condition` are its group's, and the
-condition its choice's too. A `special-rule` group's rule is its one choice's,
+condition its choice's too. A mount's default `unit` compares the choice's
+`name`, its own or its default, with every unit's `name` in the book,
+ignoring case and nothing else: "Cold One" is COLD ONE, but "Deathclaw
+(Imperial Griffon)" and "The War Altar of Sigmar" write theirs. A `null`
+says the default would name a profile or a unit the line does not mean. A `special-rule` group's rule is its one choice's,
 none on a menu of several; a `battle-standard` group's points are its `cost`.
 
 ```json
@@ -341,9 +345,12 @@ none on a menu of several; a `battle-standard` group's points are its `cost`.
   { "text": "May choose one of the following:", "kind": "equipment", "slot": "melee-weapon",
     "choices": [ {"text": "Spear", "cost": 5}, {"text": "Great weapon", "cost": 10} ] },
   {"text": "May take a shield", "cost": 5, "kind": "equipment", "name": "shield"},
+  {"text": "May upgrade one Saurus Warrior to a Leader", "cost": 5, "kind": "command",
+   "role": "champion"},
   { "text": "May be mounted on one of the following:", "kind": "mount",
-    "choices": [ {"text": "Carnosaur (Oldblood only)", "cost": 175, "applies-to": "Oldblood",
-                  "unit": "CARNOSAUR"} ] },
+    "choices": [ {"text": "Carnosaur (Oldblood only)", "cost": 175, "applies-to": "Oldblood"},
+                 {"text": "Deathclaw (Imperial Griffon)", "cost": 210,
+                  "unit": "IMPERIAL GRIFFON"} ] },
   {"text": "A Scar-Veteran may take Blessed Spawnings and/or Magic Items up to a total of 50 points",
    "kind": "magic-items", "applies-to": "Scar-Veteran", "limit": 50,
    "families": ["BLESSED SPAWNINGS"]}
@@ -355,8 +362,10 @@ A reference is a printed name, never an id: `applies-to` a profile's name,
 template checks the keys: `kind` on every group and none on a choice, every
 key from the closed set, of its type and on the lines it belongs to (`role`
 only on `command`, `slot` only on an `equipment` menu, `unit` only under
-`mount`), and every name naming a profile of the unit, a unit of the book or
-an `upgrades` chapter of the book. `rule` is held by the export gate, to a
+`mount`, `applies-to: null` only on a `command` group), and every name naming
+a profile of the unit, a unit of the book or an `upgrades` chapter of the
+book. A unit has at least one profile, so a command line's default always
+names one. `rule` is held by the export gate, to a
 rule the rulebook, the book's ARMY SPECIAL RULES or the unit's own field
 bodies define, case, a bracketed value, a leading "The" and a plural aside.
 
@@ -368,11 +377,14 @@ line it cannot place it would report `unclassified` and store as
 `upgrade`; today it places all of them.
 
 As written: 2,415 groups, 194 of them with `kind` alone, and 1,453 choices,
-1,047 with no key. Besides `kind` on every group: `applies-to` 877, `role`
-677, `name` 660, `limit` 397, `rule` 299, `unit` 278, `slot` 239,
+1,176 with no key. Besides `kind` on every group: `role` 677, `name` 660,
+`limit` 397, `applies-to` 317 (47 of them `null`, on command lines), `rule`
+299, `slot` 239,
 `condition` 154, `replaces` 96, `families` 82, `family` 38, `level` 38,
-`level-delta` 27, `min` 15, `max` 12, `select` 12, `every-models` 5;
-`item-types` none, and no `limit` is `null`.
+`level-delta` 27, `min` 15, `max` 12, `select` 12, `unit` 9, `every-models`
+5; `item-types` none, and no `limit` or `unit` is `null`. Of the 677 command
+lines, 607 apply to the first profile and say nothing; of the 278 mounts
+linked to a unit, 269 are named as it is.
 
 ### Limits
 
