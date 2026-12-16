@@ -1,0 +1,2859 @@
+{
+  "meta": {
+    "slug": "grand-cathay",
+    "army": "Grand Cathay",
+    "version": "1.0",
+    "align": "order",
+    "cover": "covers/grand-cathay.png",
+    "based-on": "3.0"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in a Grand Cathayan army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Grand Cathayan units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "CELESTIAL FORGED ARMOUR",
+          "body": [
+            "Models with this special rule gain a Magical Ward (6+)."
+          ]
+        },
+        {
+          "name": "HARMONY",
+          "body": [
+            "Most of Grand Cathay's units are divided into two categories, Yin and/or Yang as described in the army list. Unless specified, models armed with missile weapons counts as Yin, and models armed with only close combat weapons counts as Yang.",
+            "When a Yin unit is within 3\" of non-fleeing Yang units with a combined Unit Strength 5 or more, they may re- roll 1's To Hit with missile weapons. When a Yang unit is within 3\" of non-fleeing Yin units with a combined Unit Strength 5 or more, the Yang unit may re-roll 1's To Wound in close combat."
+          ]
+        },
+        {
+          "name": "MASTERY OF THE ELEMENTAL WINDS",
+          "body": [
+            "Models with this special rule gain a +1 casting bonus if there is one or more friendly non-fleeing models with this special rule within 12\"."
+          ]
+        },
+        {
+          "name": "WILL OF THE DRAGONS",
+          "body": [
+            "A unit with this special rule may re-roll failed Panic tests caused by friendly units breaking from combat or getting destroyed within 6\" of them, or when it is fled through by a friendly unit."
+          ]
+        },
+        {
+          "name": "CELESTIAL BLADE",
+          "body": [
+            {
+              "weapon": {
+                "range": "Combat",
+                "strength": "As user",
+                "special-rules": ["Parry (6+)"]
+              }
+            },
+            {"note": "A Celestial Blade gives the wielder +1 To Wound."}
+          ]
+        },
+        {
+          "name": "CRANE GUN",
+          "body": [
+            {
+              "weapon": {
+                "range": "18/36\"",
+                "strength": "6",
+                "special-rules": ["Move or Fire*", "Ponderous"]
+              }
+            },
+            {"note": "*Does not apply if mounted on a Chariot."}
+          ]
+        },
+        {
+          "name": "DRAGON FIRE PISTOLS",
+          "body": [
+            {
+              "weapon": {
+                "range": "8/12\"",
+                "strength": "5",
+                "special-rules": ["Armour Piercing (1)", "Flaming Attacks", "Quick Shot"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DRAGON FIRE BOMBS",
+          "body": [
+            {
+              "weapon": {
+                "range": "6/9\"",
+                "strength": "5",
+                "special-rules": ["Armour Piercing (1)", "Flaming Attacks (non- physical)", "March & Shoot", "Quick Shot"]
+              }
+            },
+            {"note": "Each Hit from a dragon fire bomb is multiplied into D3 Hits."}
+          ]
+        },
+        {
+          "name": "REPEATER CROSSBOW",
+          "body": [
+            {
+              "weapon": {
+                "range": "12/18\"",
+                "strength": "2",
+                "special-rules": ["Multiple Shots (3)", "Rapid Fire"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "THREE-EYED GUN",
+          "body": [
+            {
+              "weapon": {
+                "range": "9/18\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (3)", "Ponderous", "Rapid Fire"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF YIN",
+      "spells": [
+        {
+          "name": "POWER OF YIN",
+          "level": "Lore Attribute",
+          "body": [
+            "Whenever a spell from the Lore of Yin is successfully cast, all enemy units within 6\" of the caster suffer -1 to their armour saves until the start of the caster's next magic phase."
+          ]
+        },
+        {
+          "name": "STORM OF SHADOWS",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Storm of Shadows"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit suffer -1 to their Movement and have their Line of Sight limited to 12\" until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CLOAK OF JET",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Cloak of Jet"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, no enemy spells can target the unit."]
+          ]
+        },
+        {
+          "name": "MISSILE MIRROR",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Missile Mirror"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, roll a D6 for every shot the target unit fires in the Shooting phase. On a 4+, that shot is instead resolved against the target unit. Attacks that use templates are not affected."]
+          ]
+        },
+        {
+          "name": "BLOSSOM WIND",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Blossom Wind"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" that causes 2D6 Strength 2 Hits with the Armour Piercing (1) special rule. In addition, the target unit suffer -1 to its Weapon Skill and Ballistics skill until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "TALONS OF NIGHT",
+          "level": 3,
+          "cast": "12+",
+          "body": [
+            ["Remains in play. ", {"emph": "Talons of Night"}, " is a ", {"strong": "magical vortex"}, " that uses the small round template. Any model touched by the template suffer a Strength 4 Hit with the Armour Piercing (1) special rule."]
+          ]
+        },
+        {
+          "name": "ANCESTRAL WARRIORS",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Ancestral Warriors"}, " is a ", {"strong": "direct damage"}, " spell with a range of 18\". The target unit suffers 5D6 Attacks with Weapon Skill 4 and Strength Hits 4, resolved as close combat attacks."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF YANG",
+      "spells": [
+        {
+          "name": "STRENGTH OF YANG",
+          "level": "Lore Attribute",
+          "body": [
+            "Whenever a spell from the Lore of Yang is successfully cast, all friendly units within 6\" of the caster gain the Armour Piercing (1) special rule until the start of the caster's next magic phase."
+          ]
+        },
+        {
+          "name": "JADE SHIELD",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Jade Shield"}, " is an ", {"strong": "augment"}, " spell with a range of 12\". The target unit gains a Magical Ward (6+) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "STONE GROUND STANCE",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Stone Ground Stance"}, " is an ", {"strong": "augment"}, " spell with a range of 24\". Until the start of the caster's next Magic phase, the target unit gains the Stubborn special rule (if they are already Stubborn, they instead become Unbreakable) and enemies charging them lose all charge bonuses."]
+          ]
+        },
+        {
+          "name": "DRAGON'S BREATH",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Dragon's Breath"}, " is a ", {"strong": "direct damage"}, " spell. The caster makes a Breath Weapon Attack. This may be cast in close combat, following the normal rules for Breath Weapons. All models Hit suffer a Strength 5 Hit with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "WALL OF WIND & FIRE",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Wall of Wind & Fire"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" that causes 2D6 Strength 3 Hits with the Flaming Attacks special rule. In addition, the target unit suffer -1 to Leadership until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "MIGHT OF HEAVEN & EARTH",
+          "level": 3,
+          "cast": "11+",
+          "body": [
+            [{"emph": "Might of Heaven & Earth"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains +1 Weapon Skill, +1 Strength, Flaming Attacks and Magical Attacks special rules until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "CONSTELLATION OF THE DRAGON",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Constellation of the Dragon"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the small round template. All models underneath the template suffer a Strength 5 Hit with the Multiple Wounds (D3) special rule."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Cathayans. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "JADE BLADE OF THE GREAT FLEET",
+              "cost": 35,
+              "body": [
+                "The wielder of this weapon gains +1 Strength and the Regeneration (5+) special rule."
+              ]
+            },
+            {
+              "name": "NUKU CHO'S CROSSBOW",
+              "cost": 35,
+              "type": "Repeater crossbow",
+              "body": [
+                "This weapon has the following profile:",
+                {
+                  "weapon": {
+                    "range": "18/24\"",
+                    "strength": "3",
+                    "special-rules": ["Multiple Shots (6)", "Rapid Fire"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SILVER MOON BOW",
+              "cost": 30,
+              "type": "Longbow",
+              "body": [
+                "This weapon has the following profile:",
+                {
+                  "weapon": {
+                    "range": "24/36\"",
+                    "strength": "4",
+                    "special-rules": ["Armour Piercing (3)", "Multiple Shots (3)"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SPIRIT LONGMA SPEAR",
+              "cost": 30,
+              "type": "Light lance/spear",
+              "body": [
+                "The wielder of this weapon gains the Ignores Armour saves special rule."
+              ]
+            },
+            {
+              "name": "VORPAL SHARD",
+              "cost": 30,
+              "body": [
+                "The wielder of this weapon always Wounds on a 2+."
+              ]
+            },
+            {
+              "name": "THE BRAZEN BLADE",
+              "cost": 25,
+              "body": [
+                "This weapon has the Multiple Wounds (2) special rule. In addition, Ward saves (except Dodge and Parry) cannot be taken against Wounds caused by it."
+              ]
+            },
+            {
+              "name": "DAWN GLAIVE",
+              "cost": 25,
+              "type": "Polearm",
+              "body": [
+                "All enemy attacks against the wielder of this weapon suffer -1 To Hit in close combat."
+              ]
+            },
+            {
+              "name": "THE SWORD OF REASON",
+              "cost": 25,
+              "type": "Great weapon",
+              "body": [
+                "This weapon has the Killing Blow special rules, which takes effect on a 5+ rather than a 6."
+              ]
+            },
+            {
+              "name": "ASCENDANT CELESTIAL BLADE",
+              "cost": 20,
+              "type": "Celestial Blade",
+              "body": [
+                "The wielder of this weapon gains +1 Strength."
+              ]
+            },
+            {
+              "name": "BLADE OF XEN WU",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains +1 Strength and +1 Attack. However, any unit joined by them cannot use their Leadership."
+              ]
+            },
+            {
+              "name": "SERPENT FANG",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains the Armour Piercing (2) and Poisoned Attacks special rules."
+              ]
+            },
+            {
+              "name": "SWORD OF NAN-GAU",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains the Armour Piercing (3) and Hatred (Chaos) special rules."
+              ]
+            },
+            {
+              "name": "VERMILLION BLADE",
+              "cost": 20,
+              "body": [
+                "The wielder of this weapon gains +1 To Hit and the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "name": "SUN & MOON BLADES",
+              "cost": 15,
+              "type": "Two hand weapons",
+              "body": [
+                "These weapons have the Armour Piercing (1) and Immunity (Killing Blow) special rules."
+              ]
+            },
+            {
+              "name": "WRATH OF XEN YANG",
+              "cost": 10,
+              "type": "Light lance/spear",
+              "body": [
+                "The wielder of this weapon gains the Flaming Attacks special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "JADE ARMOUR OF BEICHAI",
+              "cost": 55,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer of this armour gains a Magical Ward (5+) and the Magic Resistance (2) special rule."
+              ]
+            },
+            {
+              "name": "QUICKSILVER ARMOUR",
+              "cost": 35,
+              "type": "Medium armour",
+              "body": [
+                "The wearer of this armour gains the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "SCALES OF THE CELESTIAL COURT",
+              "cost": 35,
+              "type": "Medium armour",
+              "body": [
+                "The wearer of this armour gains the Natural Armour (5+) and Strider special rules."
+              ]
+            },
+            {
+              "name": "ARMOUR OF THE WARBIRD",
+              "cost": 30,
+              "type": "Medium armour",
+              "only": "Infantry",
+              "body": [
+                "The wearer of this armour gains the Fly (10) and Independent special rules."
+              ]
+            },
+            {
+              "name": "ASCENDANT CELESTIAL ARMOUR",
+              "cost": 25,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer of this armour is immune to penalties to any of their characteristics and automatically passes all characteristics tests."
+              ]
+            },
+            {
+              "name": "LAMINATE SHIELD",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                "Every time the bearer of this shield makes a successful Parry save, they may immediately make an additional Attack back against the model that struck the blow."
+              ]
+            },
+            {
+              "name": "MANTLE OF HEAVEN",
+              "cost": 10,
+              "body": [
+                "The wearer of this armour gains a 5+ armour save against non-magical missile attacks."
+              ]
+            },
+            {
+              "name": "SHIELD OF NAN-GAU",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                "The bearer gains +2 armour save against all attacks to their front in the first round of close combat."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "GUARDIAN FENG SHI BO",
+              "cost": 40,
+              "body": [
+                "All close combat and missile attacks targeting the bearer of this item must re-roll successful To Hit rolls."
+              ]
+            },
+            {
+              "name": "ROBES OF SHANG YANG",
+              "cost": 40,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Wall of Wind & Fire"}, " spell from the Lore of Yang. In addition, the bearer gains a Magical Ward (6+) against missile attacks."]
+              ]
+            },
+            {
+              "name": "CRYSTAL OF KUNLAN",
+              "cost": 30,
+              "body": [
+                "The bearer of this item gains a Magical Ward (5+). In addition, for each successful Ward save they make in close combat, the enemy that struck the blow immediately suffers a Strength 3 Hit with the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "name": "JET AMULET",
+              "cost": 25,
+              "body": [
+                "The bearer of this item and any unit they join gain the Magic Resistance (2) special rule. In addition, they may re-roll any failed dispel attempts against spells directly targeting them or their unit."
+              ]
+            },
+            {
+              "name": "SIGIL OF SMOKE & POWDER",
+              "cost": 25,
+              "body": [
+                "All missile attacks targeting the bearer of this item or any unit they are with suffer -1 To Hit."
+              ]
+            },
+            {
+              "name": "JADE BLOOD PENDANT",
+              "cost": 20,
+              "body": [
+                "Whenever the bearer kills one or more enemy models in close combat, roll a D6 at the end of the Close Combat phase. On the roll of a 5+, the bearer recovers a single Wound lost earlier in the battle."
+              ]
+            },
+            {
+              "name": "JAR OF ALL SOULS",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "If the bearer of this item is killed, immediately roll a D6. On a 2+, they come back to life with 1 Wound remaining."
+              ]
+            },
+            {
+              "name": "CELESTIAL SILK ROBE",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "The wearer of this item gains the Magical Ward (6+) and Magic Resistance (1) special rules."
+              ]
+            },
+            {
+              "name": "CROWN OF JADE",
+              "cost": 10,
+              "common": true,
+              "body": [
+                "The bearer of this item gains a 4+ invulnerable save against all enemy spells."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "CLOAK OF PO MEI",
+              "cost": 40,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains a +1 casting and dispelling bonus."
+              ]
+            },
+            {
+              "name": "CLOCKWORK COMPASS",
+              "cost": 35,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any of your Magic phases. Once used, all Remains in Play spells within 24\" of the bearer that are currently in play are automatically dispelled, and the effects of all other spells within 24\" of the bearer immediately come to an end."
+              ]
+            },
+            {
+              "name": "JADE AMULET",
+              "cost": 35,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item may re-roll failed channelling attempts."
+              ]
+            },
+            {
+              "name": "SCROLLS OF ASTROMANCY",
+              "cost": 35,
+              "type": "Relic",
+              "body": [
+                "Astromancer only. The bearer can re-roll all of the dice rolled to cast or dispel a spell once per Magic phase. This can effectively cancel a miscast result, and cause Ultimate Power or a miscast."
+              ]
+            },
+            {
+              "name": "STAFF OF WU XING",
+              "cost": 25,
+              "type": "Staff",
+              "body": [
+                "The bearer of this staff can choose to re-roll all the Winds of Magic dice each Magic phase."
+              ]
+            },
+            {
+              "name": "SCROLLS OF WEI-JIN",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains the Loremaster special rule. However, they may only attempt to cast a number of spells equal to their Wizard Level."
+              ]
+            },
+            {
+              "name": "MAW SHARD",
+              "cost": 15,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "The Maw Shard may be used in any of your Magic phases. Once used, any double (except double 1's) rolled when the bearer casts spells counts towards Ultimate Power this turn."
+              ]
+            },
+            {
+              "name": "SEAL OF XING PO",
+              "cost": 5,
+              "type": "Relic",
+              "only": "Dragon-Blooded Shugengan or Dragon Descendant",
+              "common": true,
+              "body": [
+                "The bearer of this item may choose spells from both the Lore of Yin and Yang in addition to the spells from their other lore."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "ALCHEMIST'S MASK",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Transmutation of Lead"}, " spell from the Lore of Metal."]
+              ]
+            },
+            {
+              "name": "ICON OF THE SPIRIT DRAGON",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Ancestral Warriors"}, " spell from the Lore of Yin."]
+              ]
+            },
+            {
+              "name": "KITE OF THE UTTERMOST AIRS",
+              "cost": 35,
+              "body": [
+                "The bearer can use this item in the Shooting phase. Choose one enemy unit with the Fly special rule within 12\" that is not in close combat; they suffer D6 Strength 4 automatic Hits."
+              ]
+            },
+            {
+              "name": "CLEANSING WATER",
+              "cost": 30,
+              "body": [
+                "The bearer of this item and unit they join gains the Mighty Blow (1) special rule in turns that they charge."
+              ]
+            },
+            {
+              "name": "CRACKLEBLAZE",
+              "cost": 30,
+              "one-use": true,
+              "body": [
+                "This item can be used in the Shooting phase. Place the small 3\" template with the hole anywhere within 6\". It scatters D3\". Any model under the template suffer a Strength 4 hits with the Flaming Attacks and Ignores Armour saves special rule."
+              ]
+            },
+            {
+              "name": "SPIRIT LANTERN",
+              "cost": 30,
+              "body": [
+                "The bearer of this item gains the Terror special rule. In addition, they may re-roll To Wound rolls of 1 against Daemons, Undead and Vampires."
+              ]
+            },
+            {
+              "name": "CATALYTIC KILN",
+              "cost": 25,
+              "body": [
+                "All enemy models in base contact with the bearer of this item suffer a Strength 3 Hit with the Flaming Attacks special rule at the start of each close combat phase. Models with Immunity (Flaming Attacks) suffer a Strength 2 Hit."
+              ]
+            },
+            {
+              "name": "ASTROMANCER'S SPYGLASS",
+              "cost": 20,
+              "body": [
+                "The bearer of this item gives you +1 to choose which side of the table to deploy on, choosing the first turn and rolling for Ambushers to arrive. In addition, all enemy units within 30\" must reveal all Hidden models and magic items they might have."
+              ]
+            },
+            {
+              "name": "FAN OF THE MAGISTER",
+              "cost": 20,
+              "only": "Lord Magistrate or Magistrate",
+              "body": [
+                "The bearer of this item allows friendly units to re-roll failed Leadership tests when attempting to use the Tactician special rule. In addition, enemy units within 12\" must re-roll successful tests to march, counter-charge, redirect charges, restrain from pursuit and reform."
+              ]
+            },
+            {
+              "name": "FIRES OF NAN-GAU",
+              "cost": 15,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The bearer of this item gains a Breath Weapon with Strength 4 and the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "name": "GOLDEN LION",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "The bearer of this item and any unit they are with may re-roll failed Psychology tests."
+              ]
+            },
+            {
+              "name": "VERMILLION QUILLS",
+              "cost": 15,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "This item can be used at the start of close combat. The bearer of this item can re-roll all failed To Hit and To Wound rolls this turn."
+              ]
+            },
+            {
+              "name": "ALCHEMIST'S ELIXIR OF IRON SKIN",
+              "cost": 10,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "This item can be used at the start of any phase. The character gains the Natural Armour save (3+) special rule until the end of the turn."
+              ]
+            },
+            {
+              "name": "ALCHEMIST'S ELIXIR OF PUISSANCE",
+              "cost": 10,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "This item can be used at the start of any phase. The character gains +1 Strength and Attacks until the end of the turn."
+              ]
+            },
+            {
+              "name": "CLOAK OF THE MOON WIND",
+              "cost": 10,
+              "only": "Model on foot",
+              "body": [
+                "The bearer of this item gains the Scouts special rule."
+              ]
+            },
+            {
+              "name": "ALCHEMIST'S ELIXIR OF VENOM",
+              "cost": 5,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "This item can be used at the start of any phase. The character gains the Poisoned Attacks special rule until the end of the turn."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "FLAG OF GRAND CATHAY",
+              "cost": 55,
+              "body": [
+                "The bearer gains the Hold Your Ground (6) special rule. In addition, friendly units within 18\" count as being in Harmony if within 6\" of eligible Yin/Yang units rather than 3\"."
+              ]
+            },
+            {
+              "name": "THE GREAT CELESTIAL BANNER",
+              "cost": 50,
+              "body": [
+                "The unit carrying this banner gains the Magical Ward (5+) special rule."
+              ]
+            },
+            {
+              "name": "JADE BANNER",
+              "cost": 30,
+              "body": [
+                "The unit carrying this banner gains +2 combat resolution bonus."
+              ]
+            },
+            {
+              "name": "STANDARD OF WEI JIN",
+              "cost": 30,
+              "body": [
+                "The unit carrying this banner gains +1 to their Leadership, and enemy units in base contact suffer -1 to their Leadership."
+              ]
+            },
+            {
+              "name": "BANNER OF FENG SHI",
+              "cost": 25,
+              "body": [
+                "The unit carrying this banner gains the Immunity (Psychology) and Magical Attacks special rules."
+              ]
+            },
+            {
+              "name": "BANNER OF THE EMPRESS' EYE",
+              "cost": 25,
+              "body": [
+                "The unit carrying this banner gains +1 to Hit with missile weapons."
+              ]
+            },
+            {
+              "name": "BANNER OF THE MOON EMPRESS",
+              "cost": 25,
+              "only": "Infantry",
+              "body": [
+                "The unit carrying this banner gains the Scouts special rule."
+              ]
+            },
+            {
+              "name": "REVERED BANNER OF THE ANCESTORS",
+              "cost": 25,
+              "body": [
+                "The unit carrying this banner gains +1 Weapon Skill."
+              ]
+            },
+            {
+              "name": "SERENE CLOUD PRAYER FLAG",
+              "cost": 25,
+              "body": [
+                "The unit carrying this banner gains the Cold-blooded special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF HEAVENLY FURY",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any enemy Movement phase. Until the start of your next turn, no enemy unit within 24\" of this banner can use the Fly special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF THE DRAGON'S WRATH",
+              "cost": 20,
+              "body": [
+                "The unit carrying this banner gains the Flaming Attacks and Impact Hits (1) special rules."
+              ]
+            },
+            {
+              "name": "STANDARD OF SHANG-YANG",
+              "cost": 20,
+              "body": [
+                "The unit carrying this banner may re-roll 1's when taking armour saves."
+              ]
+            },
+            {
+              "name": "DRAGON'S EYE BANNER",
+              "cost": 15,
+              "body": [
+                "Whenever the unit carrying this standard is the target of an enemy spell, roll a D6. On a 3+, the enemy Wizard must choose another target. If no other target is available, the spell cannot be cast."
+              ]
+            },
+            {
+              "name": "BASTION STANDARD",
+              "cost": 15,
+              "body": [
+                "The unit carrying this banner only suffer half (rounding up) their normal Leadership penalty when taking Break tests and may re-roll failed Break tests."
+              ]
+            },
+            {
+              "name": "STANDARD OF NAN-GAU",
+              "cost": 10,
+              "body": [
+                "The unit carrying this banner gains 6\" to the effective range of their missile weapons."
+              ]
+            },
+            {
+              "name": "BANNER OF XEN WUN",
+              "cost": 10,
+              "body": [
+                "Enemy units cannot choose to Stand & Shoot against the unit carrying this banner."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "CELESTIAL COMMANDERS",
+          "profiles": [
+            {"name": "Celestial General", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 105},
+            {"name": "Celestial Captain", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Celestial Forged Armour", "Will of the Dragons", "Yin/Yang"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Celestial blade", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbow", "cost": 4},
+                {"text": "Repeater crossbow", "cost": 5},
+                {"text": "Longbow", "cost": 6},
+                {"text": "Crossbow", "cost": 7},
+                {"text": "Handgun", "cost": 7},
+                {"text": "Dragon fire pistol", "cost": 9}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 14},
+                {"text": "Jade Longma", "cost": 40},
+                {"text": "Great Spirit Longma", "cost": 60},
+                {"text": "War Chariot (replacing one of the crew)", "cost": 70},
+                {"text": "Great Moon Bird (General/Yin only)", "cost": 140},
+                {"text": "Celestial Lion (General/Yang only)", "cost": 145}
+              ]
+            },
+            {"text": "One Celestial Captain may carry the Battle Standard", "cost": 25},
+            {"text": "A Celestial Captain may take Magic Items up to a total of 50 points"},
+            {"text": "A Celestial General may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DRAGON-BLOODED SHUGENGAN",
+          "profiles": [
+            {"name": "Dragon-Blooded Shugengan", "m": 4, "ws": 5, "bs": 4, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 240}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Dragon-Blooded Shugengan is a Level 3 Wizard. They must be chosen to be aligned with either Yin or Yang. A Yin Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Death",
+                "Metal",
+                "Shadow"
+              ]
+            },
+            "A Yang Wizard uses one of the following Lores of Magic:",
+            {
+              "list": [
+                "Fire",
+                "Heavens",
+                "Light",
+                "Life"
+              ]
+            },
+            "In addition to their chosen lore, a Dragon-Blooded Shugengan may also replace any number of spells from that lore with spells from either Yin or Yang depending on their alignment."
+          ],
+          "special-rules": ["Celestial Forged Armour", "Mastery of the Elemental Winds", "Will of the Dragons", "Yin/Yang"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Celestial blade", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take a dragon fire pistol", "cost": 9},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 18},
+                {"text": "Jade Longma", "cost": 48},
+                {"text": "Great Spirit Longma", "cost": 60},
+                {"text": "Great Moon Bird (Yin only)", "cost": 140},
+                {"text": "Celestial Lion (Yang only)", "cost": 145}
+              ]
+            },
+            {"text": "May take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "DRAGON DESCENDANT",
+          "profiles": [
+            {"name": "Human Form", "m": 4, "ws": 7, "bs": 4, "s": 5, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 340},
+            {"name": "Dragon Form", "m": 6, "ws": 7, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 10, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human/Dragon"]
+          },
+          "base-size": "20x20 or 25x25 (Dragon Descendant), 50x100, 60x100 or 100x150 (Dragon Form)",
+          "equipment": ["Hand weapon", "light armour"],
+          "magic": "A Dragon Descendant is a Level 3 Wizard. They must be chosen to be aligned with either Yin or Yang. A Yin Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Death",
+                "Metal",
+                "Shadow"
+              ]
+            },
+            "A Yang Wizard uses one of the following Lores of Magic:",
+            {
+              "list": [
+                "Fire",
+                "Heavens",
+                "Light",
+                "Life"
+              ]
+            },
+            "In addition to their chosen lore, a Dragon Descendant may also replace any number of spells from that lore with spells from either Yin or Yang depending on their alignment."
+          ],
+          "special-rules": ["Celestial Forged Armour", "Mastery of the Elemental Winds", "Will of the Dragons", "Yin/Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Transformation of the Dragon:"}, " A model with this special rule may transform into their Dragon Form at the start of any of your turns, as long as it has physical space to do so. If they are in a unit, they must immediately leave it and be placed within 1\" of that unit, facing the same direction. If they are engaged in combat, they must remain in base contact with the enemy unit if possible."]
+              ]
+            },
+            "When transforming, they become a Monster (Draconid) with the Dragon Form profile above and gain the Breath Weapon (Strength 4, Flaming Attacks), Fly (7) and Natural Armour (3+) special rules. However, they cannot use any weapons or armour and counts as Level 1 Wizards. They may choose to transform back into their Human form at the start of any of your turns. Any Wounds suffered in Dragon Form are carried over into their Human form and vice versa, to a minimum of 1 Wounds."
+          ],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Celestial blade", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "ALCHEMISTS",
+          "profiles": [
+            {"name": "Grand Alchemist", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 160},
+            {"name": "Alchemist", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 65}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "An Alchemist is a Level 1 Wizard. A Grand Alchemist is a Level 3 Wizard. They use the Lore of Metal.",
+          "special-rules": ["Mastery of the Elemental Winds", "Will of the Dragons", "Yin"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May be mounted on a Warhorse", "cost": 15},
+            {"text": "An Alchemist may take Magic Items up to a total of 50 points"},
+            {"text": "A Grand Alchemist may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "ASTROMANCERS",
+          "profiles": [
+            {"name": "Supreme Astromancer", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 160},
+            {"name": "Astromancer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 65}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "An Astromancer is a Level 1 Wizard. A Supreme Astromancer is a Level 3 Wizard. They use the Lore of Heavens.",
+          "special-rules": ["Mastery of the Elemental Winds", "Will of the Dragons", "Yang"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take light armour", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Wu Xing War Compass (Supreme Astromancer, only replacing the Apprentice Astromancer)", "cost": 120}
+              ]
+            },
+            {"text": "An Astromancer may take Magic Items up to a total of 50 points"},
+            {"text": "A Supreme Astromancer may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "GATE MASTERS",
+          "profiles": [
+            {"name": "Gate Master", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 70},
+            {"name": "Gate Keeper", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 45}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Will of the Dragons", "Yin/Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Bastion's Defenders",
+              "body": [
+                "If a unit that is joined by a Gate Master gets charged in the flank or rear, they cannot be Disrupted, enemy units do not gain flank or rear bonuses against them, they do not lose Parry and can make supporting attacks in all directions."
+              ]
+            },
+            {
+              "rule": "Harmony of Stone & Steel",
+              "body": [
+                "A Gate Master and any unit they join gain the Disciplined special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Polearm", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbow", "cost": 4},
+                {"text": "Longbow", "cost": 6},
+                {"text": "Crossbow", "cost": 7},
+                {"text": "Repeater crossbow", "cost": 6}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be mounted on a Warhorse", "cost": 15},
+            {"text": "One Gate Keeper may carry the Battle Standard", "cost": 25},
+            {"text": "A Gate Keeper may take Magic Items up to a total of 50 points"},
+            {"text": "A Gate Master may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MAGISTRATES",
+          "profiles": [
+            {"name": "Lord Magistrate", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 3, "i": 4, "a": 2, "ld": 9, "points": 85},
+            {"name": "Magistrate", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 8, "points": 50}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Inspiring Presence (6)", "Will of the Dragons", "Yin/Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Tactician:"}, " Unless the Magistrate is fleeing, one friendly Human unit with the Yin and/or Yang special rule within 12\" may be given one of the following bonuses at the start of each of your turns by passing a Leadership test. Each bonus lasts until the start of your next turn. A unit can only benefit from one of these bonuses at a time."],
+                  "items": [
+                    [{"strong": "Inspired Assault:"}, " The unit gains the Devastating Charge special rule."],
+                    [{"strong": "Inspired Defence:"}, " Enemy units charging this unit to the front lose all their charge bonuses."],
+                    [{"strong": "Inspired Marksmanship:"}, " The unit ignores all negative shooting modifiers not caused by spells or magic items."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take dragon fire bombs", "cost": 10},
+            {"text": "May take light armour", "cost": 3},
+            {
+              "text": "May be mounted on one of the following",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Sky Lantern (replacing one of the crew)", "cost": 85}
+              ]
+            },
+            {"text": "A Magistrate may take Magic Items up to a total of 50 points"},
+            {"text": "A Lord Magistrate may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "BLADEMASTER",
+          "profiles": [
+            {"name": "Blademaster", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 120}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Dodge (5+)", "Killing Blow", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Duellist",
+              "body": [
+                "A Blademaster must always attempt to issue and accept challenges. While fighting in a challenge, they may re-roll all failed rolls To Hit and To Wound."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Celestial blade", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take light armour", "cost": 2},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Blademaster may never be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "WARHORSE",
+          "profiles": [
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "JADE LONGMA",
+          "profiles": [
+            {"name": "Jade Longma", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "25x50, 30x60, 40x40, 40x60",
+          "special-rules": ["Fear", "Fly (9)", "Impale", "Natural Armour (6+)"]
+        },
+        {
+          "name": "GREAT SPIRIT LONGMA",
+          "profiles": [
+            {"name": "Great Spirit Longma", "m": 8, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x75 or 60x100",
+          "special-rules": ["Fear", "Fly (9)", "Impale", "Natural Armour (5+)"]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "PEASANT MILITIA",
+          "profiles": [
+            {"name": "Peasant Militiaman", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 2}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable", "Will of the Dragons", "Yang"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Pikes", "cost": 2, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May take shields (unless armed with pikes)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Peasant Militiaman to a Leader", "cost": 5},
+            {"text": "May upgrade one Peasant Militiaman to a Musician", "cost": 5},
+            {"text": "May upgrade one Peasant Militiaman to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "PEASANT BOWMEN",
+          "profiles": [
+            {"name": "Peasant Bowmen", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 4}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shortbow"],
+          "special-rules": ["Expendable", "Will of the Dragons", "Yin"],
+          "options": [
+            {
+              "text": "May replace bows with one of the following:",
+              "choices": [
+                {"text": "Repeater crossbows", "cost": 1, "per": "model"},
+                {"text": "Longbows", "cost": 2, "per": "model"},
+                {"text": "Crossbows", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Peasant Bowmen to a Leader", "cost": 5},
+            {"text": "May upgrade one Peasant Bowmen to a Musician", "cost": 5},
+            {"text": "May upgrade one Peasant Bowmen to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "PEASANT HORSEMEN",
+          "profiles": [
+            {"name": "Peasant Horseman", "m": 4, "ws": 2, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 9},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable", "Fast Cavalry", "Will of the Dragons", "Yin/Yang"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light lances", "cost": 1, "per": "model"},
+                {"text": "Shortbows", "cost": 1, "per": "model"},
+                {"text": "Crossbows", "cost": 2, "per": "model"},
+                {"text": "Javelins", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless armed with shortbows or crossbows)", "cost": 0.5, "per": "model"},
+            {"text": "May take light armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Peasant Horseman to a Leader", "cost": 5},
+            {"text": "May upgrade one Peasant Horseman to a Musician", "cost": 5},
+            {"text": "May upgrade one Peasant Horseman to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "JADE WARRIORS",
+          "profiles": [
+            {"name": "Jade Warrior", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 3.5}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Will of the Dragons", "Yang"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Pikes", "cost": 2, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May take shields (unless they have pikes)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Jade Warrior to a Leader", "cost": 5},
+            {"text": "May upgrade one Jade Warrior to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Jade Warrior to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "JADE BOWMEN",
+          "profiles": [
+            {"name": "Jade Bowman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 6}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shortbow", "light armour"],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "options": [
+            {
+              "text": "May replace shortbows with one of the following:",
+              "choices": [
+                {"text": "Repeater crossbows", "cost": 1, "per": "model"},
+                {"text": "Longbows", "cost": 2, "per": "model"},
+                {"text": "Crossbows", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Jade Bowman to a Leader", "cost": 5},
+            {"text": "May upgrade one Jade Bowman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Jade Bowman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "JADE HORSEMEN",
+          "profiles": [
+            {"name": "Jade Horseman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 11},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Fast Cavalry", "Will of the Dragons", "Yin/Yang"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shortbows", "cost": 1, "per": "model"},
+                {"text": "Crossbows", "cost": 2, "per": "model"},
+                {"text": "Light lances & shields", "cost": 2, "per": "model"},
+                {"text": "Flails", "cost": 2, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Three-eyed guns", "cost": 5, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May take barding", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Jade Horseman to a Leader", "cost": 5},
+            {"text": "May upgrade one Jade Horseman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Jade Horseman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "IRON HAIL GUNNERS",
+          "profiles": [
+            {"name": "Iron Hail Gunner", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "blunderbuss", "light armour"],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "options": [
+            {
+              "text": "May replace blunderbusses with one of the following:",
+              "choices": [
+                {"text": "Handguns", "cost": 0},
+                {"text": "Three-eyed guns", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Iron Hail Gunner to a Leader", "cost": 5},
+            {"text": "May upgrade one Iron Hail Gunner to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Iron Hail Gunner to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HILL TRIBESMEN",
+          "profiles": [
+            {"name": "Hill Tribesman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 2.5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable", "Independent"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Spears", "cost": 1, "per": "model"},
+                {"text": "Javelins", "cost": 2, "per": "model"},
+                {"text": "Shortbows", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless they have two hand weapon or shortbows)", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Hill Tribesman to a Leader", "cost": 5},
+            {"text": "May upgrade one Hill Tribesman to a Musician", "cost": 5},
+            {"text": "May upgrade one Hill Tribesman to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "MONKEY WARRIORS",
+          "profiles": [
+            {"name": "Monkey Warrior", "m": 5, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 6, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Beastman"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Dodge (6+)", "Expendable", "Forest Strider", "Independent", "Obstacle Strider", "Skirmishers"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Blowpipes", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Monkey Warrior to a Leader", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "CELESTIAL DRAGON GUARD",
+          "profiles": [
+            {"name": "Celestial Dragon Guard", "m": 4, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Polearm", "medium armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Dragon Crossbow:"}, " Dragon crossbows have the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "16/24\"",
+                "strength": "3",
+                "special-rules": ["Multiple Shots (2)", "Rapid Fire"]
+              }
+            }
+          ],
+          "special-rules": ["Stubborn", "Will of the Dragons", "Yin/Yang"],
+          "options": [
+            {
+              "text": "May replace polearms with one of the following:",
+              "choices": [
+                {"text": "Great weapons", "cost": 1, "per": "model"},
+                {"text": "Dragon crossbows", "cost": 4, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (if armed with polearms)", "cost": 1, "per": "model"},
+            {"text": "May take heavy armour", "cost": 1.5, "per": "model"},
+            {"text": "May upgrade one Celestial Dragon Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Celestial Dragon Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Celestial Dragon Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "CELESTIAL DRAGON LANCERS",
+          "profiles": [
+            {"name": "Celestial Dragon Lancer", "m": 4, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 18},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light lance", "medium armour", "shield", "barding"],
+          "equipment-body": [
+            {
+              "rule": "Fire Lance",
+              "body": [
+                "A Fire Lance may be used in the first round of combat as an additional Strength 4 Attack with the Armour Piercing (1) and Flaming Attacks special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Stubborn", "Will of the Dragons", "Yang"],
+          "options": [
+            {
+              "text": "May replace light lances & shields with one of the following:",
+              "choices": [
+                {"text": "Polearms", "cost": 0},
+                {"text": "Flails", "cost": 0}
+              ]
+            },
+            {"text": "May take fire lances (if armed with light lances)", "cost": 2, "per": "model"},
+            {"text": "May take heavy armour", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Celestial Dragon Lancer to a Leader", "cost": 5},
+            {"text": "May upgrade one Celestial Dragon Lancer to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Celestial Dragon Lancer to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "CELESTIAL DRAGON MONKS",
+          "profiles": [
+            {"name": "Celestial Dragon Monk", "m": 5, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 1, "i": 5, "a": 2, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Dodge (6+)", "Immunity (Psychology)", "Skirmishers", "Strider", "Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Martial Arts Fighting Styles:"}, " At the start of each round of combat in which a Dragon Monk fights, they must choose one of the following Fighting Styles to perform. They may not use the same Fighting Style in two consecutive turns of the same combat engagement."],
+                  "items": [
+                    [{"strong": "Black Tiger:"}, " The Dragon Monks gain +1 Attack."],
+                    [{"strong": "White Crane:"}, " The Dragon Monks gain the Always Strikes First special rule."],
+                    [{"strong": "Fanged Snake:"}, " The Dragon Monks gain the Killing Blow special rule."],
+                    [{"strong": "Great Dragon:"}, " The Dragon Monks gain +1 Strength."],
+                    [{"strong": "Praying Mantis:"}, " The Dragon Monks gain the Dodge (5+) special rule."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May take one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1.5, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Celestial Dragon Monk to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "CRANE GUNNERS",
+          "profiles": [
+            {"name": "Crane Gunner", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 3, "a": 2, "ld": 7, "points": 15}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x40 or 25x50",
+          "equipment": ["Hand weapon", "crane gun", "light armour", "tower shield"],
+          "equipment-body": [
+            {
+              "rule": "Tower Shield",
+              "body": [
+                "Tower Shields add +3 to the model's armour save against missile attacks to its front."
+              ]
+            }
+          ],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "options": [
+            {"text": "May upgrade to medium armour", "cost": 2, "per": "model"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "Crane Gunners have a Unit Strength of 2."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GRENADIERS",
+          "profiles": [
+            {"name": "Grenadier", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 9}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "grenades", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Sky Rockets:"}, " Sky rockets have the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "3",
+                "special-rules": ["Flaming Attacks", "Multiple Shots (D6)", "Ponderous"]
+              }
+            }
+          ],
+          "special-rules": ["Skirmishers", "Will of the Dragons", "Yin"],
+          "options": [
+            {"text": "May replace gunpowder bombs with sky rockets", "cost": 2, "per": "model"},
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Grenadier to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "FLAMETHROWER",
+          "profiles": [
+            {"name": "Flamethrower", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 2, "ld": 7, "points": 20}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x40 or 25x50",
+          "equipment": ["Hand weapon", "flamethrower", "medium armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Flamethrower:"}, " Flamethrowers are fire throwers with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "n/a",
+                "strength": "3",
+                "special-rules": ["Cumbersome", "Flaming Attacks"]
+              }
+            }
+          ],
+          "special-rules": ["Weapon Team", "Will of the Dragons", "Yin"],
+          "notes": [
+            {
+              "list": [
+                "You may take 1-2 Flamethrowers as a single Special choice."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WAR CHARIOT",
+          "profiles": [
+            {"name": "War Chariot", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 70},
+            {"name": "Crew", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 1, "max": 3},
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "2 Crew (Human)",
+          "drawn-by": "2 Warhorses (Animal)",
+          "base-size": "50x100 or 100x100",
+          "equipment": ["Light lance", "bow", "light armour"],
+          "special-rules": ["Will of the Dragons", "Yin & Yang"],
+          "options": [
+            {"text": "May replace light lances with polearms", "cost": 5, "per": "model"},
+            {"text": "May replace bows with crossbows", "cost": 5, "per": "model"},
+            {"text": "May take medium armour", "cost": 8, "per": "model"},
+            {"text": "May take scythes", "cost": 5, "per": "model"},
+            {"text": "May take up to two additional Crew", "cost": 6, "per": "Crew"},
+            {"text": "May take two additional Warhorses", "cost": 6},
+            {"text": "May upgrade one War Chariot to a standard bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "SKY LANTERN",
+          "profiles": [
+            {"name": "Sky Lantern", "m": "-", "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 90},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 5+"]
+          },
+          "crew": "5 Crew (Human)",
+          "base-size": "100x100",
+          "equipment": ["Hand weapon", "crane gun", "light armour"],
+          "special-rules": ["Fly (6)", "Will of the Dragons", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Heavenly Beacon",
+              "body": [
+                "Friendly units within 12\" of this model gain +1 Leadership when making Rally tests."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Sky Bombs:"}, " During the Remaining Moves sub-phase, models with this upgrade may drop a bomb unless they are fleeing or have declared a charge that turn. To make a bombing run, select one unengaged enemy unit that the Sky-junk moved over in that turn and place the large round template anywhere over the target unit; it scatters D3\". If a natural 1 is rolled, use the Bomb Misfire chart below. Sky bombs have the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "n/a",
+                "strength": "4(6)",
+                "special-rules": ["Multiple Wounds (D3)"]
+              }
+            },
+            {"chart-label": "BOMB MISFIRE TABLE"},
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Premature Detonation: The Sky Lantern suffers a Strength 6 hit with the and Multiple Wounds (D3)\nspecial rule."],
+                ["2-3", "Jammed Release. Centre the 3\" template over the Sky Lantern before scattering it and resolving\ndamage as normal."],
+                ["4-6", "Dud. Only the model under the template's central hole is hit, suffering a single Strength 4 hit."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace crane guns with blunderbusses & gunpowder bombs", "cost": 0},
+            {"text": "May take sky bombs", "cost": 15}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Sky Lantern has a Line of Sight value of 10."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MERCENARY OGRES",
+          "profiles": [
+            {"name": "Ogre", "m": 6, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 7, "points": 27}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Ogre"]
+          },
+          "base-size": "40x40",
+          "equipment": ["Hand weapons", "light armour"],
+          "special-rules": ["Independent", "Natural Armour (6+)"],
+          "special-rules-body": [
+            {
+              "rule": "Ogre Charge",
+              "body": [
+                "Each model with this special rule that successfully charges an enemy has the Impact Hits (1) special rule. Models with this special rule that are part of a unit with ranks add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bucklers", "cost": 3, "per": "model"},
+                {"text": "Additional hand weapons", "cost": 3, "per": "model"},
+                {"text": "Great weapons", "cost": 9, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 6, "per": "model"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Ogre to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "TEMPLE DOGS",
+          "compact": true,
+          "profiles": [
+            {"name": "Temple Dog", "m": 7, "ws": 4, "bs": 0, "s": 4, "t": 5, "w": 2, "i": 3, "a": 2, "ld": 7, "points": 25}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Animated Construct", "Fear", "Impact Hits (1)", "Unstable"]
+        },
+        {
+          "name": "TERRACOTTA WARRIORS",
+          "profiles": [
+            {"name": "Terracotta Warrior", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": 3}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Animated Construct", "Unstable"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Shortbows", "cost": 1, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Crossbows", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless armed with bows or crossbows)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Terracotta Warrior to a Leader", "cost": 5},
+            {"text": "May upgrade one Terracotta Warrior to a Musician", "cost": 5},
+            {"text": "May upgrade one Terracotta Warrior to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "ONYX CROWMEN",
+          "profiles": [
+            {"name": "Onyx Crowman", "m": 4, "ws": 4, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 2, "ld": 7, "points": 16}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Elemental"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable", "Fear", "Fly (10)", "Magical Attacks", "Scouts", "Yin", "Unstable"],
+          "special-rules-body": [
+            {
+              "rule": "Eyes of the Empress",
+              "body": [
+                "A unit of Onyx Crowmen with Line of Sight of any enemy unit within 12\" may choose to force the opponent to reveal all magic items and Hidden units they might have."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one Onyx Crowman to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "STORMHURLER CROSSBOW",
+          "profiles": [
+            {"name": "Stormhurler Crossbow", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 40},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Stormhurler Crossbow), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "repeater bolt thrower"],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 1, "per": "Crew"},
+                {"text": "Medium armour", "cost": 2, "per": "Crew"}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DRAGON CANNON",
+          "profiles": [
+            {"name": "Dragon Cannon", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 85},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Dragon Cannon), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "cannon"],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 1, "per": "Crew"},
+                {"text": "Medium armour", "cost": 2, "per": "Crew"}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FIRE RAIN ROCKET",
+          "profiles": [
+            {"name": "Fire Rain Rocket", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 85},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Ogre Loader", "m": 6, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 or 60x100 (Fire Rain Rocket), 20x20 or 25x25 (Crew), 40x40 (Ogre Loader)",
+          "equipment": ["Hand weapon", "rocket launcher", "bastion rocket"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Bastion Rocket:"}, " Instead of firing normally, a Fire Rain Rocket may fire a bastion rocket. Bastion rockets are rocket launchers that do not fire indirectly by default, and uses the small template with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-48\"",
+                "strength": "4(8)",
+                "special-rules": ["Flaming Attacks", "Multiple Wounds (D3)"]
+              }
+            }
+          ],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "upgrades": [
+            {
+              "rule": "Ogre Loader",
+              "body": [
+                "An Ogre Loader has the Fear and Natural Armour (6+) special rule. In addition, it increases the Unit Strength of the war machine by 3 rather than 1 and gives it Line of Sight (2)."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May have an Ogre Loader", "cost": 20},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 1, "per": "Crew"},
+                {"text": "Medium armour", "cost": 2, "per": "Crew"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "LONGMA RIDERS",
+          "profiles": [
+            {"name": "Longma Rider", "m": 4, "ws": 5, "bs": 4, "s": 4, "t": 3, "w": 1, "i": 5, "a": 2, "ld": 8, "points": 48},
+            {"name": "Longma", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Longma (Chimeric)",
+          "base-size": "25x50, 30x60, 40x40, 40x60",
+          "equipment": ["Light lance", "medium armour", "shield"],
+          "special-rules": ["Celestial Forged Armour", "Fear", "Fly (9)", "Impale", "Natural Armour (6+)", "Stubborn", "Will of the Dragons", "Yang"],
+          "options": [
+            {"text": "May replace light lances & shields with polearms", "cost": 0},
+            {"text": "May take heavy armour", "cost": 4, "per": "model"},
+            {"text": "May take barding", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Longma Rider to a Leader", "cost": 5},
+            {"text": "May upgrade one Longma Rider to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Longma Rider to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "GRAND CANNON",
+          "profiles": [
+            {"name": "Grand Cannon", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 125},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Ogre Loader", "m": 6, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 or 60x100 (Grand Cannon), 20x20 or 25x25 (Crew), 40x40 (Ogre Loader)",
+          "equipment": ["Hand weapon", "great cannon"],
+          "special-rules": ["Will of the Dragons", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Flaming Ammunition",
+              "body": [
+                "All shots from a Grand Cannon have the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Thunderous Impact",
+              "body": [
+                "Place the small round template with the centre where the cannon ball lands before the bounce. All models touched by the template that are not struck by the cannon ball suffer a Strength 3 Hit."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Ogre Loader",
+              "body": [
+                "An Ogre Loader has the Fear and Natural Armour (6+) special rule. In addition, it increases the Unit Strength of the war machine by 3 rather than 1 and gives it Line of Sight (2)."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May have an Ogre Loader", "cost": 20},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 1, "per": "Crew"},
+                {"text": "Medium armour", "cost": 2, "per": "Crew"}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ZHANGU WAR DRUM",
+          "profiles": [
+            {"name": "Zhangu War Drum", "m": 7, "ws": "-", "bs": "-", "s": 4, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 120},
+            {"name": "Crew", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+", "Human"]
+          },
+          "crew": "2 Crew (Human)",
+          "drawn-by": "2 Warhorses (Equine)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Icon of the Great Cities:"}, " All friendly units within 12\" of one or more Zhangu War Drums gain +1 to their Leadership."],
+                {
+                  "text": [{"strong": "War Drum:"}, " At the start of each of your shooting phases, the Zhangu War Drum may choose one of the following:"],
+                  "items": [
+                    [{"strong": "Disdain of the Dragon Emperor:"}, " All friendly units within 12\" of one or more Zhangu War Drums gain the Fight in Extra Ranks (1) and Immunity (Psychology) special rules until the start of your next Shooting phase."],
+                    [{"strong": "Bastion of the Great Cities:"}, " All friendly units within 12\" of one or more Zhangu War Drums gain +1 to their armour saves until the start of your next Shooting phase."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take medium armour", "cost": 10}
+          ]
+        },
+        {
+          "name": "WU XING WAR COMPASS",
+          "profiles": [
+            {"name": "Wu Xing War Compass", "m": 7, "ws": "-", "bs": "-", "s": 4, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 125},
+            {"name": "Apprentice Astromancer", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 6+"]
+          },
+          "crew": "1 Apprentice Astromancer (Human)",
+          "drawn-by": "4 Warhorses (Equine)",
+          "base-size": "100x100",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Nexus of Elemental Winds:"}, " Arcane Item. A Wu Xing War Compass can cast the following Bound Spells (Level 4, cast on 15+):"],
+                  "items": [
+                    [{"strong": "Celestial Comet: "}, {"emph": "Celestial Comet"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the small round template. Any models under the template suffer a Strength 5 Hit. The model under the hole suffers Multiple Wounds (D6)."],
+                    [{"strong": "Celestial Lightning: "}, {"emph": "Celestial Lightning"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". It causes a 2D6 Strength 5 hits that have the Lightning Attacks special rule."]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SKY-JUNK",
+          "profiles": [
+            {"name": "Sky-junk", "m": "-", "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 7, "i": "-", "a": "-", "ld": "-", "points": 150},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 4+", "Human"]
+          },
+          "crew": "5 Crew (Human)",
+          "base-size": "100x150",
+          "equipment": ["Hand weapon", "crane guns", "rocket salvo", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Rocket Salvo:"}, " Rocket salvo uses the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24\"",
+                "strength": "5",
+                "special-rules": ["Flaming Attacks", "Multiple Shots (5)", "Rapid Fire"]
+              }
+            }
+          ],
+          "special-rules": ["Fly (6)", "Heavenly Beacon (see Sky Lantern)", "Sky Bombs (see Sky Lantern)", "Will of the Dragons", "Yin"],
+          "options": [
+            {"text": "May replace crane guns with blunderbusses & gunpowder bombs", "cost": 0}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Sky-junk has a Line of Sight value of 10."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CELESTIAL LION",
+          "compact": true,
+          "profiles": [
+            {"name": "Celestial Lion", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 7, "points": 145}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Feline-avian"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Fly (8)", "Mighty Blow (1)", "Natural Armour (6+)", "Yang"]
+        },
+        {
+          "name": "GREAT MOON BIRD",
+          "profiles": [
+            {"name": "Great Moon Bird", "m": 2, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 7, "points": 140}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Avian"]
+          },
+          "base-size": "50x50 or 50x75",
+          "special-rules": ["Fly (9)", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Moon Flare",
+              "body": [
+                "If a Great Moon Bird moves over an enemy unit in the Remaining Moves sub-phase, that unit suffer D6 Strength 3 hits. In addition, it suffers -2 to its Movement until the start of your next turn."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TERRACOTTA SENTINEL",
+          "profiles": [
+            {"name": "Terracotta Sentinel", "m": 6, "ws": 4, "bs": 0, "s": 6, "t": 7, "w": 6, "i": 1, "a": 5, "ld": 10, "points": 235}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "50x75, 60x100 or 100x150",
+          "equipment": ["Polearm", "heavy armour"],
+          "special-rules": ["Animated Construct", "Regeneration (6+)", "Unstable", "Yang"],
+          "upgrades": [
+            {
+              "rule": "Granite Sentinel",
+              "body": [
+                "The Sentinel gains +1 armour and the Immunity (Multiple Wounds) special rule."
+              ]
+            },
+            {
+              "rule": "Jade Sentinel",
+              "body": [
+                ["The Sentinel gains the ", {"emph": "Earthblood"}, " spell from the Lore of Life as a Bound Spell."]
+              ]
+            },
+            {
+              "rule": "Obsidian Sentinel",
+              "body": [
+                "The Sentinel gains the Magic Resistance (2) special rule. In addition, enemy Wizards within 12\" suffer a -1 casting penalty."
+              ]
+            },
+            {
+              "rule": "Warpstone Sentinel",
+              "body": [
+                "The Sentinel gains the Magical Attacks special rule, and models in base contact with one or more Warpstone Sentinels suffer -1 to their Toughness (to a minimum of 1)."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Jade Sentinel", "cost": 10},
+                {"text": "Obsidian Sentinel", "cost": 20},
+                {"text": "Warpstone Sentinel", "cost": 20},
+                {"text": "Granite Sentinel", "cost": 25}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GUARDIAN LION",
+          "profiles": [
+            {"name": "Guardian Lion", "m": 7, "ws": 4, "bs": 0, "s": 6, "t": 7, "w": 6, "i": 1, "a": 5, "ld": 10, "points": 240}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "50x100",
+          "special-rules": ["Animated Construct", "Impact Hits (D6)", "Unstable"],
+          "special-rules-body": [
+            {
+              "rule": "Jade Lion",
+              "body": [
+                ["Jade Lions have the Yang special rule and generate one Power Dice to your power pool each Magic Phase. In addition, they know the ", {"emph": "Dragon's Breath"}, " spell from the Lore of Yang as a Bound Spell."]
+              ]
+            },
+            {
+              "rule": "Jet Lion",
+              "body": [
+                ["Jet Lions have the Yin special rule and generate one Dispel Dice to your power pool each Magic Phase. In addition, they know the ", {"emph": "Missile Mirror"}, " spell from the Lore of Yin as a Bound Spell."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Each Guardian Lion must either be a Jade Lion or Jet Lion."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "MIAO YING",
+          "subtitle": "The Storm Dragon, Master of the Storm Winds, Supreme Matriarch of Nan-Gau",
+          "profiles": [
+            {"name": "Human Form", "m": 4, "ws": 7, "bs": 4, "s": 5, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 525},
+            {"name": "Dragon Form", "m": 6, "ws": 7, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 10, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "40x40 or 50x50 (Miao Ying), 50x100, 60x100 or 100x150 (Dragon Form)",
+          "equipment": ["Hand weapon", "light armour"],
+          "magic": "Miao Ying is a Level 4 Wizard who uses spells from the Lore of Life. In addition, she may also replace any number of spells from those lores with spells from the Lore of Yin. In addition, she knows the following spells:",
+          "magic-body": [
+            {
+              "list": [
+                [{"strong": "Wrath of the Storm:"}, " Level 2, cast on 7+. ", {"emph": "Wrath of the Storm"}, " is an ", {"strong": "augment"}, " spell with a range of 24\". The target unit gains the Immunity (Psychology) and Magical Attacks special rules until the start of your next Magic phase."],
+                [{"strong": "The Storm Dragon's Fury:"}, " Level 3, cast on 10+. ", {"emph": "The Storm Dragon's Fury"}, " is a ", {"strong": "magic missile"}, " with a range of 24\" that causes 2D3 Strength 5 Hits with the Lightning Attacks special rule."]
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Storm Wind Coronal",
+              "body": [
+                "Magic Armour. The Storm Wind Coronal gives the wearer a 6+ armour save, +1 Power dice each Magic phase and a Magical Ward (5+)."
+              ]
+            },
+            {
+              "rule": "Vambraces of Yin",
+              "body": [
+                "Talisman. All enemy attacks against the bearer suffer -1 to their Strength."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Hatred (Daemons of Chaos, Warriors of Chaos)", "Mastery of the Elemental Winds", "Stubborn", "Transformation of the Dragon (see Dragon Descendant)", "Will of the Dragons", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Disdain of the Dragons",
+              "body": [
+                "All enemy units in base contact with Miao Ying suffer -1 to their Weapon Skill."
+              ]
+            },
+            {
+              "rule": "Eye of the Storm",
+              "body": [
+                "While in Dragon Form, Miao Ying gains the Lightning Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Supreme Matriarch of Nan-Gau",
+              "body": [
+                "Miao Ying must always be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ZHAO MING",
+          "subtitle": "The Iron Dragon, Lord of Shang-Yang",
+          "profiles": [
+            {"name": "Human Form", "m": 4, "ws": 7, "bs": 4, "s": 5, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 480},
+            {"name": "Dragon Form", "m": 6, "ws": 7, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 10, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25 (Zhao Ming), 50x100, 60x100 or 100x150 (Dragon Form)",
+          "equipment": ["Hand weapon", "light armour"],
+          "magic": "Zhao Ming is a Level 4 Wizard who uses spells from Lore of Metal. In addition, he may also replace any number of spells from those lores with spells from the Lore of Yang. In addition, he knows the following spell:",
+          "magic-body": [
+            {
+              "list": [
+                [{"strong": "Master of Alchemy:"}, " Level 1, cast on 6+. ", {"emph": "Master of Alchemy"}, " is an ", {"strong": "augment"}, " spell with a range of 24\". The target unit gains the Armour Piercing (1) and Magical Attacks special rules until the start of your next Magic phase."]
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "Horns of Shang-Yang",
+              "body": [
+                "Magic Armour. The Horns of Shang-Yang gives the wearer a 6+ armour save and the Magic Resistance (2) special rule."
+              ]
+            },
+            {
+              "rule": "The Burning Vambraces",
+              "body": [
+                "Talisman. The Burning Vambraces gives the wearer +1 Toughness."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Mastery of the Elemental Winds", "Transformation of the Dragon (see Dragon Descendant)", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Hardened Scale:"}, " While in Dragon Form, Zhao Ming may re-roll failed armour saves."],
+                [{"strong": "Lord of Shang-Yang:"}, " Zhao Ming must always be the Army General."],
+                [{"strong": "Warding Iron:"}, " Zhao Ming and any unit joined by him gains a Magical Ward (6+)."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "YUAN BO",
+          "subtitle": "The Jade Dragon, Master of the Meteor Winds, Lord of the Jade Court",
+          "profiles": [
+            {"name": "Human Form", "m": 4, "ws": 7, "bs": 4, "s": 5, "t": 5, "w": 3, "i": 7, "a": 5, "ld": 10, "points": 455},
+            {"name": "Dragon Form", "m": 6, "ws": 7, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 10, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25 (Yuan Bo), 50x100, 60x100 or 100x150 (Dragon Form)",
+          "magic": "Yuan Bo is a Level 4 Wizard who uses spells from the Lore of Heavens and the Lore of Light. In addition, he may also replace any number of spells from those lores with spells from the Lore of Yin and/or Yang.",
+          "magic-items": [
+            {
+              "rule": "The Dragon's Fang",
+              "body": [
+                "Magic Weapon. The Dragon's Fang gives the wielder +1 Strength and the Armour Piercing (2) special rule."
+              ]
+            },
+            {
+              "rule": "Armour of the Dragon's Gaze",
+              "body": [
+                "Magic Armour. Light armour. The Armour of the Dragon's Gaze gives the wearer a Magical Ward (6+). In addition, all friendly units within 6\" gain the Immunity (Psychology) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Mastery of the Elemental Winds", "Transformation of the Dragon (see Dragon Descendant)", "Will of the Dragons", "Yin & Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Emperor's Executioner:"}, " While fighting in a challenge, Yuan Bo gains the Heroic Killing Blow special rule."],
+                [{"strong": "Lord of the Jade Court:"}, " Yuan Bo must always be the Army General."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LUI YUN",
+          "subtitle": "Lord of War",
+          "profiles": [
+            {"name": "Liu Yun", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "Fierce Dragon",
+              "body": [
+                "Magic Weapon. Light lance/spear. Fierce Dragon adds +1 Strength to the wielder's Attacks. Instead of attacking normally, they may make a special attack; if this attack hits, resolve it in the same manner as a hit from a Bolt Thrower."
+              ]
+            },
+            {
+              "rule": "Dragon Scale Armour",
+              "body": [
+                "Magic Armour. Heavy armour. The Dragon Scale Armour gives wearer +1 Toughness, and any successful To Wound rolls against them must be re-rolled."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Grand General",
+              "body": [
+                "All friendly units with the Yin or Yang special rules within 12\" of Liu Yun have the Disciplined special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse", "cost": 15}
+          ]
+        },
+        {
+          "name": "HUA GONGZHU",
+          "subtitle": "General of the Army of the Lady",
+          "profiles": [
+            {"name": "Hua Gongzhu", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 175}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Medium armour"],
+          "magic-items": [
+            {
+              "rule": "Blade of the Two Moons",
+              "body": [
+                "Magic Weapon. Celestial blade. This weapon gives Hua Gongzhu the Parry (6+) special rule. For each successful Parry she makes, she may make a single attack back against the model that struck the blow."
+              ]
+            },
+            {
+              "rule": "Amulet of the Emperor's Favour",
+              "body": [
+                "Enchanted Item. This Amulet causes the bearer and any unit they join to count their Unit Strength as double its actual value for all purposes."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Beloved General",
+              "body": [
+                "All friendly models with the Yin or Yang special rule within 12\" of Hua Gongzhu may re- roll failed Panic tests and Rally tests."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse", "cost": 15}
+          ]
+        },
+        {
+          "name": "GUAN FEI",
+          "subtitle": "Captain of the Celestial Dragon Guard",
+          "profiles": [
+            {"name": "Guan Fei", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 130}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Medium armour"],
+          "magic-items": [
+            {
+              "rule": "Green Dragon Glaive",
+              "body": [
+                "Magic Weapon. Polearm. Each successful Hit in close combat is multiplied into D3 Hits, and all attacks have the Armour Piercing (1) special rule. In addition, he gains the Parry (5+) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Celestial Forged Armour", "Stubborn", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Captain of the Celestial Dragon Guard",
+              "body": [
+                "Guan Fei must be accompanied by a unit of Celestial Dragon Guard or Celestial Dragon Lancers, and he may not leave this unit. He and his unit have the Cold-blooded special rule when taking Break tests."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse", "cost": 15}
+          ]
+        },
+        {
+          "name": "TIAN SHI",
+          "subtitle": "Master of the Heavens, Sage of the Stars",
+          "profiles": [
+            {"name": "Tian Shi", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 335}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "Tian Shi is a Level 4 Wizard who uses spells from the Lore of Heavens.",
+          "magic-items": [
+            {
+              "rule": "Staff of Overwhelming Thunder",
+              "body": [
+                ["Arcane Item. The bearer of the Staff of Overwhelming Thunder may re-roll the number of Hits caused by ", {"emph": "Urannon's Thunderbolt"}, " and ", {"emph": "Chain Lightning"}, "."]
+              ]
+            },
+            {
+              "rule": "Celestial Robe",
+              "body": [
+                "Arcane Item. The Celestial Robe generates D3 Power Dice in the Magic Phase. Once per battle, the bearer may elect to cast a single spell automatically without any Power dice at its lowest power level. After this ability is used however, the Robe has no further effect and will not generate any additional Power dice for the remainder of the battle."
+              ]
+            }
+          ],
+          "special-rules": ["Loremaster (Lore of Heavens)", "Mastery of the Elemental Winds", "Will of the Dragons", "Yang"],
+          "special-rules-body": [
+            {
+              "rule": "Master of the Heavens",
+              "body": [
+                "Tian Shi may re-roll one Power dice on each casting attempt."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Wu Xing War Compass (replacing the Apprentice Astromancer)", "cost": 120}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ZHUGE YI",
+          "subtitle": "Master of Tactics",
+          "profiles": [
+            {"name": "Zhuge Yi", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 3, "i": 4, "a": 2, "ld": 9, "points": 210}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Lotus Needle:"}, " Magic Weapon. This weapon has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24\"",
+                "strength": "3",
+                "special-rules": ["Multiple Shots (2)", "Poisoned Attacks", "Rapid Fire"]
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Phoenix Feather Fan:"}, " Talisman. At the beginning of the Close Combat phase, select one enemy model in base contact with Zhuge Li. This model loses 1 Attack and is subject to the Always Strikes Last special rule for the duration of the turn."],
+                [{"strong": "Guqin of Everlasting Repose:"}, " Enchanted Item. The Guqin may be played in the Shooting phase. When it is played, one unengaged enemy unit within 12\" must pass a Psychology test, or they will fall into a deep sleep and may do nothing for their entire next turn."]
+              ]
+            }
+          ],
+          "special-rules": ["Inspiring Presence (6)", "Tactician (see Lord Magistrate)", "Will of the Dragons", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Grand Strategist",
+              "body": [
+                "Zhuge Yi's Tactician special rule has a range of 18\". In addition, he may use all three bonuses in each of your turns."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Sky Lantern (replacing one of the crew)", "cost": 85}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHENG LONG",
+          "subtitle": "Grand Master of the Celestial Dragon Monks",
+          "profiles": [
+            {"name": "Cheng Long", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 4, "w": 2, "i": 6, "a": 4, "ld": 9, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Dodge (5+)", "Immunity (Psychology)", "Strider", "Yang"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Supreme Martial Arts Fighting Styles:"}, " At the start of each round of combat in which Cheng Long fights, he must choose one of the following Fighting Styles to perform. He may not use the same Fighting Style in two consecutive turns of the same combat engagement."],
+                  "items": [
+                    [{"strong": "Black Tiger:"}, " Cheng Long gains +D3 Attacks."],
+                    [{"strong": "White Crane:"}, " Cheng Long gains the Always Strikes First special rule and +1 To Hit in close combat."],
+                    [{"strong": "Fanged Snake:"}, " Cheng Long gains the Heroic Killing Blow special rule."],
+                    [{"strong": "Great Dragon:"}, " Cheng Long gains +2 Strength."],
+                    [{"strong": "Praying Mantis:"}, " Cheng Long gains the Dodge (3+) special rule."]
+                  ]
+                },
+                [{"strong": "Fiery Breath:"}, " Cheng Long has a Strength 3 Breath Weapon with the Flaming Attacks special rule."],
+                [{"strong": "Grandmaster:"}, " A unit of Celestial Dragon Monks joined by Cheng Long becomes Stubborn as long as he remains with it. However, he must always accept challenges when possible, and may not be the Army General."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SAYTANG THE WATCHER",
+          "subtitle": "Sentinel of the Heavens",
+          "profiles": [
+            {"name": "Saytang the Watcher", "m": 6, "ws": 4, "bs": 4, "s": 6, "t": 6, "w": 6, "i": 1, "a": 5, "ld": 10, "points": 295}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "Animated Construct"]
+          },
+          "base-size": "50x50 or 50x75",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Wind Bow:"}, " Magic Weapon. Bolt thrower. This weapon has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "32/48\"",
+                "strength": "6",
+                "special-rules": ["Ignores Armour Saves", "Multiple Wounds (D3)"]
+              }
+            }
+          ],
+          "special-rules": ["Animated Construct", "Loner", "Fly (7)", "Regeneration (6+)", "Unstable", "Yin"],
+          "special-rules-body": [
+            {
+              "rule": "Master of the Stone Legions",
+              "body": [
+                "Saytang and any friendly Animated Constructs within 12\" gain a Magical Ward (6+) and suffer 1 Wound less from Unstable than normal."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "THE MONKEY KING",
+          "subtitle": "The Great Trickster",
+          "profiles": [
+            {"name": "The Monkey King", "m": 5, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 155}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Beastman"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "Ideal Golden-bound Cudgel",
+              "body": [
+                "Magic Weapon. The Ideal Golden-Bound Cudgel gives the Monkey King +2 Strength. In addition, models attacking him in close combat suffer -1 To Hit."
+              ]
+            }
+          ],
+          "special-rules": ["Dodge (6+)", "Independent", "Martial Arts Fighting Styles (see Celestial Dragon Monks)", "Strider"],
+          "special-rules-body": [
+            {
+              "rule": "Trickster",
+              "body": [
+                "The Monkey King may never be the Army General, and he may only join units of Monkey Warriors. In addition, enemies within charge distance of him counts as being subject to the Berserk Rage part of the Frenzy special rule, unless they have the Immunity (Psychology) special rule (not including Frenzied models)."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop"
+      ]
+    },
+    {
+      "head": "Additional Material:",
+      "lines": [
+        "Stefan Wolf",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3972 @@
+{
+  "meta": {
+    "slug": "empire",
+    "army": "The Empire",
+    "version": "1.0",
+    "align": "order",
+    "cover": "covers/empire.png",
+    "based-on": "3.1"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in an Empire army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Empire units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "STATE TROOPS",
+          "body": [
+            ["If an enemy unit declares a charge against a State Troop unit, and that unit chooses Hold or Stand & Shoot as a charge reaction, then all non-fleeing and unengaged State Troop units within 3\" can make either a ", {"strong": "Support Fire"}, " or a ", {"strong": "Support Charge"}, " action by passing a Leadership test (which can be re-rolled if the unit has a Leader). If the charged State Troops unit does not get a charge reaction for any reason, then the other State Troops units within range cannot make a Support Fire or a Support Charge action."],
+            "Additionally, a State Troop unit can only declare one Support Fire action, one Stand and Shoot reaction or one Support Charge action per turn.",
+            {
+              "list": [
+                [{"strong": "Support Fire:"}, " A State Troop unit can only declare a Support Fire action if at least one model in the unit is armed with a missile weapon and the range between the charging unit and the charged State Troops unit is greater than the charging unit's Movement characteristic."]
+              ]
+            },
+            "If a Support Fire action is declared, the unit makes an immediate, out of sequence shooting attack, resolved as if it had just declared a Stand & Shoot charge reaction against the charging unit. All unsaved Wounds from the units' Stand & Shoot charge reaction and/or Support Fire actions, are combined when determining if the charging unit is required to take a Heavy Casualties Panic test.",
+            {
+              "list": [
+                [{"strong": "Support Charge:"}, " A State Troop unit can declare a Support Charge against an enemy unit's unengaged arc, after your opponent has moved all of their charging units, as long as one or more enemy units has successfully completed a charge against the charged State Troop unit. If a Support Charge action is declared, the unit makes an out of sequence move that is resolved as it had just declared a charge against the charging unit. The enemy does not get to make any charge reactions against a Support Charge, but otherwise all the normal charging rules and bonuses apply."]
+              ]
+            },
+            {"diagram": "/assets/figures/empire/img-0198.svg", "fraction": 0.463}
+          ]
+        },
+        {
+          "name": "CAVALRY HAMMER",
+          "body": [
+            {
+              "weapon": {
+                "range": "Combat",
+                "strength": "+1",
+                "special-rules": ["Armour Piercing (1)", "Requires Two Hands"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GRENADE LAUNCHING BLUNDERBUSS",
+          "body": [
+            {
+              "weapon": {
+                "range": "9/18\"",
+                "strength": "4",
+                "special-rules": ["Armour Piercing (1)"]
+              }
+            },
+            "Each Hit from a grenade launching blunderbuss is multiplied into D6 Hits."
+          ]
+        },
+        {
+          "name": "HOCHLAND LONG RIFLE",
+          "body": [
+            {
+              "weapon": {
+                "range": "18/36\"",
+                "strength": "5",
+                "special-rules": ["Move or Fire", "Sniper"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPEATER HANDGUN",
+          "body": [
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (3)", "Ponderous", "Rapid Fire"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPEATER PISTOL",
+          "body": [
+            {
+              "weapon": {
+                "range": "6/12\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (3)", "Quick Shot", "Rapid Fire"]
+              }
+            },
+            {"note": "A repeater pistol can be used in combination with a regular pistol as a brace of pistols, in which case they fire Multiple Shots (4), but do not have Rapid Fire."}
+          ]
+        },
+        {
+          "name": "FULL PLATE",
+          "body": [
+            "Models with heavy armor only. The model gains a +1 modifier to their armour save."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "special-rules",
+      "title": "THE CULT OF ULRIC",
+      "intro": [
+        "You may choose to field your army as the Cult of Ulric. If you do, your Army General must have the Crush the Weak special rule. A Cult of Ulric army may not take magic items marked \"Sigmarite only\" or include Sisters of Sigmar. The following special rules apply to the Cult of Ulric:"
+      ],
+      "rules": [
+        {
+          "name": "CRUSH THE WEAK",
+          "body": [
+            "Models with this special rule have the Hatred special rule against enemy models with a lower Weapon Skill, Strength, Toughness or Leadership characteristic than they have."
+          ]
+        },
+        {
+          "name": "WHITE WOLF CLOAK",
+          "body": [
+            "White Wolf Cloaks give the wearer the Natural Armour (6+) special rule against missile attacks."
+          ]
+        },
+        {
+          "name": "PRIESTS OF ULRIC",
+          "body": [
+            "High Priests/Warrior Priests of Ulric replace Arch Lectors/Warrior Priests of Sigmar. High Priests/Warrior Priests of Ulric follow all the rules for Arch Lectors/Warrior Priests of Sigmar with the following exceptions:",
+            {
+              "list": [
+                "High Priests/Warrior Priests of Ulric have the Crush the Weak and White Wolf Cloak special rules.",
+                {
+                  "text": [{"strong": "Battle Prayers of Ulric:"}, " Battle Prayers of Ulric replace Battle Prayers of Sigmar. A model with this special rule knows the three Battle Prayers listed below. They may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the prayer is answered and take immediate effect. A friendly unit can only be under the effect of one Battle Prayer at a time."],
+                  "items": [
+                    [{"strong": "Battle Howl:"}, " The model and any unit they are with gain D6\" to their charge moves until the start of your next turn."],
+                    [{"strong": "Wrath of Winter:"}, " The model and any unit they are with gain the Multiple Wounds (2) special rule until the start of your next turn."],
+                    [{"strong": "Winter's Chill:"}, " Any unit in base contact with the model suffer a -1 to hit until the start of your next turn."]
+                  ]
+                },
+                [{"strong": "Fury of Ulric:"}, " Fury of Ulric replaces Righteous Fury. The Priest and any unit they join gain the Immunity (Psychology) special rule."]
+              ],
+              "tight": false
+            }
+          ]
+        },
+        {
+          "name": "THE WAR ALTAR OF ULRIC",
+          "body": [
+            "The War Altar of Ulric replaces the War Altar of Sigmar. The War Altar of Ulric follows all the rules for the War Altar of Sigmar, with the following exceptions:",
+            {
+              "list": [
+                [{"strong": "Icy Blast of Ulric"}, ": Icy Blast of Ulric replaces the Golden Griffon. Enchanted Item. Bound Spell (Level 3, 9+ to cast). ", {"emph": "Icy Blast of Ulric"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes D6 Strength 5 Hits. In addition, the target unit suffers -1 To Hit with missile weapons and in close combat as well as its Leadership until the start of the caster's next Magic phase. Missile weapons that do not use Ballistics Skull must roll a 4+ on a D6 before firing; if failed they may not shoot that phase."],
+                [{"strong": "The Power of Ulric:"}, " The Power of Ulric replaces the Power of Sigmar. Any Battle Prayers of Ulric cast by a model who is mounted on the War Altar of Ulric also target all friendly units within 6\"."],
+                "The Horn of Sigismund may not be taken."
+              ],
+              "tight": false
+            }
+          ]
+        },
+        {
+          "name": "WARRIORS OF ULRIC",
+          "body": [
+            "Free Company Militia may be upgraded to Warriors of Ulric for +2 points per model. They have Weapon Skill 4 and Leadership 7. Crush the Weak replaces the Militia special rule. Warriors of Ulric may take great weapons for +3 points per model. They may not take pistols, bows or crossbows. They may take a Magic Standard worth up to 25 points and ignore the limitation on the number of Free Company Militia units you may take."
+          ]
+        },
+        {
+          "name": "WINTER WOLF KNIGHTS",
+          "body": [
+            "Winter Wolves (Canine) replace Demigryphs. They have Movement 9, but may not take barding."
+          ]
+        },
+        {
+          "name": "WOLF KIN",
+          "body": [
+            "Wolf Kin replace Flagellants for +3 points per model. They have Weapon Skill 4 and Leadership 8. Crush the Weak, Skirmishers and Stubborn replace The End is Nigh!, Fanatical Zeal, Prophecy of Doom and Unbreakable. They may take great weapons for +3 points per model. They may not take flails."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "KNIGHTLY ORDERS",
+      "intro": [
+        [{"strong": "Units of Knights may be upgraded to any one of the Knightly Orders below as detailed in the army list. A Grand Master or Chapter Master may only join a unit that belongs to the same Knightly Order. You may only field one Grand Master for each Knightly Order. Grand Masters and Chapter Masters must either be armed with a hand weapon or the same equipment as the rest of their unit."}]
+      ],
+      "upgrades": [
+        {
+          "name": "REIKSGUARD KNIGHTS",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry/Infantry", "price": "1 point per model"},
+            {"who": "Monstrous Cavalry", "price": "3 points per model"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms if mounted. The models have the Stubborn special rule. However, they may not take a regular Grand Master."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF THE BLAZING SUN",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry", "price": "1 point per model"},
+            {"who": "Monstrous Cavalry", "price": "3 points per model"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms, as well as shields. Whenever a unit where the majority of models have this upgrade declare a charge, the unit being charged suffer -1 Weapon Skill and Ballistic Skill for the duration of the turn."
+          ]
+        },
+        {
+          "name": "KNIGHTS PANTHER",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry", "price": "1 point per model"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms. A unit where all models have this upgrade add an extra D3\" to their charge distance."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF THE WHITE WOLF",
+          "cost": [
+            {"who": "Characters", "price": "10 points"},
+            {"who": "Cavalry/Infantry", "price": "1 point per model"},
+            {"who": "Monstrous Cavalry", "price": "free"}
+          ],
+          "body": [
+            "Must take cavalry hammers. The models have the Crush the Weak and White Wolf Cloak special rules. Monstrous Cavalry replace polearms and shields with cavalry hammers and may only be taken in a Cult of Ulric army."
+          ]
+        },
+        {
+          "name": "BLACK GUARD OF MORR",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry/Infantry", "price": "free"}
+          ],
+          "body": [
+            "Must take polearms on foot. The models have the Fear and Independent special rules."
+          ]
+        },
+        {
+          "name": "KNIGHTS GRIFFON",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry", "price": "1 point per model"},
+            {"who": "Monstrous Cavalry", "price": "3 points per model"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms. The models gain the Disciplined special rule. In addition, they may not choose Flee as a charge reaction, refuse a challenge and ignore Swiftstride when fleeing."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF THE EVERLASTING LIGHT",
+          "cost": [
+            {"who": "Characters", "price": "10 points"},
+            {"who": "Cavalry", "price": "1 point per model"}
+          ],
+          "body": [
+            "Must take heavy lances or great weapons. The models gain the Magical Attacks special rule and may re-roll failed armour saves in close combat. However, they must re-roll successful armour saves from missile attacks and successful Dangerous Terrain tests."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF SIGMAR'S BLOOD",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry", "price": "1 point per model"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms. The models have the Inspiring Presence (6) special rule. However, they may not be upgraded to Inner Circle Knights."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF THE BLACK BEAR",
+          "cost": [
+            {"who": "Characters", "price": "free"},
+            {"who": "Cavalry", "price": "free"}
+          ],
+          "body": [
+            "Must take heavy lances or polearms. This unit always counts as having one more rank than it actually has for the purpose of determining Steadfast, and enemy units cannot claim the Outnumber bonus against it. However, it must re-roll successful Leadership tests for Marching when within 6\" of enemy units, Redirecting a Charge, Reforming from Defeat after losing a round of close combat or Restraining from Pursuit."
+          ]
+        },
+        {
+          "name": "KNIGHTS OF THE TWIN-TAILED ORB",
+          "cost": [
+            {"who": "Characters", "price": "15 points"},
+            {"who": "Cavalry", "price": "2 points per model"}
+          ],
+          "body": [
+            "The unit is armed with flails instead of heavy lances. The models have the Flaming Attacks and Frenzy special rules."
+          ]
+        },
+        {
+          "name": "KNIGHTS ENCARMINE",
+          "cost": [
+            {"who": "Characters", "price": "10 points"},
+            {"who": "Cavalry", "price": "free"}
+          ],
+          "body": [
+            "The unit is armed with two hand weapons instead of heavy lances. The models may re-roll 1's To Hit and failed Parry saves. However, they cannot gain any bonus from ranks (including Steadfast) or Disrupt enemy units."
+          ]
+        },
+        {
+          "name": "SONS OF MANANN",
+          "cost": [
+            {"who": "Characters", "price": "15 points"},
+            {"who": "Cavalry", "price": "2 points per model"}
+          ],
+          "body": [
+            "The unit is armed with polearms & shields instead of heavy lances. The models (but not their mounts) gain +1 To Hit in the first round of close combat."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Empire. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "BEAST SLAYER, THE DRAKWALD RUNEFANG",
+              "cost": 60,
+              "only": "General",
+              "body": [
+                "All hits from the Runefang wound automatically and Ignores Armour saves."
+              ]
+            },
+            {
+              "name": "DAEMONSLAYER BLADE",
+              "cost": 35,
+              "body": [
+                "Against Daemons, all attacks made with the Daemonslayer Blade gain +1 To Wound with the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "SPEAR OF THE HIEROPHANT",
+              "cost": 35,
+              "type": "Light lance/spear",
+              "body": [
+                "Against Daemons, Undead and Vampires, all attacks made with the Spear of the Hierophant gain +1 Strength and any successful Magical Ward saves must be re-rolled."
+              ]
+            },
+            {
+              "name": "SWORD OF FATE",
+              "cost": 35,
+              "body": [
+                "At the beginning of the battle, nominate one enemy Character, Monstrous Creature or Monster on the battlefield. The Sword of Fate will Wound that model on a 2+ with the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            },
+            {
+              "name": "BLADE OF SILVERED STEEL",
+              "cost": 30,
+              "body": [
+                "This weapon gives the wielder the Hatred (Undead, Vampires) special rule. In addition, no Undead or Vampires may take armour or Regeneration saves against it."
+              ]
+            },
+            {
+              "name": "VON TRICKSCHOTTE'S WONDROUS ARQUEBUS",
+              "cost": 30,
+              "type": "Hochland long rifle",
+              "body": [
+                "This weapon has the following profile:",
+                {
+                  "weapon": {
+                    "range": "18/36\"",
+                    "strength": "6",
+                    "special-rules": ["Multiple Wounds (D3)", "Ponderous", "Sniper"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "BRONZE SIGIL SWORD",
+              "cost": 25,
+              "only": "Wizard",
+              "body": [
+                "This weapon gives the wielder +1 Strength and Toughness. In addition, the wielder gains the Terror special rule against Goblins."
+              ]
+            },
+            {
+              "name": "THE MACE OF HELSTURM",
+              "cost": 25,
+              "type": "Great weapon",
+              "only": "Arch Lector",
+              "body": [
+                "The wielder of this weapon gains the Flaming Attacks special rule. In addition, each natural roll of 6 to hit causes that attack to be resolved at Strength 10 and with the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "SWORD OF SIGISMUND",
+              "cost": 25,
+              "only": "Sigmarite",
+              "body": [
+                "The Sword of Sigismund gives the wielder +1 Strength and the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "HAMMER OF JUDGEMENT",
+              "cost": 20,
+              "only": "Sigmarite",
+              "body": [
+                "Models hit by the Hammer of Judgement must take a Toughness test for every Hit suffered. If the test is failed, the Hit Wounds automatically with the Ignores Armour Saves special rule. If the test is passed, roll to Wound and take armour saves as normal."
+              ]
+            },
+            {
+              "name": "SWORD OF RIGHTEOUS STEEL",
+              "cost": 15,
+              "only": "Sigmarite",
+              "common": true,
+              "body": [
+                "The Sword of Righteous Steel makes the wielder always Hit any opponent on roll of a 2+. In addition, models Hit must re-roll successful Parry saves."
+              ]
+            },
+            {
+              "name": "PEARL DAGGERS",
+              "cost": 10,
+              "type": "Two hand weapons",
+              "body": [
+                "This weapon gives the wielder the Random Attacks (D3) special rule in addition to their normal attacks."
+              ]
+            },
+            {
+              "name": "WYRMSLAYER SWORD",
+              "cost": 10,
+              "body": [
+                "The Wyrmslayer Sword makes the wielder Wound on a 4+ or better, and ignores Natural Armour."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "THE ARMOUR OF METEORIC IRON",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                "The Armour of Meteoric Iron grants the wearer +2 armour save and the Magical Ward (6+) special rule."
+              ]
+            },
+            {
+              "name": "TWICE-BLESSED ARMOUR",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                ["This item contains a Bound Spell (Level 1, cast on 3+). This is a ", {"strong": "direct damage"}, " spell that causes 2D6 Strength 4 hits on one enemy unit in base contact with the caster."]
+              ]
+            },
+            {
+              "name": "ARMOUR OF RIGHTEOUS FURY",
+              "cost": 35,
+              "type": "Light armour",
+              "only": "Witch Hunter",
+              "body": [
+                "The wearer gains +1 Toughness and the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "THE GILDED ARMOUR",
+              "cost": 35,
+              "type": "Heavy armour",
+              "body": [
+                "Models attacking the wearer in close combat must pass a Strength test before rolling to hit for every Attack directed at the target. If the test is failed, the Attack is lost. Attacks that do not roll to Hit are unaffected."
+              ]
+            },
+            {
+              "name": "ARMOUR OF TARNUS",
+              "cost": 30,
+              "type": "Light armour",
+              "body": [
+                "The Armour of Tarnus gives the wearer the Magical Ward (5+) special rule. This item may be taken by Wizards despite them normally not being allowed to take armour."
+              ]
+            },
+            {
+              "name": "SHIELD OF THE GORGON",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                "At the start of each round of close combat, the Shield of the Gorgon causes one enemy model in base contact of your choosing to suffer a -1 penalty to their Attack characteristic for the remainder of the close combat phase."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "SHROUD OF MAGNUS",
+              "cost": 60,
+              "only": "Sigmarite",
+              "body": [
+                "This item gives the bearer the Magical Ward (5+) special rule. In addition, they and any unit they join gain the Immunity (Fear, Terror) and Magic Resistance (2) special rules."
+              ]
+            },
+            {
+              "name": "AMULET OF THRICE-BLESSED COPPER",
+              "cost": 35,
+              "body": [
+                "All enemy attacks targeting the model wearing the Amulet of Thrice-Blessed Copper suffer -1 To Wound. In addition, the bearer gains the Immunity (Poisoned Attacks) special rule."
+              ]
+            },
+            {
+              "name": "ICON OF SIGMAR",
+              "cost": 20,
+              "only": "Arch Lector",
+              "body": [
+                "The Icon of Sigmar gives its bearer +1 Toughness."
+              ]
+            },
+            {
+              "name": "JADE AMULET",
+              "cost": 20,
+              "only": "Sigmarite",
+              "common": true,
+              "body": [
+                "The Jade Amulet allows the wearer to ignore the first wounding Hit they suffer (after saves)."
+              ]
+            },
+            {
+              "name": "MANTLE OF ILLUSIONS",
+              "cost": 20,
+              "only": "Wizard with the Lore of Shadows",
+              "body": [
+                "All successful rolls To Hit against the wearer must be re-rolled."
+              ]
+            },
+            {
+              "name": "WITCH HUNTER'S WARD",
+              "cost": 20,
+              "only": "Witch Hunter",
+              "body": [
+                "This item gives the bearer and any unit they join the Magic Resistance (2) special rule. In addition, their armour save cannot be reduced below a 6+."
+              ]
+            },
+            {
+              "name": "THE CRIMSON AMULET",
+              "cost": 15,
+              "body": [
+                "The Crimson Amulet gives the wearer a Magical Ward (6+). In addition, they automatically pass any Characteristic tests they have to take."
+              ]
+            },
+            {
+              "name": "SIGIL OF SIGMAR",
+              "cost": 10,
+              "only": "Sigmarite",
+              "common": true,
+              "body": [
+                "The Sigil of Sigmar gives the bearer a 4+ invulnerable save against enemy spells."
+              ]
+            },
+            {
+              "name": "SLAYER'S HOURGLASS",
+              "cost": 10,
+              "body": [
+                "Any Monstrous Beast, Monstrous Creature or Monster (including mounts, but not riders) in base contact with the bearer of this item gains the Always Strikes Last special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "GREY WAND",
+              "cost": 40,
+              "type": "Staff",
+              "body": [
+                "The Grey Wand gives the wielder a +D3 casting bonus. Roll for each spell casting attempt."
+              ]
+            },
+            {
+              "name": "CHALICE OF FATE",
+              "cost": 35,
+              "type": "Relic",
+              "body": [
+                "The Chalice of Fate allows the Wizard to re-roll failed Channelling rolls."
+              ]
+            },
+            {
+              "name": "ROD OF POWER",
+              "cost": 30,
+              "type": "Staff",
+              "body": [
+                "At the end of each magic phase (yours and enemy's), you can save up to three unused power/dispel dice from the pool and store them in the rod. At the beginning of each successive magic phase (yours and enemy's), roll a dice. If the result is equal or higher to the number of dice stored, add them to the power/dispel dice pool, if the result is lower than the number of dice stored, they are lost."
+              ]
+            },
+            {
+              "name": "TOME OF MIDNIGHT",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains a +1 casting bonus when using the Lore of Shadow or Death. In addition, they know one more spell than normal. However, they also have the Independant special rule."
+              ]
+            },
+            {
+              "name": "SEAL OF DESTRUCTION",
+              "cost": 15,
+              "type": "Charm",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "After the bearer of the Seal of Destruction manages to successfully dispel an enemy spell, they may choose to use the Seal. If they do so, roll a D6. On a 4+, the spell cannot be used by that Wizard for the rest of the game."
+              ]
+            },
+            {
+              "name": "SHEMTEK'S GRIMOIRE",
+              "cost": 15,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any enemy Magic Phase. Roll a D3, the result is the casting penalty all enemy Wizards suffer for the duration of this Magic Phase."
+              ]
+            },
+            {
+              "name": "CRYSTAL BALL",
+              "cost": 10,
+              "type": "Relic",
+              "common": true,
+              "body": [
+                "The Crystal Ball allows the wearer to pick one enemy unit anywhere on the table at the start of each of your turns. Your opponent must reveal all Magic Items, Hidden models and the like that unit might have."
+              ]
+            },
+            {
+              "name": "TWIN-TAILED WAND",
+              "cost": 10,
+              "type": "Staff",
+              "body": [
+                "Once per turn, the bearer of this item may attempt to cast the same spell twice. However, any time they roll a miscast, they suffer a +1 modifier to the result on the Miscast table."
+              ]
+            },
+            {
+              "name": "WIZARD'S STAFF",
+              "cost": 10,
+              "type": "Staff",
+              "common": true,
+              "body": [
+                "The bearer can use one more Power dice than they are normally allowed to from their Wizard Level."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "FOZZRIK'S FOLDING FORTRESS",
+              "cost": 100,
+              "body": [
+                "After deployment zones have been agreed, but before the armies have been deployed, place a watchtower building no more than 10x10 cm in base size and a maximum of 3 floors in your deployment zone to represent the Folding Fortress. This is treated as a standard building. If you do not have a suitable building to place, you cannot use Fozzrik's Folding Fortress."
+              ]
+            },
+            {
+              "name": "VAN HORSTMANN'S SPECULUM",
+              "cost": 35,
+              "body": [
+                "When the wearer fights in a challenge, he must 'swap' the Weapon Skill, Strength, Toughness, Initiative and Attacks characteristics on his profile with his enemy (but not the enemy's mount, if he has one). So, the wearer fights with his enemy's Strength, Toughness, Initiative and Attacks whilst his enemy fights with the wearer's Strength, Toughness, Initiative and Attacks. Note that you cannot choose not to use Van Horstmann's Speculum and you must swap all of the listed characteristics for the duration of the challenge, not just some of them."
+              ]
+            },
+            {
+              "name": "ALDRED'S CASKET OF SORCERY",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                "At the start of each of your Magic phases, roll a D6. On the roll of a 4+, the bearer may remove and capture one randomly determined spell up to Level 2 (excluding Signature Spells) from an enemy Wizard within 12\". The bearer can then cast the captured spell in any of your Magic phases by releasing it from the casket just like from a Bound Spell. Any number of spells may be captured by the casket, and the bearer can successfully cast each one once, either over several magic phases or all at the same time if they prefer."
+              ]
+            },
+            {
+              "name": "DOOMFIRE RING",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["The Doomfire Ring contains the ", {"emph": "Burning Head"}, " spell from the Lore of Fire."]
+              ]
+            },
+            {
+              "name": "RANALD'S COIN",
+              "cost": 35,
+              "body": [
+                "The bearer of this item may re-roll 1's To Hit, To Wound, when taking armour saves and invulnerable saves."
+              ]
+            },
+            {
+              "name": "RING OF TAAL",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Shield of Thorns"}, " spell from the Lore of Life."]
+              ]
+            },
+            {
+              "name": "ORB OF THUNDER",
+              "cost": 35,
+              "bound": {"level": 1, "cast": "3+"},
+              "body": [
+                ["Remains in play. The Orb of Thunder contains a ", {"strong": "hex aura"}, " spell with a range of 24\". While the spell is in effect, no models within range may use their Fly special rule and must move on the ground at their normal Movement rate."]
+              ]
+            },
+            {
+              "name": "THE SILVER HORN",
+              "cost": 35,
+              "bound": {"level": 2, "cast": "7+"},
+              "body": [
+                ["The Silver Horn contains an ", {"strong": "augment aura"}, " spell with a range of 12\". All affected units gain the Immunity (Psychology) special rule until the start of your next Magic phase."]
+              ]
+            },
+            {
+              "name": "ANTLER OF THE BLUE STAG",
+              "cost": 30,
+              "body": [
+                "The bearer of this item and any unit they join gain +1 Weapon Skill and Ballistic Skill."
+              ]
+            },
+            {
+              "name": "EICHELBAUM'S SCROLL",
+              "cost": 30,
+              "only": "Witch Hunter",
+              "body": [
+                "Once per turn, when an enemy spell has been cast, the bearer can use this item instead of attempting to dispel the spell by using dispel dice. This gives them 3 free dice to attempt to dispel the spell, which cannot be combined with any other dispel dice. This may also be used to dispel spells that Remains in Play. However, if the dispel attempt fails, the scroll is destroyed and cannot be used for the remainder of the battle."
+              ]
+            },
+            {
+              "name": "HELSTURM'S STAFF",
+              "cost": 30,
+              "only": "Arch Lector",
+              "body": [
+                "The model carrying Helsturm's Staff and any unit they join gain the Cold-blooded special rule."
+              ]
+            },
+            {
+              "name": "BALESTORM ORB",
+              "cost": 25,
+              "only": "Witch Hunter",
+              "body": [
+                "Enemy Wizards within 24\" of the bearer suffer a -1 penalty to cast spell."
+              ]
+            },
+            {
+              "name": "BRAZIER OF HOLY FLAME",
+              "cost": 25,
+              "body": [
+                "The bearer of this item gains the Hold Your Ground (6) special rule."
+              ]
+            },
+            {
+              "name": "BLACK POMANDER",
+              "cost": 20,
+              "body": [
+                "Any Undead unit in base contact with the bearer of this item suffer -1 to their Weapon Skill."
+              ]
+            },
+            {
+              "name": "RING OF ST. HORST",
+              "cost": 20,
+              "only": "Sigmarite",
+              "body": [
+                "The model carrying the Ring of St. Horst and any unit they join may re-roll any failed Leadership test."
+              ]
+            },
+            {
+              "name": "RING OF VOLANS",
+              "cost": 20,
+              "one-use": true,
+              "body": [
+                "Bound Spell. At the beginning of the game, choose one spell from any of the eight Winds of Magic as if the bearer were a Level 1 Wizard. That spell is bound within the Ring of Volans and is automatically cast with a casting result equal to the normal casting value of the spell, no power dice are required."
+              ]
+            },
+            {
+              "name": "BLESSED SILVER HAMMER",
+              "cost": 15,
+              "only": "Sigmarite",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any round of close combat. All enemy models in base contact with the bearer suffer a Strength 4 Hit with the Magical Attacks special rule. This is increased to Strength 5 for Daemons, Undead and Vampires."
+              ]
+            },
+            {
+              "name": "BOOK OF UNCOMMON PRAYER",
+              "cost": 15,
+              "body": [
+                "The bearer may re-roll one dice when taking Leadership tests to use Battle Prayers of Sigmar."
+              ]
+            },
+            {
+              "name": "BOOTS OF BOVVA",
+              "cost": 15,
+              "only": "Model on foot",
+              "body": [
+                "The model wearing the Boots of Boova gains the Stomp (D3) special rule."
+              ]
+            },
+            {
+              "name": "ICON OF MAGNUS",
+              "cost": 15,
+              "only": "Sigmarite",
+              "body": [
+                "The Icon of Magnus gives the bearer and any unit they are with the Immunity (Terror) special rule."
+              ]
+            },
+            {
+              "name": "POWDERS OF THRICE-DAMNED OSSK",
+              "cost": 15,
+              "only": "Witch Hunter",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The Powders may be used immediately when an enemy Wizard miscasts. The Wizard must roll twice on the Miscast table, and you pick which result is used."
+              ]
+            },
+            {
+              "name": "RELIQUARY OF LECTOR OSTRANALD",
+              "cost": 15,
+              "only": "Sigmarite",
+              "body": [
+                "Each time the bearer's unit suffers unsaved Wounds from a spell, the first D3 unsaved Wounds are absorbed by the Reliquary and have no effect (unsaved Wounds with the Multiple Wounds special rule still only count as one)."
+              ]
+            },
+            {
+              "name": "SANCTIFIED SHARD OF LICHEBONE",
+              "cost": 15,
+              "only": "Witch Hunter",
+              "common": true,
+              "body": [
+                "No Magical Wards may be used against close combat Attacks made by the bearer."
+              ]
+            },
+            {
+              "name": "SKULL CHARM",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "At the start of the game, roll a D6 and consult the chart below to determine which effect the Skull Charm has on the wearer.",
+                {
+                  "chart": [
+                    ["D6", "Result"],
+                    ["1-2", "+1 Weapon Skill"],
+                    ["3-4", "+1 Leadership"],
+                    ["5-6", "+1 Weapon Skill & Leadership"]
+                  ]
+                },
+                {"chart-label": "SQUINTSOFFEN'S MARVELLOUS"}
+              ]
+            },
+            {
+              "name": "MAGNIFIER",
+              "cost": 10,
+              "only": "Master Engineer",
+              "body": [
+                "The bearer may re-roll failed rolls To Hit with missile weapons (excluding artillery)."
+              ]
+            },
+            {
+              "name": "VON MECKLENBURG'S ENCHANTED SHOT",
+              "cost": 10,
+              "only": "Witch Hunter with pistol(s) or handgun",
+              "common": true,
+              "body": [
+                "Any shots fired from the bearer's weapons have the Magical Attacks special rule and automatically Wounds."
+              ]
+            },
+            {
+              "name": "THE FANG OF ORSKA",
+              "cost": 5,
+              "body": [
+                "Any War Beast, Monstrous Beast, Monstrous Creature or Monster (including mounts, but not riders) attempting to strike blows against the bearer must first pass a Leadership test or automatically forfeit any attacks directed against the bearer."
+              ]
+            },
+            {
+              "name": "RING OF FORTUNE",
+              "cost": 5,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The bearer (but not their mount) of this item can re-roll all failed To Wound rolls in close combat."
+              ]
+            },
+            {
+              "name": "SHEEN OF TRUESILVER",
+              "cost": 5,
+              "body": [
+                "At the end of any close combat in which a Monstrous Infantry, Monstrous Beast, Monstrous Cavalry, Monstrous Creature or Monster model suffers one or more unsaved Wounds from the bearer's close combat attacks, it must take a Toughness test for each such Wound inflicted, and loses a Wound (with no saves allowed) for each test failed."
+              ]
+            },
+            {
+              "name": "SANCTIFIED SILVER BULLETS",
+              "cost": 5,
+              "only": "Witch Hunter with pistol(s) or handgun",
+              "common": true,
+              "body": [
+                "Any shots fired from the bearer's weapons have the Multiple Wounds (D3) special rule against Daemons, Undead and Vampires."
+              ]
+            },
+            {
+              "name": "BANNER OF THE KNIGHTS PANTHER",
+              "cost": 40,
+              "only": "Knights with the Knights Panther upgrade",
+              "body": [
+                "A unit with this standard gains the Unbreakable special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF ARCANE WARDING",
+              "cost": 20,
+              "body": [
+                "A unit with this standard gains the Magic Resistance (2) special rule."
+              ]
+            },
+            {
+              "name": "STEEL STANDARD",
+              "cost": 20,
+              "only": "Knights or Demigryph Knights",
+              "body": [
+                "A unit with this standard ignores the Movement penalties from barding."
+              ]
+            },
+            {
+              "name": "BANNER OF VALOUR",
+              "cost": 15,
+              "body": [
+                "A unit with this standard gains the Immunity (Panic) special rule."
+              ]
+            },
+            {
+              "name": "TAPESTRY OF SIGMAR'S TRIUMPH",
+              "cost": 15,
+              "only": "Sigmarite",
+              "body": [
+                "A unit with this standard may re-roll 1's To Wound in the first round of close combat."
+              ]
+            },
+            {
+              "name": "BANNER OF DUTY",
+              "cost": 5,
+              "body": [
+                "A unit with this standard automatically pass any Rally tests."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "THE IMPERIAL BANNER",
+              "cost": 55,
+              "body": [
+                "The bearer of this standard gains the Hold Your Ground (6) special rule. In addition, all friendly units within the bearers Hold Your Ground range gain the Disciplined special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF SIGISMUND",
+              "cost": 50,
+              "only": "Sigmarite",
+              "body": [
+                "A unit with this standard gains the Inspiring Presence (6) and Stubborn special rules."
+              ]
+            },
+            {
+              "name": "GRIFFON STANDARD",
+              "cost": 50,
+              "only": "Sigmarite",
+              "body": [
+                "A unit with this standard doubles any combat result bonus granted for having extra ranks. However, the unit carrying the Griffon Banner cannot pursue a fleeing enemy and must hold their ground instead."
+              ]
+            },
+            {
+              "name": "FLAG OF THE CONQUEROR",
+              "cost": 40,
+              "body": [
+                "All friendly units with the State Troops or Militia special rules within 12\" of this standard gain +1 to their Leadership."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "ULRICAN MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Cult of Ulric. These may only be taken in a Cult of Ulric army. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "STORM HAMMER",
+              "cost": 25,
+              "type": "Cavalry hammer",
+              "body": [
+                "Models Hit in the turn the wielder charges may not attack that turn."
+              ]
+            },
+            {
+              "name": "WINTER'S BITE",
+              "cost": 20,
+              "body": [
+                "On a to hit roll of 6, this weapon automatically Wounds with the Ignores Armour saves special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "ARMOUR OF THE KNIGHT ETERNAL",
+              "cost": 25,
+              "type": "Heavy armour",
+              "body": [
+                "Attacks against the wearer in close combat suffer a -1 To Hit penalty."
+              ]
+            },
+            {
+              "name": "ARMOUR OF SKOLL",
+              "cost": 25,
+              "type": "Heavy armour",
+              "body": [
+                "Attacks against the wearer in close combat suffer a -1 Strength penalty. In addition, the wearer gains Immunity (Lore of Light)."
+              ]
+            },
+            {
+              "name": "WOLF HELM OF THE TEUTOGENS",
+              "cost": 15,
+              "body": [
+                "6+ armour save. The wearer can take a Leadership test at the start of every Close Combat phase. If passed, they gain +1 Strength for the duration of that phase."
+              ]
+            },
+            {
+              "name": "HELM OF THE SKAVENSLAYER",
+              "cost": 15,
+              "body": [
+                "6+ armour save. The wearer gains the Fear special rule. Against models from a Skaven army, the wearer causes Terror instead. However, all Skaven gain the Hatred special rule while attacking the wearer."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "THE WHITE CLOAK OF ULRIC",
+              "cost": 45,
+              "body": [
+                "The wearer gains the Ice Attacks, Immunity (Flaming Attacks) and Magical Ward (5+) special rules."
+              ]
+            },
+            {
+              "name": "HEART OF MIDDENHEIM",
+              "cost": 30,
+              "body": [
+                "The bearer gains +1 Weapon Skill and the Magical Ward (5+) special rule."
+              ]
+            },
+            {
+              "name": "CLOAK OF ANRAHEIR",
+              "cost": 20,
+              "body": [
+                "The wearer gains the Magic Resistance (1) and Magical Ward (6+) special rules. All Beastmen treat the wearer as causing Fear."
+              ]
+            },
+            {
+              "name": "SHARD OF SKOLL",
+              "cost": 15,
+              "only": "Priest of Ulric",
+              "common": true,
+              "body": [
+                "The Shard adds +1 to the score of every dice rolled when making a Dispel attempt. If the Dispel attempt was successful the Shard is destroyed, but otherwise it can be used again."
+              ]
+            },
+            {
+              "name": "WOLFSHEAD EMBLEM",
+              "cost": 5,
+              "only": "Priest of Ulric",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The Wolfshead Emblem may be used when attempting to dispel an enemy spell. This adds +1 Dispel dice to the attempt."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "BANE OF THE CRAVEN",
+              "cost": 25,
+              "body": [
+                "Neither the bearer of this item nor any unit they charge may ever voluntarily flee as a charge reaction."
+              ]
+            },
+            {
+              "name": "AMBER FANG",
+              "cost": 25,
+              "only": "Priest of Ulric",
+              "body": [
+                "The bearer can use up to two Battle Prayers each turn. This overrides the normal limit of a unit not being able to be affected by two Battle Prayers at the same time."
+              ]
+            },
+            {
+              "name": "ICE DAGGER",
+              "cost": 15,
+              "only": "Priest of Ulric",
+              "common": true,
+              "body": [
+                "The bearer may add the current rank bonus of the unit they accompany to their Leadership when using Battle Prayers."
+              ]
+            },
+            {
+              "name": "HORN OF THE WHITE WOLF",
+              "cost": 15,
+              "body": [
+                "Whenever the bearer of this item declares a charge, the target must take a Panic test before choosing their charge reaction."
+              ]
+            },
+            {
+              "name": "FAUSCHLAG RING",
+              "cost": 15,
+              "body": [
+                "The wearer gains +1 to Hit in close combat."
+              ]
+            },
+            {
+              "name": "CLAW TOTEM",
+              "cost": 10,
+              "common": true,
+              "body": [
+                "The character and any unit they are with can roll one additional dice when pursuing fleeing enemies, and discard the lowest roll."
+              ]
+            },
+            {
+              "name": "FANG OF THE WINTER WOLF",
+              "cost": 10,
+              "only": "Priest of Ulric",
+              "one-use": true,
+              "common": true,
+              "body": [
+                "This item may be used at the start of any of your turns. The bearer's Battle Prayer automatically succeeds this turn."
+              ]
+            },
+            {
+              "name": "PELT OF HORROS",
+              "cost": 10,
+              "body": [
+                "The wearer may re-roll one failed to wound roll in each Close Combat phase."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "BANNER OF THE WARRIOR TRUE",
+              "cost": 30,
+              "body": [
+                "When the unit carrying this banner takes a Break test, they count as having lost the combat by D3 fewer points than they really did. If this reduces the margin of the loss to 0 or lower, they still count as having lost the combat but test on their unmodified Leadership."
+              ]
+            },
+            {
+              "name": "THE BANNER OF ULRIC",
+              "cost": 25,
+              "only": "Knights of the White Wolf, Inner Circle Knights of the White Wolf or Winter Wolf Knights",
+              "body": [
+                "The unit carrying this standard causes Fear. When charging, they cause Terror."
+              ]
+            },
+            {
+              "name": "STANDARD OF THE WHITE WOLF",
+              "cost": 25,
+              "body": [
+                "All missile fire against the unit (including magic missiles) suffers a -1 penalty to its Strength. Other types of attack, including spells that are not magic missiles, are unaffected."
+              ]
+            },
+            {
+              "name": "BANNER OF MIDDENHEIM",
+              "cost": 20,
+              "body": [
+                "The unit carrying this banner gains the Immunity (Terror) special rule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "COMMANDERS",
+          "profiles": [
+            {"name": "General", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 95},
+            {"name": "Captain", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 55}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Hold the Line",
+              "body": [
+                "If a model with this special rule is in a unit with the State Troops special rule, the unit has the Cold-blooded special rule when taking Break tests."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Pistol", "cost": 5},
+                {"text": "Longbow", "cost": 6},
+                {"text": "Crossbow", "cost": 7},
+                {"text": "Handgun", "cost": 7},
+                {"text": "Repeater pistol", "cost": 7},
+                {"text": "Repeater handgun", "cost": 9}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be upgraded with the Full Plate special rule for", "cost": 12},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon (General only)", "cost": 125},
+                {"text": "Imperial Griffon (General only)", "cost": 175}
+              ]
+            },
+            {"text": "One Captain may carry the Battle Standard", "cost": 25},
+            {"text": "A Captain may take Magic Items up to a total of 50 points"},
+            {"text": "A General may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BATTLE WIZARDS",
+          "profiles": [
+            {"name": "Battle Wizard Lord", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 160},
+            {"name": "Battle Wizard", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 65}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Battle Wizard is a Level 1 Wizard. A Battle Wizard Lord is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Death",
+                "Heavens",
+                "Fire",
+                "Light",
+                "Life",
+                "Metal",
+                "Shadow"
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Luminark of Hysh (Light Battle Wizard Lord only, replacing one of the crew)", "cost": 120},
+                {"text": "Celestial Hurricanum (Heavens Battle Wizard Lord only, replacing one of the crew)", "cost": 125},
+                {"text": "Griffon (Beast Battle Wizard Lord only)", "cost": 125},
+                {"text": "Imperial Griffon (Beast Battle Wizard Lord only)", "cost": 175}
+              ]
+            },
+            {"text": "A Battle Wizard may take Magic Items up to a total of 50 points"},
+            {"text": "A Battle Wizard Lord may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "MASTERS OF THE KNIGHTLY ORDERS",
+          "profiles": [
+            {"name": "Grand Master", "m": 4, "ws": 6, "bs": 6, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 110},
+            {"name": "Chapter Master", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Immunity (Psychology)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Master of Battle"}, ": You must include at least one unit of Knights with the same Troop Type if your army includes a character with this special rule. The character must join one of these units and may never leave it."]
+              ]
+            },
+            "If a character with this special rule joins a unit of Knights, Foot Knights or Demigryph Knights, the unit gains the Immunity (Psychology) special rule. In addition, for every character with this special rule that is included in your army, you may take one unit of Knights or Foot Knights as a Core Unit instead of a Special Unit."
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Cavalry hammer", "cost": 10},
+                {"text": "Flail", "cost": 10},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {"text": "May take heavy armour", "cost": 18},
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Demigryph", "cost": 40}
+              ]
+            },
+            {"text": "May be upgraded to a Knightly Order no points limit"},
+            {"text": "One Chapter Master may carry the Battle Standard", "cost": 25},
+            {"text": "A Chapter Master may take Magic Items up to a total of 50 points"},
+            {"text": "A Grand Master may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WARRIOR PRIESTS OF SIGMAR",
+          "profiles": [
+            {"name": "Arch Lector", "m": 4, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 130},
+            {"name": "Warrior Priest", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 90}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Magical Attacks", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Battle Prayers of Sigmar:"}, " A model with this special rule knows the three Battle Prayers listed below. Unless fleeing, they may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the prayer is answered and takes immediate effect. A friendly unit can only be under the effect of one Battle Prayer at a time."],
+                  "items": [
+                    [{"strong": "Hammer of Sigmar:"}, " The model and any unit they are with re-roll failed To Wound rolls in close combat until the start of your next turn."],
+                    [{"strong": "Shield of Faith:"}, " The model and any unit they are with gain the Magical Ward (5+) special rule in close combat until the start of your next turn."],
+                    [{"strong": "Soulfire:"}, " The model and any unit they are with gain the Flaming and Magical Attacks special rules until the start of your next turn. In addition, when cast, all enemy models in base contact with the Warrior Priest suffer a Strength 4 Hit with the Magical Attacks special rule. This is increased to Strength 5 for Daemons, Undead and Vampires."]
+                  ]
+                },
+                [{"strong": "Righteous Fury"}, ": The model and any unit they are currently in have the Hatred special rule."]
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "The War Altar of Sigmar (Arch Lector only)", "cost": 150}
+              ]
+            },
+            {"text": "A Warrior Priest may take Magic Items up to a total of 50 points"},
+            {"text": "An Arch Lector may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more than 2 Arch Lectors in your army."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WITCH HUNTERS",
+          "profiles": [
+            {"name": "Witch Hunter General", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 80},
+            {"name": "Witch Hunter Captain", "m": 4, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 35}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "pistol"],
+          "special-rules": ["Hatred (Chaos, Undead, Wizards)", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Accusation",
+              "body": [
+                "After deployment, but before the first turn begins, select a single model in your opponent's army. The Witch Hunter may re-roll all failed To Hit rolls against this model. Every hit they inflict on that model with close combat or shooting attacks also has the Killing Blow special rule. Finally, a Witch Hunter may also choose to shoot at the primary quarry as if they had the Sniper special rule."
+              ]
+            },
+            {
+              "rule": "Grim Resolve",
+              "body": [
+                "Witch Hunters, and any unit they are in, have the Immunity (Fear) special rule."
+              ]
+            },
+            {
+              "rule": "Tools of Judgement",
+              "body": [
+                "When attacking Daemons, Undead, Vampires or Wizards in close combat, a Witch Hunter has the Magical Attacks special rule and re-rolls failed rolls To Wound."
+              ]
+            },
+            {
+              "rule": "Witch Hunter Retinue",
+              "body": [
+                "For every Witch Hunter General in your army, you may upgrade one unit of Free Company Militia to a Witch Hunter Retinue for +1 point per model. The unit gains +1 Leadership, as well as the Hatred (Chaos, Undead, Wizards) and Tools of Judgement special rules."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Great weapon", "cost": 10}
+              ]
+            },
+            {"text": "May take a brace of pistols", "cost": 5},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Crossbow", "cost": 7},
+                {"text": "Handgun", "cost": 7}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May be mounted on a Warhorse", "cost": 15},
+            {"text": "A Witch Hunter Captain may take Magic Items up to a total of 50 points"},
+            {"text": "A Witch Hunter General may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more than 3 Witch Hunter Generals in your army."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MASTER ENGINEER",
+          "profiles": [
+            {"name": "Master Engineer", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 3, "a": 1, "ld": 7, "points": 45}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Pigeon Bombs:"}, " Pigeon bombs have the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24\"",
+                "strength": "4",
+                "special-rules": ["Armour Piercing (1)", "Slow to Fire"]
+              }
+            },
+            "This item can be used in addition to any other missile weapon the Master Engineer might have. When a Master Engineer declares they will be using Pigeon Bombs, nominate any enemy model within Line of Sight, roll a D6 and consult the following chart:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Oops! Centre the small round template over the Master Engineer and resolve the explosion."],
+                ["2-4", "Boom! The Pigeon Bomb has no effect this turn."],
+                ["5-6", "Huzzah! Centre the small round template over the target model and resolve the explosion."]
+              ]
+            }
+          ],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Master of Ballistics",
+              "body": [
+                "One war machine that is within 3\" of a Master Engineer can use his Ballistic Skill or re- roll one artillery dice or scatter dice during each Shooting phase. This cannot be the artillery dice that determines the distance a cannonball bounces. You must nominate which weapon, if any, will be using this special rule at the start of each Shooting phase, before any such weapons within 3\" of the Master Engineer are fired."
+              ]
+            },
+            {
+              "rule": "'Stand Back, Sir!'",
+              "body": [
+                "A Master Engineer that is within 3\" of a war machine is allowed to take a 'Look Out, Sir!' roll just as if he was within 3\" of a unit of five or more models of the same troop type as himself. If the roll is successful, the hit is instead resolved against the nearest friendly war machine."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Repeater pistol", "cost": 5},
+                {"text": "Repeater handgun", "cost": 8},
+                {"text": "Grenade launching blunderbuss", "cost": 8},
+                {"text": "Hochland long rifle", "cost": 15}
+              ]
+            },
+            {"text": "May take pigeon bombs", "cost": 15},
+            {"text": "May take light armour", "cost": 3},
+            {"text": "May be mounted on a Mechanical Steed", "cost": 20},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "WARHORSE",
+          "profiles": [
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "PEGASUS",
+          "profiles": [
+            {"name": "Pegasus", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fly (9)"],
+          "upgrades": [
+            {
+              "rule": "Iron-hard Hooves",
+              "body": [
+                "A Pegasus with this upgrade re-roils failed To Wound rolls."
+              ]
+            },
+            {
+              "rule": "Swift as the Wind",
+              "body": [
+                "A Pegasus with this upgrade re-rolls any dice results of a 1 when determining its charge range."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Iron-hard Hooves", "cost": 5},
+            {"text": "May take Swift as the Wind", "cost": 5}
+          ]
+        },
+        {
+          "name": "MECHANICAL STEED",
+          "compact": true,
+          "profiles": [
+            {"name": "Mechanical Steed", "m": 7, "ws": 1, "bs": 0, "s": 4, "t": 4, "w": 1, "i": 1, "a": 1, "ld": "-", "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Impact Hits (D3)", "Natural Armour (6+)"]
+        },
+        {
+          "name": "DEMIGRYPH",
+          "profiles": [
+            {"name": "Demigryph", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "40x60, 50x75",
+          "special-rules": ["Mighty Blow (1)"],
+          "options": [
+            {"text": "May take barding", "cost": 5}
+          ]
+        },
+        {
+          "name": "GRIFFON",
+          "profiles": [
+            {"name": "Griffon", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Fly (8)", "Natural Armour (6+)"],
+          "upgrades": [
+            {
+              "rule": "Shredding Talons",
+              "body": [
+                "The model gains the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "rule": "Swooping Strike",
+              "body": [
+                "The model gains the Devastating Charge special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Shredding Talons", "cost": 5},
+            {"text": "May take Swooping Strike", "cost": 5}
+          ]
+        },
+        {
+          "name": "IMPERIAL GRIFFON",
+          "profiles": [
+            {"name": "Imperial Griffon", "m": 6, "ws": 5, "bs": 0, "s": 6, "t": 5, "w": 5, "i": 4, "a": 4, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Fly (8)", "Natural Armour (6+)"],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Bloodroar"}, ": Enemy units must roll an additional D6, discarding the lowest result, for Leadership tests caused by this beast's Terror special rule."],
+                [{"strong": "Razorbeak"}, ": The model gains the Armour Piercing (1) special rule."],
+                [{"strong": "Shrike Talons"}, ": The model gains the Mighty Blow (1) special rule in turns it charges."],
+                [{"strong": "Two Heads"}, ": The model gains +1 Attack."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take barding", "cost": 10},
+            {"text": "May take Razorbeak", "cost": 5},
+            {"text": "May take Shrike Talons", "cost": 5},
+            {"text": "May take Bloodroar", "cost": 10},
+            {"text": "May take Two Heads", "cost": 15}
+          ]
+        },
+        {
+          "name": "WAR ALTAR OF SIGMAR",
+          "profiles": [
+            {"name": "War Altar of Sigmar", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": "-"},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "drawn-by": "2 Warhorses (Equine)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Barding"],
+          "magic-items": [
+            {
+              "rule": "The Golden Griffon",
+              "body": [
+                ["Enchanted Item. Bound spell. The Golden Griffon contains the spell ", {"emph": "Banishment"}, " from the Lore of Light."]
+              ]
+            }
+          ],
+          "special-rules": ["Magical Ward (4+)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "rule": "Holy Fervour",
+              "body": [
+                "All friendly Human units benefit from the rider's Righteous Fury special rule whilst within 6\" of the War Altar of Sigmar."
+              ]
+            },
+            {
+              "rule": "The Power of Sigmar",
+              "body": [
+                "Any Battle Prayers of Sigmar cast by a model who is mounted on the War Altar of Sigmar also target all friendly units within 6\"."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "The Horn of Sigismund",
+              "body": [
+                "Enchanted Item. The War Altar of Sigmar gains the Terror special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take the Horn of Sigismund", "cost": 25}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The War Altar of Sigmar has a Line of Sight value of 4.",
+                "You may not field more than 1 War Altar of Sigmar in your army."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "HALBERDIERS",
+          "profiles": [
+            {"name": "Halberdier", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 5}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Polearm"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {
+              "text": "May upgrade one Halberdier to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May take a pistol", "cost": 3}
+              ]
+            },
+            {"text": "May upgrade one Halberdier to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Halberdier to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SPEARMEN",
+          "profiles": [
+            {"name": "Spearman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 3.5}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Spear"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Shields", "cost": 0.5, "per": "model"},
+                {"text": "Replace spears with pikes", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {
+              "text": "May upgrade one Spearman to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May take a pistol", "cost": 3}
+              ]
+            },
+            {"text": "May upgrade one Spearman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Spearman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SWORDSMEN",
+          "profiles": [
+            {"name": "Swordsman", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 7, "points": 5}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {
+              "text": "May upgrade one Swordsman to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May take a pistol", "cost": 3}
+              ]
+            },
+            {"text": "May upgrade one Swordsman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Swordsman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HANDGUNNERS",
+          "profiles": [
+            {"name": "Handgunner", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 8}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "handgun"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {
+              "text": "May upgrade one Handgunner to a Leader",
+              "cost": 5,
+              "options": [
+                {
+                  "text": "May replace handgun with one of the following:",
+                  "choices": [
+                    {"text": "Brace of pistols", "cost": 0},
+                    {"text": "Repeater handgun", "cost": 5},
+                    {"text": "Hochland long rifle", "cost": 10}
+                  ]
+                }
+              ]
+            },
+            {"text": "May upgrade one Handgunner to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Handgunner to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "CROSSBOWMEN",
+          "profiles": [
+            {"name": "Crossbowman", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 8}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "crossbow"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Crossbowman to a Leader", "cost": 5},
+            {"text": "May upgrade one Crossbowman to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Crossbowman to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "ARCHERS",
+          "profiles": [
+            {"name": "Archer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 7}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["State Troops"],
+          "options": [
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Archer to a Leader", "cost": 5},
+            {"text": "May upgrade one Archer to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Archer to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "FREE COMPANY MILITIA",
+          "profiles": [
+            {"name": "Militia Fighter", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 2.5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Militia",
+              "body": [
+                "Models with this special rule can use the Support Fire and Support Charge actions from the State Troops special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bucklers", "cost": 0.5, "per": "model"},
+                {"text": "Additional hand weapon", "cost": 1, "per": "model"},
+                {"text": "Pistols", "cost": 3, "per": "model"},
+                {"text": "Longbows", "cost": 4, "per": "model"},
+                {"text": "Crossbows", "cost": 5, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Militia Fighter to a Leader", "cost": 5},
+            {"text": "May upgrade one Militia Fighter to a Musician", "cost": 5},
+            {"text": "May upgrade one Militia Fighter to a Standard Bearer", "cost": 10}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Free Company Militia than you have units with the State Troops special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PISTOLIERS",
+          "profiles": [
+            {"name": "Pistolier", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 17},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Brace of pistols", "medium armour"],
+          "special-rules": ["Fast Cavalry"],
+          "options": [
+            {
+              "text": "May upgrade one Pistolier to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May replace one pistol with a repeater pistol", "cost": 5}
+              ]
+            },
+            {"text": "May upgrade one Pistolier to a Musician", "cost": 5}
+          ]
+        },
+        {
+          "name": "DEMILANCERS",
+          "profiles": [
+            {"name": "Demilancer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 13},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light lance", "light armour", "shield"],
+          "special-rules": ["Fast Cavalry"],
+          "options": [
+            {"text": "May take pistols", "cost": 3, "per": "model"},
+            {"text": "May take medium armour", "cost": 1.5, "per": "model"},
+            {"text": "May upgrade one Demilancer to a Leader", "cost": 5},
+            {"text": "May upgrade one Demilancer to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Demilancer to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HUNTING HOUNDS",
+          "profiles": [
+            {"name": "Hunting Hound", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 5},
+            {"name": "Hunt Master", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 25},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Canine"]
+          },
+          "mount": "1 Warhorse (Equine)",
+          "handler": "1 Hunt Master (Human)",
+          "base-size": "25x25 or 25x50 (Hunting Hound), 25x50 (Hunt Master)",
+          "equipment": ["Light lance", "light armour (Hunt Master only)"],
+          "special-rules": ["Mixed Unit"],
+          "notes": [
+            {
+              "list": [
+                "One Hunt Master must be included for every 10 Hunting Hounds in the unit."
+              ]
+            }
+          ],
+          "order": ["unit-size", "troop-type", "handler", "mount", "base-size", "equipment", "special-rules", "notes"]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "GREATSWORDS",
+          "profiles": [
+            {"name": "Greatsword", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "light armour"],
+          "special-rules": ["State Troops", "Stubborn"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Medium armour", "cost": 1, "per": "model"},
+                {"text": "Heavy armour", "cost": 2.5, "per": "model"}
+              ]
+            },
+            {
+              "text": "May upgrade one Greatsword to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May take a pistol", "cost": 3}
+              ]
+            },
+            {"text": "May upgrade one Greatsword to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Greatsword to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "KNIGHTS",
+          "profiles": [
+            {"name": "Knight", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 18},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "heavy armour", "barding"],
+          "upgrades": [
+            {
+              "rule": "Inner Circle Knights",
+              "body": [
+                "For each character with the Master of Battle special rule in your army, you may upgrade one unit of Knights or Foot Knights to Inner Circle Knights. Inner Circle Knights gain +1 Strength and +1 Initiative. Inner Circle Knights cannot be taken as Core Units."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May replace heavy lances with one of the following:",
+              "choices": [
+                {"text": "Great weapons", "cost": 0},
+                {"text": "Cavalry hammers", "cost": 1, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (if armed with heavy lances)", "cost": 3, "per": "model"},
+            {"text": "May be upgraded to Inner Circle Knights", "cost": 2, "per": "model"},
+            {"text": "May be upgraded to a Knightly Order no points limit"},
+            {"text": "May upgrade one Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "FOOT KNIGHTS",
+          "profiles": [
+            {"name": "Knight", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour", "shield"],
+          "upgrades": [
+            {
+              "rule": "Inner Circle Knights",
+              "body": [
+                "For each character with the Master of Battle special rule in your army, you may upgrade one unit of Knights or Foot Knights to Inner Circle Knights. Inner Circle Knights gain +1 Strength and +1 Initiative. Inner Circle Knights cannot be taken as Core Units."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May replace shields with one of the following:",
+              "choices": [
+                {"text": "Polearms", "cost": 0},
+                {"text": "Cavalry hammers", "cost": 1, "per": "model"},
+                {"text": "Great weapons", "cost": 1, "per": "model"}
+              ]
+            },
+            {"text": "May be upgraded to Inner Circle Knights (see notes)", "cost": 2, "per": "model"},
+            {"text": "May be upgraded to a Knightly Order no points limit"},
+            {
+              "text": "May upgrade one Knight to a Leader",
+              "cost": 5,
+              "options": [
+                {"text": "May take a pistol", "cost": 3}
+              ]
+            },
+            {"text": "May upgrade one Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "OUTRIDERS",
+          "profiles": [
+            {"name": "Outrider", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 22},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Repeater handgun", "medium armour"],
+          "special-rules": ["Fast Cavalry"],
+          "options": [
+            {"text": "May take barding", "cost": 0},
+            {
+              "text": "May upgrade one Outrider to a Leader",
+              "cost": 5,
+              "options": [
+                {
+                  "text": "May replace repeater handgun with one of the following:",
+                  "choices": [
+                    {"text": "Brace of pistols including one repeater pistol", "cost": 0},
+                    {"text": "Grenade launching blunderbuss", "cost": 0},
+                    {"text": "Hochland long rifle", "cost": 0}
+                  ]
+                }
+              ]
+            },
+            {"text": "May upgrade one Outrider to a Musician", "cost": 5}
+          ]
+        },
+        {
+          "name": "ROADWARDENS",
+          "profiles": [
+            {"name": "Roadwarden", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 8, "points": 16},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Hand weapon", "crossbow", "light armour"],
+          "special-rules": ["Fast Cavalry", "Independent"],
+          "special-rules-body": [
+            {
+              "rule": "Expert Rider",
+              "body": [
+                "Models with this special rule may re-roll failed Dangerous Terrain tests. In addition, they ignore the Ponderous special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model"},
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Roadwarden to a Leader", "cost": 5},
+            {"text": "May upgrade one Roadwarden to a Musician", "cost": 5}
+          ]
+        },
+        {
+          "name": "HUNTSMEN",
+          "profiles": [
+            {"name": "Huntsman", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 10}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "longbow"],
+          "special-rules": ["Forest Strider", "Scouts", "Skirmishers"],
+          "options": [
+            {"text": "May upgrade one Huntsman to a Leader", "cost": 5},
+            {"text": "May upgrade one Huntsman to a Musician", "cost": 5}
+          ]
+        },
+        {
+          "name": "SISTERS OF SIGMAR",
+          "profiles": [
+            {"name": "Sister of Sigmar", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Hatred", "Immunity (Fear)", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Absolute Faith",
+              "body": [
+                "If a model with the Battle Prayers of Sigmar special rule joins this unit, that model gains +1 to their Leadership when attempting to use their Battle Prayers for every 5 Sisters of Sigmar in the unit."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Augur",
+              "body": [
+                "An Augur counts as being part of the unit's Command Group. A unit with an Augur may re-roll 1's To Hit and To Wound in close combat."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bucklers", "cost": 0.5, "per": "model"},
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Shields", "cost": 1, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Sister of Sigmar to an Augur", "cost": 15},
+            {"text": "May upgrade one Sister of Sigmar to a Leader", "cost": 5},
+            {"text": "May upgrade one Sister of Sigmar to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Sister of Sigmar to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "FLAGELLANTS",
+          "profiles": [
+            {"name": "Flagellant", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": 6}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Frenzy", "Unbreakable"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The End is Nigh!"}, " If a unit of Flagellants is in base contact with an enemy unit at the start of any Close Combat phase, the Flagellants may immediately sacrifice D3 Wounds worth of models. Casualties inflicted in this way do not count towards combat resolution. The remaining Flagellants in the unit immediately gain one of the special rules listed below for the duration of the close combat phase, depending on the number of models removed."]
+              ]
+            },
+            {
+              "chart": [
+                ["Models removed", "Result"],
+                ["1", "Fanatical Fury: The Flagellants re-rolls all failed rolls To Hit."],
+                ["2", "Strength of the Penitent: The Flagellants re-rolls all failed rolls To Hit and To Wound."],
+                ["3", "Insensible to Pain: The Flagellants gains +1 Toughness, and re-rolls all failed rolls To\nHit and To Wound."]
+              ]
+            },
+            {
+              "list": [
+                [{"strong": "Fanatical Zeal:"}, " Arch Lectors and Warrior Priests of Sigmar may join units of Flagellants despite being them being Unbreakable. If they do so, they also become Unbreakable as long as there are any Flagellants remaining."],
+                [{"strong": "Prophecy of Doom:"}, " Friendly units within 6\" of Flagellants suffer -1 to their Leadership, except other Flagellants, Arch Lectors, Warrior Priests, Witch Hunters and Sisters of Sigmar."]
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Flails", "cost": 2, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Flagellant to a Leader", "cost": 5},
+            {"text": "May upgrade one Flagellant to a Musician", "cost": 5},
+            {"text": "May upgrade one Flagellant to a Standard Bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "DWARFS",
+          "profiles": [
+            {"name": "Dwarf", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Hatred (Orcs, Goblins, Skaven)", "Independent", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Relentless",
+              "body": [
+                "Units entirely composed of models with this special rule do not need to pass a Leadership test in order to march, regardless of the proximity of enemy units."
+              ]
+            },
+            {
+              "rule": "Resolute",
+              "body": [
+                "When taking Break tests, models with this special rule count as having lost the combat with 1 point fewer than they actually have."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Polearms", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"},
+                {"text": "Crossbows", "cost": 5, "per": "model"},
+                {"text": "Handguns", "cost": 5, "per": "model"}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (if armed with hand weapons, spears or polearms)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Dwarf to a Leader", "cost": 5},
+            {"text": "May upgrade one Dwarf to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Dwarf to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HALFLINGS",
+          "profiles": [
+            {"name": "Halfling", "m": 4, "ws": 2, "bs": 4, "s": 2, "t": 2, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 3}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Halfling"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Independent"],
+          "special-rules-body": [
+            {
+              "rule": "Duck & Weave",
+              "body": [
+                "Enemies attacking models with this special rule suffer -1 To Hit in close combat."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Shortbows", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless armed with shortbows)", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Halfling to a Leader", "cost": 5},
+            {"text": "May upgrade one Halfling to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Halfling to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "OGRES",
+          "profiles": [
+            {"name": "Ogre", "m": 6, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 7, "points": 25}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Ogre"]
+          },
+          "base-size": "40x40",
+          "equipment": ["Hand weapons"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Ogre Pistol:"}, " Ogre pistols use the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "5",
+                "special-rules": ["Quick Shot"]
+              }
+            },
+            "In close combat, an Ogre pistol counts as an additional hand weapon that does not give the model the Parry special rule.",
+            {
+              "list": [
+                [{"strong": "Ogre Handgun:"}, " Ogre handguns use the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "18/36\"",
+                "strength": "6",
+                "special-rules": ["Ponderous"]
+              }
+            }
+          ],
+          "special-rules": ["Independent", "Natural Armour (6+)"],
+          "special-rules-body": [
+            {
+              "rule": "Ogre Charge",
+              "body": [
+                "Each model with this special rule that successfully charges an enemy has the Impact Hits (1) special rule. Models with this special rule that are part of a unit with ranks add their current Rank Bonus to the Strength of the Impact Hits they inflict. In addition, they count as having one more rank than their actual number for the purpose of determining Steadfast in any turn that they charge."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bucklers", "cost": 3, "per": "model"},
+                {"text": "Polearms", "cost": 6, "per": "model"},
+                {"text": "Ogre handguns", "cost": 6, "per": "model"},
+                {"text": "Ogre pistols", "cost": 6, "per": "model"},
+                {"text": "Great weapons", "cost": 9, "per": "model"}
+              ]
+            },
+            {"text": "May take light armour", "cost": 3, "per": "model"},
+            {"text": "May upgrade one Ogre to a Leader", "cost": 5},
+            {"text": "May upgrade one Ogre to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Ogre to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "GREAT CANNON",
+          "profiles": [
+            {"name": "Great Cannon", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Great Cannon), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "great cannon"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Great Cannon:"}, " A Great Cannon is a cannon that uses the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/72\"",
+                "strength": "10",
+                "special-rules": ["Cumbersome", "Multiple Wounds (D6)"]
+              }
+            }
+          ],
+          "options": [
+            {"text": "May take an additional crew", "cost": 5}
+          ]
+        },
+        {
+          "name": "MORTAR",
+          "profiles": [
+            {"name": "Mortar", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Mortar), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "mortar"],
+          "options": [
+            {"text": "May take an additional crew", "cost": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "DEMIGRYPH KNIGHTS",
+          "profiles": [
+            {"name": "Inner Circle Knight", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 8, "points": 50},
+            {"name": "Demigryph", "m": 8, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Human"]
+          },
+          "mount": "Demigryph (Chimeric)",
+          "base-size": "40x60 or 50x75",
+          "equipment": ["Polearm", "heavy armour", "shield"],
+          "special-rules": ["Mighty Blow (1) (Demigryph only)"],
+          "options": [
+            {"text": "May be upgraded to a Knightly Order no points limit"},
+            {"text": "May replace polearms with heavy lances", "cost": 6, "per": "model"},
+            {"text": "May take barding", "cost": 6, "per": "model"},
+            {"text": "May upgrade one Inner Circle Knight to a Leader", "cost": 5},
+            {"text": "May upgrade one Inner Circle Knight to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Inner Circle Knight to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HELBLASTER VOLLEY GUN",
+          "profiles": [
+            {"name": "Helblaster Volley Gun", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Helblaster Volley Gun), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "Helblaster volley gun"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Helblaster Volley Gun:"}, " A Helblaster volley gun is an organ gun that uses the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "5",
+                "special-rules": ["Cumbersome", "Multiple Shots (Artillery Dice+D6)", "Rapid Fire"]
+              }
+            },
+            "The Helblaster may fire up to three times in each of your Shooting phases. Roll one dice at a time.",
+            "If a Misfire is rolled, roll immediately on the Black Powder War Machine Misfire chart before rolling the next Artillery dice.",
+            "If a May not Shoot result is rolled, this only applies to the current Artillery dice rolled.",
+            "If a Malfunction result is rolled, this only applies to the current and the next Artillery dice rolled (if this is the third Artillery dice rolled this turn, the first Artillery dice the next turn is wasted).",
+            "If a Destroyed! result is rolled, all previous Artillery dice shots this turn are still resolved before the war machine is removed. After all Artillery dice are rolled, resolve the number of shots as normal."
+          ],
+          "options": [
+            {"text": "May take an additional crew", "cost": 5}
+          ]
+        },
+        {
+          "name": "HELSTORM ROCKET BATTERY",
+          "profiles": [
+            {"name": "Helstorm Rocket Battery", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Human)",
+          "base-size": "50x75 (Helstorm Rocket Battery), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "helstorm rocket battery"],
+          "equipment-body": [
+            {
+              "rule": "Helstorm Rocket Battery",
+              "body": [
+                "A Helstorm Rocket Battery is a rocket launcher that scatter 3 templates from its target position rather than 1. When scattering any templates after the first, only the scatter dice is rolled; the result from the artillery dice first rolled applies to all shots fired that turn. In addition, all shots made with a Helstorm counts as being fired indirectly."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional crew", "cost": 5}
+          ]
+        },
+        {
+          "name": "WAR WAGON",
+          "profiles": [
+            {"name": "War Wagon", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 4+"]
+          },
+          "crew": "6 (Human)",
+          "drawn-by": "2 Warhorses (Equine)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Ball & chain", "blunderbuss", "Hochland long rifle", "hook halberd", "man catcher", "repeater handgun", "barding"],
+          "equipment-body": [
+            {
+              "rule": "Ball & Chain",
+              "body": [
+                "Flail. Each successful Hit with a ball & chain is multiplied into D3 Hits."
+              ]
+            },
+            {
+              "rule": "Hook Halberd",
+              "body": [
+                "Polearm. Against Cavalry and Monstrous Cavalry, attacks made with a hook halberd gains +1 To Hit."
+              ]
+            },
+            {
+              "rule": "Man Catcher",
+              "body": [
+                "A model armed with a man catcher has the Killing Blow special rule."
+              ]
+            }
+          ],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Mixed Weaponry",
+              "body": [
+                "Unless they are armed with handguns or a mortar, the crew of a War Wagon are each equipped with one of the following experimental weapons: ball & chain, blunderbuss, Hochland long rifle, hook halberd, man catcher, repeater handgun. You may not take multiples of the same weapon. Unlike other units, each crew model may choose to allocate their missile attack at a different target if they wish."
+              ]
+            },
+            {
+              "rule": "Stable Platform",
+              "body": [
+                "The crew ignore the Ponderous special rule of any weapon they carry."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Replace all weapons with handguns", "cost": 10},
+                {"text": "Replace 3 crew and all weapons with a Mortar", "cost": 40}
+              ]
+            },
+            {"text": "May take light armour", "cost": 15},
+            {"text": "May take two additional crew (if armed with handguns)", "cost": 12}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A War Wagon has a Unit Strength of 8 and Line of Sight value of 4.",
+                "You may take 1-2 War Wagons a single Rare choice."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LUMINARK OF HYSH",
+          "profiles": [
+            {"name": "Luminark of Hysh", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 120},
+            {"name": "Acolyte", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "2 Acolytes (Human)",
+          "drawn-by": "2 Warhorses (Equine)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Hand weapon", "barding"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Aura of Protection",
+              "body": [
+                "The Luminark of Hysh and all friendly units within 6\" gain the Magical Ward (6+) special rule."
+              ]
+            },
+            {
+              "rule": "Locus of Hysh",
+              "body": [
+                "For each friendly Luminark of Hysh on the battlefield at the start of the enemy magic phase, add 1 dice to your dispel pool."
+              ]
+            },
+            {
+              "rule": "Solheim's Bolt of Illumination",
+              "body": [
+                ["Arcane Item. Bound Spell (Level 4, cast on 11+). ", {"emph": "Solheim's Bolt of Illumination"}, " is a ", {"strong": "magic missile"}, " with a range of 36\". It causes a Strength 8 hit that has the Multiple Wounds (D3) and Flaming Attacks special rules, and penetrates ranks in the same manner as a shot from a bolt thrower. Armour saves are not permitted against Wounds caused by ", {"emph": "Solheim's Bolt of Illumination."}, " If the target is a Daemon, Undead or Vampire, all failed To Wound rolls caused by this spell are re-rolled."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Luminark of Hysh has a Line of Sight value of 4."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CELESTIAL HURRICANUM",
+          "profiles": [
+            {"name": "Celestial Hurricanum", "m": 7, "ws": "-", "bs": "-", "s": 5, "t": 5, "w": 5, "i": "-", "a": "-", "ld": "-", "points": 125},
+            {"name": "Acolyte", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""},
+            {"name": "Warhorse", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "2 Acolytes (Human)",
+          "drawn-by": "2 Warhorses (Equine)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Hand weapon", "barding"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Locus of Azyr:"}, " For each friendly Celestial Hurricanum on the battlefield at the start of your magic phase, add 1 dice to your power pool."],
+                [{"strong": "Portents of Battle:"}, " The Hurricanum and all friendly units within 6\" re-roll 1's when rolling to Hit."],
+                [{"strong": "Storm of Shemtek:"}, " Arcane Item. Bound Spell (Level 4, cast on 10+). ", {"emph": "Storm of Shemtek"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 24\" that uses the small round template. After resolving its placement, roll a D6 and consult the table below to see what effect it has. If the template hits a unit with the Fly special rule, it suffers D6 Strength 4 hits, in addition to any other effects (even if a Sudden Downpour is summoned)."]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Sudden Downpour: No effect."],
+                ["2", "Iceshard Tempest: All models hit by the template suffer a Strength 2 hit with the Ice Attacks special\nrule. In addition, they suffer a -1 modifier to all To Hit rolls (both shooting and close combat) until\nthe start of the caster's next Magic phase. Shooting attacks that do not use Ballistic Skill are\nunaffected."],
+                ["3", "Raging Tornado: If a target unit lies beneath the template's central hole and is not engaged in close\ncombat, roll a scatter dice and rotate the unit so that it is facing that direction (if a hit is rolled, the\ncasting player chooses the direction). If, by rotating the unit, it would come within of another unit or\nimpassable terrain, simply stop rotating the unit as soon as it moves to within 1\"."],
+                ["4-5", "Lightning Strike: The model under the template's central hole suffers a Strength 6 hit. Other models\nhit by the template suffer a Strength 3 hit. This is a Lightning Attack."],
+                ["6", "Meteor Strike: The model under the template's central hole suffers a Strength 6 hit with the Multiple\nWounds (D6) Special rule. All other models hit by the template suffer a Strength 4 hit."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Celestial Hurricanum has a Line of Sight value of 4."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "STEAM TANK",
+          "profiles": [
+            {"name": "Steam Tank", "m": "*", "ws": "-", "bs": "-", "s": 6, "t": 7, "w": 10, "i": "-", "a": "-", "ld": "-", "points": 250},
+            {"name": "Engineer Commander", "m": "-", "ws": 3, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 3, "a": 1, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 2+"]
+          },
+          "crew": "1 Engineer Commander (Human)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Hand weapon", "repeater pistol", "steam cannon", "steam gun"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Steam Cannon:"}, " A steam cannon is a cannon. The steam cannon's maximum range is dependent on how many Steam Points (see Steam Engine below) that are expended. If you choose not to expend any Steam Points in the steam cannon, or if the Steam Tank is in base contact with an enemy unit, you cannot fire it that turn."]
+              ]
+            },
+            "If you expend a single Steam Point, the steam cannon can fire with a maximum range of 12\". For each additional Steam Point you expend, the maximum range of the steam cannon is increased by 12\" (to a maximum of 36\").",
+            "If the first artillery dice rolls a misfire, the steam cannon does not fire and the Steam Tank immediately loses D3 Wounds which Ignores Armour Saves. The steam cannon cannot fire grapeshot.",
+            {
+              "list": [
+                [{"strong": "Steam Gun:"}, " The steam gun is a Breath Weapon attack that can be fired every turn. The steam gun's Strength is dependent on how many Steam Points (see Steam Engine below) that are expended. If you choose not to expend any Steam Points in the Steam Gun, you cannot fire it that turn."]
+              ]
+            },
+            "If you expend a single Steam Point, the Steam Gun has Strength 2 Breath Weapon with the Armour Piercing (1) special rule, which uses the Engineer Commander's Initiative. The Strength of the Breath Weapon is increased by 1 (to a maximum of 4) for each additional Steam Point expended in the Steam Gun."
+          ],
+          "special-rules": ["Immunity (Poisoned Attacks)", "Obstacle Strider", "Terror", "Unbreakable"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Steam Engine:"}, " At the start of each turn, declare how many Steam Points your Steam Tank is generating – this can be any number between 0 and 6. After you have generated your Steam Points (if any), roll an artillery dice. If the result is greater than the Steam Tank's current number of Wounds, or if you roll a misfire, roll a D6 and then, for each Steam Point the Steam Tank currently has, add 1 to the result and consult the Steam Boiler Mishap chart below."]
+              ]
+            },
+            "You can expend Steam Points in two ways: through the Steam Engine, or Steam Weapons. Any Steam Points left unused at the end of each turn are lost.",
+            "The more Steam Points you expend in the Steam Engine, the further the Steam Tank moves in the Movement phase. Declare how many Steam Points you will expend in the Steam Engine before you attempt to move it. If you choose not to expend any Steam Points in the Steam Engine, the Steam Tank's Movement will be 0 that turn and it cannot move at all in the Movement phase. For each Steam Point you chose to expend (to a maximum of 3), the Steam Tank's Movement increases by 4\". It gains +D6 Movement when charging rather than 2D6. If the charge fails, it moves D3\" for every Steam Point used.",
+            "If the Steam Tank is in close combat with an enemy unit to its front, it can expend Steam Points in the Steam Engine to inflict D3 Stomps like a Monster on that unit for each Steam Point expended in this way (to a maximum of 3D3).",
+            "If the Steam Tank chooses to overrun or pursue a fleeing enemy, it moves D3\" for every Steam Point expended in the close combat phase this round. It otherwise automatically restrains.",
+            {"chart-label": "STEAM BOILER MISHAP CHART"},
+            {
+              "chart": [
+                ["Steam Points", "Result"],
+                ["1-4", "Minor Leak: The Steam Tank immediately loses 1 Steam Point."],
+                ["5-6", "Valve Locked: The Steam Tank cannot expend Steam Points in the Steam Engine this\nturn."],
+                ["7-8", "Emergency Vent: The Steam Tank immediately loses D3 Steam Points. Any unit in base\ncontact immediately suffers 2D6 Strength 2 hits, distributed as from shooting (roll for each\nunit)."],
+                ["9-10", "Dangerous Overpressure: Roll a D3. The Steam Tank immediately gains a number of\nSteam Points and loses a number of Wounds equal to the result."],
+                ["11-12", "Kaboom: All units within 6\" of the Steam Tank (friend or foe) immediately suffer 2D6\nStrength 4 hits, distributed as from shooting (roll for each unit). After resolving any\ndamage, the Steam Tank is removed as a casualty."]
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Implacable:"}, " The Implacable replaces the steam cannon and steam gun with a mortar. The mortar's maximum range is dependent on how many Steam Points that are expended. If you choose not to expend any Steam Points in the mortar, or if the Steam Tank is in base contact with an enemy unit, you cannot fire it that turn."]
+              ]
+            },
+            "If you expend a single Steam Point, the mortar can fire with a maximum range of 12\". For each additional Steam Point you expend, the maximum range of the mortar is increased by 12\" (to a maximum of 36\").",
+            "If you roll a misfire, the mortar does not fire and the Steam Tank immediately loses D3 Wounds which Ignores Armour Saves.",
+            "In addition, the Steam Tank also gains two swivel guns with the following profile:",
+            {
+              "weapon": {
+                "range": "18/36\"",
+                "strength": "6",
+                "special-rules": []
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Old Reliable:"}, " Old Reliable replaces the steam cannon with an organ gun. The organ gun's number of shots is dependent on how many Steam Points that are expended. If you choose not to expend any Steam Points in the organ gun, or if the Steam Tank is in base contact with an enemy unit, you cannot fire it that turn."]
+              ]
+            },
+            "If you expend a single Steam Point, the organ gun can fire an artillery dice + D6 shots. For each additional Steam Point you expend, the amount of shots of the organ gun is increased by 6 (to a maximum of 3D6).",
+            "If you roll a misfire, the organ gun does not fire and the Steam Tank immediately loses D3 Wounds which Ignores Armour Saves.",
+            {
+              "list": [
+                [{"strong": "Sigmar's Hammer:"}, " Sigmar's Hammer does not have a steam cannon or steam gun. Sigmar's Hammer has the Impact Hits (2D6) special rule and may use up to 4 Steam Points in each Movement and Close Combat phase. In addition, it may re-roll 1's when taking armour saves."],
+                [{"strong": "Von Zeppel:"}, " The von Zeppel replaces the steam gun and Engineer Commander with a Fighting Platform. This includes 6 Crew armed with Mixed Weaponry as described in the War Wagon's entry."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take a Hochland long rifle (unless upgraded)", "cost": 10},
+            {
+              "text": "May be upgraded to one of the following:",
+              "choices": [
+                {"text": "Implacable", "cost": 0},
+                {"text": "Old Reliable", "cost": 0},
+                {"text": "Sigmar's Hammer", "cost": 0},
+                {"text": "Von Zeppel", "cost": 0}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Steam Tank has a Line of Sight value of 4.",
+                "You may not have more than 8 Steam Tanks in your army."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "KARL FRANZ",
+          "subtitle": "The Emperor, Elector Count of Reikland, Prince of Altdorf",
+          "profiles": [
+            {"name": "Karl Franz", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 10, "points": 300},
+            {"name": "Deathclaw (Imperial Griffon)", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 5, "w": 5, "i": 4, "a": 5, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "Ghal Maraz",
+              "body": [
+                "Magic Weapon. Hits from Ghal Maraz Wound automatically with the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            },
+            {
+              "rule": "Dragon Tooth, the Reikland Runefang",
+              "body": [
+                "Magic Weapon. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "rule": "The Emperor's Armour",
+              "body": [
+                "Magic Armour. Heavy armour. This armour allows Karl Franz to re-roll failed armour saves."
+              ]
+            },
+            {
+              "rule": "The Silver Seal",
+              "body": [
+                "Talisman. The Silver Seal grants Karl Franz the Magic Resistance (2) and Magical Ward (4+) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Hold the Line (see Commanders)", "Immunity (Psychology)"],
+          "special-rules-body": [
+            {
+              "rule": "Leader of Men",
+              "body": [
+                "The Emperor must be your Army General. He has Inspiring Presence (18) special rule in total, and any models using his Leadership may re-roll failed Panic tests. In addition, his Hold the Line special rule also affects units of Reiksguard Knights."
+              ]
+            },
+            {
+              "rule": "Altdorf Company of Honor",
+              "body": [
+                "If Karl Franz is included in your army, you may upgrade one unit of Halberdiers to the Altdorf Company of Honor for +1 point per model. This unit has +1 Weapon Skill and +1 Initiative."
+              ]
+            },
+            {
+              "rule": "The Carroburg Greatswords",
+              "body": [
+                "If Karl Franz is included in your army, you may upgrade one unit of Greatswords to Carroburg Greatswords for +0.5 point per model. This unit may re-roll failed Break tests."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace Dragon Tooth with Ghal Maraz", "cost": 15},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Griffon", "cost": 125},
+                {"text": "Deathclaw (Imperial Griffon)", "cost": 210}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Deathclaw has the Bloodroar upgrade."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KURT HELBORG",
+          "subtitle": "Reiksmarshal of the Empire",
+          "profiles": [
+            {"name": "Kurt Helborg", "m": 4, "ws": 7, "bs": 6, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 290},
+            {"name": "Krieglust (Warhorse)", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Krieglust (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Barding"],
+          "magic-items": [
+            {
+              "rule": "Grudge Settler, the Solland Runefang",
+              "body": [
+                "Magic Weapon. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "rule": "Dawn Armour",
+              "body": [
+                "Magic Armour. Heavy armour. This armour ignores Strength penalties from attacks and Armour Piercing."
+              ]
+            },
+            {
+              "rule": "Laurels of Victory",
+              "body": [
+                "Enchanted Item. Each unsaved Wound caused by Kurt Helborg is multiplied by 2 when calculating the combat result."
+              ]
+            },
+            {
+              "rule": "Rod of Command",
+              "body": [
+                "Enchanted Item. One use only. The first time the character and his unit has to take a Break test, they automatically pass it."
+              ]
+            }
+          ],
+          "special-rules": ["Immunity (Psychology)", "Master of Battle (see Masters of the Knightly Orders)", "Reiksguard Knight"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Emperor's Chosen:"}, " If Kurt Helborg is included in your army, you must upgrade one unit of Reiksguard Knights to Inner Circle Knights. Kurt Helborg must join this unit, and may never leave it. The unit may re-roll failed Break tests for as long as he remains in it."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LUDWIG SCHWARZHELM",
+          "subtitle": "The Emperor's Champion",
+          "profiles": [
+            {"name": "Ludwig Schwarzhelm", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 8, "points": 160}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Sword of Justice",
+              "body": [
+                "Magic Weapon. The Sword of Justice gives the wielder +1 Attack. In addition, nominate one enemy character or monster at the beginning of the game. Attacks with the Sword of Justice gain +1 To Hit and can re-roll failed To Wound rolls in close combat when attacking the nominated model."
+              ]
+            },
+            {
+              "rule": "The Emperor's Standard",
+              "body": [
+                "Magic Standard. The Emperor's Standard gives Ludwig Schwarzhelm the Hold Your Ground (18) special rule in total."
+              ]
+            }
+          ],
+          "special-rules": ["Killing Blow"],
+          "special-rules-body": [
+            {
+              "rule": "The Emperor's Bodyguard",
+              "body": [
+                "If Karl Franz suffers a Hit and Ludwig Schwarzhelm is in the same unit, roll a D6. On a 1, the Hit is resolved as normal, but on a 2+ the Hit is intercepted and reallocated to Ludwig Schwarzhelm. If Karl Franz suffers more than one Hit simultaneously, randomise between them to determine which Ludwig attempts to intercept first. No more than one Hit can be re-allocated to Ludwig Schwarzhelm in this way in each phase. Hits suffered by Karl Franz in a challenge cannot be re-allocated."
+              ]
+            },
+            {
+              "rule": "The Emperor's Herald",
+              "body": [
+                "If you take Ludwig Schwarzhelm, he must be your army's Battle Standard Bearer. Ludwig Schwarzhelm can never be your Army General."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20}
+          ]
+        },
+        {
+          "name": "BORIS TODBRINGER",
+          "subtitle": "Elector Count of Middenland",
+          "profiles": [
+            {"name": "Boris Todbringer", "m": 4, "ws": 6, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 260},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Legbiter, the Middenland Runefang",
+              "body": [
+                "Magic Weapon. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "rule": "The Talisman of Ulric",
+              "body": [
+                "Talisman. At the start of every player turn, unless he has been removed as a casualty, Boris Todbringer instantly recovers any lost wounds, up to his starting total of 3. In addition, the Talisman is infused with the power and courage of Ulric, granting Boris Todbringer Magic Resistance (1) and gives him the Immunity (Psychology) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Crush the Weak", "Hatred (Beastmen)", "Hold the Line (see Commanders)"],
+          "special-rules-body": [
+            {
+              "rule": "The Swords of Ulric",
+              "body": [
+                "If Boris Todbringer is included in your army, you may upgrade one unit of Swordsmen to the Swords of Ulric for +1 point per model. This unit gains the Frenzy special rule in the first round of close combat as well as the Crush the Weak and Hatred (Beastmen) special rules."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20}
+          ]
+        },
+        {
+          "name": "ALDEBRAND LUDENHOF",
+          "subtitle": "Elector Count of Hochland",
+          "profiles": [
+            {"name": "Aldebrand Ludenhof", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 190},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Goblin Bane, the Hochland Runefang",
+              "body": [
+                "Magic Weapon. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Hold the Line (see Commanders)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Aldebrand's Hawk:"}, " Aldebrand's hawk uses the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24\"",
+                "strength": "3",
+                "special-rules": ["Sniper"]
+              }
+            },
+            "Rather than rolling to Hit using Ballistic Skill, the target must pass a Weapon Skill test to avoid being Hit.",
+            {
+              "list": [
+                [{"strong": "Hergig Jaegerkorps:"}, " If Aldebrand Ludenhof is included in your army, you may upgrade one unit of Huntsmen to Hergig Jaegerkorps for +3 pts per model. This unit is armed with Hochland Long Rifles (without the Sniper special rule) instead of longbows."],
+                [{"strong": "Shrewd Tactician:"}, " After finishing deployment, D3 of your units within 12\" of Aldebrand Ludenhof may choose to redeploy to a new position up to 6\" away from their original position."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20},
+            {"text": "May take Magic Items up to a total of 25 points"}
+          ]
+        },
+        {
+          "name": "VALMIR VON RAUKOV",
+          "subtitle": "Elector Count of Ostland",
+          "profiles": [
+            {"name": "Valmir von Raukov", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 190},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Brain Wounder, the Ostland Runefang:"}, " Magic Weapon. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."],
+                [{"strong": "The Dragon Bow:"}, " Magic Weapon. The Dragon Bow has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24/36\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (3)", "Volley Fire"]
+              }
+            }
+          ],
+          "special-rules": ["Hold the Line (see Commanders)"],
+          "special-rules-body": [
+            {
+              "rule": "Hammer of the East",
+              "body": [
+                "Valmir von Raukov and any unit he joins has the Stubborn special rule in the first round of Close Combat."
+              ]
+            },
+            {
+              "rule": "Fireloques of Ferlangen",
+              "body": [
+                "If Valmir von Raukov is included in your army, you may upgrade one unit of Handgunners to Fireloques of Ferlangen for +1 pt per model. This unit has the Stubborn special rule and ignore To Hit penalties for Stand & Shoot."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20}
+          ]
+        },
+        {
+          "name": "MARIUS LEITDORF",
+          "subtitle": "Elector Count of Averland",
+          "profiles": [
+            {"name": "Marius Leitdorf", "m": 4, "ws": 7, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 185},
+            {"name": "Daisy (Warhorse)", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Mother's Ruin, the Averland Runefang",
+              "body": [
+                "Magic Weapon. Two hand weapons. All hits from this weapon Wound automatically with the Ignores Armour Saves special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Hold the Line (see Commanders)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Mad Count:"}, " At the start of every friendly turn, Marius Leitdorf must take a Leadership test on 3D6, discarding the lowest result. If passed, he acts normally this turn, otherwise roll a D6 and consult the table below:"]
+              ]
+            },
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Lunatic Ravings: Marius must immediately roll on the Stupidity special rule."],
+                ["2", "Berserk Rage: Marius has the Frenzy special rule, and cannot lose it, until he rolls on this table again."],
+                ["3", "Paranoid Delusions: Marius immediately makes one close combat attack against a randomly chosen\nfriendly model in base contact (if there are none, treat this result as Lunatic Ravings instead)."],
+                ["4", "Tactical Brilliance: Every friendly unit within 12\" of Marius may immediately make a Reform\nmanoeuvre. These units can still move, charge, march and shoot as normal during this turn."],
+                ["5", "Outrageous Insult: The closest enemy character to Marius has the Hatred (Marius Leitdorf) special\nrule for the rest of the game. This has no effect on units that have Immunity (Psychology)."],
+                ["6", "Insane Bravado: Marius is treated as having rolled failed a Berserk Rage test (see Frenzy). In\naddition, he has the Stubborn special rule and must accept any challenge until he rolls on this table\nagain."]
+              ]
+            },
+            {
+              "list": [
+                [{"strong": "Knights of the Black Lynx:"}, " If Marius Leitdorf is included in your army, you may upgrade one unit of Foot Knights to Knights of the Black Lynx for +1 point per model. This unit must take polearms and has the Ambushers special rule."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Daisy (with barding)", "cost": 20},
+            {"text": "May take Magic Items up to a total of 25 points"}
+          ]
+        },
+        {
+          "name": "MARKUS WULFHART",
+          "subtitle": "Huntmarshal of the Empire",
+          "profiles": [
+            {"name": "Markus Wulfhart", "m": 4, "ws": 5, "bs": 6, "s": 4, "t": 4, "w": 2, "i": 6, "a": 3, "ld": 8, "points": 100}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic-items": [
+            {
+              "rule": "The Amber Bow",
+              "body": [
+                "Magic Weapon. Longbow. All shots fired by the Amber Bow are resolved at Strength 4. Against Monstrous Creatures or Monsters, the Amber Bow always wounds on 4+ (unless it would normally need a lower result) and has the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Hatred (Monstrous Creatures, Monsters)", "Immunity (Psychology)", "Scouts"],
+          "special-rules-body": [
+            {
+              "rule": "Monster Hunter",
+              "body": [
+                "Models with this special rule re-roll all failed To Wound rolls against Monstrous Creatures and Monsters."
+              ]
+            },
+            {
+              "rule": "Wulfhart's Hunters",
+              "body": [
+                "If your army includes Markus Wulfhart, one unit of Huntsmen may be upgraded to be Wulfhart's Hunters for +2 points/model. This unit gains the Monster Hunter and Immunity (Psychology) special rules."
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+        },
+        {
+          "name": "THEODORE BRUCKNER",
+          "subtitle": "The Hand of Judgement, the Titan Headsman, Champion of Nuln",
+          "profiles": [
+            {"name": "Theodore Bruckner", "m": 4, "ws": 6, "bs": 4, "s": 5, "t": 4, "w": 3, "i": 5, "a": 4, "ld": 8, "points": 180},
+            {"name": "Reaper (Demigryph)", "m": 8, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "25x25 or 30x30 (Theodore Bruckner), 50x100 or 60x100 (Reaper)",
+          "equipment": ["Pistol", "heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Liarsbane",
+              "body": [
+                "Magic Weapon. Liarsbane gives Bruckner +1 To Hit and To Wound in close combat."
+              ]
+            },
+            {
+              "rule": "Stormlance",
+              "body": [
+                "Magic Weapon. Heavy lance. When using this weapon on the charge, Bruckner has the Killing Blow special rule. At all other times, he will use Liarsbane instead."
+              ]
+            },
+            {
+              "rule": "Baleflame Amulet",
+              "body": [
+                "Talisman. The amulet provides Bruckner with a Magical Ward (5+). In addition, if Bruckner is slain by a model in base contact, that model then immediately suffers D3 Wounds with the Ignores Armour Saves special rule."
+              ]
+            }
+          ],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "The Hand of Judgement",
+              "body": [
+                "Bruckner cannot be the Army General. In addition, while fighting in a Challenge, Bruckner has the Unbreakable special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Stormlance and be mounted on Reaper", "cost": 110},
+            {"text": "May take Magic Items up to a total of 25 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "Reaper is a Monstrous Creature rather than a Monstrous Beast."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BALTHASAR GELT",
+          "subtitle": "The Supreme Patriarch, Arch-alchemist",
+          "profiles": [
+            {"name": "Balthasar Gelt", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 310},
+            {"name": "Quicksilver (Pegasus)", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Al-kahest"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Al-kahest:"}, " Al-kahest is a missile weapon with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "6/9\"",
+                "strength": "n/a",
+                "special-rules": ["Flaming Attacks", "Ignores Armour Saves", "Magical Attacks", "Quick Shot"]
+              }
+            },
+            "Al-kahest Wounds any target on a 4+."
+          ],
+          "magic": "Balthasar Gelt is a Level 4 Wizard who uses the Lore of Metal.",
+          "magic-items": [
+            {
+              "rule": "Staff of Volans",
+              "body": [
+                "Arcane Item. Staff. The Staff of Volans grants Balthasar Gelt a +2 casting bonus."
+              ]
+            },
+            {
+              "rule": "Amulet of Sea Gold",
+              "body": [
+                "Talisman. The Amulet of Sea Gold grants Balthasar Gelt the Magic Resistance (1) special rule, and adds +1 to the Magic Resistance for each enemy wizard currently on the battlefield, up to a maximum of 3."
+              ]
+            },
+            {
+              "rule": "Cloak of Molten Metal",
+              "body": [
+                "Talisman. The Cloak of Molten Metal grants Balthasar Gelt a Magical Ward (3+) against missile attacks."
+              ]
+            }
+          ],
+          "special-rules": ["Loremaster (Lore of Metal)"],
+          "options": [
+            {"text": "May be mounted on Quicksilver (Pegasus)", "cost": 30}
+          ],
+          "notes": [
+            {
+              "list": [
+                "Quicksilver has the Swift as the Wind upgrade."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "THYRUS GORMANN",
+          "subtitle": "High Wizard of the Bright Order",
+          "profiles": [
+            {"name": "Thyrus Gormann", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 325},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light armour"],
+          "magic": "Thyrus Gormann is a Level 4 Wizard who uses the Lore of Fire.",
+          "magic-items": [
+            {
+              "rule": "The Bright Sword",
+              "body": [
+                "Magic Weapon. This magic sword gives Thyrus +1 when rolling To Wound as well as Flaming Attacks."
+              ]
+            },
+            {
+              "rule": "Firebrand Staff",
+              "body": [
+                "Arcane Item. Staff. Thyrus may add 12\" to the range of his spells."
+              ]
+            },
+            {
+              "rule": "The Fire Stone of Agni",
+              "body": [
+                "Arcane Item. Relic. Once per turn, Thyrus may add +2 Power Dice to casting one of his spells."
+              ]
+            },
+            {
+              "rule": "The Blazing Ruby",
+              "body": [
+                "Talisman. The Blazing Ruby confers the Immunity (Flaming Attacks) and Magical Ward (5+) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Loremaster (Lore of Fire)"],
+          "options": [
+            {"text": "May be mounted on a Warhorse", "cost": 18}
+          ]
+        },
+        {
+          "name": "ELSPETH VON DRAKEN",
+          "subtitle": "The Dark Lady of Nuln, the Graveyard Rose",
+          "profiles": [
+            {"name": "Elspeth von Draken", "m": 4, "ws": 4, "bs": 3, "s": 3, "t": 3, "w": 3, "i": 4, "a": 2, "ld": 8, "points": 255},
+            {"name": "Carmine Dragon", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25 (Elspeth von Draken), 75x75 (Carmine Dragon)",
+          "magic": "Elspeth von Draken is a Level 4 Wizard who uses the Lore of Death.",
+          "magic-items": [
+            {
+              "rule": "The Pale Scythe",
+              "body": [
+                "Magic Weapon. This weapon has the Killing Blow special rule and gives Elspeth von Draken a +1 dispel bonus."
+              ]
+            },
+            {
+              "rule": "Death's Timekeeper",
+              "body": [
+                "Enchanted Item. Once per player turn, Elspeth von Draken can re-roll a single dice of your choice concerning her or the Carmine Dragon (this can include attacks, saving throws, magic dice and the Artillery dice used to determine the Carmine Dragon's Coruscating blast if desired). If this re-roll is not used, at the end of her player's turn Elspeth von Draken may recover a wound previously lost in the game."
+              ]
+            }
+          ],
+          "special-rules": ["Fly (7) (Carmine Dragon only)", "Loremaster (Lore of Death)", "Natural Armour (3+) (Carmine Dragon only)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Darkwalker:"}, " Elspeth has Immunity (Psychology) and all To Wound rolls made against her suffer a -1 penalty. However, she also suffers any extra effect that is listed as specifically damaging Undead."],
+                [{"strong": "Coruscating Blast"}, " (Carmine Dragon only)", {"strong": ":"}, " This is a missile attack that uses the line template with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12\"",
+                "strength": "*",
+                "special-rules": ["Cumbersome", "Ignores Armour Saves", "Magical Attacks", "Multiple Wounds (D3)"]
+              }
+            },
+            "This weapon has a Strength equivalent to 10 minus the target's Toughness."
+          ],
+          "options": [
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Warhorse", "cost": 15},
+                {"text": "Carmine Dragon", "cost": 320}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "VOLKMAR THE GRIM",
+          "subtitle": "The Grand Theogonist",
+          "profiles": [
+            {"name": "Volkmar the Grim", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 190}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Medium armour"],
+          "magic-items": [
+            {
+              "rule": "Staff of Command",
+              "body": [
+                "Magic Weapon. As long as Volkmar the Grim is mounted upon the War Altar of Sigmar, all close combat attacks made with the Staff of Command are resolved at +2 Strength, at other times it gives +1 Strength."
+              ]
+            },
+            {
+              "rule": "Jade Griffon",
+              "body": [
+                "Talisman. The Jade Griffon makes the bearer regain 1 Wound suffered earlier in the game at the start of each turn, up to their starting value."
+              ]
+            }
+          ],
+          "special-rules": ["Battle Prayers of Sigmar (see Warrior Priests of Sigmar)", "Magic Resistance (1)", "Righteous Fury (see Warrior Priests of Sigmar)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Grand Theogonist:"}, " Volkmar the Grim may re-roll failed Leadership tests when using Battle Prayers. In addition, if Volkmar is your Army General, Flagellants count as Core Units rather than Special Units."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on the War Altar of Sigmar", "cost": 150}
+          ]
+        },
+        {
+          "name": "LUTHOR HUSS",
+          "subtitle": "Prophet of Sigmar",
+          "profiles": [
+            {"name": "Luthor Huss", "m": 4, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 200},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy armour", "barding"],
+          "magic-items": [
+            {
+              "rule": "Hammer of Ensorcelled Iron",
+              "body": [
+                "Magic Weapon. Great weapon. This weapon allows the wielder to re-roll failed rolls To Wound."
+              ]
+            }
+          ],
+          "special-rules": ["Battle Prayers of Sigmar (see Warrior Priests of Sigmar)", "Magical Ward (4+)", "Magic Resistance (1)", "Righteous Fury (see Warrior Priests of Sigmar)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Chosen of Sigmar:"}, " Once per game, at the start of any Close Combat phase you may roll a D3; Luthor adds this number to his Weapon Skill, Strength, Toughness, and Attacks characteristics until the end of the turn."],
+                {
+                  "text": [{"strong": "Fiery Demagogue:"}, " In addition to his other Battle Prayers, Luthor Huss also knows the following:"],
+                  "items": [
+                    [{"strong": "Unbending Righteousness:"}, " Luthor Huss and his unit gain the Stubborn special rule until the start of your next turn."]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MAGNUS THE PIOUS",
+          "subtitle": "Saviour of the Empire, Bane of Chaos",
+          "profiles": [
+            {"name": "Magnus the Pious", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 10, "points": 160}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "special-rules": ["Hold the Line (see Commanders)", "Immunity (Psychology)", "Inspiring Presence (6)", "Magical Ward (5+)", "Magic Resistance (2)", "Righteous Fury (see Warrior Priests of Sigmar)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Power of Sigmar:"}, " In close combat Magnus may make a special Attack at Strength 10 with the Magical Attacks and Multiple Wounds (D3) special rules instead of his normal attacks."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Warhorse (with barding)", "cost": 20},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "EMIL VALGEIR",
+          "subtitle": "High Priest of Ar-Ulric",
+          "profiles": [
+            {"name": "Emil Valgeir", "m": 4, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 3, "i": 5, "a": 3, "ld": 9, "points": 260}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "Blitzbeil, the Hammer-axe of Skoll",
+              "body": [
+                "Magic Weapon. The gains +1 Strength, Ice Attacks and Ignores Armour saves special rules."
+              ]
+            },
+            {
+              "rule": "Wolfplate Armour",
+              "body": [
+                "Magic Armour. Heavy armour. The wearer gains the Immunity (Flaming Attacks), Magical Ward (5+) and Magic Resistance (1) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Battle Prayers of Ulric", "Crush the Weak", "Fury of Ulric", "Magic Resistance (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Strength in Faith, Faith in Strength",
+              "body": [
+                "Emil Valgeir may re-roll failed Leadership tests when attempting to use Battle Prayers of Ulric."
+              ]
+            },
+            {
+              "rule": "The Teutogen Guard",
+              "body": [
+                "If Emil Valgeir is included in your army, you may upgrade one unit of Foot Knights with the Knights of the White Wolf upgrade to the Teutogen Guard for +1 point per model. This unit gains the Immunity (Flaming Attacks) and Stubborn special rules."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on the War Altar of Ulric", "cost": 150}
+          ],
+          "notes": [
+            {
+              "list": [
+                "If Emil Valgeir is included in your army, your army must be a Cult of Ulric."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HANS VON LOWENHACKE",
+          "subtitle": "Mercenary Commander",
+          "profiles": [
+            {"name": "Hans von Löwenhacke", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 3, "i": 4, "a": 4, "ld": 9, "points": 255}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Judgement",
+              "body": [
+                "Magic Weapon. Great weapon. All hits from this weapon have the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "The Griffon Helm",
+              "body": [
+                "Magic Armour. This item gives the wearer a 6+ armour save as well as the Immunity (Killing Blow) and Magical Ward (5+) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Hold the Line (see Commanders)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "rule": "Mercenary Commander",
+              "body": [
+                "If Hans von Löwenhacke is included in your army, the limitation on the amount of Free Company Militia units you may take is ignored."
+              ]
+            },
+            {
+              "rule": "Strategic Mastery",
+              "body": [
+                "If Hans von Löwenhacke is included in your army, you gain +1 to the dice roll when determining who chooses to take the first turn."
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+        },
+        {
+          "name": "HARALD GEMUNSEN",
+          "subtitle": "Grand Master of the Knights Panther",
+          "profiles": [
+            {"name": "Harald Gemunsen", "m": 4, "ws": 7, "bs": 6, "s": 4, "t": 4, "w": 3, "i": 6, "a": 4, "ld": 9, "points": 175},
+            {"name": "Warhorse", "m": 8, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 5, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "mount": "Warhorse (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy armour", "barding"],
+          "magic-items": [
+            {
+              "rule": "Beast Reaver",
+              "body": [
+                "Magic Weapon. This weapon gives the wielder +1 Strength and the Killing Blow special rule. In addition, they may re-roll all failed To Wound rolls against Beastmen."
+              ]
+            }
+          ],
+          "special-rules": ["Hatred (Beastmen, Daemons of Chaos, Warriors of Chaos)", "Immunity (Psychology)", "Master of Battle (see Masters of the Knightly Orders)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Grand Master of the Knights Panther:"}, " Harald Gemunsen has the Knight's Panther special rule. You may not take another Grand Master with this special rule if he is included in your army."],
+                [{"strong": "Skilled Duellist:"}, " Harald Gemunsen may re-roll failed To Hit rolls in challenges."]
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 75 points"}]
+        },
+        {
+          "name": "VALTEN",
+          "subtitle": "Champion of Sigmar",
+          "profiles": [
+            {"name": "Valten", "m": 4, "ws": 6, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 5, "a": 4, "ld": 9, "points": 260},
+            {"name": "Althandin (Elven Steed)", "m": 9, "ws": 4, "bs": 0, "s": 4, "t": 3, "w": 1, "i": 5, "a": 2, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25 (Valten), 50x50 (Althandin)",
+          "equipment": ["Two hand weapons"],
+          "magic-items": [
+            {
+              "rule": "Ghal Maraz",
+              "body": [
+                "Magic Weapon. Hits from Ghal Maraz Wound automatically with the Ignores Armour Saves and Multiple Wounds (D3) special rules."
+              ]
+            },
+            {
+              "rule": "Armour of the Heldenhammer",
+              "body": [
+                "Magic Armour. Heavy armour. The Armour of the Heldenhammer provides +1 armour save and the Magic Resistance (2) special rule. No model in base contact may cast any spells."
+              ]
+            }
+          ],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Against The Odds",
+              "body": [
+                "Valten or any unit he is with. Valten and any unit he is with gains the Immunity (Psychology) Stubborn special rules. In addition, enemy units can never gain the combat resolution bonus points for attacking in the flank or rear against them."
+              ]
+            },
+            {
+              "rule": "Awesome Presence",
+              "body": [
+                "Wounds inflicted by Valten in close combat are counted towards the Empire combat resolution score of any combat within 12\" of him, not just the one he is taking part in. However, Valten may never be the Army General."
+              ]
+            },
+            {
+              "rule": "Iron Resolve",
+              "body": [
+                "Valten has a 5+ invulnerable save. If Valten is killed, take a Leadership test for him. If he passes, he remains alive with 1 Wound, and the Wounds that killed him are discounted. This rule does not apply if he is killed while fleeing or slain by a Killing Blow."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May replace two hand weapons with one of the following:",
+              "choices": [
+                {"text": "Ghal Maraz & heavy armour", "cost": 70},
+                {"text": "Ghal Maraz & Armour of the Heldenhammer", "cost": 85}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following (if armed with Ghal Maraz):",
+              "choices": [
+                {"text": "Warhorse (with barding)", "cost": 20},
+                {"text": "Althandin (with barding)", "cost": 25}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Valten may not carry Ghal Maraz if Karl Franz is already using it, and vice versa."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BERTHA BESTRAUFRUNG",
+          "subtitle": "High Matriarch of the Sisterhood of Sigmar",
+          "profiles": [
+            {"name": "Bertha Bestraufrung", "m": 4, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 140}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Heavy armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Sigmarite Hammers:"}, " Magic Weapon. Two hand weapons. These weapons give Bertha the Armour Piercing (1) special rule. In addition, she gains +1 To Wound against Daemons, Undead or Vampires."],
+                [{"strong": "Blessed Water:"}, " Magic Weapon. This weapon has the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "6/9\"",
+                "strength": "n/a",
+                "special-rules": ["Ignores Armour Saves", "Magical Attacks", "March & Shoot", "Quick Shot"]
+              }
+            },
+            "If the weapon hits, it inflicts one automatic Wound against Daemons, Undead or Vampires. Against other targets, it has no effect.",
+            {
+              "list": [
+                [{"strong": "Holy Relic:"}, " Talisman. One use only. The Holy Relic allows Bertha and any unit she joins to automatically pass the first Leadership test they are required to make during the game."]
+              ]
+            }
+          ],
+          "special-rules": ["Battle Prayers of Sigmar (see Warrior Priest of Sigmar)", "Immunity (Fear)", "Magic Resistance (2)", "Righteous Fury (see Warrior Priest of Sigmar)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "High Matriarch:"}, " If Bertha Bestraufrung is included in your army, you must also include at least one unit of Sisters of Sigmar. Bertha Bestraufrung must join such a unit, and may not leave it. In addition, the unit becomes Stubborn while she remains with it."],
+                [{"strong": "Sigmar's Handmaiden:"}, " Bertha may re-roll failed Leadership tests when using Battle Prayers of Sigmar."]
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+        },
+        {
+          "name": "JUBAL FALK",
+          "subtitle": "Castellan-Engineer of Nuln",
+          "profiles": [
+            {"name": "Jubal Falk", "m": 4, "ws": 3, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 4, "a": 2, "ld": 8, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Human"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "pistol", "Hochland Long Rifle", "medium armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Mercurial Shot:"}, " Enchanted Item. One use only. This is missile attack with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "18/36\"",
+                "strength": "6",
+                "special-rules": ["Armour piercing (1)", "Multiple Wounds (2)", "Ponderous", "Sniper"]
+              }
+            }
+          ],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Black Powder Discipline",
+              "body": [
+                "Models with this special rule may re-roll 1's To Hit with missile attacks."
+              ]
+            },
+            {
+              "rule": "The Nuln Ironsides",
+              "body": [
+                "Jubal Falk must be accompanied by a unit of Handgunners chosen from the army list at a cost of 10 points per model. This unit has medium armour and the Black Powder Discipline special rule. The unit must be given a Standard Bearer and Musician. Jubal Falk is the unit's Leader and may never choose to leave this unit."
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 25 points"}]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

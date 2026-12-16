@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Warhammer Armies Revamped (WAR): a new edition of Warhammer fantasy battles,
 built on the Warhammer Armies Project army books, which were re-typeset from
-their published PDFs into Typst and are published to GitHub Pages.
+their published PDFs into Typst and are published to GitHub Pages. Each army
+book's source is now data, `src/<slug>.json`, which the Typst template sets.
 `README.md` is being rewritten for the new edition and is empty for now; the
 old README, which explained *why* the pipeline is shaped the way it is, is in
 git history at commit f40f962. This file covers what you need to work in the
@@ -31,8 +32,9 @@ python build.py --site            # and assemble _site/ for check_site.py
 typst compile --ignore-system-fonts --root . src/lizardmen.typ out/lizardmen.pdf
 
 # Rebuild site/index.html and build/render.json from the books in src/.
-# Run this after adding, removing or renaming a book, or changing its
-# #book-meta — CI walks render.json and compiles nothing that is not in it.
+# Run this after adding, removing or renaming a book, or changing its meta
+# (#book-meta in the rulebook) — CI walks render.json and compiles nothing
+# that is not in it.
 python emit.py
 
 # Export the whole edition for the army builder
@@ -62,6 +64,11 @@ python extract/to_book.py lizardmen
 # entries as #unit(..) records; it renders identically, so the check is a
 # byte-compare of the PDF before and after.
 python extract/to_records.py src/lizardmen.typ
+# Both still write a Typst book, not the JSON. The one-off move of a Typst
+# book to src/<slug>.json and its stub reads the book at --ref (main), never
+# the working copy, and lists in build/faction-src/normalised.txt every line
+# it changed by design. Never against a book already moved and edited.
+python extract/to_faction.py lizardmen
 
 # The three verification gates. Zero tolerance on all of them.
 python extract/coverage.py "path/to/book.pdf" build/lizardmen.json   # words lost
@@ -73,18 +80,22 @@ python extract/roundtrip.py lizardmen --source "path/to/book.pdf"    # rendered 
 
 ## Architecture
 
-**`src/*.typ` is the source of truth and nothing regenerates it.** Each book is
-one self-contained Typst file — front matter, metadata, colophon, every entry —
-importing `src/template.typ`. There is no intermediate representation to keep
-in step, no manifest listing the books, and no generator to re-run. Adding a
-unit means copying the entry above it and editing the values. The one
-exception is in the rulebook: its data is one file, `src/core-rules.json`, in
+**`src/` is the source of truth and nothing regenerates it.** Each army book
+is one data file, `src/<slug>.json` — its meta, its chapters in page order,
+every unit, item, upgrade, spell and rule, its credits — in the format
+`docs/faction-source.md` sets out, and `src/<slug>.typ` is a two-line stub,
+`#show: faction.with(json("<slug>.json"))`; `faction` in `src/template.typ`
+checks the file and writes every page from it, the cover, colophon and
+contents included. There is no manifest listing the books and no generator to
+re-run. Adding a unit means copying the unit above it in the JSON and editing
+the values. The rulebook is the one book still written in Typst,
+`src/rulebook.typ`, and its data is one file, `src/core-rules.json`, in
 seven sections — its special rules under `special-rules`, its common magic
 items under `magic-items`, its eight lores under `spells`, its troop types
 under `troop-types`, its weapons and armour under `weapons`, its to-hit,
 to-wound and save charts, as formulas, under `rolls` and its army composition
 limits and duplicate choices under `composition` — which the book reads once
-with `json()`. That file is hand-edited source too, not generated output.
+with `json()`. Those files are hand-edited source too, not generated output.
 
 Four things read *out* of that, none write back into it:
 
@@ -102,8 +113,10 @@ Four things read *out* of that, none write back into it:
   an external consumer. `rule_nodes.py` reads the special rules from
   `special-rules` in `src/core-rules.json` and the troop types from its
   `troop-types`; the common magic items are in its `magic-items`, which
-  `item_nodes.py` does not read yet. They preserve hand-written `## Traps`
-  sections across regeneration — don't clobber those.
+  `item_nodes.py` does not read yet — it still looks for priced `#namecost`
+  lines in `src/*.typ`, which no book has had since items became records, so
+  it finds none. They preserve hand-written `## Traps` sections across
+  regeneration — don't clobber those.
 - **`export.py`** runs `typst eval` against every book, builds the edition
   as one formatVersion 2 bundle in memory, and writes it for the army
   builder as the builder's own per-army files. It parses no Typst: every record
@@ -114,6 +127,9 @@ Four things read *out* of that, none write back into it:
   that. The template is the schema: a new `UNIT_FIELDS` key is exported
   without touching the script. The metadata is invisible on the page, and
   a template change there must stay so — prove it with `render_glyphs.py`.
+  The gate holds an army book's records to its source, `src/<slug>.json`:
+  each string field as the template prints it, each option line in its stock
+  wording. The export proper still reads the rendered metadata, not the JSON.
   The formatVersion 2 additions live in **`exporter/`**: `options.py`
   classifies each printed option line into a typed `optionGroups` entry by
   wording and vocabulary, `composition.py` reads CHOOSING YOUR ARMY and unit
@@ -139,11 +155,13 @@ prose as it goes.
 
 - **IMPORTANT: never run `to_book.py` against a slug that already has a file in
   `src/`.** It overwrites, and a book is hand-owned from the moment it is
-  imported, so re-importing silently throws away every edit since.
+  imported, so re-importing silently throws away every edit since. The same
+  goes for `to_faction.py` once a moved book's JSON has been edited.
 - **Smart quotes stay off** (`set smartquote(enabled: false)` in `book()`), and
   hyphens before digits are handled at import. Typst would otherwise curl every
   apostrophe and turn `-1` into a minus sign in text the colophon promises is
-  reproduced. The gates cannot catch this: they see a word *lost*, never a word
+  reproduced. Only Typst markup is exposed to this, the rulebook's; a JSON
+  string is never read as markup. The gates cannot catch this: they see a word *lost*, never a word
   *changed*, and are blind to punctuation entirely.
 - **`build/` is gitignored except `render.json`.** Extraction JSON is not
   committed — keeping it would be keeping a second copy of a book that nothing
@@ -159,11 +177,12 @@ prose as it goes.
 There is no test suite, so verification is per-change and must be run, not
 assumed:
 
-- Changed a book, `src/core-rules.json` or `template.typ` →
+- Changed a book's `src/<slug>.json`, `src/core-rules.json` or `template.typ` →
   `python build.py` and confirm exit 0.
   A template change affects all 19 books, and the whole corpus takes seconds,
   so build all of it rather than the one book you touched.
-- Changed `#book-meta`, or added/removed/renamed a book → `python emit.py`, and
+- Changed a book's `meta` (the rulebook's `#book-meta`), or added/removed/renamed
+  a book → `python emit.py`, and
   commit the resulting `site/index.html` and `build/render.json`.
 - Changed a record's metadata in `template.typ`, `export.py`, anything under
   `exporter/`, or `schema/` → `python export.py --check` after the build,
@@ -179,39 +198,47 @@ assumed:
 
 ## Working in a book
 
-`src/template.typ` is the whole API and is heavily commented; read the relevant
-section before hand-writing markup. It validates rather than trusting: unknown
-`#book-meta` keys are an error, `magic-item` takes an integer cost (not
-`"45 points"`) and checks the type against the vocabulary for its category, and
-the six categories are exposed as named functions (`magic-weapon`, `talisman`,
-…) so a book states its category by the function it calls. A faction's own
-purchases — Virtues, Gifts, Honours, Knightly Orders, runes — are an
-`upgrade-chapter` of `upgrade` records, the same shape as a magic item without
-a category: `cost:` is an integer, `none`, a tuple like `(5, 35, 55)` for a
-tiered rune, or `(who, price)` pairs for a per-model price list, and `group`
-is the run-in heading inside the chapter (the gods, the bloodlines) — a level-2
+An army book is `src/<slug>.json`: `docs/faction-source.md` is its format and
+`faction` in `src/template.typ`, heavily commented, its reader, so read both
+before editing. It validates rather than trusting, as `core-rules.json` is
+checked: every object is closed, and an unknown or missing key, or a value of
+the wrong type, is a compile error naming the unit, option, item, upgrade,
+spell, rule or chapter it is in. Text is stored as printed, with no Typst
+escapes, so the smart-quote and minus traps under Invariants do not apply.
+
+The top level is `meta` — `#book-meta`'s values less `layout`, plus
+`based-on`, the Armies Project version the colophon credits; the title, cover
+and colophon are stock text written from it — then `chapters` in page order,
+each one of five kinds (`special-rules`, `lore`, `upgrades`, `magic-items`,
+`units`), and `credits`. A magic item is core's shape, and states its category
+by the section it sits in, which `magic-item` checks its type against. A
+faction's own purchases — Virtues, Gifts, Honours, Knightly Orders, runes —
+are an `upgrades` chapter: an upgrade is a magic item without a category,
+whose `cost` is a number, null, an array of numbers for a tiered rune or
+`{"who": .., "price": ..}` pairs for a price list, and its `groups` are the
+run-in headings inside the chapter (the gods, the bloodlines) — a level-2
 heading the contents lists, with no page break.
 
-A unit entry is one `#unit(NAME, ..)` call: `profiles:` rows of the ten
-characteristics as dictionaries, then the entry's fields as named arguments —
-`troop-type:`, `equipment:`, `special-rules:` and the rest, listed in
-`UNIT_FIELDS`. **The vocabulary is closed**: an unknown field is a compile error
-naming the entry, which is what keeps EQIPMENT and HANDLER/HANDLERS from drifting
-back in. Fields render in `UNIT_FIELDS` order whatever order they are written.
+A unit is its `name`, `profiles` — rows of the ten characteristics — and its
+fields under the `UNIT_FIELDS` keys. **The vocabulary is closed**, which is
+what keeps EQIPMENT and HANDLER/HANDLERS from drifting back in, and fields
+render in `UNIT_FIELDS` order whatever order they are written. A field holds a
+value the template prints: `unit-size` is `{"min": .., "max": ..}`,
+`troop-type` `{"type": .., "keywords": [..]}` (a string for the five that fit
+no core type), `equipment` and `special-rules` lists of names, the others
+strings as printed; `magic-items`, `upgrades` and `notes` are bodies, and
+`options` a tree of lines whose price the template writes in one wording. A
+field needing a block under its label as well — SPECIAL RULES naming four
+rules inline and explaining a fifth — puts it in the companion `<field>-body`,
+whose named bullets are `{"rule": .., "body": [..]}` blocks.
 
-A field's value says by its type what shape it takes. A string is the label with
-its value on the same line. A list of `rule("Name")[body]` records is the label
-over named bullets; a list of `opt(..)`/`optgroup(..)` is the label over priced
-option lines. Markup content is the label over that content verbatim. A field
-needing both — SPECIAL RULES naming four rules inline and then explaining a fifth
-— passes the string and puts the block in the companion `<field>-body`.
-
-Four escape hatches, each used deliberately and each greppable: `subtitle:` for
-the run-in line under a special character's name; `order:` for the ~98 entries
-whose source genuinely deviates from the canonical field order; `labels:` where
-the source misprints a label and the book reproduces it (Daemons of Chaos heads
-four entries EQIPMENT); `before:`/`after:` for prose that sits outside the
-fields. `#entry`/`#field` remain as primitives for the prose and design-notes
+Three settings, each used deliberately and each greppable: `subtitle` for the
+run-in line under a special character's name; `order` for the 49 entries whose
+source genuinely deviates from the canonical field order; `labels` where the
+source misprints a label and the book reproduces it (Daemons of Chaos heads
+four entries EQIPMENT). `compact` is below. `first` and `solo` are not
+written: the chapter sets them. The rulebook is still Typst, and
+`#entry`/`#field` remain the primitives of its prose and design-notes
 chapters, where a field is a bare mini-heading rather than a unit field.
 
 Layout is derived, not configured: a book with stat blocks is an army book and
@@ -219,12 +246,12 @@ one without is the rulebook, and `magic-item-section` measures whether the
 material fills two columns rather than counting characters. Prefer fixing a rule
 in the template over writing an override into a book.
 
-An army special rules chapter is `#balanced-columns(whole: true)[..]`: each
-rule - its `#namecost` head and everything to the next head - is one record
-kept on one column, so a rule that does not fit moves whole to the top of the
-next column or page rather than splitting. Only a rule taller than a column
-still breaks. A magic-item section or lore is balanced without `whole:` and its
-records run on as before.
+An army special rules chapter is set in `balanced-columns(whole: true)`: each
+rule - its head and everything to the next head - is one record kept on one
+column, so a rule that does not fit moves whole to the top of the next column
+or page rather than splitting. Only a rule taller than a column still breaks.
+A magic-item section or lore is balanced without `whole:` and its records run
+on as before.
 
 The rulebook's data is written in `src/core-rules.json`, not in
 `rulebook.typ`. Its top level holds exactly seven keys, all required, each a
@@ -336,10 +363,11 @@ chart's cells use.
 **How an entry meets the page** is the entry's own declaration, and there are
 three answers. By default it **flows**: entries run one after another down the
 page and a new page starts when the last one is full, in an unbreakable block so
-an entry that does not fit moves whole rather than straddling. `solo: true` gives
-it a page of its own — every entry under `= SPECIAL CHARACTERS`, where the entry
-is the spread. `compact: true` is the character mount, a stat line and two fields
-that would leave a page of its own empty. An entry taller than a page has to
+an entry that does not fit moves whole rather than straddling. A
+`special-characters` chapter gives each of its entries a page of its own, where
+the entry is the spread, unless it says `"solo": false`, as Warriors of Chaos's
+four god-titled chapters do. `"compact": true` is the character mount, a stat
+line and two fields that would leave a page of its own empty. An entry taller than a page has to
 break somewhere, and the template finds those by measuring: such an entry opens
 a page of its own and breaks where that page ends, instead of overflowing and
 losing its tail silently. There is no `breakable:` flag to write — it used to

@@ -1,0 +1,2585 @@
+{
+  "meta": {
+    "slug": "chaos-dwarfs",
+    "army": "Chaos Dwarfs",
+    "version": "1.0",
+    "align": "destruction",
+    "cover": "covers/chaos-dwarfs.png",
+    "based-on": "3.0"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        ["This section of the book describes all the different units used in a Chaos Dwarf army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the ", {"emph": "Warhammer"}, " rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules’ that apply to several Chaos Dwarf units, and these are detailed here."]
+      ],
+      "rules": [
+        {
+          "name": "BACKSTABBERS",
+          "body": [
+            "A unit with this special rule that successfully restrains from pursuing after breaking an enemy unit in close combat causes D6 Strength 3 hits on the fleeing unit for every complete rank the Hobgoblin unit has (up to a maximum of 3). Resolve any casualties before moving the fleeing unit."
+          ]
+        },
+        {
+          "name": "BLACKSHARD ARMOUR",
+          "body": [
+            "Models with this special rule have Immunity (Flaming Attacks) if they wear a light, medium or heavy armour."
+          ]
+        },
+        {
+          "name": "BLAZING BODY",
+          "body": [
+            "All models with this special have Flaming Attacks and Immunity (Flaming Attacks). In addition, any model in base contact with a model with this special rule at the start of the Close Combat phase takes an automatic non-physical Strength 3 Hit with the Flaming Attacks special rule. In addition, any non-magical attacks suffer a -1 Strength penalty against them."
+          ]
+        },
+        {
+          "name": "CONTEMPT",
+          "body": [
+            "Units with this special rule treat friendly Hobgoblins, Goblins, and Orcs as if they had the Expendable special rule."
+          ]
+        },
+        {
+          "name": "COWARDLY DESPOILERS",
+          "body": [
+            "Models with this special rule gain +1 To Hit in the first round of combat if they successfully charge an enemy in the rear or flank."
+          ]
+        },
+        {
+          "name": "DAEMONIC",
+          "body": [
+            "Models with this special rule have the Magical Attacks, Magical Ward (5+) and Unbreakable special rules.",
+            "If a unit of Daemons loses a round of close combat it must take a Daemonic Instability test. This works like a normal Break test, except that for every point they fail the test by, the Daemon suffers one additional Wound with no saves allowed. The Daemonic Instability test can use Inspiring Presence and/or Hold Your Ground as normal."
+          ]
+        },
+        {
+          "name": "HELLBOUND",
+          "body": [
+            "Models with this special rule have the Fear, Magical Attacks and Magical Ward (6+) special rules. Additionally, once per game, an artillery weapon with this special rule may re-roll one scatter dice or one artillery dice. However, should a Hellbound model ever have to make a roll on a Misfire table, it suffers a -1 modifier to the result."
+          ]
+        },
+        {
+          "name": "RELENTLESS",
+          "body": [
+            "Units entirely composed of models with this special rule do not need to pass a Leadership test in order to march, regardless of the proximity of enemy units."
+          ]
+        },
+        {
+          "name": "RESOLUTE",
+          "body": [
+            "When taking Break tests, models with this special rule count as having lost the combat with 1 point less than they actually have."
+          ]
+        },
+        {
+          "name": "SORCERER'S CURSE",
+          "body": [
+            "Whenever a model with this special rule suffers a Miscast during the game, after resolving the effects of the Miscast on them normally, they must pass a Toughness test or suffer a Wound with no saves allowed."
+          ]
+        },
+        {
+          "name": "FIREGLAIVE",
+          "body": [
+            {
+              "weapon": {
+                "range": "Combat",
+                "strength": "+1",
+                "special-rules": ["Requires Two Hands"]
+              }
+            },
+            {
+              "weapon": {
+                "range": "9/18\"",
+                "strength": "5",
+                "special-rules": ["Ponderous"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FLAMEHURLER",
+          "body": [
+            {
+              "weapon": {
+                "range": "6/12\"",
+                "strength": "4",
+                "special-rules": ["Armour Piercing (2)", "Flaming Attacks", "Quick Shot"]
+              }
+            },
+            {"note": "Note that this not a physical attack."}
+          ]
+        },
+        {
+          "name": "NAPTHA BOMBS",
+          "body": [
+            {
+              "weapon": {
+                "range": "6/9\"",
+                "strength": "4",
+                "special-rules": ["Flaming Attacks", "Ignores Armour Saves", "Magical Attacks", "March & Shoot", "Quick Shot"]
+              }
+            },
+            {"note": "Note that this not a physical attack."}
+          ]
+        },
+        {
+          "name": "TREACHEROUS GITS",
+          "body": [
+            "Units with this special rule must test for Treachery in the Charge sub-phase after all normal charges has been declared during each of your turns, by every unit that is subject to Treachery, unless any of the following applies:",
+            {
+              "list": [
+                "The unit has less than 5 models.",
+                "The unit has declared a charge this turn.",
+                "The unit is engaged in close combat.",
+                "The unit is garrisoning a building.",
+                "The unit is fleeing or currently off the battlefield."
+              ]
+            },
+            "Roll a D6 for each eligible unit. If the dice roll is a 2 or more, the unit behaves normally this turn. If the roll is a 1, however, the unit has failed its Treachery test and must roll on the Treachery table below:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Traitor! If the unit is armed with missile\nweapons, they will immediately resolve a\nround of shooting against the nearest friendly\nunit within Line of Sight. If the unit does not\nhave any missile weapons or if there are no\nfriendly units within Line of Sight, they will\ninflict D3 Strength 3 Hits for every complete\nrank the unit has on themselves instead (any\nWounds suffered will not cause a Panic test).\nThe unit may not move, shoot or cast spells\nthis turn."],
+                ["2", "We'll get a better view from further back!\nThe unit must immediately take a Panic test.\nIf it's passed, the unit may not voluntarily\nmove this turn."],
+                ["3-4", "We Stayz 'Ere! The unit may not voluntarily\nmove this turn."],
+                ["5", "Bloody Murder! The unit suffers D3\nStrength 3 Hits for every complete rank the\nunit has (any Wounds suffered will not cause\na Panic test). The unit may move as normal\nafterwards."],
+                ["6", "Cut 'em good! Pivot the unit on the spot to\nface the nearest visible enemy unit, and then\nmake a full normal move in a straight line\ntowards it. If there is no visible enemy, the\nunit must move straight ahead instead. If it is\nimpossible for the unit to pivot to face the\nclosest enemy, it will pivot towards it as far\nas it can, and will then move as far forward\nas it can while still keeping the enemy within\nits forward arc. After the move is complete\nthe unit must declare a charge against the\nclosest visible enemy unit, if it is possible to\ndo so. If the unit cannot declare a charge then\nit may carry on with the rest of its turn\nnormally, as if it had not yet moved this turn."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ANIMOSITY",
+          "body": [
+            "Units with this special rule must test for Animosity in the Charge sub-phase after all normal charges has been declared during each of your turns, by every unit that is subject to Animosity, unless any of the following applies:",
+            {
+              "list": [
+                "The unit has less than 5 models.",
+                "The unit has declared a charge this turn.",
+                "The unit is engaged in close combat.",
+                "The unit is garrisoning a building.",
+                "The unit is fleeing or currently off the battlefield."
+              ]
+            },
+            "Roll a D6 for each eligible unit. If the dice roll is a 2 or more, the unit behaves normally this turn. If the roll is a 1, however, the unit has failed its Animosity test and must roll on the Animosity table below:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Get 'Em: For every complete rank the unit\nhas, it suffers D3 hits at the Strength\ncharacteristic of the majority on the models\nin the unit. The unit may not voluntarily\nmove or shoot this turn. Wounds caused by\nthe Get 'Em result never cause Panic tests."],
+                ["2-4", "Squabble: If it is possible to do so, the unit\nmust declare a charge against the closest\nenemy unit. If the unit is unable to declare a\ncharge, the unit may not move in the\nMovement phase or shoot this turn."],
+                ["5-6", "We'll Show 'Em: Pivot the unit on the spot\nto face the nearest visible enemy unit, and\nthen make a full normal move in a straight\nline towards it. If there is no visible enemy,\nthe unit must move straight ahead instead. If\nit is impossible for the unit to pivot to face\nthe closest enemy, it will pivot towards it as\nfar as it can, and will then move as far\nforward as it can while still keeping the\nenemy within its forward arc. After the move\nis complete the unit must declare a charge\nagainst the closest visible enemy unit, if it is\npossible to do so. If the unit cannot declare a\ncharge then it may carry on with the rest of\nits turn normally, as if it had not yet moved\nthis turn."]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF HASHUT",
+      "spells": [
+        {
+          "name": "KILLING FIRE",
+          "level": "Lore Attribute",
+          "body": [
+            "Each time a spell from the Lore of Hashut is successfully cast, all enemy units within 6\" of the Wizard suffer D6 Strength 3 Hits with the Flaming Attacks special rule."
+          ]
+        },
+        {
+          "name": "BREATH OF HATRED",
+          "level": "Signature Spell",
+          "cast": "5+",
+          "body": [
+            [{"emph": "Breath of Hatred"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target unit gains the Hatred special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "BURNING WRATH",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Burning Wrath"}, " is a ", {"strong": "magic missile"}, " with a range of 12\" and causes D6 Strength 6 hits with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "DARK SUBJUGATION",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Dark Subjugation"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". The target unit must pass a Leadership test with a -3 penalty or suffer a permanent reduction of -1 to their Leadership for the rest of the game (to a minimum of 2)."]
+          ]
+        },
+        {
+          "name": "FISTS OF FIRE",
+          "level": 1,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Fists of Fire"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target gains +1 Strength and the Flaming Attacks special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "FLAMING HIDE",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            ["Remains in play. ", {"emph": "Flaming Hide"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". While the spell is in effect, the target has the Blazing Body special rule."]
+          ]
+        },
+        {
+          "name": "SEARING DETONATION",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Searing Detonation"}, " is a ", {"strong": "direct damage aura"}, " spell with a range of 12\". All enemy units within the caster's front arc suffer D6 Strength 4 Hits with the Flaming Attacks special rule."]
+          ]
+        },
+        {
+          "name": "MAGMA POOL",
+          "level": 2,
+          "cast": "9+",
+          "body": [
+            [{"emph": "Magma Pool"}, " is a ", {"strong": "conveyance"}, " spell with a range of 12\". The target is immediately picked up and may be moved to any point on the battlefield within 12\" of its original position, just like a summoning spell."]
+          ]
+        },
+        {
+          "name": "CURSE OF HASHUT",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Curse of Hashut"}, " is a ", {"strong": "direct damage"}, " spell with a range of 12\". It targets a single enemy model of the caster's choice (even a character in a unit). The target suffers a number of hits equal to 2D6 minus their Toughness value. Hits from this spell Wound on a 4+ with the Ignores Armour saves special rule."]
+          ]
+        },
+        {
+          "name": "DOOMROAR",
+          "level": 3,
+          "cast": "10+",
+          "body": [
+            [{"emph": "Doomroar"}, " is an ", {"strong": "augment/hex aura"}, " spell with a range of 12\". Until the start of the caster's next Magic phase, all friendly units within range roll an additional D6 for their Leadership test and discard the highest result, and all enemy units within range roll an additional D6 for their Leadership test and discard the lowest result."]
+          ]
+        },
+        {
+          "name": "ASH CLOUD",
+          "level": 3,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Ash Cloud"}, " is a ", {"strong": "hex aura"}, " spell with a range of 18\". Until the start of the caster's next Magic phase, all affected units within range suffer -1 To Hit in close combat and with missile attacks, may not march or fly, and must re-roll successful dangerous terrain tests."]
+          ]
+        },
+        {
+          "name": "HELL HAMMER",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Hell Hammer"}, " is a ", {"strong": "direct damage area"}, " spell that uses the line template. Place it 18\" in length, directly away from the caster's front arc. Each model in the way (determined using the line template) suffer a Strength 6 hit with the Flaming Attacks and Multiple Wounds (D3) special rules. Any unit suffering casualties from this spell must immediately take a Panic test."]
+          ]
+        },
+        {
+          "name": "LAVA STORM",
+          "level": 4,
+          "cast": "14+",
+          "body": [
+            [{"emph": "Lava Storm"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 12\". Place D3 small round templates anywhere within range. All models touched by each template suffer a Strength 5 hit with the Flaming Attacks and the Multiple Wounds (D3) special rules."]
+          ]
+        },
+        {
+          "name": "FLAMES OF AZGORH",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            [{"emph": "Flames of Azgorh"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 12\" that uses the large round template. All models touched by the template suffer a Strength 5 hit with the Flaming Attacks and the Multiple Wounds (D3) special rules."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the Chaos Dwarfs. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "VOLCANIC HAMMER",
+              "cost": 45,
+              "type": "Great weapon",
+              "body": [
+                "All attacks made with this weapon have the Flaming Attacks special rule. In addition, the wielder may may exchange all of their Attacks to make a special attack. Roll To Hit against the highest enemy Weapon Skill in base contact. If this Attack hits, place the small template anywhere so that it is touching the wielder's base. Any models that lie underneath the template (friend or foe) suffer a single Strength 3 hit. The model under the template's central hole instead suffers a single Strength 9 hit with the Multiple Wounds (D3) special rule."
+              ]
+            },
+            {
+              "name": "DARK MACE OF DEATH",
+              "cost": 40,
+              "body": [
+                "Close combat attacks made with this weapon have the Killing Blow special rule. In addition, once per game, at the start of the close combat round, the wielder can inflict an automatic Wound on every model in base contact with the Ignores Armour saves special rule."
+              ]
+            },
+            {
+              "name": "LIFE BANE BLADE",
+              "cost": 35,
+              "body": [
+                "The wielder gains the Multiple Wounds (D3) special rule. Whenever the wielder of this item causes one or more unsaved Wounds during a round of close combat, they regain 1 Wound lost earlier during the game."
+              ]
+            },
+            {
+              "name": "HASHUT'S BLADE OF GREED",
+              "cost": 25,
+              "body": [
+                "The wielder of this weapon gains a bonus for each different type of magic item in any enemy unit they are in base contact with. Additional magic items of the same type have no effect.",
+                {
+                  "chart": [
+                    ["Item Type:", "Effect:"],
+                    ["Magic Weapon", "Parry (6+)"],
+                    ["Magic Armour", "Armour Piercing (1)"],
+                    ["Talisman", "+1 To Wound"],
+                    ["Arcane Item", "Magic Resistance (1)"],
+                    ["Enchanted Item", "+1 To Hit"],
+                    ["Magic Standard", "+1 Combat Resolution"]
+                  ]
+                },
+                [{"runin": "ZZHARG MADEYE"}, "'", {"runin": "S BLUNDERBUSS 25 points"}, " Daemonsmith only. Blunderbuss. This weapon may be used in the Shooting phase like a Breath Weapon with the following profile:"],
+                {
+                  "weapon": {
+                    "range": "n/a",
+                    "strength": "4",
+                    "special-rules": ["Armour Piercing (1)", "Cumbersome"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LASH OF SHURZZHAK",
+              "cost": 20,
+              "body": [
+                "Instead of fighting normally, the wielder may make a special attack. If this attack hits, all models in one column in base contact with the wielder are automatically Hit."
+              ]
+            },
+            {
+              "name": "OBSIDIAN BLADE",
+              "cost": 20,
+              "body": [
+                "The wielder gains the Ignores Armour Saves special rule."
+              ]
+            },
+            {
+              "name": "INFERNO GLAIVE OF HASHUT",
+              "cost": 15,
+              "type": "Fireglaive",
+              "body": [
+                "Close combat attacks made with this weapon have the Armour Piercing (1) special rule. Missile attacks with this weapon have Strength 5."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "ARMOUR OF THE FORGE",
+              "cost": 60,
+              "type": "Heavy armour",
+              "body": [
+                "The wearer gains a Magical Ward (5+) which may be re-rolled."
+              ]
+            },
+            {
+              "name": "ARMOUR OF BAZHERAK THE CRUEL",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                "This armour gives the wearer +2 to their armour save and the Magic Resistance (2) special rule."
+              ]
+            },
+            {
+              "name": "MAGMA ARMOUR",
+              "cost": 50,
+              "type": "Heavy armour",
+              "body": [
+                "For each failed To Wound roll against the bearer in close combat, the Magma Armour inflicts a Strength 4 Hit with the Flaming Attacks special rule against the model that struck the blow."
+              ]
+            },
+            {
+              "name": "THE MASK OF THE FURNACE",
+              "cost": 45,
+              "body": [
+                "6+ armour save. The wearer gains the Fear, Immunity (Flaming Attacks) and Magical Ward (5+) special rules."
+              ]
+            },
+            {
+              "name": "DAEMONBINDER ARMOUR",
+              "cost": 35,
+              "type": "Medium armour",
+              "only": "Daemonsmith",
+              "body": [
+                "The wearer gains the Hellbound special rule."
+              ]
+            },
+            {
+              "name": "OBSIDIAN VAMBRACES",
+              "cost": 25,
+              "body": [
+                "The wearer gains a 6+ armour save, +1 Strength and the Magic Resistance (1) special rule. However, if they roll two or more natural 1's when making a roll To Hit in close combat, the item can no longer be used for the remainder of the game."
+              ]
+            },
+            {
+              "name": "SHIELD OF CONTEMPT",
+              "cost": 15,
+              "type": "Shield",
+              "body": [
+                "For each natural 6 rolled when making armour and Parry saves, the wearer causes an automatic Hit against the attacker with the same Strength and special rules as the attack."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "INFERNAL CHARM",
+              "cost": 40,
+              "body": [
+                "The bearer gains a Magical Ward (5+). In addition, once per game at the start of any of your turns, the full power of this item can be activated. When it does, the wearer ignores all damage from magic, shooting and close combat attacks for the duration of the turn."
+              ]
+            },
+            {
+              "name": "TALISMAN OF OBSIDIAN",
+              "cost": 35,
+              "body": [
+                "All Magic Items equipped by models in base contact with the bearer of this item lose their magical properties and counts as mundane version of their type."
+              ]
+            },
+            {
+              "name": "HELLFORGED AMULET",
+              "cost": 25,
+              "body": [
+                "The wearer gains a Magical Ward (6+). In addition, they may re-roll failed armour save rolls of 1."
+              ]
+            },
+            {
+              "name": "CROWN OF THE K'DAAI",
+              "cost": 15,
+              "body": [
+                "The wearer gains the Blazing Body and Magical Ward (6+) special rules. However, from the second game turn onwards, at the start of each of your turns they must pass a Toughness test or suffer one Wound with no saves allowed."
+              ]
+            },
+            {
+              "name": "GIFT OF HASHUT",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "The wearer gains the Magic Resistance (1) special rule, and any unit they are with gains a Magical Ward (4+) against non-physical Flaming Attacks."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "CHALICE OF BLOOD AND DARKNESS",
+              "cost": 50,
+              "type": "Relic",
+              "body": [
+                "In the beginning of any Magic phase the bearer may reduce the number of dice held in both sides' dice pools by D3 each. Roll these dice separately, declaring before rolling which dice applies to which side. If one of more natural 1's are rolled then the bearer suffers a Wound which Ignores Armour saves. If one of more natural 6's are rolled the bearer may recover a Wound previously lost in the game."
+              ]
+            },
+            {
+              "name": "DWEOMER LEACH ORB",
+              "cost": 40,
+              "type": "Relic",
+              "body": [
+                "Whenever the bearer of this item dispels an enemy spell, they add +1 Power Dice to their Power Pool in their next Magic phase, to a maximum of +3."
+              ]
+            },
+            {
+              "name": "SPELL-WROUGHT SCEPTRE",
+              "cost": 35,
+              "type": "Staff",
+              "body": [
+                "The bearer of this item may re-roll failed channelling results."
+              ]
+            },
+            {
+              "name": "VIAL OF LAMMASU BLOOD",
+              "cost": 35,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "A Wizard may use this item instead of making a dispel attempt. If they do so, the spell is automatically dispelled with no Dispel roll required."
+              ]
+            },
+            {
+              "name": "SCROLL OF BINDING",
+              "cost": 30,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "A Wizard may use this scroll when attempting to cast a spell. If they do so, they may add +1 Power Dice to every casting roll they attempt this Magic Phase."
+              ]
+            },
+            {
+              "name": "BLOOD OF HASHUT",
+              "cost": 20,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "The Blood of Hashut can be used in close combat instead of attacking normally that turn. It targets a single model in base contact. The attack works on a 2+. If a 1 is rolled, the Blood of Hashut is wasted. If the attack is successful, then D6 automatic hits are inflicted on the target. The To Wound score of these hits is always equal to the unmodified close combat armour save of the target (excluding Natural Armour). For example, a model with a 3+ save is wounded on a 3+ and so on. Attacks from the Blood of Hashut have the Ignores Armour Saves, Flaming Attacks and Magical Attacks special rules."
+              ]
+            },
+            {
+              "name": "SCROLL OF PETRIFICATION",
+              "cost": 20,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any of your Magic phases. Once used, one friendly unit within 12\" gains +1 Toughness for until the start of your next Magic phase."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "DAEMON FLASK OF ASHAK",
+              "cost": 100,
+              "one-use": true,
+              "body": [
+                "This effect takes place at the start of the player's Movement phase before charges are declared. All enemy units within 18\" suffer a Panic test. Buildings, Chariots and War Machines within this range suffer D6 automatic wounds."
+              ]
+            },
+            {
+              "name": "MALIGNANT TOTEM",
+              "cost": 45,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Breath of Hatred"}, " spell from the Lore of Hashut. In addition, all enemy units in base contact with the bearer suffer -1 to their Leadership."]
+              ]
+            },
+            {
+              "name": "FURNACE BLAST GEM",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["This item contains the ", {"emph": "Hell Hammer"}, " spell from the Lore of Hashut."]
+              ]
+            },
+            {
+              "name": "GAUNTLETS OF PUNISHMENT",
+              "cost": 35,
+              "bound": {"level": 3, "cast": "9+"},
+              "body": [
+                ["This item contains a ", {"strong": "magic missile"}, " with a range of 12\" that causes D6 Hits Strength 5 Hits with the Ignores Armour Saves special rule."]
+              ]
+            },
+            {
+              "name": "BLACK GEM OF GNAR",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "This item can be activated at the beginning of either player's Close Combat phase, after challenges are issued and accepted. The bearer and one model in base contact (bearer’s choice) may not attack or be attacked for the duration of that phase. Work out combat resolution as normal."
+              ]
+            },
+            {
+              "name": "BREATH OF HASHUT",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "This is a Breath Weapon Attack with Strength 4, Flaming Attacks and Magical Attacks special rules."
+              ]
+            },
+            {
+              "name": "CRUCIBLE OF SPITE",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "This item can be used at the start of any round of Close Combat. The bearer gains +D3 Weapon Skill, Strength, Initiative and Attacks for the duration of this round."
+              ]
+            },
+            {
+              "name": "POSSESSED AMULET",
+              "cost": 25,
+              "body": [
+                "In Close Combat, the bearer Wounds on a 2+ regardless of the target's Toughness. However, if a '1' is rolled on the To Wound dice, a further wound is inflicted on the bearer instead, with no armours saves allowed."
+              ]
+            },
+            {
+              "name": "GAUNTLETS OF GAZRAKH",
+              "cost": 20,
+              "body": [
+                "The wearer gains +1 Strength. If the wearer rolls a 1 to hit, this blow strikes a random friendly model in base contact instead. If there are no friendly models in base contact, the Hit is resolved against the character itself."
+              ]
+            },
+            {
+              "name": "VISAGE OF THE GREAT BULL",
+              "cost": 20,
+              "body": [
+                "The bearer of this item and any unit that they join gain +D3\" to their charge distance."
+              ]
+            },
+            {
+              "name": "DAEMONIC FAMILIAR",
+              "cost": 15,
+              "common": true,
+              "body": [
+                "Enemy models suffer a -1 penalty to their armour saves and Magical Ward saves against Wounds caused by the bearer of this item in close combat."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "STANDARD OF ZHARR",
+              "cost": 75,
+              "body": [
+                "The unit carrying this standard gains +1 to their armour saves and the Unbreakable special rule."
+              ]
+            },
+            {
+              "name": "EYE OF HASHUT",
+              "cost": 50,
+              "body": [
+                "The unit carrying this standard gains the Terror and Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "name": "HELLBOUND STANDARD",
+              "cost": 50,
+              "body": [
+                "The unit carrying this standard gains the Hellbound special rule."
+              ]
+            },
+            {
+              "name": "THE LAMMASU'S BEARD",
+              "cost": 50,
+              "body": [
+                "All friendly units within 6\" of this standard gain a Magical Ward (6+) against missile attacks and the Magic Resistance (1) special rule."
+              ]
+            },
+            {
+              "name": "OATH OF CONTEMPT",
+              "cost": 35,
+              "body": [
+                "All close combat attacks against models in a unit carrying this Standard suffer -1 To Wound in the first round of close combat."
+              ]
+            },
+            {
+              "name": "BANNER OF SLAVERY",
+              "cost": 30,
+              "body": [
+                "All friendly models with the Animosity rule (as well as Spear Chukkas) within 12\" gain the Immunity (Panic) special rule."
+              ]
+            },
+            {
+              "name": "ASHEN BANNER",
+              "cost": 25,
+              "body": [
+                "Any enemy model that targets a unit carrying the Ashen Banner during the Shooting phase suffers an additional -1 To Hit modifier."
+              ]
+            },
+            {
+              "name": "BANNER OF THE KHANATE",
+              "cost": 25,
+              "only": "Hobgoblins",
+              "body": [
+                "The unit carrying this standard gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "OVERSEER'S SIGIL",
+              "cost": 25,
+              "body": [
+                "All friendly Orc and Goblin units within 12\" of this standard treats it as having the Inspiring Presence (12) special rule."
+              ]
+            },
+            {
+              "name": "SHROUD OF THE ANCESTOR",
+              "cost": 10,
+              "body": [
+                "The unit carrying this standard gains the Hatred (Dwarfs) special rule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "SORCERERS OF HASHUT",
+          "profiles": [
+            {"name": "Sorcerer-Prophet", "m": 3, "ws": 5, "bs": 3, "s": 3, "t": 4, "w": 3, "i": 3, "a": 2, "ld": 9, "points": 195},
+            {"name": "Sorcerer-Priest", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 2, "i": 2, "a": 1, "ld": 9, "points": 80}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Sorcerer-Priest is a Level 1 Wizard. A Sorcerer-Prophet is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Fire",
+                "Hashut",
+                "Metal"
+              ]
+            }
+          ],
+          "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Resolute", "Sorcerer's Curse"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take Naptha Bombs", "cost": 10},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Palanquin", "cost": 25},
+                {"text": "Great Taurus", "cost": 95},
+                {"text": "Altar of Hashut (Sorcerer-Prophet only)", "cost": 100},
+                {"text": "Lammasu (Sorcerer-Prophet only)", "cost": 155},
+                {"text": "Bale Taurus (Sorcerer-Prophet only)", "cost": 175}
+              ]
+            },
+            {"text": "A Sorcerer-Priest may take Magic Items up to a total of 50 points"},
+            {"text": "A Sorcerer-Prophet may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "DESPOTS",
+          "profiles": [
+            {"name": "Overlord", "m": 3, "ws": 7, "bs": 4, "s": 4, "t": 5, "w": 3, "i": 5, "a": 4, "ld": 10, "points": 125},
+            {"name": "Overseer", "m": 3, "ws": 6, "bs": 4, "s": 4, "t": 5, "w": 2, "i": 4, "a": 3, "ld": 9, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Resolute"],
+          "special-rules-body": [
+            {
+              "rule": "Infernal Cohort",
+              "body": [
+                "You may upgrade one unit of Warriors with heavy armour for +1.5 points/model for each model with this special rule in your army."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Fireglaive", "cost": 15},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Pistol", "cost": 4},
+                {"text": "Blunderbuss", "cost": 6},
+                {"text": "Crossbow", "cost": 6}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Great Taurus", "cost": 95},
+                {"text": "Bale Taurus (Overlord only)", "cost": 175}
+              ]
+            },
+            {"text": "One Overseer may carry the Battle Standard", "cost": 25},
+            {"text": "An Overseer may take Magic Items up to a total of 50 points"},
+            {"text": "An Overlord may take Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DAEMONSMITH",
+          "profiles": [
+            {"name": "Daemonsmith", "m": 3, "ws": 4, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 2, "a": 2, "ld": 9, "points": 60}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Daemonsmith who is a Wizard uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Fire",
+                "Metal"
+              ]
+            }
+          ],
+          "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Resolute", "Sorcerer's Curse"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Infernal Engineer:"}, " One war machine or Hellcannon that is within 3\" of a Daemonsmith can use their Ballistic Skill or re-roll one artillery dice or scatter dice during each Shooting phase. You must nominate which weapon, if any, will be using this special rule at the start of each Shooting phase, before any such weapons within 3\" of the Daemonsmith are fired."],
+                [{"strong": "\"Stand Back Sir!\":"}, " A model with this special rule that is within 3\" of a war machine is allowed to take a \"Look Out Sir!\" roll just as if he was within 3\" of a unit of five or more models of the same troop type as himself. If the roll is successful, the hit is resolved instead against the nearest friendly war machine."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to a Level 1 Wizard", "cost": 50},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Pistol", "cost": 5},
+                {"text": "Blunderbuss", "cost": 6},
+                {"text": "Fireglaive", "cost": 9}
+              ]
+            },
+            {"text": "May take Naptha Bombs", "cost": 10},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "BULL CENTAUR TAUR'RUK",
+          "profiles": [
+            {"name": "Bull Centaur Taur'ruk", "m": 7, "ws": 5, "bs": 2, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 9, "points": 140}
+          ],
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Character", "Chaos Dwarf", "Bull Centaur"]
+          },
+          "base-size": "50x75",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Contempt", "Natural Armour (5+)"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 4},
+                {"text": "Great weapon", "cost": 12}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Bull Centaur Taur'ruk may not be the Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HOBGOBLIN CHIEFTAIN",
+          "profiles": [
+            {"name": "Hobgoblin Chieftain", "m": 4, "ws": 5, "bs": 5, "s": 4, "t": 4, "w": 2, "i": 4, "a": 3, "ld": 7, "points": 40}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "Hobgoblin"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Light lance", "cost": 5}
+              ]
+            },
+            {"text": "May take a shortbow", "cost": 4},
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be mounted on a Giant Wolf", "cost": 15},
+            {"text": "May take Magic Items up to a total of 25 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Hobgoblin Chieftain may not be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "GIANT WOLF",
+          "compact": true,
+          "profiles": [
+            {"name": "Giant Wolf", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 3, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Canine"]
+          },
+          "base-size": "25x50"
+        },
+        {
+          "name": "PALANQUIN",
+          "profiles": [
+            {"name": "Palanquin", "m": 3, "ws": 5, "bs": 3, "s": 4, "t": "-", "w": "-", "i": 2, "a": 4, "ld": "-", "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "40x40 or 50x50",
+          "special-rules": ["Contempt", "Inspiring Presence (6)", "Relentless", "Resolute"],
+          "notes": [
+            {
+              "list": [
+                "A Palanquin adds +1 Line of Sight value and +4 to the Unit Strength of any model mounted on it."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GREAT TAURUS",
+          "profiles": [
+            {"name": "Great Taurus", "m": 6, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 3, "a": 3, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Chaos Beast", "Bovine"]
+          },
+          "base-size": "50x50",
+          "special-rules": ["Blazing Body", "Fly (8)", "Mighty Blow (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Fuelled by Fire",
+              "body": [
+                "If a model with this special rule is Hit by Flaming Attack, it immediately regains 1 Wound lost earlier in the battle on the roll of a 5+."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Flaming Breath",
+              "body": [
+                "The model gains a Strength 4 Breath Weapon with the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Bloodrage",
+              "body": [
+                "The model gains the Frenzy and Hatred special rules."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Bloodrage", "cost": 30},
+            {"text": "May take Flaming Breath", "cost": 30}
+          ]
+        },
+        {
+          "name": "BALE TAURUS",
+          "profiles": [
+            {"name": "Bale Taurus", "m": 6, "ws": 5, "bs": 0, "s": 6, "t": 6, "w": 5, "i": 3, "a": 4, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Chaos Beast", "Bovine"]
+          },
+          "base-size": "50x100",
+          "special-rules": ["Blazing Body", "Fly (8)"],
+          "special-rules-body": [
+            {
+              "rule": "Fuelled by Fire",
+              "body": [
+                "If a model with this special rule is the target of a non-physical Flaming Attack, it immediately regains 1 Wound lost earlier in the battle."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Flaming Breath",
+              "body": [
+                "This gives the Taurus a Strength 4 Breath Weapon with the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Bloodrage",
+              "body": [
+                "This gives the Taurus the Frenzy and Hatred special rules."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Bloodrage", "cost": 30},
+            {"text": "May take Flaming Breath", "cost": 30}
+          ]
+        },
+        {
+          "name": "ALTAR OF HASHUT",
+          "profiles": [
+            {"name": "Altar", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": "-"},
+            {"name": "Altar Guard", "m": 3, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "2 Altar Guards (Chaos Dwarf)",
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "heavy armour"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Altar of Hashut",
+              "body": [
+                "A Sorcerer-Prophet with an Altar of Hashut gains the Magical Ward (4+) and Unbreakable special rules. In addition, their troop type changes to War Machine and they count as being part of the crew. Randomise any missile hits between the Sorcerer-Prophet and the crew. The Sorcerer-Prophet can never choose to leave the Altar during the game. If the Sorcerer-Prophet is killed, the whole Altar is also removed as a casualty."
+              ]
+            },
+            {
+              "rule": "Blessing of Hashut",
+              "body": [
+                "A Sorcerer-Prophet on an Altar of Hashut add +12\" to the range of their spells."
+              ]
+            },
+            {
+              "rule": "Sacrifices to Hashut",
+              "body": [
+                "Once per Magic phase, the Sorcerer-Prophet may sacrifice one of the slaves chained to the Altar to Hashut before they attempt to cast a spell. Roll a D6 and add the result to the casting result of the spell. However, if a 1 is rolled, the Sorcerer-Prophet instead suffers a Wound with no saves of any kind possible."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "WARRIORS",
+          "profiles": [
+            {"name": "Warrior", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": 7}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "medium armour"],
+          "special-rules": ["Contempt", "Relentless", "Resolute"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Warrior to a Leader", "cost": 5},
+            {"text": "May upgrade one Warrior to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Warrior to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "RAZERS",
+          "profiles": [
+            {"name": "Razer", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": 11}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "blunderbuss", "light armour"],
+          "special-rules": ["Contempt", "Relentless", "Resolute"],
+          "options": [
+            {
+              "text": "May replace blunderbusses with one of the following:",
+              "choices": [
+                {"text": "Crossbows", "cost": 0},
+                {"text": "Flamehurlers", "cost": 0}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Blunderbusser to a Leader", "cost": 5},
+            {"text": "May upgrade one Blunderbusser to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Blunderbusser to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HOBGOBLIN CUTTHROATS",
+          "profiles": [
+            {"name": "Cutthroat", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 6, "points": 3.5}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Hobgoblin"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shield"],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers", "Treacherous Gits"],
+          "options": [
+            {"text": "May take spears", "cost": 0.5, "per": "model"},
+            {"text": "May take throwing weapons", "cost": 1, "per": "model"},
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Cutthroat to a Leader", "cost": 5},
+            {"text": "May upgrade one Cutthroat to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Cutthroat to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HOBGOBLIN ARCHERS",
+          "profiles": [
+            {"name": "Archer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 6, "points": 4.5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Hobgoblin"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "shortbow"],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers", "Treacherous Gits"],
+          "options": [
+            {"text": "May take light armour", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Archer to a Leader", "cost": 5},
+            {"text": "May upgrade one Archer to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Archer to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "WOLF RAIDERS",
+          "profiles": [
+            {"name": "Wolf Raider", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 6, "points": 9},
+            {"name": "Giant Wolf", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 3, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Hobgoblin"]
+          },
+          "mount": "Giant Wolf (Canine)",
+          "base-size": "25x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers", "Fast Cavalry", "Treacherous Gits"],
+          "options": [
+            {"text": "May take light lances", "cost": 1, "per": "model"},
+            {"text": "May take shortbows", "cost": 1, "per": "model"},
+            {"text": "May take light armour", "cost": 1, "per": "model"},
+            {"text": "May take shields", "cost": 0.5, "per": "model"},
+            {"text": "May be upgraded to Ambushers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Wolf Raider to a Leader", "cost": 5},
+            {"text": "May upgrade one Wolf Raider to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Wolf Raider to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "ORC SLAVES",
+          "profiles": [
+            {"name": "Orc Slave", "m": 4, "ws": 3, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 4, "points": 6},
+            {"name": "Overseer", "m": 4, "ws": 3, "bs": 3, "s": 4, "t": 3, "w": 1, "i": 2, "a": 2, "ld": 6, "points": ""}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Orc"]
+          },
+          "handler": "Overseer (Hobgoblin)",
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Animosity", "Expendable", "Independent", "Mixed Unit"],
+          "special-rules-body": [
+            {
+              "rule": "Hobgoblin Overseer",
+              "body": [
+                "The Hobgoblin Overseer follows the rules for normal Leaders; with the following exceptions: the Hobgoblin Overseer is always placed in the rear rank of the unit, and may be the only model in that rank. In addition, the unit must take a Leadership test at the start of each of their turns. If failed, the unit will suffer D6 Strength 3 Hits."
+              ]
+            },
+            {
+              "rule": "Ignore Goblin Panic",
+              "body": [
+                "Orcs treat Goblins as Expendable."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Spears", "cost": 0.5, "per": "model"},
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Great weapons", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May take shields (unless armed with additional hand weapons or great weapons)", "cost": 1, "per": "model"},
+            {"text": "May include one Hobgoblin Overseer", "cost": 20}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Orc Slaves than you have units of Hobgoblin Cutthroats or Hobgoblin Archers in your army."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GOBLIN SLAVES",
+          "profiles": [
+            {"name": "Goblin Slave", "m": 4, "ws": 2, "bs": 2, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 3, "points": 2},
+            {"name": "Overseer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 2, "ld": 6, "points": ""}
+          ],
+          "unit-size": {"min": 20, "max": 60},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Goblin"]
+          },
+          "handler": "Overseer (Hobgoblin)",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Animosity", "Expendable", "Independent", "Mixed Unit"],
+          "special-rules-body": [
+            {
+              "rule": "Fear Elves",
+              "body": [
+                "Models with this special rule treat all Elves as causing Fear against them."
+              ]
+            },
+            {
+              "rule": "Hobgoblin Overseer",
+              "body": [
+                "The Hobgoblin Overseer follows the rules for normal Leaders; with the following exceptions: the Hobgoblin Overseer is always placed in the rear rank of the unit, and may be the only model in that rank. In addition, the unit must take a Leadership test at the start of each of their turns. If failed, the unit will suffer D6 Strength 3 Hits."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take spears", "cost": 0.5, "per": "model"},
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May include one Hobgoblin Overseer", "cost": 20}
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may not have more units of Goblin Slaves than you have units of Hobgoblin Cutthroats or Hobgoblin Archers in your army."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "INFERNAL GUARD",
+          "profiles": [
+            {"name": "Infernal Guard", "m": 3, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": 11}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour", "shields"],
+          "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Resolute"],
+          "options": [
+            {
+              "text": "May replace shields with one of the following:",
+              "choices": [
+                {"text": "Great weapons", "cost": 2, "per": "model"},
+                {"text": "Fireglaives", "cost": 3, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Infernal Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Infernal Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Infernal Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "ZEALOT BERZERKERS",
+          "profiles": [
+            {"name": "Zealot Berzerker", "m": 3, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 3, "a": 1, "ld": 9, "points": 12}
+          ],
+          "unit-size": {"min": 10, "max": null},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "light armour"],
+          "special-rules": ["Contempt", "Frenzy", "Hatred", "Relentless", "Resolute", "Vanguard"],
+          "options": [
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Zealot Berzerker to a Leader", "cost": 5},
+            {"text": "May upgrade one Zealot Berzerker to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Zealot Berzerker to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "DEVASTATORS",
+          "profiles": [
+            {"name": "Devastator", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 2, "i": 2, "a": 2, "ld": 9, "points": 25}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "equipment": ["Hand weapon", "medium armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Bazuka:"}, " A bazuka is an artillery weapon with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "7",
+                "special-rules": ["Cumbersome", "Flaming Attacks", "Multiple Wounds (D3)", "Ponderous"]
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Earthshaker Mortar:"}, " An earthshaker mortar is a mortar that uses the small round template with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-36\"",
+                "strength": "3(6)",
+                "special-rules": ["Armour Piercing (1)", "Cumbersome", "Multiple Wounds (D3)"]
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Inferno Gun:"}, " An inferno gun is an organ gun with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (Artillery Dice)", "Ponderous", "Rapid Fire"]
+              }
+            }
+          ],
+          "special-rules": ["Contempt", "Relentless", "Resolute", "Weapon Team"],
+          "options": [
+            {
+              "text": "Must choose one of the following:",
+              "choices": [
+                {"text": "Bazuka", "cost": 0},
+                {"text": "Inferno Gun", "cost": 25},
+                {"text": "Earthshaker Mortar", "cost": 40}
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Devastators have a Unit Strength of 2."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BULL CENTAURS",
+          "profiles": [
+            {"name": "Bull Centaur", "m": 7, "ws": 4, "bs": 2, "s": 4, "t": 4, "w": 1, "i": 3, "a": 2, "ld": 8, "points": 18}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Chaos Dwarf", "Bull Centaur"]
+          },
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Contempt", "Natural Armour (6+)"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 2, "per": "model"},
+                {"text": "Great weapons", "cost": 4, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 2, "per": "model"},
+            {"text": "May take shields", "cost": 2, "per": "model"},
+            {"text": "May upgrade one Bull Centaur to a Leader", "cost": 5},
+            {"text": "May upgrade one Bull Centaur to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Bull Centaur to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "WHIRLWIND/TENDERISER",
+          "profiles": [
+            {"name": "Whirlwind/Tenderizer", "m": 6, "ws": "-", "bs": "-", "s": 4, "t": 5, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Bull Centaur", "m": "-", "ws": 4, "bs": 2, "s": 4, "t": "-", "w": "-", "i": 3, "a": 2, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 6+"]
+          },
+          "crew": "1 Bull Centaur (Chaos Dwarf, Bull Centaur)",
+          "base-size": "50x100",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Contempt", "Natural Armour (6+)"],
+          "special-rules-body": [
+            {
+              "rule": "Tenderizer",
+              "body": [
+                "In addition to its normal Impact Hits, the Tenderizer causes D3 Impact Hits at Strength 6 with the Multiple Wounds (D3) special rule at the start of each round of close combat. Note that this only applies when fighting to the Tenderizer's front. The Bull Centaur may only attack when fighting to the Tenderizer's flank or rear."
+              ]
+            },
+            {
+              "rule": "Whirlwind",
+              "body": [
+                "In addition to its normal Impact Hits, the Whirlwind causes D6 Impact Hits at Strength 5 at the start of each round of close combat. Note that this only applies when fighting to the Whirlwind's front. The Bull Centaur may only attack when fighting to the Whirlwind's flank or rear."
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You must choose whether or not the model is a Whirlwind or a Tenderizer while making your army list."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SNEAKY GITS",
+          "profiles": [
+            {"name": "Sneaky Git", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 3, "a": 1, "ld": 6, "points": 5}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Hobgoblin"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "throwing weapons"],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers", "Poisoned Attacks", "Treacherous Gits"],
+          "special-rules-body": [
+            {
+              "rule": "Dirty, Rotten, Sneaky",
+              "body": [
+                "After each round of combat is fought, the Sneaky Gits may Fight in an Extra Rank each turn for as long as they are in combat with that enemy. So, after one turn, they fight in one additional rank, after two turns they fight in two additional ranks, and so on."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to Scouts", "cost": 1, "per": "model"},
+            {"text": "May be upgraded to Skirmishers", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Sneaky Git to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "BOLT THROWA",
+          "profiles": [
+            {"name": "Bolt Throwa", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": 3, "i": "-", "a": "-", "ld": "-", "points": 35},
+            {"name": "Crew", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 1, "ld": 6, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Hobgoblins (Hobgoblin)",
+          "base-size": "50x50 (Bolt Throwa), 20x20 or 25x25 (Hobgoblin)",
+          "equipment": ["Hand weapon", "bolt thrower"],
+          "special-rules": [],
+          "special-rules-body": [
+            {
+              "rule": "Slipshod",
+              "body": [
+                "If the To Hit roll for a shooting attack made by a Bolt Throwa is a 1 (before any modifiers are applied), then it misfires. Roll on the Stone Thrower Misfire table in the Warhammer rulebook and apply the result to the Bolt Throwa."
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "You may take 1-2 Bolt Throwas as a single Special choice."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLACK ORCS",
+          "profiles": [
+            {"name": "Black Orc", "m": 4, "ws": 4, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 8, "points": 12}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Black Orc"]
+          },
+          "base-size": "25x25 or 30x30",
+          "equipment": ["Hand weapon", "medium armour"],
+          "special-rules": ["Immunity (Psychology)", "Independent", "Mighty Blow (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Armed to da Teef",
+              "body": [
+                "If a model with this special rule has more than one weapon and/or a shield, they may choose which weapon combination they want to use at the start of each round of close combat."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "Must take one of the following:",
+              "choices": [
+                {"text": "Shields", "cost": 0},
+                {"text": "Spears", "cost": 0},
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Great weapons", "cost": 1, "per": "model"}
+              ]
+            },
+            {
+              "text": "May take one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 1, "per": "model"},
+                {"text": "Great weapons", "cost": 1, "per": "model"},
+                {"text": "Shields", "cost": 1, "per": "model"},
+                {"text": "Spears", "cost": 1, "per": "model"}
+              ]
+            },
+            {"text": "May take heavy armour", "cost": 1.5, "per": "model"},
+            {"text": "May upgrade one Black Orc to a Leader", "cost": 5},
+            {"text": "May upgrade one Black Orc to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Black Orc to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "OGRE SLAVES",
+          "profiles": [
+            {"name": "Ogre Slave", "m": 4, "ws": 3, "bs": 2, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 4, "points": 24},
+            {"name": "Hobgoblin Overseer", "m": 4, "ws": 3, "bs": 3, "s": 3, "t": 3, "w": 1, "i": 2, "a": 2, "ld": 6, "points": ""}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Ogre"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Expendable", "Independent", "Mixed Unit"],
+          "special-rules-body": [
+            {
+              "rule": "Hobgoblin Overseer",
+              "body": [
+                "The Hobgoblin Overseer follows the rules for normal Leaders; with the following exceptions: the Hobgoblin Overseer is always placed in the rear rank of the unit, and may be the only model in that rank. In addition, the unit must take a Leadership test at the start of each of their turns. If failed, the unit will suffer D6 Strength 3 Hits."
+              ]
+            },
+            {
+              "rule": "Ogre Charge",
+              "body": [
+                "Ogres have the Impact Hits (1) special rule. A unit of Ogres adds its current Rank Bonus to the Strength of any Impact Hits they inflict."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Bucklers", "cost": 3, "per": "model"},
+                {"text": "Additional hand weapons", "cost": 3, "per": "model"},
+                {"text": "Great weapons", "cost": 6, "per": "model"}
+              ]
+            },
+            {"text": "May include one Hobgoblin Overseer", "cost": 20}
+          ]
+        },
+        {
+          "name": "K'DAAI FIREBORN",
+          "profiles": [
+            {"name": "K'daai Fireborn", "m": 6, "ws": 4, "bs": 2, "s": 5, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 7, "points": 50}
+          ],
+          "unit-size": {"min": 3, "max": 9},
+          "troop-type": {
+            "type": "Monstrous Infantry",
+            "keywords": ["Daemon"]
+          },
+          "base-size": "40x40 or 50x50",
+          "equipment": ["Hand weapon", "light armour"],
+          "special-rules": ["Blazing Body", "Daemonic", "Independent"],
+          "special-rules-body": [
+            {
+              "rule": "Burning Bright",
+              "body": [
+                "From the second game turn onwards, at the start of each of your turns a Toughness test must be made for each K'daai unit. If this is failed, it suffers D3 Wounds with no saves allowed."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one K'daai Fireborn to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "IRON DAEMON",
+          "profiles": [
+            {"name": "Iron Daemon", "m": 6, "ws": "-", "bs": "-", "s": 6, "t": 6, "w": 6, "i": "-", "a": "-", "ld": "-", "points": 190},
+            {"name": "Crew", "m": "-", "ws": 4, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 4+"]
+          },
+          "crew": "3 Crew (Chaos Dwarf)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Hand weapon", "steam cannonade", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Steam Cannonade:"}, " A steam cannonade is an organ gun with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12/24\"",
+                "strength": "5",
+                "special-rules": ["Multiple Shots (Artillery Dice + D6)", "Rapid Fire"]
+              }
+            },
+            "If a Destroyed! result is rolled on the Blackpowder Misfire chart, the Steam Cannonade is destroyed and may not be used again. In addition, the Iron Daemon it is mounted on suffers D6 wounds with no saves allowed."
+          ],
+          "special-rules": ["Impact hits (D6+1)", "Relentless", "Terror", "Unbreakable"],
+          "special-rules-body": [
+            {
+              "rule": "Demolition",
+              "body": [
+                "Iron Daemons ignore terrain classified as Obstacles and ignores damage from Dangerous Terrain, except Rivers and Marshland, which are treated as Impassable terrain."
+              ]
+            },
+            {
+              "rule": "Grind Attack",
+              "body": [
+                "The Iron Daemon has the Stomp (D6) special rule like a Monster in any turn it does not charge, but only against units to its front."
+              ]
+            },
+            {
+              "rule": "Lumbering and Unstoppable",
+              "body": [
+                "When charging, the Iron Daemon does not use the Swiftstride special rule. If a double 1 is rolled for its charge distance, the Iron Daemon does not move at all this turn. Iron Daemons cannot overrun or pursue in combat if they destroy or rout their foes."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Skullcracker",
+              "body": [
+                "The Iron Daemon gains the Impact Hits (2D6) special rule and its Grind Attack inflicts 2D6 hits instead of D6. In addition, its Stomp works against all models regardless of their Line of Sight value."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace Steam Cannonade with a Skullcracker", "cost": 30},
+            {"text": "May be given the Hellbound special rule", "cost": 30}
+          ]
+        },
+        {
+          "name": "MAGMA CANNON",
+          "profiles": [
+            {"name": "Magma Cannon", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "Crew", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Chaos Dwarf)",
+          "base-size": "50x100 (Magma Cannon), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "magma cannon", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Magma Cannon:"}, " A magma cannon is a fire thrower with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "6\"",
+                "strength": "5",
+                "special-rules": ["Flaming Attacks", "Multiple Wounds (D3)"]
+              }
+            }
+          ],
+          "special-rules": ["Contempt", "Resolute"],
+          "options": [
+            {"text": "May take medium armour", "cost": 3},
+            {"text": "May be given the Hellbound special rule", "cost": 30}
+          ]
+        },
+        {
+          "name": "DEATHSHRIEKER ROCKET LAUNCHER",
+          "profiles": [
+            {"name": "Rocket Launcher", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 95},
+            {"name": "Crew", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Chaos Dwarf)",
+          "base-size": "50x75 (Rocket Launcher), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "rocket launcher", "demolition rocket", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Demolition Rocket:"}, " Instead of firing normally, a Fire Rain Rocket may fire a demolition rocket. Demolition rockets are rocket launchers that do not fire indirectly by default, and uses the small template with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-48\"",
+                "strength": "4(8)",
+                "special-rules": ["Flaming Attacks", "Multiple Wounds (D3)"]
+              }
+            }
+          ],
+          "special-rules": ["Contempt", "Resolute"],
+          "options": [
+            {"text": "May take medium armour", "cost": 3},
+            {"text": "May be given the Hellbound special rule", "cost": 30}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "IMMORTALS",
+          "profiles": [
+            {"name": "Immortal", "m": 3, "ws": 5, "bs": 3, "s": 4, "t": 4, "w": 1, "i": 2, "a": 2, "ld": 9, "points": 16}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "heavy armour"],
+          "special-rules": ["Blackshard Armour", "Contempt", "Relentless", "Stubborn"],
+          "options": [
+            {"text": "May upgrade one Immortal to a Leader", "cost": 5},
+            {"text": "May upgrade one Immortal to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Immortal to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+            }
+          ]
+        },
+        {
+          "name": "BULL CENTAUR RENDERS",
+          "profiles": [
+            {"name": "Bull Centaur Render", "m": 7, "ws": 4, "bs": 2, "s": 4, "t": 5, "w": 3, "i": 3, "a": 3, "ld": 8, "points": 50}
+          ],
+          "unit-size": {"min": 3, "max": 6},
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Chaos Dwarf", "Bull Centaur"]
+          },
+          "base-size": "50x75",
+          "equipment": ["Hand weapon", "light armour", "shield"],
+          "special-rules": ["Contempt", "Natural Armour (5+)"],
+          "options": [
+            {
+              "text": "May replace shields with one of the following:",
+              "choices": [
+                {"text": "Additional hand weapons", "cost": 0},
+                {"text": "Great weapons", "cost": 6, "per": "model"}
+              ]
+            },
+            {"text": "May take medium armour", "cost": 6, "per": "model"},
+            {"text": "May upgrade one Bull Centaur Render to a Leader", "cost": 5},
+            {"text": "May upgrade one Bull Centaur Render to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Bull Centaur Render to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "LAMMASU",
+          "profiles": [
+            {"name": "Lammasu", "m": 6, "ws": 3, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 1, "a": 2, "ld": 8, "points": 155}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chaos Beast"]
+          },
+          "base-size": "50x50 or 50x75",
+          "magic": "A Lammasu is a Level 1 Wizard that uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Fire",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["Fly (8)", "Magic Resistance (3)"],
+          "special-rules-body": [
+            {
+              "rule": "Sorcerous Miasma",
+              "body": [
+                "Magic Weapons lose all of their magical properties and are treated as a mundane weapon of the same type while the models remain in base contact with the Lammasu (including the rider of the Lammasu itself)."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Mace Tail",
+              "body": [
+                "The Lammasu gains +1 Attack."
+              ]
+            },
+            {
+              "rule": "Sorcerous Exhalation",
+              "body": [
+                "This gives the Lammasu a Strength 3 Breath Weapon with the Magical Attacks special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take Mace Tail", "cost": 15},
+            {"text": "May take Sorcerous Exhalation", "cost": 20}
+          ],
+          "order": ["troop-type", "magic", "base-size", "special-rules", "upgrades", "options"]
+        },
+        {
+          "name": "DREADQUAKE MORTAR",
+          "profiles": [
+            {"name": "Dreadquake Mortar", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 130},
+            {"name": "Crew", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": ""},
+            {"name": "Ogre Slave", "m": 6, "ws": 3, "bs": 2, "s": 4, "t": 4, "w": 3, "i": 2, "a": 3, "ld": 7, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "3 Crew (Chaos Dwarf)",
+          "base-size": "50x75 or 100x150 (Dreadquake Mortar), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "dreadquake mortar", "light armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Dreadquake Mortar:"}, " A dreadquake mortar is a mortar that uses the large round template with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-72\"",
+                "strength": "4(8)",
+                "special-rules": ["Armour Piercing (1)", "Multiple Wounds (D6)"]
+              }
+            },
+            "All models in a unit suffering casualties from a Dreadquake Mortar in the previous turn must pass a test exactly as if they were moving through dangerous terrain if they wish to move (including charging, reforming, characters leaving the unit, etc) and suffer -1 To Hit with missile weapons. War machines can only fire on a 4+ on a D6. If the Dreadquake Mortar rolls a misfire it suffers an additional -1 modifier to the result."
+          ],
+          "special-rules": ["Contempt", "Resolute"],
+          "upgrades": [
+            {
+              "rule": "Ogre Slave",
+              "body": [
+                "An Ogre Slave has the Fear and Natural Armour (6+) special rule. In addition, it increases the Unit Strength of the war machine by 3 rather than 1 and gives it Line of Sight (2)."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take medium armour", "cost": 3},
+            {"text": "May take a Slave Ogre", "cost": 20},
+            {"text": "May be given the Hellbound special rule", "cost": 30}
+          ]
+        },
+        {
+          "name": "HELLCANNON",
+          "profiles": [
+            {"name": "Hellcannon", "m": 3, "ws": 4, "bs": 3, "s": 5, "t": 6, "w": 5, "i": 1, "a": 5, "ld": 4, "points": 190},
+            {"name": "Chaos Dwarf Handler", "m": 3, "ws": 4, "bs": 3, "s": 3, "t": 4, "w": 1, "i": 2, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Daemon"]
+          },
+          "handler": "3 (Chaos Dwarf)",
+          "base-size": "100x150 (Hellcannon), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "doomfire", "light armour (Handlers only)"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Doomfire:"}, " Doomfire is a stone thrower with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "12-60\"",
+                "strength": "5(10)",
+                "special-rules": ["Cumbersome", "Flaming Attacks", "Move or Fire", "Multiple Wounds (D6)"]
+              }
+            },
+            "Any unit that suffers one or more casualties from this weapon must take a Panic test. If the unit suffered Heavy Casualties, it takes the test at -1 Leadership. Should the artillery dice roll a misfire, roll a D6 on the following table:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Free at last! Every unit within 6\" takes D6 Strength 5 hits. Then remove the Hellcannon and its crew\nfrom play."],
+                ["2", "Schlurp: Remove the crew from play."],
+                ["3", "Thzzzz: All Wizards within 24\" must immediately pass a Leadership test or roll 2D6 on the Miscast\ntable."],
+                ["4", "Grrr: Remove D3 Handlers."],
+                ["5", "Blooood! Move the Hellcannon 3D6\" directly forward as if it was subject to the Random Movement\nspecial rule and it was the Compulsory Movement sub-phase."],
+                ["6", "Boom! Resolve the Doomfire shot as if it were a direct hit, doubling the Strength of any hit. The\nHellcannon cannot fire for the rest of the game."]
+              ]
+            }
+          ],
+          "special-rules": ["Daemonic", "Mixed Unit", "Natural Armour (4+)"],
+          "special-rules-body": [
+            {
+              "rule": "Caged Fury",
+              "body": [
+                "At the beginning of your turn, if the Hellcannon is not in combat, take a Leadership test. If the test is failed, the Hellcannon is then subject to the Random Movement (3D6) special rule until the beginning of the next turn, and must move towards the nearest enemy unit. If the Hellcannon would get destroyed as a result of Daemonic Instability, treat this as rolling a 1 on the table above."
+              ]
+            },
+            {
+              "rule": "Spew Ichor",
+              "body": [
+                "The Hellcannon has a Strength 5 Breath Weapon. Any unit that suffers one or more casualties from Spew Ichor must take a Panic test with a -1 penalty to their Leadership."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take medium armour (Handlers only)", "cost": 3}
+          ]
+        },
+        {
+          "name": "JUGGERNAUT SIEGE TOWER",
+          "profiles": [
+            {"name": "Juggernaut Siege Tower", "m": 6, "ws": "-", "bs": "-", "s": 5, "t": 6, "w": 10, "i": "-", "a": "-", "ld": "-", "points": 230},
+            {"name": "Crew", "m": "-", "ws": 4, "bs": 3, "s": 3, "t": "-", "w": "-", "i": 2, "a": 1, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour save 5+"]
+          },
+          "crew": "3 Crew (Chaos Dwarf)",
+          "base-size": "50x75, 50x100 or 60x100",
+          "equipment": ["Hand weapon", "crossbow", "medium armour"],
+          "special-rules": ["Terror", "Unbreakable"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Siege Tower:"}, " The Juggernaut may never march. When charging, the Juggernaut can only do so in a straight line forward, with no wheeling allowed, and it does not use the Swiftstride special rule. Juggernauts cannot overrun or pursue in combat. The crew of the Juggernaut do not suffer penalties for moving and shooting."],
+                [{"strong": "Siege Cannons:"}, " Siege Cannons are bolt throwers with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24/48\"",
+                "strength": "7",
+                "special-rules": ["Cumbersome", "Multiple Shots (2)", "Multiple Wounds (D3)", "Rapid Fire"]
+              }
+            },
+            "Siege Cannons do not suffer any penalties To Hit for moving and shooting. If you roll one or more natural 1's on the Hit roll when firing them, the Juggernaut suffers a Wound with no saves allowed."
+          ],
+          "options": [
+            {"text": "May take up to 7 additional Crew", "cost": 6, "per": "Crew"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "A Juggernaut Siege Tower has a Line of Sight value of 8."
+              ]
+            }
+          ],
+          "order": ["troop-type", "crew", "base-size", "equipment", "options", "special-rules", "notes"]
+        },
+        {
+          "name": "KOLOSSUS",
+          "profiles": [
+            {"name": "Kolossus", "m": 6, "ws": 4, "bs": 3, "s": 6, "t": 7, "w": 6, "i": 1, "a": 5, "ld": 10, "points": 250}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Animated Construct"]
+          },
+          "base-size": "75x50 or 100x100",
+          "equipment": ["Bane maces", "heavy armour"],
+          "equipment-body": [
+            {
+              "list": [
+                [{"strong": "Bane Maces:"}, " Bane maces have the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "Combat",
+                "strength": "As user",
+                "special-rules": ["Armour Piercing (1)", "Flaming Attacks"]
+              }
+            },
+            {
+              "list": [
+                [{"strong": "Immolation Cannons:"}, " Immolation Cannons are fire throwers that may fire up two times in shooting phase. If a misfire is rolled, the Kolossus loses one Wound with no saves allowed."]
+              ]
+            }
+          ],
+          "special-rules": ["Animated Construct", "Hellbound"],
+          "upgrades": [
+            {
+              "rule": "Breath of Contempt",
+              "body": [
+                "The Kolossus gains a Strength 2 Breath Weapon with the Armour Piercing (2) special rule that can be used in close combat."
+              ]
+            },
+            {
+              "rule": "Greed Pistons",
+              "body": [
+                "The Kolossus gains +1 Movement."
+              ]
+            },
+            {
+              "rule": "Overdrive Switch",
+              "body": [
+                "The Kolossus may choose to add +D3 Attacks in each round of close combat when it is its turn to attack. However, if it does so, it suffers a Strength 6 Hit for every natural To Hit roll of 1 it makes."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May replace bane maces with immolation cannons", "cost": 40},
+            {"text": "May take Greed Pistons", "cost": 10},
+            {"text": "May take Breath of Contempt", "cost": 15},
+            {"text": "May take Overdrive Switch", "cost": 20}
+          ]
+        },
+        {
+          "name": "K'DAAI DESTROYER",
+          "profiles": [
+            {"name": "K'daai Destroyer", "m": 6, "ws": 5, "bs": 3, "s": 7, "t": 6, "w": 6, "i": 5, "a": 5, "ld": 7, "points": 265}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Daemon"]
+          },
+          "base-size": "100x150",
+          "equipment": ["Hand weapon", "medium armour"],
+          "special-rules": ["Blazing Body", "Daemonic", "Frenzy"],
+          "special-rules-body": [
+            {
+              "rule": "Burning Bright",
+              "body": [
+                "From the second game turn onwards, at the start of each of your turns a Toughness test must be made for each K'daai unit. If this is failed, it suffers D3 Wounds with no saves allowed."
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Brazen Wings",
+              "body": [
+                "The model gains the Fly (7) special rule."
+              ]
+            },
+            {
+              "rule": "Dark Colossus",
+              "body": [
+                "The model gains +1 Wound."
+              ]
+            },
+            {
+              "rule": "Flaming Breath",
+              "body": [
+                "The model gains a Strength 4 Breath Weapon with the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Gore Blades",
+              "body": [
+                "When attacking the model in close combat, all 'To Hit' rolls of 1 by the enemy inflicts a Strength 3 hit on the attacking model(s)."
+              ]
+            },
+            {
+              "rule": "Razor Horns",
+              "body": [
+                "The model gains the Impact Hits (D6) special rule."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May take up to two of the following:",
+              "choices": [
+                {"text": "Gore Blades", "cost": 10},
+                {"text": "Dark Colossus", "cost": 20},
+                {"text": "Brazen Wings", "cost": 30},
+                {"text": "Flaming Breath", "cost": 30},
+                {"text": "Razor Horns", "cost": 35}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SIEGE GIANT",
+          "profiles": [
+            {"name": "Siege Giant", "m": 6, "ws": 3, "bs": 3, "s": 6, "t": 6, "w": 6, "i": 3, "a": "*", "ld": 10, "points": 200}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Giant"]
+          },
+          "base-size": "50x75",
+          "equipment": ["Hand weapon", "siege armour"],
+          "equipment-body": [
+            {
+              "rule": "Siege Armour",
+              "body": [
+                "Medium armour. Siege Armour gives the wearer +2 armour save against missile attacks to its front."
+              ]
+            }
+          ],
+          "special-rules": ["Immunity (Psychology)", "Natural Armour (6+)", "Stubborn"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Fall Over:"}, " A Giant must test to see whether it falls over if any of the following apply:"],
+                  "items": [
+                    "If it is beaten in close combat. Test once results are established but before taking a Break test.",
+                    "If it is fleeing at the start of the Movement phase.",
+                    "When it crosses an obstacle. Test when the obstacle is reached.",
+                    "If the Giant decides to Jump Up and Down on an enemy. Test immediately beforehand."
+                  ]
+                }
+              ]
+            },
+            "To see if a Giant falls over roll a D6. On a roll of 1, the Giant falls over. A slain Giant falls over automatically. To determine in which direction the Giant falls, roll a scatter dice. Place the small template in base contact with the Giant in the direction of the scatter dice, measured from the centre of the Giant's base. A model hit by a falling Giant suffers a Strength 6 Hit with the Multiple Wounds (D3) special rule. If the unit is in combat and the Giant has fallen over whilst attempting to Flail and Crush, wounds inflicted by a falling Giant count towards the combat result. A Giant that falls over automatically suffers 1 wound. If the Giant is in combat then this Wound counts towards combat resolution.",
+            "Once on the ground, a Giant may get up in his following Movement phase, but may not move in the Movement phase that turn. Whilst on the ground a Giant may not attack, but he can still defend himself after a fashion so the enemy must still roll to score hits on him. If forced to flee whilst on the ground the Giant is slain – the enemy swarm over him and cut him to pieces. If the Giant gets the opportunity to pursue his foes whilst he's on the ground he stands up instead. A Giant may attack in close combat as usual on the turn he stands up.",
+            {
+              "list": [
+                [{"strong": "*Siege Giant Special Attacks:"}, " Giants do not attack in the same way as other creatures. They are far too large and fractious to take orders and much too scatter-brained to have any sort of coherent plan. To determine what happens in each Close Combat phase, pick a unit in base contact with the Giant and roll a D6 on one of the following tables. Which table you use depends on the size of the Giant's victim. If no suitable target is in base contact, roll again on the chart until you get another result."]
+              ]
+            },
+            [{"strong": "MAN-SIZED THINGS CHART "}, {"emph": "Use this chart when fighting Infantry, Cavalry, War Beasts or Swarms."}],
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Yell and Bawl"],
+                ["2-3", "Flail and Crush"],
+                ["4-6", "Ripping Blades"]
+              ]
+            },
+            [{"strong": "BIG THINGS CHART "}, {"emph": "Use this chart when fighting Monsters, Monstrous Creatures, Monstrous Beasts, Monstrous Infantry, Monstrous Cavalry, Chariots, War Machines, and Shrines."}],
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1", "Legbreaker"],
+                ["2-4", "Smash with Pick"],
+                ["5-6", "'Eadbutt"]
+              ]
+            },
+            [{"strong": "- Yell and Bawl:"}, " Neither the Giant nor models in contact with it fight if they have not already done so this round. The Giant automatically wins the combat by 2 points or more. This result has no effect against Animated Constructs. ", {"strong": "- Legbreaker:"}, " The Giant targets a single enemy model in the target unit that is in base contact. The Giant and its victim both roll a D6 and add their Strength, and for each point by which the Giant beats its victim’s score, it inflicts D3 automatic wounds with the Ignores Armour saves special rule. In addition, regardless of the result, any models other than the Giant inflicting the attack in base contact with the victim must pass an Initiative test to get out of the way or suffer an automatic wound from the struggling beasts! ", {"strong": "- Smash with Pick:"}, " The Giant chooses a single target model from the enemy unit that it is in base contact with. The target may attempt to avoid the blow by passing an Initiative test. If the test is failed, the model suffers 2D3 wounds with the Ignores Armour saves special rule. If a double is rolled, the Giant cannot attack at all in the following round of the same combat. ", {"strong": "- Flail and Crush:"}, " First test to see if the Giant falls over (see previously), with any wounds caused if they do counting towards the combat result. If the Giant remains on its feet, select a target unit in base contact. That unit sustains 2D6 Strength 6 automatic hits as the armoured bulk of the Giant batters them into the ground. ", {"strong": "- Ripping Blades:"}, " The Giant fights using the Random Attacks (2D6) special rule this round. If a double is rolled when determining the number of Attacks, the Giant must immediately test to see if it falls over. Any further damage done in this way counts towards combat resolution. ", {"strong": "- 'Eadbutt:"}, " The Giant targets a single enemy model from the target unit that is in base contact, automatically inflicting D3 wounds with the Ignores Armour saves special rule. If the victim is wounded but not slain, then the victim is dazed and loses their subsequent attacks. If the victim has not yet attacked in the combat round, they lose their attacks this round, or if they have already attacked, then they lose all their attacks in the next round instead."]
+          ],
+          "upgrades": [
+            {
+              "rule": "Runes of Hate",
+              "body": [
+                "A Giant with Runes of Hate becomes subject to the Berserk Rage rule from Frenzy. In addition, whenever the Giant is called upon to roll for a random number of attacks, this may be re-rolled."
+              ]
+            },
+            {
+              "rule": "Scaling Spikes",
+              "body": [
+                "If a Giant with this upgrade perishes and falls over an obstacle such as a moat, ditch or wall, mark the obstacle, which now may be crossed as open terrain. Additionally, if the Giant dies at the foot of a building or fortification, models assaulting any garrison across the location of its body gain a special +1 bonus to their Combat Resolution."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Runes of Hates", "cost": 25},
+            {"text": "May take Scaling Spikes", "cost": 10}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "ASTRAGOTH IRONHAND",
+          "subtitle": "High Priest of Hashut",
+          "profiles": [
+            {"name": "Astragoth Ironhand", "m": 6, "ws": 5, "bs": 4, "s": 4, "t": 4, "w": 3, "i": 1, "a": 2, "ld": 10, "points": 290}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Astragoth Ironhand is a Level 4 Wizard who uses one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Death",
+                "Fire",
+                "Hashut",
+                "Metal"
+              ]
+            }
+          ],
+          "magic-items": [
+            {
+              "rule": "The Black Hammer of Hashut",
+              "body": [
+                "Magic Weapon. Close combat attacks made with this weapon are at +2 Strength. Any Flammable model successfully wounded is killed outright."
+              ]
+            },
+            {
+              "rule": "Stone Mantle",
+              "body": [
+                "Talisman. The bearer of this item gains +1 Toughness."
+              ]
+            }
+          ],
+          "special-rules": ["Blackshard Armour", "Contempt", "Resolute", "Sorcerer's Curse"],
+          "special-rules-body": [
+            {
+              "rule": "The Granite Guard",
+              "body": [
+                "If Astragoth Ironhand is included in your army, you may upgrade one unit of Razers to the Granite Guard for a cost of +2 points per model. The unit must be equipped with blunderbusses. This unit always counts as fighting behind a defended obstacle in the first round of close combat, and do not suffer -1 To Hit when choosing Stand & Shoot as a charge reaction."
+              ]
+            },
+            {
+              "rule": "Mechanical Body",
+              "body": [
+                "Astragoth may never march or charge longer than his Movement value. He will still pursue and flee at a normal speed."
+              ]
+            },
+            {
+              "rule": "Overdrive",
+              "body": [
+                "If Astragoth successfully Hits with 3 or more Attacks in Close Combat, he can immediately make an additional 3 Attacks. These attacks may not generate any further additional attacks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DRAZHOATH THE ASHEN",
+          "subtitle": "Lord of the Black Fortress",
+          "profiles": [
+            {"name": "Drazhoath the Ashen", "m": 3, "ws": 5, "bs": 4, "s": 3, "t": 4, "w": 3, "i": 3, "a": 2, "ld": 9, "points": 560},
+            {"name": "Cinderbreath (Bale Taurus)", "m": 6, "ws": 5, "bs": 0, "s": 6, "t": 6, "w": 5, "i": 3, "a": 4, "ld": 6, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "Chaos Dwarf"]
+          },
+          "mount": "Cinderbreath (Bovine, Chaos Beast)",
+          "base-size": "50x100",
+          "equipment": ["Heavy armour"],
+          "magic": "Drazhoath the Ashen is a Level 4 Wizard who uses spells from the Lore of Hashut.",
+          "magic-items": [
+            {
+              "rule": "The Graven Sceptre",
+              "body": [
+                "Magic Weapon. Attacks made with this weapon always Wound on a 4+ or better."
+              ]
+            },
+            {
+              "rule": "Hellshard Amulet",
+              "body": [
+                "Talisman. This item gives the wearer a Magical Ward (5+). In addition, for every failed Ward save the wielder suffers in close combat, a Strength 2 hit is automatically inflicted on the model that caused the Wound."
+              ]
+            },
+            {
+              "rule": "Daemonspite Crucible",
+              "body": [
+                "Arcane Item. Relic. This item gives the bearer a +1 casting bonus. In addition, every time the bearer kills an enemy Wizard in close combat, the bonus increases by +1."
+              ]
+            }
+          ],
+          "special-rules": ["Blackshard Armour", "Blazing Body", "Contempt", "Flaming Attacks", "Flaming Breath (see Bale Taurus)", "Fly (8)", "Fuelled by Fire (see Bale Taurus)", "Immunity (Flaming Attacks)", "Relentless", "Resolute"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Dark Renown:"}, " All friendly Chaos Dwarfs within 12\" add +1 to their combat resolution result."],
+                [{"strong": "The Ironsworn:"}, " If Drazhoath the Ashen is included in your army, you may upgrade one unit of Infernal Guard to the Ironsworn for a cost of +2 points per model. This unit has Weapon Skill 5, as well as the Armour Piercing (1) and Magical Attacks special rules. The unit must be equipped with hand weapons and shields."],
+                [{"strong": "Master of the Legion of Azgorh:"}, " If Drazhoath the Ashen is your Army General, units of Infernal Guard (but not Ironsworn) may be taken as Core Units instead of Special Units."],
+                [{"strong": "Sorcerer's Curse:"}, " Whenever a model with this special rule suffers a Miscast during the game, after resolving the effects of the Miscast on them normally, they must pass a Toughness test or suffer a Wound with no saves allowed."]
+              ]
+            }
+          ],
+          "order": ["troop-type", "mount", "base-size", "magic", "equipment", "magic-items", "special-rules"]
+        },
+        {
+          "name": "ZHATAN THE BLACK",
+          "subtitle": "Commander of the Tower of Zharr",
+          "profiles": [
+            {"name": "Zhatan the Black", "m": 3, "ws": 8, "bs": 4, "s": 4, "t": 5, "w": 3, "i": 4, "a": 4, "ld": 10, "points": 275}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic-items": [
+            {
+              "rule": "The Obsidian Axe",
+              "body": [
+                "Magic Weapon. This weapon gives the wielder +1 Strength and the Armour Piercing (3) special rule."
+              ]
+            },
+            {
+              "rule": "Armour of Gazrakh",
+              "body": [
+                "Magic Armour. Medium armour. Enemy attacks must re-roll successful To Wound rolls against the wearer. In addition, the armour save is increased by +1 for every Wound the model has suffered during the game."
+              ]
+            },
+            {
+              "rule": "Chaos Runeshield",
+              "body": [
+                "Magic Armour. Shield. This item gives the wearer the Magical Ward (6+) and Magic Resistance (2) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Blackshard Armour", "Contempt", "Infernal Cohort (see Overlord)", "Relentless", "Resolute"],
+          "special-rules-body": [
+            {
+              "rule": "The Blazing Beards of Bazherak",
+              "body": [
+                "If Zhatan the Black is included in your army, you may upgrade one unit of Warriors to The Blazing Beards of Bazherak for a cost of +1.5 points per model. This unit has the Flaming Attacks and Frenzy special rules."
+              ]
+            },
+            {
+              "rule": "Boundless Cruelty",
+              "body": [
+                "All enemy units within 6\" of Zhatan suffer -1 to their Leadership. This has no effect on models with Immunity (Psychology)."
+              ]
+            },
+            {
+              "rule": "Slave Tyrant",
+              "body": [
+                "Friendly units of Hobgoblins within 12\" of Zhatan ignore the Treacherous Gits special rule. In addition, Zhatan causes Terror in all enemy units of Orcs, Goblins, Hobgoblins and Gnoblars."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RYKARTH THE UNBREAKABLE",
+          "subtitle": "Captain of the Immortals",
+          "profiles": [
+            {"name": "Rykarth", "m": 3, "ws": 6, "bs": 4, "s": 4, "t": 5, "w": 2, "i": 4, "a": 3, "ld": 10, "points": 125}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Chaos Dwarf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "heavy armour"],
+          "special-rules": ["Blackshard Armour", "Contempt", "Hold Your Ground (6)", "Relentless"],
+          "special-rules-body": [
+            {
+              "rule": "Captain of the Immortals",
+              "body": [
+                "Rykarth must be accompanied by a unit of Immortals, and he may not leave this unit. As long as he remains in it, he and his unit are Unbreakable."
+              ]
+            }
+          ],
+          "options": [{"text": "May take Magic Items up to a total of 50 points"}]
+        },
+        {
+          "name": "SHAR'TOR THE EXECUTIONER",
+          "subtitle": "Lord of the Ba'hal",
+          "profiles": [
+            {"name": "Shar'tor the Executioner", "m": 7, "ws": 6, "bs": 2, "s": 5, "t": 5, "w": 5, "i": 3, "a": 5, "ld": 9, "points": 265}
+          ],
+          "troop-type": {
+            "type": "Monstrous Cavalry",
+            "keywords": ["Special Character", "Chaos Dwarf", "Bull Centaur"]
+          },
+          "base-size": "50x75",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "Darktide Axe",
+              "body": [
+                "Magic Weapon. Great weapon. Every time the wielder of this weapon rolls a 6 when rolling To Wound in close combat, that attack has the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "The Mask of the Executioner",
+              "body": [
+                "Enchanted Item. At the start of your Magic phase, you can target one enemy unit within 8\" of this model and roll a D6. On a 1 or 2 nothing happens. On a 3-5 that enemy unit suffers D3 wounds which Ignores Armour saves. On a 6, that enemy unit suffers D6 wounds which Ignores Armour saves."
+              ]
+            }
+          ],
+          "special-rules": ["Contempt", "Impact Hits (D3)", "Natural Armour (4+)"],
+          "special-rules-body": [
+            {
+              "rule": "Hashut's Dark Ravagers",
+              "body": [
+                "If Shar'tor the Executioner is included in your army, you may upgrade one unit of Bull Centaur Renders to Hashut's Dark Ravagers for a cost of +5 points per model. This unit has the Devastating Charge special rule. It must be equipped with additional hand weapons and also carries throwing axes."
+              ]
+            },
+            {
+              "rule": "Lord of the Ba'hal",
+              "body": [
+                "All Bull Centaur units within 12\" of Shar'tor may re-roll failed charge rolls."
+              ]
+            },
+            {
+              "rule": "Prayers of Malice",
+              "body": [
+                ["Bound Spell (Level 1, cast on 6+). ", {"emph": "Prayers of Malice"}, " is an ", {"strong": "augment"}, " spell with a range of 12\". The target unit gains a Magical Ward (6+) until the start of your next Magic phase."]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "list": [
+                "Shar'tor the Executioner may not be your Army General."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GORDUZ BACKSTABBER",
+          "subtitle": "Scourge of the Dark Lands",
+          "profiles": [
+            {"name": "Gorduz Backstabber", "m": 4, "ws": 5, "bs": 4, "s": 4, "t": 4, "w": 2, "i": 5, "a": 3, "ld": 7, "points": 90}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "Hobgoblin"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Medium armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Blade of Malice",
+              "body": [
+                "Magic Weapon. The bearer of this weapon gains the Armour Piercing (2) and Hatred special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Backstabbers", "Cowardly Despoilers"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Fated... Lucky... Sneaky!"}, " When Gorduz is reduced to his last Wound, he gains a 4+ invulnerable save."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Giant Wolf", "cost": 15}
+          ],
+          "notes": [
+            {
+              "list": [
+                "Gorduz Backstabber may not be the Army General."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson"
+      ]
+    },
+    {
+      "head": "Additional Material:",
+      "lines": [
+        "Antti Sinivuori",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}

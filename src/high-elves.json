@@ -1,0 +1,2701 @@
+{
+  "meta": {
+    "slug": "high-elves",
+    "army": "High Elves",
+    "version": "1.0",
+    "align": "order",
+    "cover": "covers/high-elves.png",
+    "based-on": "3.1"
+  },
+  "chapters": [
+    {
+      "kind": "special-rules",
+      "title": "ARMY SPECIAL RULES",
+      "intro": [
+        "This section of the book describes all the different units used in a High Elf army, along with any rules necessary to use them in your games of Warhammer. Where a model has a special rule that is explained in the Warhammer rulebook, only the name of that rule is given. If a model has a special rule that is unique to it, that rule is detailed alongside its description. However, there are a number of commonly recurring ‘army special rules' that apply to several High Elf units, and these are detailed here."
+      ],
+      "rules": [
+        {
+          "name": "ELVEN GRACE",
+          "body": [
+            "Models with this special rule have the Dodge (6+) special rule in close combat. However, this cannot be used against enemies that attack before the model with Elven Grace."
+          ]
+        },
+        {
+          "name": "FIERY BREATH",
+          "body": [
+            "A model with this special rule has a Strength 4 Breath Weapon with the Flaming Attacks special rule."
+          ]
+        },
+        {
+          "name": "LILEATH'S BLESSING",
+          "body": [
+            "A Wizard with this special rule gains a +1 dispel bonus."
+          ]
+        },
+        {
+          "name": "MARTIAL PROWESS",
+          "body": [
+            "Models with this special rule may re-roll all To Hit rolls of 1 when making close combat attacks."
+          ]
+        },
+        {
+          "name": "SWORDMASTER",
+          "body": [
+            "Models with this special rule ignore Initiative penalties from great weapons and gain the Dodge (6+) special rule against non-magical missile attacks with Strength 3 or below (except templates)."
+          ]
+        },
+        {
+          "name": "VALOUR OF AGES",
+          "body": [
+            "Models with this special rule re-roll all failed Panic tests caused by Dark Elves."
+          ]
+        },
+        {
+          "name": "BOW OF AVELORN",
+          "body": [
+            {
+              "weapon": {
+                "range": "24/36\"",
+                "strength": "4",
+                "special-rules": ["Armour Piercing (1)", "Flaming Attacks", "Magical Attacks", "Multiple Shots (2)*", "Volley Fire"]
+              }
+            },
+            ["*", {"emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."}]
+          ]
+        },
+        {
+          "name": "ELVEN SHORTBOW",
+          "body": [
+            {
+              "weapon": {
+                "range": "16/24\"",
+                "strength": "3",
+                "special-rules": ["Armour Piercing (1)", "March & Shoot", "Multiple Shots (2)*", "Volley Fire"]
+              }
+            },
+            ["*", {"emph": "Only applies in turns the model has not marched. Cannot be used as a charge reaction."}]
+          ]
+        },
+        {
+          "name": "ELVEN LONGBOW",
+          "body": [
+            {
+              "weapon": {
+                "range": "24/36\"",
+                "strength": "3",
+                "special-rules": ["Armour Piercing (1)", "Multiple Shots (2)*", "Volley Fire"]
+              }
+            },
+            ["*", {"emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."}]
+          ]
+        },
+        {
+          "name": "DRAGON ARMOUR",
+          "body": [
+            "Heavy armour. Models with dragon armour gain a Magical Ward (6+) and the Immunity (Flaming Attacks) special rule."
+          ]
+        },
+        {
+          "name": "ITHILMAR BARDING",
+          "body": [
+            {
+              "armour": {
+                "combat": "+1/6+",
+                "missile": "+1/6+",
+                "special-rules": []
+              }
+            }
+          ]
+        },
+        {
+          "name": "LION CLOAK",
+          "body": [
+            "The bearer gains the Natural Armour (6+) special rule against missile attacks."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lore",
+      "title": "THE LORE OF HIGH MAGIC",
+      "spells": [
+        {
+          "name": "SHIELD OF SAPHERY",
+          "level": "Lore Attribute",
+          "body": [
+            "Each time a spell from the Lore of High Magic is successfully cast, the caster and their unit immediately gain a Magical Ward (6+) until the beginning of the caster's next Magic phase. This bonus is cumulative."
+          ]
+        },
+        {
+          "name": "DRAIN MAGIC",
+          "level": "Signature Spell",
+          "cast": "6+",
+          "body": [
+            [{"emph": "Drain Magic"}, " can be cast on any unit (friend or foe) and has a range of 24\". If the target is a friendly unit, Drain Magic is an ", {"strong": "augment"}, " spell. If the target is an enemy unit, Drain Magic is a ", {"strong": "hex"}, " spell. In either case, all Remains in Play spells affecting the unit are immediately dispelled, and spells lasting to the caster's next Magic phase immediately come to an end."]
+          ]
+        },
+        {
+          "name": "APOTHEOSIS",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Apotheosis"}, " is an ", {"strong": "augment"}, " spell that targets a single model within 18\". The target immediately regains a single lost Wound and gains the Fear special rule until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "HAND OF GLORY",
+          "level": 1,
+          "cast": "5+",
+          "body": [
+            [{"emph": "Hand of Glory"}, " is an ", {"strong": "augment"}, " spell with a range of 18\". The target's Weapon Skill, Ballistic Skill, Initiative or Movement (choose one) is increased by D3 until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "FORTUNE IS FICKLE",
+          "level": 1,
+          "cast": "6+",
+          "body": [
+            [{"emph": "Fortune is Fickle"}, " is a ", {"strong": "hex"}, " spell with a range of 24\" that targets an enemy wizard. Until the start of the caster's next Magic phase, whenever the targets roll a double when casting spells, that counts as a Miscast."]
+          ]
+        },
+        {
+          "name": "CURSE OF ARROW ATTRACTION",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Curse of Arrow Attraction"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". Any missile attacks against the target may re-roll To Hit until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "FURY OF KHAINE",
+          "level": 2,
+          "cast": "7+",
+          "body": [
+            [{"emph": "Fury of Khaine"}, " is a ", {"strong": "magic missile"}, " with a range of 18\" that causes 2D6 Strength 4 hits."]
+          ]
+        },
+        {
+          "name": "COURAGE OF AENARION",
+          "level": 2,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Courage of Aenarion"}, " is an ", {"strong": "augment aura"}, " with a range of 6\". Until the start of the caster's next Magic phase, all affected units gain the Stubborn special rule."]
+          ]
+        },
+        {
+          "name": "GLAMOUR OF TECLIS",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            ["Remains in Play. ", {"emph": "Glamour of Teclis"}, " is a ", {"strong": "hex"}, " spell with a range of 24\". While the spell is in play, the target unit must pass a Leadership test with an additional D6 (discarding the lowest result) if they attempt to move in their Movement phase. If the test is failed, the casting player may move the unit using the Random Movement (D6) special rule instead."]
+          ]
+        },
+        {
+          "name": "CORUSCATION OF FINREIR",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            ["Remains in play. ", {"emph": "Coruscation of Finreir"}, " is an ", {"strong": "augment"}, " spell that is cast on the Wizard itself. While the spell is in effect, the Wizard adds 12\" to the casting range of all their spells (excluding auras) and their dispel range, can draw Line of Sight in any direction and counts as having a Line of Sight value of 5."]
+          ]
+        },
+        {
+          "name": "WALK BETWEEN WORLDS",
+          "level": 3,
+          "cast": "8+",
+          "body": [
+            [{"emph": "Walk Between Worlds"}, " is a ", {"strong": "conveyance"}, " spell with a range of 18\". The target gains the Ethereal special rule until the end of the phase and can immediately move up to 10\" as if it were the Remaining Moves sub-phase."]
+          ]
+        },
+        {
+          "name": "TEMPEST",
+          "level": 4,
+          "cast": "12+",
+          "body": [
+            [{"emph": "Tempest"}, " is a ", {"strong": "direct damage area"}, " spell with a range of 30\" that uses the large round template. All models hit by the template suffer a Strength 3 hit (models with the Fly special rule suffer a Strength 4 hit instead). Any unit under the template suffers a -1 modifier to all To Hit rolls (both shooting and close combat) until the start of the caster's next Magic phase."]
+          ]
+        },
+        {
+          "name": "VAUL'S UNMAKING",
+          "level": 4,
+          "cast": "13+",
+          "body": [
+            [{"emph": "Vaul's Unmaking"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\" that targets a single enemy model (even a character in a unit). The target suffers a single Wound which Ignores Armour Saves on a dice roll greater than or equal to the model's unmodified armour save (excluding Natural Armour, models without an armour save cannot be wounded). The owning player must then reveal to the caster all the magic items possessed by the target (if any). One item of your choice is destroyed and cannot be used for the rest of the game."]
+          ]
+        },
+        {
+          "name": "FLAMES OF THE PHOENIX",
+          "level": 4,
+          "cast": "15+",
+          "body": [
+            ["Remains in play. ", {"emph": "Flames of the Phoenix"}, " is a ", {"strong": "direct damage"}, " spell with a range of 24\". Every model in the target unit takes a Strength 3 hit with the Flaming Attacks special rule. At the end of every subsequent Magic phase, every model in the target unit suffers another hit with the Flaming Attacks special rule, with the Strength of each Hit increasing by 1 every time."]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "upgrades",
+      "title": "ELVEN HONOURS",
+      "intro": [
+        [{"strong": "Characters may be given one Elven Honour as detailed in the army list. Each Honour can be taken by more than one model in the army."}]
+      ],
+      "upgrades": [
+        {
+          "name": "ANOINTED OF ASURYAN",
+          "cost": 50,
+          "only": "Model on foot",
+          "body": [
+            "The model gains a 4+ invulnerable save and the Immunity (Psychology) special rule. The model must take a polearm and may be mounted on a Flamespyre Phoenix (see Rare Units) for +200 points. In addition, all models in a unit that contains an Anointed of Asuryan may re-roll invulnerable save results of 1."
+          ]
+        },
+        {
+          "name": "BLOOD OF CALEDOR",
+          "cost": 35,
+          "body": [
+            "The model gains dragon armour and the Devastating Charge special rule. The model must be mounted on an Elven Steed with ithilmar barding or a Moon Dragon. Alternatively, if the model is a Prince, they may be mounted on a Star Dragon for +390 points. If the model is a Noble, they may be mounted on a Sun Dragon for +235 points."
+          ]
+        },
+        {
+          "name": "CHRACIAN HUNTER",
+          "cost": 20,
+          "only": "Model on foot",
+          "body": [
+            "The model gains a lion cloak, the Forest Strider, Multiple Wounds (2) and Stubborn special rules. The model must take a great weapon and may be mounted on a White Lion Chariot (see Special Units), replacing one of the crew, for +95 points."
+          ]
+        },
+        {
+          "name": "COTHIQUE MARINER",
+          "cost": 20,
+          "only": "Model on foot",
+          "body": [
+            "The model may not take heavy armour. The model and one unit of Rangers that they must deploy with gains the Ambushers special rule."
+          ]
+        },
+        {
+          "name": "SHADOW STALKER",
+          "cost": 20,
+          "only": "Model on foot",
+          "body": [
+            "The model must take an Elven shortbow or Elven longbow. They cannot take medium or heavy armour. They gain the Independent, Scouts and Sniper special rules."
+          ]
+        },
+        {
+          "name": "BLADELORD",
+          "cost": 15,
+          "only": "Model on foot",
+          "body": [
+            "The model must take a great weapon. The model gains the Killing Blow and Swordmaster special rules."
+          ]
+        },
+        {
+          "name": "ELLYRIAN OUTRIDER",
+          "cost": 15,
+          "only": "Model on Elven Steed",
+          "body": [
+            "The model may not take heavy armour. The model and any unit of Ellyrian Reavers they join may flee, pursuit and charge distances."
+          ]
+        },
+        {
+          "name": "PURE OF HEART",
+          "cost": 15,
+          "body": [
+            "The model and any unit they join gain the Immunity (Panic) special rule. When fighting against Dark Elves in close combat, they gain Immunity (Psychology)."
+          ]
+        },
+        {
+          "name": "GUARDIAN OF YVRESSE",
+          "cost": 10,
+          "only": "Model on foot",
+          "body": [
+            "The model must take a shield. If this model is in a unit of Sentinels or Wardens, that unit gains the Fight in Extra Ranks (1) special rule."
+          ]
+        },
+        {
+          "name": "LOTHERN SEA HELM",
+          "cost": 10,
+          "only": "Model on foot",
+          "body": [
+            "The model may take no other weapons besides spear, light lance and Elven shortbow, and may be mounted on a Lothern Skycutter (see Rare Units), replacing one of the crew, for +65 points. If a unit of Lothern Sea Guard contains one or more Sea Helms, they gain the Quick Shot special rule when making a Stand & Shoot charge reaction. In addition, the unit may then choose to do a Reform before moving the enemy unit."
+          ]
+        },
+        {
+          "name": "TIRANOC CHARIOT MASTER",
+          "cost": 5,
+          "only": "Model on Tiranoc Chariot",
+          "body": [
+            "The model may roll an additional D6 for their Impact Hits and pick the highest result. In addition, they may re-roll failed Dangerous Terrain tests."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "magic-items",
+      "title": "MAGIC ITEMS",
+      "intro": [
+        "This section contains the rules for some of the most iconic and powerful magical artefacts used by the High Elves. These may be used in addition to the magic items found in the Warhammer rulebook."
+      ],
+      "sections": [
+        {
+          "category": "weapon",
+          "items": [
+            {
+              "name": "DEATHSINGER",
+              "cost": 65,
+              "body": [
+                "At the beginning of each round of close combat, roll a D3; the result is the number you may increase the wielder's Weapon Skill, Strength and Attacks by."
+              ]
+            },
+            {
+              "name": "SWORD OF AGES",
+              "cost": 60,
+              "body": [
+                "The Sword of Ages gives the wielder +1 To Hit, +2 Strength and +1 Attack."
+              ]
+            },
+            {
+              "name": "BLADE OF THE PHOENIX",
+              "cost": 50,
+              "body": [
+                "The Blade of the Phoenix gives the wielder the Ignores Armour Saves special rule. Once per battle, at the start of any close combat phase the wielder can unleash the full power of the sword. For the remainder of that close combat phase, they get the Always Strikes First special rule and +D6 Attacks."
+              ]
+            },
+            {
+              "name": "BOW OF THE SEAFARER",
+              "cost": 45,
+              "only": "Lothern Sea Helm",
+              "body": [
+                "The Bow of the Seafarer is a Bolt Thrower."
+              ]
+            },
+            {
+              "name": "CLOUDCLEAVER",
+              "cost": 45,
+              "type": "Polearm",
+              "body": [
+                "All attacks made with Cloudcleaver have the Ignores Armour Saves special rule. In addition, it gives the wielder the Fear special rule and against War Beasts and Cavalry, they cause Terror."
+              ]
+            },
+            {
+              "name": "SPEAR OF THE SHORES",
+              "cost": 40,
+              "type": "Light lance/spear",
+              "body": [
+                "This weapon gives the wielder +1 Strength and +2 Attacks."
+              ]
+            },
+            {
+              "name": "SWORD OF VICTORY",
+              "cost": 35,
+              "body": [
+                "The Sword of Victory gives the wielder the Always Strikes First and Armour Piercing (1) special rules. In addition, they will always Wound on a 3+ or better."
+              ]
+            },
+            {
+              "name": "THE REAVER BOW",
+              "cost": 30,
+              "type": "Elven shortbow",
+              "body": [
+                "The Reaver Bow has the following profile:",
+                {
+                  "weapon": {
+                    "range": "20/30\"",
+                    "strength": "5",
+                    "special-rules": ["Armour Piercing (1)", "March & Shoot", "Multiple Shots (3)"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "THE BLADE OF LEAPING GOLD",
+              "cost": 25,
+              "body": [
+                "The Blade of Leaping Gold grants the wielder +3 Attacks. In addition, any roll of 6 To Wound made with the Blade of Leaping Gold Ignores Armour saves."
+              ]
+            },
+            {
+              "name": "BLADE OF DARTING STEEL",
+              "cost": 25,
+              "body": [
+                "The Blade of Darting Steel gives the wielder +1 To Hit and the Always Strikes First special rule."
+              ]
+            },
+            {
+              "name": "SWORD OF HOETH",
+              "cost": 20,
+              "type": "Great weapon",
+              "body": [
+                "All hits with the Sword of Hoeth wound automatically. Armour saves are modified by the Strength of the bearer."
+              ]
+            },
+            {
+              "name": "DRAGONBLADE LANCE",
+              "cost": 20,
+              "type": "Heavy lance",
+              "body": [
+                "During turns in which the wielder of the Dragonblade Lance charges, it automatically hits all models in one file that is in base contact rather than fighting normally. Hits are resolved as that from a Bolt Thrower, except the Strength does not decrease for each rank."
+              ]
+            },
+            {
+              "name": "JADE BOW",
+              "cost": 20,
+              "type": "Elven longbow",
+              "body": [
+                "All shots from the Jade Bow are resolved at Strength 4. In addition, if you successfully Wound your target, you may fire an additional shot against the same target. You may continue to fire additional shots until you fail to Hit, Wound or the target is dead."
+              ]
+            },
+            {
+              "name": "FOE BANE",
+              "cost": 15,
+              "body": [
+                "Against Monstrous Infantry, Monstrous Cavalry, Monstrous Beasts, Monstrous Creatures and Monsters, this sword will always wound on a 2+."
+              ]
+            },
+            {
+              "name": "BOW OF TOR ALESSI",
+              "cost": 10,
+              "type": "Elven longbow",
+              "body": [
+                "The Bow of Tor Alessi has the Quick Shot special rule. In addition, it may re-roll any failed To Hit rolls."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "armour",
+          "items": [
+            {
+              "name": "THE GOLDEN SHIELD",
+              "cost": 30,
+              "type": "Shield",
+              "body": [
+                "Infantry or Cavalry only. Enemies must re-roll all successful To Hit rolls against the bearer of the Golden Shield."
+              ]
+            },
+            {
+              "name": "HELM OF FORTUNE",
+              "cost": 30,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "The Helm of Fortune gives the wearer a 6+ armour save. The wearer may re-roll failed armour saves."
+              ]
+            },
+            {
+              "name": "ARMOUR OF HEROES",
+              "cost": 25,
+              "type": "Heavy armour",
+              "body": [
+                "In order to allocate close combat attacks against the wearer, each enemy model must first pass a Leadership test at the start of each close combat phase. If the test is failed, the model may not attack at all this round."
+              ]
+            },
+            {
+              "name": "DRAGONSCALE SHIELD",
+              "cost": 25,
+              "type": "Shield",
+              "body": [
+                "The Dragonscale Shield adds an additional +1 armour save as well as the Magical Ward (6+) special rule."
+              ]
+            },
+            {
+              "name": "SHIELD OF ITHINAR",
+              "cost": 25,
+              "type": "Shield",
+              "body": [
+                "All close combat attacks against the bearer suffer -1 To Hit."
+              ]
+            },
+            {
+              "name": "TEMAKADOR'S GAUNTLETS",
+              "cost": 25,
+              "body": [
+                "Temakador's Gauntlets gives the wearer a 6+ armour save. In addition, they gain the Magical Ward (5+) special rule against attacks of Strength 4 or greater."
+              ]
+            },
+            {
+              "name": "WYRMSCALE ARMOUR OF THE DEEP",
+              "cost": 25,
+              "type": "Heavy armour",
+              "body": [
+                "The Wyrmscale Armour of the Deep gives the wearer the Aquatic and Immunity (Flaming Attacks) special rules."
+              ]
+            },
+            {
+              "name": "SHADOW ARMOUR",
+              "cost": 20,
+              "type": "Light armour",
+              "only": "Model on foot",
+              "body": [
+                "The wearer gains the Strider special rule. In addition, no enemies can draw Line of Sight to them unless they are within 6\"."
+              ]
+            },
+            {
+              "name": "ARMOUR OF STARS",
+              "cost": 10,
+              "type": "Light armour",
+              "only": "Model on foot",
+              "body": [
+                "If the wearer of the Armour of Stars suffers an unsaved wound (but is not slain) they can choose to instantly teleport 3D6\" in a random direction (placing it at least 1\" away from other units or impassable terrain) with its front arc in a direction of your choosing. If the model teleports off the table, then treat this as it having pursued off the table."
+              ]
+            },
+            {
+              "name": "SHIELD OF THE MERWYRM",
+              "cost": 10,
+              "type": "Shield",
+              "body": [
+                "The bearer of the Shield of the Merwyrm gains the Parry (6+) special rule."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "PINION OF THE PHOENIX",
+              "cost": 55,
+              "only": "Model on foot",
+              "body": [
+                "The Pinion of the Phoenix gives the wearer the Magical Ward (5+) special rule. If the bearer is slain, the item is destroyed but restores the bearer to their starting Wound total and inflicts a Strength 5 Hit with the Flaming Attacks special rule on all models in base contact."
+              ]
+            },
+            {
+              "name": "VAMBRACES OF DEFENCE",
+              "cost": 55,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "The bearer gains the Magical Ward (4+) special rule. In addition, they may re-roll failed armour saves."
+              ]
+            },
+            {
+              "name": "NULL STONE",
+              "cost": 50,
+              "body": [
+                "No model in base contact with the bearer of the Null Stone may cast spells, and all Magic Items lose their effects; treat them as mundane versions of the same type."
+              ]
+            },
+            {
+              "name": "FOLARIATH'S ROBE",
+              "cost": 40,
+              "only": "Model on foot",
+              "body": [
+                "The wearer of Folariath's Robe gains the Ethereal special rule."
+              ]
+            },
+            {
+              "name": "GUARDIAN PHOENIX",
+              "cost": 30,
+              "body": [
+                "The Guardian Phoenix gives the wearer the Immunity (Flaming Attacks) and Magical Ward (5+) special rules."
+              ]
+            },
+            {
+              "name": "LOREMASTER'S CLOAK",
+              "cost": 25,
+              "body": [
+                "The wearer of the Loremaster's Cloak gains the Magical Ward (3+) special rule against missile attacks."
+              ]
+            },
+            {
+              "name": "THE SIGNET OF ATHINOL",
+              "cost": 30,
+              "body": [
+                "Any attacks made against the bearer suffer a -1 Strength penalty."
+              ]
+            },
+            {
+              "name": "SACRED INCENSE",
+              "cost": 25,
+              "body": [
+                "All missile attacks targeted at the bearer of the Sacred Incense or the unit they are with suffer -1 To Hit."
+              ]
+            },
+            {
+              "name": "GOLDEN CROWN OF ATRAZAR",
+              "cost": 20,
+              "body": [
+                "The Golden Crown of Atrazar gives the bearer the Magical Ward (4+) and Stupidity special rules. In addition, at the start of each of your turns, they suffer -1 to their Leadership. This penalty is cumulative."
+              ]
+            },
+            {
+              "name": "PHOENIX STONE",
+              "cost": 20,
+              "only": "Infantry or Cavalry",
+              "body": [
+                "Every time the bearer of this item rolls a natural 6 on their armour save or invulnerable save roll, they restore 1 Wound suffered earlier during game."
+              ]
+            },
+            {
+              "name": "TALISMAN OF BLINDING LIGHT",
+              "cost": 15,
+              "body": [
+                "All enemy units in base contact with the bearer suffer -1 to their Weapon Skill in the first round of close combat."
+              ]
+            },
+            {
+              "name": "TALISMAN OF SAPHERY",
+              "cost": 10,
+              "body": [
+                "The Talisman of Saphery causes all Magic Weapons of enemy models in base contact to lose all their effects; treat them as mundane weapons of their type."
+              ]
+            },
+            {
+              "name": "AMULET OF FIRE",
+              "cost": 5,
+              "body": [
+                "The Amulet of Fire gives the wearer the Immunity (Flaming Attacks) and Magic Resistance (1) special rules."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "BOOK OF HOETH",
+              "cost": 60,
+              "type": "Relic",
+              "body": [
+                "The Book of Hoeth allows the bearer to re-roll a single dice from each of his casting or dispel attempts. Results of 6 cannot be re-rolled."
+              ]
+            },
+            {
+              "name": "ANNULIAN CRYSTAL",
+              "cost": 55,
+              "type": "Relic",
+              "body": [
+                "During the enemy's Magic phase, the Annulian Crystal allows you to remove one dice from the opponent's Power dice pool and add it to your own Dispel dice pool."
+              ]
+            },
+            {
+              "name": "SIGIL OF ASURYAN",
+              "cost": 55,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "When an enemy cast a spell, the bearer may use this item instead of attempting to dispel the spell by using dispel dice. This gives them 6 free dice to attempt to dispel the spell, which cannot be combined with any other dispel dice. In addition, the spell is destroyed and the enemy caster loses access to the spell for the rest of the game (note that this has no effect on Bound spells)."
+              ]
+            },
+            {
+              "name": "SEERSTAFF OF SAPHERY",
+              "cost": 30,
+              "type": "Staff",
+              "body": [
+                "The Seerstaff of Saphery gives the bearer the Loremaster special rule."
+              ]
+            },
+            {
+              "name": "TRICKSTER'S PENDANT",
+              "cost": 30,
+              "type": "Relic",
+              "body": [
+                "If an enemy Wizard suffers a Miscast, the bearer of the Trickster's Pendant can choose to make the Wizard re-roll the result on the Miscast table."
+              ]
+            },
+            {
+              "name": "STARWOOD STAFF",
+              "cost": 25,
+              "type": "Staff",
+              "body": [
+                "The Starwood staff gives the bearer a +1 casting bonus. In addition, they may re-roll one failed channelling roll per turn."
+              ]
+            },
+            {
+              "name": "STAFF OF SOLIDITY",
+              "cost": 25,
+              "type": "Staff",
+              "one-use": true,
+              "body": [
+                "The Staff of Solidity makes the Wizard immune to the effects of their first Miscast."
+              ]
+            },
+            {
+              "name": "JEWEL OF THE DUSK",
+              "cost": 20,
+              "type": "Relic",
+              "body": [
+                "The Jewel of the Dusk gives the bearer +1 Power dice in each of your Magic phases. Only they may use this extra dice."
+              ]
+            },
+            {
+              "name": "VORTEX SHARD",
+              "cost": 20,
+              "type": "Charm",
+              "one-use": true,
+              "body": [
+                "The bearer may use the Vortex Shard at the start of any enemy Magic phase. Your opponent must remove D3 power dice from their power pool."
+              ]
+            },
+            {
+              "name": "SILVER WAND",
+              "cost": 10,
+              "type": "Staff",
+              "body": [
+                "The bearer of the Silver Wand may pick a spell one level higher than they are normally allowed."
+              ]
+            },
+            {
+              "name": "SPELL CROWN OF DUSK",
+              "cost": 10,
+              "type": "Relic",
+              "body": [
+                "The bearer of this item gains access to a randomly generated Lvl 1 spell (which may be replaced by the Signature Spell) from the Lore of High Magic."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "enchanted",
+          "items": [
+            {
+              "name": "RADIANT GEM OF HOETH",
+              "cost": 35,
+              "body": [
+                "The bearer of the Radiant Gem of Hoeth becomes a Level 1 Wizard using the Lore of High Magic."
+              ]
+            },
+            {
+              "name": "KHAINE'S RING OF FURY",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["Khaine's Ring of Fury contains the ", {"emph": "Fury of Khaine"}, " spell from the Lore of High Magic."]
+              ]
+            },
+            {
+              "name": "MORANION'S WAYSHARD",
+              "cost": 35,
+              "only": "Model on foot",
+              "body": [
+                "The bearer of Moranion's Wayshard and one friendly Infantry unit they must deploy with has the Ambushers special rule. Instead of arriving as Reinforcements, they may choose to deploy in any non-impassable terrain feature in the turn they arrive."
+              ]
+            },
+            {
+              "name": "PENDANT OF VENGEANCE",
+              "cost": 35,
+              "body": [
+                "When fighting Dwarfs, the bearer may force a successful Leadership test while using an Anvil of Doom or Rune Lore to be rerolled."
+              ]
+            },
+            {
+              "name": "RING OF CORIN",
+              "cost": 35,
+              "bound": true,
+              "body": [
+                ["The Ring of Corin contains the ", {"emph": "Vaul's Unmaking"}, " spell from the Lore of High Magic."]
+              ]
+            },
+            {
+              "name": "SKY ARROW OF NALOER",
+              "cost": 25,
+              "only": "Model with non-magical Elven Longbow",
+              "one-use": true,
+              "body": [
+                "This item cannot be used with the Sniper special rule. The Sky Arrow of Naloer has the following profile:",
+                {
+                  "weapon": {
+                    "range": "24/36\"",
+                    "strength": "6",
+                    "special-rules": ["Magical Attacks", "Multiple Wounds (D6)"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SKEINSLIVER",
+              "cost": 25,
+              "body": [
+                "The Skeinsliver allows the controlling player to add +1 to the roll to determine which player can decide whether to take the first turn or not."
+              ]
+            },
+            {
+              "name": "BLESSED TOME",
+              "cost": 25,
+              "body": [
+                "The model gains the Inspiring Presence (6) special rule."
+              ]
+            },
+            {
+              "name": "GEM OF SUNFIRE",
+              "cost": 25,
+              "one-use": true,
+              "body": [
+                "At the start of any of your turns, when the Gem of Sunfire is used, all of the bearer's spells, shooting attacks and close combat attacks (and their mount's, if they have one) have a +1 bonus To Wound (rolls of 1 still fail) provided that they also have the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "name": "HORN OF ISHA",
+              "cost": 20,
+              "only": "Handmaiden of the Everqueen",
+              "one-use": true,
+              "body": [
+                "The Horn of Isha can be used at the start of one of your Movement phases. For the remainder of the turn, all models in the bearer's unit receive a +1 To Hit bonus on all shooting and close combat attacks."
+              ]
+            },
+            {
+              "name": "AMULET OF THE PURIFYING FLAME",
+              "cost": 15,
+              "body": [
+                "Enemy spells that target the character or the unit they are with suffer a -3 casting penalty."
+              ]
+            },
+            {
+              "name": "AMULET OF THE TEMPEST",
+              "cost": 15,
+              "only": "Storm Weaver or Mist Weaver",
+              "body": [
+                "Enemy Wizards within 12\" of the bearer do not gain any casting bonus from their Wizard Level."
+              ]
+            },
+            {
+              "name": "CLOAK OF BEARDS",
+              "cost": 15,
+              "body": [
+                ["The wearer of the Cloak of Beards causes Fear. Against Dwarfs", {"emph": ","}, " the wearer causes Terror instead. However, all Dwarfs gain the Hatred special rule while attacking the wearer. In addition, at the start of each Close Combat phase, roll a D6 for each magic item carried by each Dwarf that is in base contact with the bearer. On a roll of 4+, that magic or runic item is destroyed and cannot be used for the rest of the battle; it will count as a mundane version of whatever item it is instead. Note that this has no effect on magic items that are mounts, war machines, magic items that contain bound spells that have already miscast during the game, and any magic items labelled as 'one use only' that have already been used during the game – do not roll to see if these magic items are destroyed."]
+              ]
+            },
+            {
+              "name": "AMULET OF LIGHT",
+              "cost": 10,
+              "body": [
+                "All close combat attacks made by the bearer of the Amulet of Light and any unit they are with gain the Magical Attacks special rule."
+              ]
+            },
+            {
+              "name": "GEM OF COURAGE",
+              "cost": 10,
+              "one-use": true,
+              "common": true,
+              "body": [
+                "The bearer of the Gem of Courage and any unit they are with may take any one Leadership test using the Cold-blooded special rule."
+              ]
+            },
+            {
+              "name": "TALISMAN OF LOEC",
+              "cost": 10,
+              "one-use": true,
+              "body": [
+                "The Talisman of Loec may be used at the start of any close combat phase. Until the end of the phase, the bearer may re-roll all failed rolls To Hit and wound, and any model wounded by their attacks must re-roll all successful armour saves and invulnerable saves. However, at the end of the phase, the bearer loses half of their remaining Wounds (rounding down) with no saves of any kind allowed."
+              ]
+            },
+            {
+              "name": "STAR RUBY",
+              "cost": 10,
+              "body": [
+                "At the start of each of your turns, all enemy units within 12\" must reveal any Hidden models, upgrades and magic items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "BATTLE BANNER",
+              "cost": 70,
+              "body": [
+                "The unit carrying this standard gains a +D6 Combat Resolution bonus (roll each time it is used)."
+              ]
+            },
+            {
+              "name": "BANNER OF THE WORLD DRAGON",
+              "cost": 40,
+              "body": [
+                "The unit carrying this standard has the Magic Resistance (5) special rule. Furthermore, all Draconids (friend or foe) within 12\" of the Banner of the World Dragon have the Stubborn special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF RESILIENCE",
+              "cost": 40,
+              "body": [
+                "The unit carrying this standard gains +1 Toughness."
+              ]
+            },
+            {
+              "name": "STANDARD OF BALANCE",
+              "cost": 30,
+              "body": [
+                "The unit carrying this standard, and any enemy unit in base contact with it, gain the Immunity (Psychology) special rule, and any Frenzy or Hatred special rule have no effect."
+              ]
+            },
+            {
+              "name": "BANNER OF SORCERY",
+              "cost": 30,
+              "body": [
+                "The unit carrying this standard adds +1 Power dice to your power pool in each of your own Magic phases."
+              ]
+            },
+            {
+              "name": "BANNER OF ELLYRION",
+              "cost": 25,
+              "only": "Ellyrian Reavers",
+              "body": [
+                "The unit carrying this standard gains +1 Movement and the Strider special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF AVELORN",
+              "cost": 10,
+              "only": "Handmaiden of the Everqueen or Sisters of Avelorn",
+              "body": [
+                "Spells from the Lore of Light and the Lore of Life cast by a friendly Wizard that target the unit carrying this standard receive a +2 casting bonus. If Alarielle the Radiant is included in your army and is slain, this ability is immediately lost."
+              ]
+            },
+            {
+              "name": "BANNER OF LOTHERN",
+              "cost": 10,
+              "only": "Lothern Sea Guard",
+              "body": [
+                "The unit carrying this standard gains the Fight in Extra Ranks (1) special rule."
+              ]
+            },
+            {
+              "name": "LION STANDARD",
+              "cost": 10,
+              "only": "White Lions of Chrace",
+              "body": [
+                "The unit carrying this standard gains the Immunity (Terror) special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF CONFIDENCE",
+              "cost": 5,
+              "body": [
+                "The unit carrying this standard does not suffer -1 To Hit when using Stand & Shoot as a charge reaction."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTERS",
+      "category": "characters",
+      "units": [
+        {
+          "name": "COMMANDERS",
+          "profiles": [
+            {"name": "Prince", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 125},
+            {"name": "Noble", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 55}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Elven shortbow", "cost": 7},
+                {"text": "Elven longbow", "cost": 8}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Elven Steed", "cost": 15},
+                {"text": "Pegasus", "cost": 25},
+                {"text": "Great Eagle", "cost": 40},
+                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70},
+                {"text": "Griffon (Prince only)", "cost": 125},
+                {"text": "Moon Dragon (Prince only)", "cost": 300}
+              ]
+            },
+            {"text": "One Noble may carry the Battle Standard", "cost": 25},
+            {"text": "A Noble may take one Elven Honour and Magic Items up to a total of 50 points"},
+            {"text": "A Prince may take one Elven Honour and Magic Items up to a total of 100 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MAGES",
+          "profiles": [
+            {"name": "Arch Mage", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 2, "ld": 9, "points": 195},
+            {"name": "Mage", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 5, "a": 1, "ld": 8, "points": 85}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "magic": "A Mage is a Level 1 Wizard. An Arch Mage is a Level 3 Wizard. They use one of the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "Beasts",
+                "Death",
+                "Heavens",
+                "High",
+                "Fire",
+                "Light",
+                "Life",
+                "Metal",
+                "Shadow"
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Lileath's Blessing", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take light armour", "cost": 3},
+            {
+              "text": "May be mounted on one of the following:",
+              "choices": [
+                {"text": "Elven Steed", "cost": 15},
+                {"text": "Unicorn", "cost": 25},
+                {"text": "Great Eagle", "cost": 40},
+                {"text": "Tiranoc Chariot (replacing one of the crew)", "cost": 70},
+                {"text": "Moon Dragon (Arch Mage only)", "cost": 300}
+              ]
+            },
+            {"text": "A Mage may take Magic Items up to a total of 50 points"},
+            {"text": "An Arch Mage may take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "LORDS OF AENARION",
+          "profiles": [
+            {"name": "Lord of Aenarion", "m": 5, "ws": 8, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 9, "a": 5, "ld": 10, "points": 175}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Frenzy", "Hatred (Forces of Destruction)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Battle Trance",
+              "body": [
+                "If a Lord of Aenarion is in base contact with a friendly unit, he must pass a Leadership test at the start of any round of combat a he is involved in. If failed, he will make one Attack on every model in base contact instead of attacking normally. Roll to Hit as normal."
+              ]
+            },
+            {
+              "rule": "Curse of Aenarion",
+              "body": [
+                "As soon as a model with this special rule is reduced to 1 Wound they gain a 3+ invulnerable save for the rest of the battle. This has no effect on attacks that would outright kill them before they are reduced to 1 Wound, like a spell or attack with the Multiple Wounds special rule. If they were to suffer multiple Wounds in a single phase, roll one save at a time (if they have any) for each Wound suffered until the invulnerable save takes effect."
+              ]
+            }
+          ],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Additional hand weapon", "cost": 5},
+                {"text": "Spear", "cost": 5},
+                {"text": "Light lance", "cost": 5},
+                {"text": "Heavy lance", "cost": 10},
+                {"text": "Polearm", "cost": 10},
+                {"text": "Great weapon", "cost": 15}
+              ]
+            },
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take a shield", "cost": 5},
+            {"text": "May be mounted on an Elven Steed", "cost": 15},
+            {"text": "May take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "LOREMASTERS OF HOETH",
+          "profiles": [
+            {"name": "Loremaster", "m": 5, "ws": 6, "bs": 4, "s": 4, "t": 3, "w": 3, "i": 7, "a": 3, "ld": 9, "points": 220}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon"],
+          "magic": "A Loremaster of Hoeth is a Level 3 Wizard. Instead of choosing spells normally, they always know the eight Signature Spells from the Winds of Magic.",
+          "special-rules": ["Elven Grace", "Lileath's Blessing", "Martial Prowess", "Swordmaster", "Valour of Ages"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 3},
+                {"text": "Medium armour", "cost": 9},
+                {"text": "Heavy armour", "cost": 18}
+              ]
+            },
+            {"text": "May take Magic Items up to a total of 100 points"}
+          ]
+        },
+        {
+          "name": "PRIESTS OF MATHLANN",
+          "profiles": [
+            {"name": "Storm Weaver", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 2, "ld": 9, "points": 120},
+            {"name": "Mist Weaver", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 5, "a": 1, "ld": 8, "points": 75}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon"],
+          "special-rules": ["Elven Grace", "Magic Resistance (1)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Eye of the Storm:"}, " The model may re-roll failed Leadership tests for their Prayers as long as they are not engaged in close combat."],
+                {
+                  "text": [{"strong": "Prayers of Mathlann:"}, " A model with this special rule knows the three Prayers listed below. Unless fleeing, they may attempt to use one at the start of each of your turns by taking a Leadership test on their own unmodified Leadership. If passed, the prayer is answered and takes immediate effect. A friendly unit can only be under the effect of one Prayer at a time."],
+                  "items": [
+                    [{"strong": "Armour of Mathlann:"}, " The model and any unit they are with gain the Magical Ward (6+) special rule until the start of your next turn."],
+                    [{"strong": "Mistress of the Deep:"}, " Until the start of your next turn, any enemy unit attempting to charge the model or any unit they are with must pass a Leadership test with a -2 modifier, otherwise the charge will automatically fail."],
+                    [{"strong": "The Writhing Mists:"}, " All missile attacks targeting the model or any unit they are with suffer a -1 To Hit penalty until the start of your next turn."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "options": [{"text": "A Mist Weaver may take Magic Items up to a total of 50 points"}, {"text": "A Storm Weaver may take Magic Items up to a total of 100 points"}]
+        },
+        {
+          "name": "DRAGON MAGES OF CALEDOR",
+          "profiles": [
+            {"name": "Dragon Mage", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 2, "i": 6, "a": 2, "ld": 8, "points": 300},
+            {"name": "Sun Dragon", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 5, "i": 4, "a": 4, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Character", "High Elf"]
+          },
+          "mount": "Sun Dragon (Draconid)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Hand weapon"],
+          "magic": "A Dragon Mage is a Level 1 Wizard who uses spells from the Lore of Fire.",
+          "magic-items": [
+            {
+              "rule": "Sunstaff",
+              "body": [
+                ["Arcane Item. Staff. Bound Spell (Level 1, cast on 4+). This item contains an ", {"strong": "augment"}, " spell can be cast on the Wizard themselves. Until the start of their next Magic phase, the Wizard gains +1 Attack, +3 Strength, the Flaming Attacks special rule and always Hits on the roll of a 2+ in close combat."]
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Fiery Breath", "Fly (7)", "Lileath's Blessing", "Martial Prowess", "Natural Armour (3+)", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Reckless:"}, " When a Dragon Mage casts a spell, a 'free' Power dice is added to the casting attempt. This extra dice counts towards Ultimate Power and can cause a Miscast as normal, and allows the Dragon Mage to roll more dice than they are normally allowed to."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take an additional Wizard Level", "cost": 35},
+            {"text": "May take light armour", "cost": 25},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "HANDMAIDENS OF THE EVERQUEEN",
+          "profiles": [
+            {"name": "Handmaiden", "m": 5, "ws": 5, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 6, "a": 2, "ld": 9, "points": 45}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Spear", "Bow of Avelorn"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Quicksilver Shot",
+              "body": [
+                "A Handmaiden and any unit of Sistern of Avelorn that they join gain the Quick Shot special rule, and can move and shoot without losing Multiple Shots."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 3},
+            {"text": "One Handmaiden may carry the Battle Standard", "cost": 25},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ],
+          "notes": [
+            {
+              "list": [
+                "The Battle Standard Bearer can have a Magic Standard with no points limit in addition to any other Magic Items they might have."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CHARACTER MOUNTS",
+      "category": "mounts",
+      "units": [
+        {
+          "name": "ELVEN STEED",
+          "profiles": [
+            {"name": "Elven Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "options": [
+            {"text": "May take Ithilmar barding", "cost": 10}
+          ]
+        },
+        {
+          "name": "PEGASUS",
+          "compact": true,
+          "profiles": [
+            {"name": "Pegasus", "m": 8, "ws": 3, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Fly (9)"]
+        },
+        {
+          "name": "UNICORN",
+          "profiles": [
+            {"name": "Unicorn", "m": 10, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 5, "a": 2, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Equine"]
+          },
+          "base-size": "25x50 or 30x60",
+          "special-rules": ["Forest Strider", "Impale", "Magical Attacks", "Magic Resistance (2)"]
+        },
+        {
+          "name": "GREAT EAGLE",
+          "profiles": [
+            {"name": "Great Eagle", "m": 2, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Avian"]
+          },
+          "base-size": "40x40 or 50x50",
+          "special-rules": ["Fly (9)"],
+          "upgrades": [
+            {
+              "rule": "Swiftsense",
+              "body": [
+                "The model gains the Always Strikes First special rule in any turn that they charge."
+              ]
+            },
+            {
+              "rule": "Shredding Talons",
+              "body": [
+                "The model gains the Armour Piercing (1) special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Shredding Talons", "cost": 5},
+            {"text": "May take Swiftsense", "cost": 5}
+          ]
+        },
+        {
+          "name": "GRIFFON",
+          "profiles": [
+            {"name": "Griffon", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["Chimeric"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fly (8)"],
+          "upgrades": [
+            {
+              "rule": "Shredding Talons",
+              "body": [
+                "The model gains the Armour Piercing (1) special rule."
+              ]
+            },
+            {
+              "rule": "Swooping Strike",
+              "body": [
+                "The model gains the Devastating Charge special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Shredding Talons", "cost": 5},
+            {"text": "May take Swooping Strike", "cost": 5}
+          ]
+        },
+        {
+          "name": "SUN DRAGON",
+          "compact": true,
+          "profiles": [
+            {"name": "Sun Dragon", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 5, "i": 4, "a": 4, "ld": 7, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Draconid"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fiery Breath", "Fly (7)", "Natural Armour (3+)"]
+        },
+        {
+          "name": "MOON DRAGON",
+          "compact": true,
+          "profiles": [
+            {"name": "Moon Dragon", "m": 6, "ws": 6, "bs": 0, "s": 6, "t": 6, "w": 6, "i": 3, "a": 5, "ld": 8, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Draconid"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fiery Breath", "Fly (7)", "Natural Armour (3+)"]
+        },
+        {
+          "name": "STAR DRAGON",
+          "compact": true,
+          "profiles": [
+            {"name": "Star Dragon", "m": 6, "ws": 7, "bs": 0, "s": 7, "t": 7, "w": 7, "i": 2, "a": 6, "ld": 9, "points": "-"}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Draconid"]
+          },
+          "base-size": "50x50, 50x100 or 60x100",
+          "special-rules": ["Fiery Breath", "Fly (7)", "Natural Armour (2+)"]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "CORE UNITS",
+      "category": "core",
+      "units": [
+        {
+          "name": "SENTINELS",
+          "profiles": [
+            {"name": "Sentinel", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 10}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Spear", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one Sentinel to a Leader", "cost": 5},
+            {"text": "May upgrade one Sentinel to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Sentinel to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "HAWKEYES",
+          "profiles": [
+            {"name": "Hawkeye", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 12}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Elven longbow"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {
+              "text": "May choose one of the following:",
+              "choices": [
+                {"text": "Light armour", "cost": 0.5, "per": "model"},
+                {"text": "Medium armour", "cost": 1.5, "per": "model"}
+              ]
+            },
+            {"text": "May upgrade one Hawkeye to a Leader", "cost": 5},
+            {"text": "May upgrade one Hawkeye to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Hawkeye to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "WARDENS",
+          "profiles": [
+            {"name": "Warden", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 9}
+          ],
+          "unit-size": {"min": 15, "max": 45},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one Warden to a Leader", "cost": 5},
+            {"text": "May upgrade one Warden to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Warden to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "LOTHERN SEA GUARD",
+          "profiles": [
+            {"name": "Sea Guard", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 14}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Spear", "Elven shortbow", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one Sea Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Sea Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Sea Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "RANGERS",
+          "profiles": [
+            {"name": "Ranger", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 9}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "light armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Skirmishers", "Valour of Ages"],
+          "options": [
+            {"text": "May replace two hand weapons with great weapons", "cost": 2, "per": "model"},
+            {"text": "May take Elven shortbows", "cost": 4, "per": "model"},
+            {"text": "May upgrade one Ranger to a Leader", "cost": 5},
+            {"text": "May upgrade one Ranger to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Ranger to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SILVER HELMS",
+          "profiles": [
+            {"name": "Silver Helm", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 18},
+            {"name": "Elven Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["High Elf"]
+          },
+          "mount": "Elven Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "medium armour", "shield"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May take heavy armour", "cost": 2.5, "per": "model"},
+            {"text": "May take ithilmar barding", "cost": 2.5, "per": "model"},
+            {"text": "May upgrade one Silver Helm to a Leader", "cost": 5},
+            {"text": "May upgrade one Silver Helm to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Silver Helm to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "ELLYRIAN REAVERS",
+          "profiles": [
+            {"name": "Reaver", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 15},
+            {"name": "Elven Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["High Elf"]
+          },
+          "mount": "Elven Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Light lance", "light armour"],
+          "special-rules": ["Elven Grace", "Fast Cavalry", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May take Elven shortbows", "cost": 3, "per": "model"},
+            {"text": "May take medium armour", "cost": 1.5, "per": "model"},
+            {"text": "May take shields", "cost": 1, "per": "model"},
+            {"text": "May take ithilmar barding", "cost": 1.5, "per": "model"},
+            {"text": "May upgrade one Reaver to a Leader", "cost": 5},
+            {"text": "May upgrade one Reaver to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Reaver to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 25 points"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL UNITS",
+      "category": "special",
+      "units": [
+        {
+          "name": "SWORDMASTERS OF HOETH",
+          "profiles": [
+            {"name": "Swordmaster", "m": 5, "ws": 6, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 8, "points": 16}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "heavy armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Swordmaster", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one Swordmaster to a Leader", "cost": 5},
+            {"text": "May upgrade one Swordmaster to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Swordmaster to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "WHITE LIONS OF CHRACE",
+          "profiles": [
+            {"name": "White Lion", "m": 5, "ws": 5, "bs": 4, "s": 4, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": 16}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Great weapon", "lion cloak", "medium armour"],
+          "special-rules": ["Elven Grace", "Forest Strider", "Martial Prowess", "Multiple Wounds (2)", "Stubborn", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one White Lion to a Leader", "cost": 5},
+            {"text": "May upgrade one White Lion to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one White Lion to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SHADOW WARRIORS",
+          "profiles": [
+            {"name": "Shadow Warrior", "m": 5, "ws": 5, "bs": 5, "s": 3, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 8, "points": 15}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Elven shortbow", "light armour"],
+          "special-rules": ["Elven Grace", "Hatred (Dark Elves)", "Independent", "Martial Prowess", "Scouts", "Skirmishers", "Valour of Ages"],
+          "options": [
+            {"text": "May take additional hand weapons", "cost": 1, "per": "model"},
+            {"text": "May replace Elven shortbows with Elven longbows", "cost": 1, "per": "model"},
+            {"text": "May upgrade one Shadow Warrior to a Leader", "cost": 5}
+          ]
+        },
+        {
+          "name": "DRAGON PRINCES OF CALEDOR",
+          "profiles": [
+            {"name": "Dragon Prince", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 9, "points": 28},
+            {"name": "Elven Steed", "m": 9, "ws": 3, "bs": 0, "s": 3, "t": 3, "w": 1, "i": 4, "a": 1, "ld": 5, "points": ""}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["High Elf"]
+          },
+          "mount": "Elven Steed (Equine)",
+          "base-size": "25x50 or 30x60",
+          "equipment": ["Heavy lance", "dragon armour", "shield", "ithilmar barding"],
+          "special-rules": ["Devastating Charge", "Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May upgrade one Dragon Prince to a Leader", "cost": 5},
+            {"text": "May upgrade one Dragon Prince to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Dragon Prince to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "TIRANOC CHARIOT",
+          "profiles": [
+            {"name": "Tiranoc Chariot", "m": 8, "ws": "-", "bs": "-", "s": 5, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 70},
+            {"name": "Charioteer", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 5, "a": 1, "ld": 8, "points": ""},
+            {"name": "Elven Steed", "m": "-", "ws": 3, "bs": 0, "s": 3, "t": "-", "w": "-", "i": 4, "a": 1, "ld": "-", "points": ""}
+          ],
+          "unit-size": {"min": 1, "max": 3},
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "2 Charioteers (High Elf)",
+          "drawn-by": "2 Elven Steeds (Equine)",
+          "base-size": "50x100",
+          "equipment": ["Light lance", "Elven shortbow", "medium armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "One Tiranoc Chariot may be upgraded to a standard bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "LION CHARIOT OF CHRACE",
+          "profiles": [
+            {"name": "Lion Chariot", "m": 8, "ws": "-", "bs": "-", "s": 5, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 100},
+            {"name": "White Lion", "m": "-", "ws": 5, "bs": 4, "s": 4, "t": "-", "w": "-", "i": 5, "a": 1, "ld": 8, "points": ""},
+            {"name": "War Lion", "m": "-", "ws": 4, "bs": 0, "s": 4, "t": "-", "w": "-", "i": 4, "a": 2, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "2 White Lions (High Elf)",
+          "drawn-by": "2 War Lions (Feline)",
+          "base-size": "50x100",
+          "equipment": ["Great weapon", "lion cloak", "medium armour"],
+          "special-rules": ["Elven Grace", "Fear", "Martial Prowess", "Mighty Blow (1) (War Lion only)", "Multiple Wounds (2)", "Stubborn", "Valour of Ages"],
+          "options": [
+            {"text": "May be upgraded to a standard bearer", "cost": 10}
+          ]
+        },
+        {
+          "name": "WAR LIONS OF CHRACE",
+          "profiles": [
+            {"name": "War Lion", "m": 9, "ws": 4, "bs": 0, "s": 4, "t": 4, "w": 2, "i": 4, "a": 2, "ld": 6, "points": 24}
+          ],
+          "unit-size": {"min": 5, "max": 15},
+          "troop-type": {
+            "type": "War Beast",
+            "keywords": ["Feline"]
+          },
+          "base-size": "25x50",
+          "special-rules": ["Fear", "Mighty Blow (1)"],
+          "special-rules-body": [
+            {
+              "rule": "Lion Coat",
+              "body": [
+                "The model has the Natural Armour (6+) special rule against missile attacks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EAGLE CLAW BOLT THROWER",
+          "profiles": [
+            {"name": "Eagle Claw Bolt Thrower", "m": "-", "ws": "-", "bs": "-", "s": "-", "t": 7, "w": "-", "i": "-", "a": "-", "ld": "-", "points": 60},
+            {"name": "Crew", "m": 5, "ws": 4, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 5, "a": 1, "ld": 8, "points": ""}
+          ],
+          "troop-type": {"type": "War Machine"},
+          "crew": "2 Crew (High Elf)",
+          "base-size": "50x50 (Eagle Claw Bolt Thrower), 20x20 or 25x25 (Crew)",
+          "equipment": ["Hand weapon", "repeater bolt thrower", "light armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May take medium armour", "cost": 1, "per": "Crew"},
+            {"text": "May take an additional Crew", "cost": 10}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "RARE UNITS",
+      "category": "rare",
+      "units": [
+        {
+          "name": "PHOENIX GUARD",
+          "profiles": [
+            {"name": "Phoenix Guard", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 9, "points": 18}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Polearm", "heavy armour"],
+          "special-rules": ["Elven Grace", "Immunity (Psychology)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Witness to Destiny",
+              "body": [
+                "A model with this special rule has a 4+ invulnerable save."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May upgrade one Phoenix Guard to a Leader", "cost": 5},
+            {"text": "May upgrade one Phoenix Guard to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Phoenix Guard to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 75 points"}]
+            }
+          ]
+        },
+        {
+          "name": "SISTERS OF AVELORN",
+          "profiles": [
+            {"name": "Sister of Avelorn", "m": 5, "ws": 4, "bs": 5, "s": 3, "t": 3, "w": 1, "i": 6, "a": 1, "ld": 8, "points": 19}
+          ],
+          "unit-size": {"min": 10, "max": 30},
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Bow of Avelorn", "light armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "options": [
+            {"text": "May take spears", "cost": 0.5, "per": "model"},
+            {"text": "May upgrade one Sister of Avelorn to a Leader", "cost": 5},
+            {"text": "May upgrade one Sister of Avelorn to a Musician", "cost": 5},
+            {
+              "text": "May upgrade one Sister of Avelorn to a Standard Bearer",
+              "cost": 10,
+              "options": [{"text": "May take a Magic Standard worth up to 50 points"}]
+            }
+          ]
+        },
+        {
+          "name": "LOTHERN SKYCUTTER",
+          "profiles": [
+            {"name": "Lothern Skycutter", "m": "-", "ws": "-", "bs": "-", "s": 5, "t": 4, "w": 4, "i": "-", "a": "-", "ld": "-", "points": 80},
+            {"name": "Sea Guard", "m": "-", "ws": 4, "bs": 4, "s": 3, "t": "-", "w": "-", "i": 5, "a": 1, "ld": 8, "points": ""},
+            {"name": "Swiftfeather Roc", "m": "-", "ws": 5, "bs": 0, "s": 4, "t": "-", "w": "-", "i": 4, "a": 2, "ld": "-", "points": ""}
+          ],
+          "troop-type": {
+            "type": "Chariot",
+            "keywords": ["Armour Save 6+"]
+          },
+          "crew": "3 Sea Guards (High Elf)",
+          "drawn-by": "1 Swiftfeather Roc (Avian)",
+          "base-size": "50x100 or 60x100",
+          "equipment": ["Light lance", "Elven shortbow", "medium armour"],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages", "Fly (8)"],
+          "upgrades": [
+            {
+              "list": [
+                [{"strong": "Eagle Eye Bolt Thrower:"}, " The Eagle Eye Bolt Thrower is a bolt thrower with the following profile, and can be fired by one of the Skycutter's crew instead of their own missile weapon."]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "36\"",
+                "strength": "5",
+                "special-rules": ["Armour Piercing (1)", "Cumbersome", "Multiple Wounds (D3)"]
+              }
+            }
+          ],
+          "options": [
+            {"text": "May replace one Sea Guard crew with an Eagle Eye Bolt Thrower", "cost": 25}
+          ]
+        },
+        {
+          "name": "GREAT EAGLE",
+          "profiles": [
+            {"name": "Great Eagle", "m": 2, "ws": 5, "bs": 0, "s": 4, "t": 4, "w": 3, "i": 4, "a": 3, "ld": 8, "points": 50}
+          ],
+          "unit-size": {"min": 1, "max": 3},
+          "troop-type": {
+            "type": "Monstrous Beast",
+            "keywords": ["Avian"]
+          },
+          "base-size": "40x40 or 50x50",
+          "special-rules": ["Fly (9)"],
+          "upgrades": [
+            {
+              "rule": "Swiftsense",
+              "body": [
+                "The model gains the Always Strikes First special rule in any turn that they charge."
+              ]
+            },
+            {
+              "rule": "Shredding Talons",
+              "body": [
+                "The model gains the Armour Piercing (1) special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take Shredding Talons", "cost": 5},
+            {"text": "May take Swiftsense", "cost": 5}
+          ]
+        },
+        {
+          "name": "DRAKEMASTER",
+          "profiles": [
+            {"name": "Drakemaster", "m": 5, "ws": 6, "bs": 4, "s": 3, "t": 3, "w": 1, "i": 6, "a": 2, "ld": 9, "points": 200},
+            {"name": "Drake", "m": 6, "ws": 4, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monstrous Creature",
+            "keywords": ["High Elf"]
+          },
+          "mount": "Drake (Draconid)",
+          "base-size": "50x50, 50x75 or 50x100",
+          "equipment": ["Heavy lance", "dragon armour", "shield"],
+          "special-rules": ["Devastating Charge", "Elven Grace", "Fiery Breath", "Fly (8)", "Martial Prowess", "Natural Armour (4+)", "Valour of Ages"]
+        },
+        {
+          "name": "MERWYRM",
+          "profiles": [
+            {"name": "Merwyrm", "m": 6, "ws": 6, "bs": 0, "s": 5, "t": 5, "w": 5, "i": 3, "a": 5, "ld": 7, "points": 205}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Draconid"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Aquatic", "Natural Armour (3+)", "Regeneration (4+)"],
+          "special-rules-body": [
+            {
+              "rule": "Powerful Tail",
+              "body": [
+                "The Merwyrm may make one extra Attack at Strength 7 and Initiative 1."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FLAMESPYRE PHOENIX",
+          "profiles": [
+            {"name": "Flamespyre Phoenix", "m": 2, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 5, "i": 4, "a": 4, "ld": 8, "points": 235},
+            {"name": "Frostheart Phoenix", "m": 2, "ws": 6, "bs": 0, "s": 5, "t": 6, "w": 5, "i": 3, "a": 3, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Avian"]
+          },
+          "base-size": "50x100 or 60x100",
+          "special-rules": ["Flaming Attacks", "Immunity (Flaming Attacks)", "Fly (8)"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Attuned to Magic:"}, " A model with this special rule has the Magical Attacks and Magical Ward (5+) special rules. After rolling for the Winds of Magics each turn, divide the result by the number of 1000 points played, rounding up (so at 2000 or more points, divide the result by 2; at 3000 or more points, divide the result by 3; and so on). Then consult the table below to see what effect it will have until the start of the next Magic phase:"]
+              ]
+            },
+            {
+              "chart": [
+                ["Score", "Result"],
+                ["2", "Magical Dearth: The Phoenix's suffers a -1 penalty to its Magical Ward."],
+                ["3", "Ebbing Zephyr: The Phoenix has -1 Strength."],
+                ["4", "Energising Breeze: The Phoenix has +1 Attack."],
+                ["5", "Invigorating Winds: The Phoenix has +1 Strength."],
+                ["6", "Howling Gale: The Phoenix's gains a +1 bonus to its Magical Ward."]
+              ]
+            },
+            {
+              "list": [
+                [{"strong": "Phoenix Reborn:"}, " As soon as a Flamespyre Phoenix loses its last Wound (including unsaved Wounds that killed the monster as a result of the Heroic Killing Blow or Multiple Wounds special rules), remove the model and place a Phoenix Reborn counter (a small coin will do) to mark the centre of the death spot. If your army contains several Flamespyre Phoenixes, you will need to place a Phoenix Reborn counter for each one that is slain (and a way of telling the counters apart)."]
+              ]
+            },
+            "At the end of the turn roll a D6 for each Phoenix Reborn counter and consult the table below:",
+            {
+              "chart": [
+                ["D6", "Result"],
+                ["1-2", "Dead Embers: The Flamespyre Phoenix is dead, never to return – remove the Phoenix Reborn\ncounter from play."],
+                ["3-5", "Flame Kindled: Centre the large round template over the centre of the Phoenix Reborn counter. All\nmodels (friend or foe) hit by the template suffer a Strength 4 hit with the Flaming Attacks special\nrule. This is a non-physical attack. The Phoenix Reborn counter remains in play – roll again at the\nend of the next turn (yours or your opponent's)."],
+                ["6+", "Rise from the Ashes: Place the Flamespyre Phoenix anywhere that is within 6\" of the centre of the\nPhoenix Reborn counter and at least 1\" away from any unit, and then remove the marker from play. If\nit is not possible to place the Phoenix due to the aforementioned restrictions, treat this result as a\nFlame Kindled result instead. Reborn Flamespyre Phoenixes return with D3+2 Wounds. The reborn\nmodel suffers no bonuses or penalties incurred from its former existence – i.e. if the model was\nfleeing or affected by an augment or hex spell at the time of its death, the reborn model will not be."]
+              ]
+            },
+            "If a Flamespyre Phoenix has a rider when it loses its last Wound, both monster and rider are removed and replaced with a Phoenix Reborn counter as described above. However, add +1 when rolling on the Phoenix Reborn table for a Flamespyre Phoenix that had a rider when it was removed.",
+            "At the end of the game, remove all Phoenix Reborn counters from the board – these Flamespyre Phoenixes and any riders they had count as casualties.",
+            {
+              "list": [
+                [{"strong": "Wake of Fire:"}, " If a Flamespyre Phoenix moves over an unengaged enemy unit in the Remaining Moves sub- phase, it suffers D6 Strength 4 hits with the Flaming Attacks special rule, distributed like hits from shooting from the rear. This is a non-physical attack."]
+              ]
+            }
+          ],
+          "upgrades": [
+            {
+              "rule": "Blessings of Asuryan",
+              "body": [
+                "The model gains the Always Strikes First special rule."
+              ]
+            },
+            {
+              "rule": "Cleansing Flames",
+              "body": [
+                "All the model's attacks (including Flame Kindled and Wake of Fire) gain +1 Strength against Daemons and Undead."
+              ]
+            },
+            {
+              "rule": "Frostheart Phoenix",
+              "body": [
+                "A Frostheart Phoenix loses the Flaming Attacks, Immunity (Flaming Attacks), Phoenix Reborn and Wake of Fire special rules. Instead, it gains the Ice Attacks and Natural Armour (5+) special rules. In addition, any enemy unit in base contact with one or more Frostheart Phoenixes suffers -1 to its Strength (to a minimum of 1). This has no effect on models with Immunity (Ice Attacks)."
+              ]
+            },
+            {
+              "rule": "Omen of Hope",
+              "body": [
+                "The model gains the Hold Your Ground (12) special rule."
+              ]
+            },
+            {
+              "rule": "Omen of Sacrifice",
+              "body": [
+                "All friendly units of Elves within 6\" gain the Hatred special rule. However, they also suffer D6 Strength 3 Hits at the end of each round of close combat they are involved in (before Break tests are taken)."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be upgraded to a Frostheart Phoenix", "cost": 5},
+            {"text": "May take Cleansing Flames (Flamespyre Phoenix only)", "cost": 15},
+            {"text": "May take Blessings of Asuryan", "cost": 25},
+            {"text": "May take Omen of Hope", "cost": 25},
+            {"text": "May take Omen of Sacrifice", "cost": 25}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "units",
+      "title": "SPECIAL CHARACTERS",
+      "category": "special-characters",
+      "units": [
+        {
+          "name": "TYRION",
+          "subtitle": "Defender of Ulthuan, Heir of Aenarion, Champion of the Everqueen",
+          "profiles": [
+            {"name": "Tyrion", "m": 5, "ws": 9, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 10, "a": 5, "ld": 10, "points": 400},
+            {"name": "Malhandir (Elven Steed)", "m": 10, "ws": 4, "bs": 0, "s": 4, "t": 3, "w": 1, "i": 5, "a": 2, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Cavalry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "mount": "Malhandir (Equine)",
+          "base-size": "25x50, 30x60, 50x50",
+          "magic-items": [
+            {
+              "rule": "Sunfang",
+              "body": [
+                "Magic Weapon. Hits from Sunfang are resolved at +3 Strength and have the Flaming Attacks special rule. In addition, Sunfang's bearer can make a Strength 3 Breath Weapon attack once per game. Hits from this attack are magical, and have the Flaming Attacks special rule."
+              ]
+            },
+            {
+              "rule": "Dragon Armour of Aenarion",
+              "body": [
+                "Magic Armour. Heavy armour. The Dragon Armour of Aenarion grants Tyrion a 2+ armour save as well as the Immunity (Flaming Attacks) and Magical Ward (6+) special rule."
+              ]
+            },
+            {
+              "rule": "Heart of Avelorn",
+              "body": [
+                "Talisman. The Heart of Avelorn gives Tyrion the Magic Resistance (2) special rule. In addition, if Tyrion suffers an unsaved Wound that would kill him (including unsaved Wounds that killed him as a result of the Killing Blow, Heroic Killing Blow or Multiple Wounds special rules), roll a D6 before removing him as a casualty; on a 2+ Tyrion negates the Wound and the Heart of Avelorn is destroyed. Otherwise, Tyrion is removed as a casualty as normal."
+              ]
+            }
+          ],
+          "special-rules": ["Curse of Aenarion (see Lord of Aenarion)", "Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Defender of Ulthuan",
+              "body": [
+                "If Tyrion is your Army's General, he has the Inspiring Presence (18) special rule in total."
+              ]
+            },
+            {
+              "rule": "Feint",
+              "body": [
+                "Tyrion may re-roll any failed rolls to Hit in Close Combat."
+              ]
+            },
+            {
+              "rule": "Riposte",
+              "body": [
+                "Tyrion has the Parry (6+) special rule, even while mounted. For each successful Parry made, he may immediately make an additional Attack back at the model who struck the blow."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TECLIS",
+          "subtitle": "High Loremaster of Hoeth, Warden of the White Tower",
+          "profiles": [
+            {"name": "Teclis", "m": 5, "ws": 3, "bs": 3, "s": 2, "t": 2, "w": 3, "i": 5, "a": 1, "ld": 10, "points": 460}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Light armour"],
+          "magic": "Teclis is a Level 4 Wizard. He can either choose all of the spells in the Lore of High Magic, or one spell from each of the eight Winds of Magic.",
+          "magic-items": [
+            {
+              "rule": "Sword of Teclis",
+              "body": [
+                "Magic Weapon. All hits from the Sword of Teclis wound on a 2+, and Wounds caused by it Ignores Armour saves."
+              ]
+            },
+            {
+              "rule": "Potion of Inner Strength",
+              "body": [
+                "Enchanted Item. One use only. This item can be used at the start of any turn. When Teclis does so, he will increase his Weapon Skill and Initiative to 6, and Strength, Toughness and Attacks to 3 for the remainder of the turn."
+              ]
+            },
+            {
+              "rule": "Moon Staff of Lileath",
+              "body": [
+                "Arcane Item. Staff. The staff gives Teclis 1 extra Power and Dispel dice in each Magic phase. Once per game, The Moon Staff of Lileath can unleash its full power. It can either be used at the start of any of Teclis' Magic phases, in which case a bonus power dice is added to every casting attempt Teclis makes that phase (at least one normal Power dice must be used), or if Teclis suffers a miscast he can choose to ignore it (before any roll on the Miscast table is made). In either case, his staff will cease to provide any additional dice for the rest of the battle."
+              ]
+            },
+            {
+              "rule": "Scroll of Hoeth",
+              "body": [
+                "Arcane Item. Charm. One use only. When an enemy cast a spell, the bearer may use this item instead of attempting to dispel the spell by using dispel dice. This gives them 6 free dice to attempt to dispel the spell, which cannot be combined with any other dispel dice. In addition, immediately after the dispel has been resolved, both Teclis and the caster must roll a D6; if Teclis scores higher, the caster immediately forgets the spell; otherwise, nothing else happens."
+              ]
+            },
+            {
+              "rule": "War Crown of Saphery",
+              "body": [
+                "Arcane Item. Relic. The War Crown of Saphery allows Teclis to re-roll the result of any randomised spell effects (such as the number of hits inflicted by a magic missile)."
+              ]
+            }
+          ],
+          "special-rules": ["Curse of Aenarion (see Lord of Aenarion)", "Elven Grace", "Lileath's Blessing", "Martial Prowess", "Valour of Ages"]
+        },
+        {
+          "name": "FINUBAR THE SEAFARER",
+          "subtitle": "Phoenix King of Ulthuan",
+          "profiles": [
+            {"name": "Finubar", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 365}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Royal Sceptre of Ulthuan",
+              "body": [
+                "Magic Weapon. Additional hand weapon. The Royal Sceptre gives Finubar +1 Strength and the Flaming Attacks special rule. In addition, it contains a Bound Spell (Level 1, cast on 3+). When cast, all enemy models in base contact suffer a Strength 5 Hit with the Flaming Attacks and Multiple Wounds (D3) special rules."
+              ]
+            },
+            {
+              "rule": "Crown of the Phoenix King",
+              "body": [
+                "Talisman. Enemy missile attacks suffer a -1 To Hit penalty when firing at Finubar or any unit he is with. In addition, it makes Finubar and any unit of White Lions of Chrace that he joins Unbreakable. Finally, all friendly units within 6\" of Finubar are Stubborn."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Phoenix King",
+              "body": [
+                "Finubar has a 4+ invulnerable save and the Immunity (Flaming Attacks, Psychology) special rule. In addition, if Finubar is included in your army, Phoenix Guard are taken as Special Units instead of Rare units."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ALARIELLE THE RADIANT",
+          "subtitle": "Everqueen of Avelorn",
+          "profiles": [
+            {"name": "Alarielle", "m": 5, "ws": 5, "bs": 4, "s": 3, "t": 3, "w": 3, "i": 6, "a": 2, "ld": 10, "points": 400}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Alarielle the Radiant is a Level 4 Wizard who uses the following Lores of Magic:",
+          "magic-body": [
+            {
+              "list": [
+                "High",
+                "Light",
+                "Life"
+              ]
+            },
+            "She can choose all of her spells from the same lore, or from two or more of the above lores in any combination."
+          ],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "The Shieldstone of Isha"}, ": Talisman. The Shieldstone of Isha grants Alarielle the Radiant and her unit the Magical Ward (5+) special rule."],
+                [{"strong": "Stave of Avelorn"}, ": Arcane Item. Staff. One use only. The Stave of Avelorn is used in the Magic phase. When used, it allows Alarielle to immediately attempt to cast a spell she has already cast that phase, even if the casting attempt failed, or was miscast. The spell is otherwise cast according to the normal rules."],
+                [{"strong": "Star of Avelorn"}, ": Enchanted Item. At the start of your Movement phase, nominate a single friendly character within 12\" – that model immediately regains a single Wound lost earlier in the battle. Alarielle can only restore her own Wounds if there is no other viable target within range."]
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Lileath's Blessing", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Boon of Isha:"}, " All attacks made by models in Alarielle's unit gain +1 To Hit in close combat. In addition, all models in her unit have the Immunity (Fear, Terror) and Magical Attacks special rules."],
+                {
+                  "text": [{"strong": "Chaos Bane:"}, " At the start of each of Alarielle's Magic phases, before rolling for the Winds of Magic, every unit with the Daemonic special rule within 12\" of Alarielle the Radiant suffers D6 Strength 4 hits, distributed as for shooting attacks. However, Alarielle suffers a"],
+                  "items": [
+                    "D3 penalty to her casting attempts if there is one or more models with the Daemonic special rule within 12\" of her."
+                  ]
+                },
+                [{"strong": "Everqueen's Court Guards:"}, " If Alarielle is with a unit of Sisters of Avelorn, the whole unit gains the Stubborn special rule. In addition, if Alarielle is included in your army, Sisters of Avelorn are taken as Special Units instead of Rare units."],
+                [{"strong": "Touch of the Everqueen:"}, " If Alarielle makes a successful roll To Hit in close combat, the target model is reduced to Weapon Skill 1 for the remainder of that phase."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ELTHARION THE GRIM",
+          "subtitle": "Warden of Tor Yvresse",
+          "profiles": [
+            {"name": "Eltharion", "m": 5, "ws": 8, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 330},
+            {"name": "Stormwing (Griffon)", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 5, "a": 4, "ld": 8, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "50x50",
+          "equipment": ["Light lance/spear", "Elven shortbow", "heavy armour"],
+          "magic-items": [
+            {
+              "rule": "Fangsword of Athel Tamarha",
+              "body": [
+                "Magic Weapon. Attacks made with the Fangsword are resolved at +2 Strength and Ignores Armour saves."
+              ]
+            },
+            {
+              "rule": "Helm of Yvresse",
+              "body": [
+                "Magic Armour. 6+ armour save. The Helm of Yvresse grants Eltharion the Magical Ward (5+) special rule. In addition, Eltharion may re-roll any failed Leadership test."
+              ]
+            },
+            {
+              "rule": "Talisman of Hoeth",
+              "body": [
+                "Talisman. This item grants Eltharion the Magic Resistance (1) special rule. The Talisman of Hoeth also makes Eltharion a Level 2 Wizard, who uses spells from one of the eight Winds of Magic."
+              ]
+            }
+          ],
+          "special-rules": ["Guardian of Yvresse (see Elven Honours)", "Hatred (Orcs & Goblins)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Silverin Guard",
+              "body": [
+                "If Eltharion the Grim is your Army General, you may upgrade one unit of Sentinels to Silverin Guard for a cost of +2 points per model. This unit has heavy armour and the Magic Resistance (1) special rule."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Stormwing", "cost": 115}
+          ],
+          "labels": {"options": "MAGIC ITEMS"}
+        },
+        {
+          "name": "ELTHARION THE BLIND",
+          "subtitle": "Bladelord of Hoeth",
+          "profiles": [
+            {"name": "Eltharion", "m": 5, "ws": 8, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 245}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Light armour"],
+          "magic-items": [
+            {
+              "rule": "The White Sword",
+              "body": [
+                "Magic Weapon. Great weapon. This weapon gives Eltharion the Killing Blow special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Bladelord (see Elven Honours)", "Hatred (Dark Elves, Orcs & Goblins)", "Immunity (Psychology)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "The Dark Within:"}, " Eltharion and any unit he joins is subject to the Berserk Rage part of the Frenzy special rule."],
+                [{"strong": "Great Leap:"}, " At the start of any round of combat, before attacks are allocated or challenges issued, Eltharion may be moved to a different position in any unit he is in. He may not use this to position himself out of combat or if he is already involved in a challenge."],
+                [{"strong": "Impenetrable Defence:"}, " Eltharion has the Dodge (5+) and Immunity (Killing Blow) special rules."],
+                [{"strong": "Lord of Hoeth:"}, " If Eltharion is your Army General, you may take one unit of Swordmasters as a Core Unit instead of a Special Unit. Any unit of Swordmasters joined by Eltharion becomes Stubborn."],
+                {
+                  "text": [{"strong": "Swordmaster Fighting Styles:"}, " At the start of each round of combat, Eltharion must declare which fighting style below he is using for that round."],
+                  "items": [
+                    [{"strong": "Way of the Willow Branch:"}, " Any close combat attacks against Eltharion require 6's To Hit."],
+                    [{"strong": "Way of the Winter Breeze:"}, " Eltharion gains +1 To Hit and ignores Parry saves."],
+                    [{"strong": "Way of the Swooping Eagle:"}, " Eltharion may re-roll failed To Wound rolls and gains the Armour Piercing (1) special rule."],
+                    [{"strong": "Way of the Breaking Storm:"}, " Eltharion gains +1 Attack."]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ALITH ANAR",
+          "subtitle": "The Shadow King, Prince of Nagarythe",
+          "profiles": [
+            {"name": "Alith Anar", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 9, "a": 4, "ld": 10, "points": 265}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "light armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "The Moonbow:"}, " Magic Weapon. The Moonbow is a bolt thrower with the following profile:"]
+              ]
+            },
+            {
+              "weapon": {
+                "range": "24/36\"",
+                "strength": "7",
+                "special-rules": ["Armour Piercing (1)", "Multiple Wounds (D3)"]
+              }
+            },
+            "Any unit of Dark Elves that suffers one or more casualties from the Moonbow must take a Panic test.",
+            {
+              "list": [
+                [{"strong": "Stone of Midnight:"}, " Talisman. The Stone of Midnight grants Alith Anar the Magical Ward (4+) special rule. In addition, enemies suffer -1 To Hit when shooting at Alith Anar or any unit he has joined."],
+                [{"strong": "The Shadow Crown:"}, " Enchanted Item. Alith Anar and any unit he joins have the Swiftstride special rule."]
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Hatred (Dark Elves)", "Martial Prowess", "Shadow Stalker (see Elven Honours)", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "The Grey",
+              "body": [
+                "If Alith Anar is included in your army, you may upgrade one unit of Shadow Warriors to The Grey for a cost of +1 point per model. If this unit is wholly within a terrain feature, enemies cannot draw Line of Sight to them unless they are within 12\"."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "IMRIK",
+          "subtitle": "Lord of Dragons, Prince of Caledor",
+          "profiles": [
+            {"name": "Imrik", "m": 5, "ws": 8, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 9, "a": 4, "ld": 10, "points": 600},
+            {"name": "Minaithnir (Star Dragon)", "m": 6, "ws": 7, "bs": 0, "s": 7, "t": 7, "w": 7, "i": 2, "a": 6, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Monster",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "mount": "Minaithnir (Draconid)",
+          "base-size": "50x50, 50x100 or 60x100",
+          "magic-items": [
+            {
+              "rule": "Star Lance",
+              "body": [
+                "Magic Weapon. Heavy lance. Imrik gains the Mighty Blow (1) and Ignores Armour saves special rules when charging."
+              ]
+            },
+            {
+              "rule": "Armour of Caledor",
+              "body": [
+                "Magic Armour. Heavy armour. The Armour of Caledor grants the Immunity (Flaming Attacks) and Magical Ward (5+) special rules."
+              ]
+            },
+            {
+              "rule": "Dragonhorn",
+              "body": [
+                "Enchanted Item. One use only. At the start of any of his own turns, Imrik may sound the Dragonhorn. This fills his army with pride, and all friendly High Elf units may re-roll any failed Rally and Psychology tests until the start of their next turn."
+              ]
+            }
+          ],
+          "special-rules": ["Blood of Caledor (see Elven Honours)", "Fiery Breath", "Fly (7)", "Martial Prowess", "Natural Armour (2+)", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Dragon Kin:"}, " No Draconids will fight Imrik. If they are in base contact with other models (and not in a challenge) then they fight them instead, otherwise they may do nothing. Their riders (if they have any) still fight as normal."],
+                [{"strong": "The Fireborn:"}, " If Imrik is your Army General, you may upgrade one unit of Dragon Princes of Caledor to The Fireborn for a cost of +2 points per model. This unit has the Flaming Attacks and Multiple Wounds (2) special rules."],
+                [{"strong": "Loyal Bond:"}, " Whenever Imrik suffers an unsaved Wound, Minaithnir will become subject to Hatred against the model or unit that inflicted the Wound for the remainder of the turn."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SEA LORD AISLINN",
+          "subtitle": "Master of the Mists, Herald of Mathlann",
+          "profiles": [
+            {"name": "Sea Lord Aislinn", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 200}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Two hand weapons", "medium armour"],
+          "magic-items": [
+            {
+              "rule": "Mask of the Merlord",
+              "body": [
+                "Magic Armour. This mask confers a 6+ armour save. In addition, the wearer and any unit they join gains the River Strider special rule and counts as being in soft cover while in any river."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Lothern Sea Helm (see Elven Honours)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Master of the Mists",
+              "body": [
+                "If Sea Lord Aislinn is in your army, all friendly units of Lothern Sea Guard may deploy using the Vanguard special rule. In addition, immediately after both armies have been fully deployed (including Scouts), each unit of Lothern Sea Guards and Eagle Claw Bolt Throwers in your army gets to fire as if it was the Shooting phase."
+              ]
+            },
+            {
+              "rule": "The Storm Riders",
+              "body": [
+                "If Sea Lord Aislinn is your Army General, you may upgrade one unit of Lothern Sea Guard to Storm Riders for a cost of +1 point per model. This unit has the Hatred special rule, and causes Fear in all Dark Elves."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Lothern Skycutter (replacing one of the crew)", "cost": 65},
+            {"text": "May take Magic Items up to a total of 75 points"}
+          ]
+        },
+        {
+          "name": "ALTHRAN STORMRIDER",
+          "subtitle": "Elven Prince",
+          "profiles": [
+            {"name": "Althran Stormrider", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 200},
+            {"name": "Sharpclaw (Griffon)", "m": 6, "ws": 5, "bs": 0, "s": 5, "t": 5, "w": 4, "i": 4, "a": 4, "ld": 7, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Shield"],
+          "magic-items": [
+            {
+              "rule": "The Stormrider's Sword",
+              "body": [
+                "Magic Weapon. This weapon gives Althran the Multiple Wounds (2) special rule."
+              ]
+            },
+            {
+              "rule": "Armour of Protection",
+              "body": [
+                "Magic Armour. Heavy armour. This armour grants Althran the Magical Ward (5+) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Glory of the Elves",
+              "body": [
+                "Once per game, declared at the start of any close combat phase, Althran and all friendly units with the Martial Prowess special rule within 6\" of him gain +1 To Hit for the duration of that phase."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Sharpclaw", "cost": 125},
+            {"text": "May take Magic Items up to a total of 50 points"}
+          ]
+        },
+        {
+          "name": "BELANNAER THE WISE",
+          "subtitle": "Loremaster of the White Tower",
+          "profiles": [
+            {"name": "Belannaer the Wise", "m": 5, "ws": 6, "bs": 5, "s": 4, "t": 3, "w": 3, "i": 9, "a": 3, "ld": 10, "points": 405}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "magic": "Belannaer is a Level 3 Wizard. Instead of choosing spells normally, he always knows the eight Signature Spells from the Winds of Magic.",
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Blade of Bel-Korhadris"}, ": Magic Weapon. Non-magical armour saves cannot be taken against Wounds caused by this weapon. In addition, once per battle, at the beginning of any close combat phase, Belannaer can choose to gain +D6 Attacks and the Flaming Attacks special rule that turn."],
+                [{"strong": "Cloak of Stars"}, ": Talisman. All shooting and close combat Attacks that strike Belannaer will be resolved at -1 Strength (with a minimum of 1)."],
+                [{"strong": "Staff of Cyeos:"}, " Arcane Item. Staff. Belannaer may add an additional free Power Dice to one spell attempt each turn."],
+                {
+                  "text": [{"strong": "Book of the Phoenix"}, ": Enchanted Item. At the beginning of the battle Belannaer may read one of the verses of the book. The effect will last for the end of the game, unless the Book is destroyed or nullified by some means", {"emph": "."}],
+                  "items": [
+                    [{"strong": "The Verse of Destruction:"}, " This verse will double Belannaer's Strength characteristic."],
+                    [{"strong": "The Verse of Flame Eternal:"}, " This verse will allow Belannaer to automatically cast one of his spells without using any power dice once per Magic phase. It can still be dispelled as normal, at a Power Level of 5."],
+                    [{"strong": "The Verse of Rebirth:"}, " The first time Belannaer is killed, he causes a Flaming Strength 6 hit on each model, friend or foe, in base-to-base contact with him, and remain alive with D3 wounds. This does not apply if Belannaer is caught in pursuit."]
+                  ]
+                }
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Martial Prowess", "Swordmaster", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Glamour of Hoeth",
+              "body": [
+                "Enemies who declare a charge against Belannaer or his unit must re-roll successful charge distance rolls."
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May take light armour", "cost": 3}
+          ]
+        },
+        {
+          "name": "KORHIL LIONMANE",
+          "subtitle": "Charandis-bane, Hunter Captain of the White Lions",
+          "profiles": [
+            {"name": "Korhil", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 180}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "magic-items": [
+            {
+              "list": [
+                [{"strong": "Chayal:"}, " Magic Weapon. Two hand weapons. Close combat attacks made with Chayal are resolved at +2 Strength and have the Killing Blow special rule."],
+                [{"strong": "Pelt of Charandis:"}, " Magic Armour. The Pelt of Charandis has the following armour profile:"]
+              ]
+            },
+            {
+              "armour": {
+                "combat": "+1/6+",
+                "missile": "+2/5+",
+                "special-rules": ["Immunity (Poisoned Attacks)"]
+              }
+            }
+          ],
+          "special-rules": ["Chracian Hunter (see Elven Honours)", "Elven Grace", "Forest Strider", "Martial Prowess", "Mighty Blow (1)", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                {
+                  "text": [{"strong": "Hunter Captain:"}, " Korhil may use one the following abilities in close combat in the situations described below:"],
+                  "items": [
+                    [{"strong": "Lion Rampant:"}, " Lion Rampant can be used in a turn when choosing Hold as a charge reaction. Korhil gains the Parry (6+) special rule for the duration of the close combat phase."],
+                    [{"strong": "Lion Leaping:"}, " Lion Leaping can be used in a turn when Korhil is charging. Enemy models in base contact are subject to the Always Strikes Last special rule for the duration of the close combat phase."],
+                    [{"strong": "Lion Claw:"}, " Lion Claw can be used fighting against Monstrous Infantry, Monstrous Beasts and Monstrous Cavalry. Against these Troop Types, Korhil has the Heroic Killing Blow special rule in the first turn of close combat."]
+                  ]
+                },
+                [{"strong": "The Puremane Company:"}, " Unless Korhil is mounted on a Lion Chariot of Chrace, he must be accompanied by a unit of White Lions of Chrace chosen from the army list as normal. This unit has the Immunity (Fear) special rule. Korhil may never choose to leave this unit."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on a Lion Chariot of Chrace (replacing one of the crew)", "cost": 95}
+          ]
+        },
+        {
+          "name": "CARADRYAN OF THE FLAME",
+          "subtitle": "Chosen of Asuryan, Captain of the Phoenix Guard",
+          "profiles": [
+            {"name": "Caradryan", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 180},
+            {"name": "Ashtari (Frostheart Phoenix)", "m": 2, "ws": 6, "bs": 0, "s": 6, "t": 6, "w": 5, "i": 3, "a": 4, "ld": 9, "points": ""}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "heavy armour"],
+          "magic-items": [
+            {
+              "rule": "The Phoenix Blade",
+              "body": [
+                "Magic Weapon. Polearm. Close combat attacks made with the Phoenix Blade have the Flaming Attacks and Multiple Wounds (D3) special rules."
+              ]
+            }
+          ],
+          "special-rules": ["Anointed of Asuryan (see Elven Honours)", "Elven Grace", "Immunity (Psychology)", "Magic Resistance (1)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Mark of Asuryan:"}, " If Caradryan is slain in close combat, the unit that killed him immediately suffers D3 Wounds which Ignores Armour Saves. If Caradryan is killed in a challenge, then only his opponent takes these Wounds – any excess Wounds caused by the Mark of Asuryan count towards overkill."],
+                [{"strong": "Keepers of the Flame:"}, " Unless Caradryan is mounted on Ashtari, he must be accompanied by a unit of Phoenix Guard chosen from the army list as normal. This unit has the Magical Attacks special rule. Caradryan may never choose to leave this unit."]
+              ]
+            }
+          ],
+          "options": [
+            {"text": "May be mounted on Ashtari", "cost": 260}
+          ]
+        },
+        {
+          "name": "ISHAYA VESS",
+          "subtitle": "Sentinel of the Silent Isle",
+          "profiles": [
+            {"name": "Ishaya Vess", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 145}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Elven shortbow", "medium armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Mathlann's Ire",
+              "body": [
+                "Magic Weapon. Spear. This weapon gives Ishaya Vess +1 Strength and the Armour Piercing (1) special rule. In addition, enemies must re-roll successful To Hit rolls against her in close combat."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Inspiring Presence (6)", "Lothern Sea Helm (see Elven Honours)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Precision Strikes:"}, " Any Lothern Sea Guard unit joined by Ishaya Vess gains the Armour Piercing (1) special rule."]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PHYTRION",
+          "subtitle": "Chosen of Tor Yvresse",
+          "profiles": [
+            {"name": "Phytrion", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 120}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Shield"],
+          "magic-items": [
+            {
+              "rule": "Sword of Retaliation",
+              "body": [
+                "Magic Weapon. All enemy models from the Forces of Destruction suffer -1 To Hit Phytrion in close combat."
+              ]
+            },
+            {
+              "rule": "Moonshade Armour",
+              "body": [
+                "Magic Armour. Heavy armour. The Moonshade Armour gives Phytrion the Magical Ward (5+) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Guardian of Yvresse (see Elven Honours)", "Hatred (Warriors of Chaos)", "Martial Prowess", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "rule": "Favour of Destiny",
+              "body": [
+                "Roll a D3 at the start of the game; this is the number of dice that Phytrion may re-roll of either To Hit, To Wound, armour saves or invulnerable saves during the course of the game."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GILEAD & FITHVAEL",
+          "subtitle": "Last of Tor Anrok",
+          "profiles": [
+            {"name": "Gilead", "m": 5, "ws": 7, "bs": 7, "s": 4, "t": 3, "w": 3, "i": 8, "a": 4, "ld": 10, "points": 170},
+            {"name": "Shadowfast", "m": 8, "ws": 10, "bs": 6, "s": 4, "t": 3, "w": 3, "i": 10, "a": 8, "ld": 10, "points": "-"},
+            {"name": "Fithvael", "m": 5, "ws": 6, "bs": 6, "s": 4, "t": 3, "w": 2, "i": 7, "a": 3, "ld": 9, "points": 70}
+          ],
+          "troop-type": {
+            "type": "Infantry",
+            "keywords": ["Special Character", "High Elf"]
+          },
+          "base-size": "20x20 or 25x25",
+          "equipment": ["Hand weapon", "Elven longbow", "light armour", "shield"],
+          "magic-items": [
+            {
+              "rule": "Blade of Galeth",
+              "body": [
+                "Magic Weapon. All attacks made by Gilead with the Blade of Galeth have the Armour Piercing (1) special rule."
+              ]
+            }
+          ],
+          "special-rules": ["Elven Grace", "Independent", "Martial Prowess", "Multiple Shots (3) (Fithvael only)", "Skirmishers", "Valour of Ages"],
+          "special-rules-body": [
+            {
+              "list": [
+                [{"strong": "Doom-saga:"}, " At the beginning of the battle, after deployment, nominate one enemy character on the battlefield. Against this particular target, Gilead re-rolls all failed rolls To Hit and To Wound."],
+                [{"strong": "Melancholic Distractions"}, ": At the start of each of his turns, Gilead must take a Leadership test, unless he is engaged in combat. If this test is failed, roll a D6. On a 1-3 Gilead cannot move that turn. On a 4-6 Gilead must move his full movement for that turn towards the closest table edge. If he leaves the table, he is treated as a casualty and will not return. If Gilead is engaged in combat, he will fight as normal."],
+                [{"strong": "Shadowfast"}, ": Once per game, at the start of any of the High Elf player's movement phase, Gilead may enter Shadowfast. Until the start of his next turn, Gilead's stat line will change to his Shadowfast characteristics. In addition, while Shadowfast, Gilead also gains the Always Strikes First and Dodge (4+) special rules."]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "head": "Written & Edited by:",
+      "lines": [
+        "Mathias Eliasson",
+        "Based on Warhammer Fantasy by Games-Workshop",
+        "Special thanks to all the people that have contributed with feedback and ideas"
+      ]
+    }
+  ]
+}
