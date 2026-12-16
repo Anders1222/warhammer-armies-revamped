@@ -1001,7 +1001,9 @@ def printed_price(cost, per) -> str:
     """An option's price as src/template.typ's `_price` prints it."""
     if cost == 0:
         return "free"
-    return f"+{cost} {'point' if cost <= 1 else 'points'}" + (f"/{per}" if per else "")
+    # Typst prints a whole-number float without its ".0".
+    n = int(cost) if float(cost).is_integer() else cost
+    return f"+{n} {'point' if cost <= 1 else 'points'}" + (f"/{per}" if per else "")
 
 
 def printed_options(options) -> list[str]:
@@ -1300,6 +1302,10 @@ def check(data: dict, raw: dict[str, dict], report: dict, files: dict[str, objec
             fsrc = None
         else:
             src = None
+            if not (ROOT / "src" / f"{slug}.json").exists():
+                fail(f"{slug}: no src/{slug}.json - the book is still Typst; convert it with "
+                     f"`python extract/to_faction.py {slug}`")
+                continue
             fsrc = faction_source(slug)
 
         # 1. Every record the source declares is in the file.

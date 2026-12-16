@@ -61,7 +61,8 @@ Three keys, all required.
   `align` and `cover` optional. Title, cover page and colophon are written
   from these; the colophon is stock text.
 - `chapters` is the book in page order. Order is data: Warriors of Chaos has
-  26 chapters and interleaves marked units with special characters.
+  25 chapters, 26 with CREDITS, and interleaves marked units with special
+  characters.
 - `credits` replaces the 24 CREDITS entries, which are units only so they
   share the page grammar: a list of `{"head": .., "lines": [..]}`. With it
   `before:` has no other user (all 23 are credits) and is not carried over.
@@ -261,7 +262,7 @@ An option is:
 | `text` | the line as printed, without its price |
 | `cost` | a number. Absent: the line prices nothing. `0` prints `free` |
 | `per` | what the price is per: `"model"` prints `/model`; any other word as given (`"Crew"`) |
-| `choices` | a menu: the options to choose among. `text` then ends "of the following:" (462; three lack the colon) |
+| `choices` | a menu: the options to choose among. `text` then ends "of the following:" (451 of the 462); four lack the colon, and seven end on a bracket, "one of the following (if armed with Ghal Maraz):" |
 | `options` | options that open only when this one is taken: a Standard Bearer's magic standard, a mount's barding (191) |
 | `kind` | optional, one of the `optionGroups` kinds in `docs/format.md`, to settle a line the classifier cannot place |
 
@@ -299,13 +300,14 @@ effect once the export reads this file.
 
 ## Converting
 
-Not `to_book.py`: `extract/to_faction.py`, a one-off. It reads each book as
-it stands at `--ref` (main) through `typst eval`, against a shim of the
-template whose record functions return their arguments, so the book arrives
-as one content tree in page order with its escapes undone, and writes the
-JSON and the stub. Its output is the JSON: a fix is made in the converter
-and the converter run again, and a second run writes the same bytes. The
-lines it changed by design are listed in `build/faction-src/normalised.txt`.
+Not `to_book.py`: `extract/to_faction.py`, a one-off. It reads a Typst
+army book as it stands at `--ref` (by default aa50ea2, main before the move)
+through `typst eval`, against a shim of the template whose record functions
+return their arguments, so the book arrives as one content tree in page
+order with its escapes undone, and writes the JSON and the stub. A second
+run writes the same bytes, but it refuses a book whose JSON exists unless
+`--force`: the JSON is hand-owned once written. The lines it changed by
+design are listed in `build/faction-src/normalised.txt`.
 
 `render_glyphs.py` against the books before the move shows what moved, and
 `render_text.py` that no word did, but for the changed lines:

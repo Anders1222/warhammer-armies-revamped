@@ -5,18 +5,22 @@ moved to JSON (docs/faction-source.md), and this is the move. It reads the
 book as it stands at `--ref` (by default aa50ea2, main before the move),
 never the working copy, since after the move the working copy is the stub:
 
-    python extract/to_faction.py                 # all eighteen
-    python extract/to_faction.py lizardmen       # one
-    python extract/to_faction.py --ref main      # another commit
+    python extract/to_faction.py --force           # the eighteen, over their JSON
+    python extract/to_faction.py lizardmen --force # one
+    python extract/to_faction.py albion            # a Typst book with no JSON yet
+    python extract/to_faction.py albion --ref main # read at another commit
+
+Any slug that is a Typst army book at `--ref` converts; the eighteen are only
+the default. A book whose `src/<slug>.json` exists is refused without
+`--force`: from the moment it is written the JSON is hand-owned, and a second
+run would throw away every edit since, as `to_book.py` would.
 
 The book is evaluated with `typst eval` against a shim of the template in
 build/faction-src/, in which every record function returns its arguments as
 metadata instead of setting a page, so the whole book arrives as one content
 tree in page order, with the escapes already undone. Nothing parses Typst.
 
-The JSON is this script's output and is never edited by hand while the move
-is under review: a book that needs a fix is fixed here and the script run
-again, and a second run writes the same bytes. Where the move changes a
+A second run, with `--force`, writes the same bytes. Where the move changes a
 printed line by design - a price put in stock wording, a trailing full stop
 off EQUIPMENT or SPECIAL RULES - the line is listed in
 build/faction-src/normalised.txt.
@@ -450,7 +454,7 @@ class Book:
             if printed != line:
                 self.note("price", where, line, printed)
         if subs:
-            # A menu ends "of the following:", three times without its colon.
+            # A menu ends "of the following:", four times without its colon.
             key = "choices" if re.search(r"(?::|of the following)$", text) else "options"
             out[key] = subs
             self.notes.append(f"{key}\t{self.slug}\t{where}\t{text}")
@@ -927,14 +931,20 @@ def dump(v, indent: int = 0, key: str | None = None) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("slugs", nargs="*", help="books to convert (default: all eighteen)")
+    ap.add_argument("slugs", nargs="*",
+                    help="books to convert, any Typst army book at --ref (default: the eighteen)")
     # aa50ea2 is main before the move: after it, main holds the stubs, not the books.
     ap.add_argument("--ref", default="aa50ea2", help="the commit the books are read at")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite a src/<slug>.json that exists, and every edit made to it")
     args = ap.parse_args()
     slugs = args.slugs or list(BOOKS)
-    unknown = [s for s in slugs if s not in BOOKS]
-    if unknown:
-        raise SystemExit(f"to_faction: not an army book: {', '.join(unknown)}")
+    owned = [s for s in slugs if (ROOT / "src" / f"{s}.json").exists()]
+    if owned and not args.force:
+        raise SystemExit(f"to_faction: {', '.join(f'src/{s}.json' for s in owned)} "
+                         f"{'exists' if len(owned) == 1 else 'exist'} and is the source now; "
+                         "converting again would overwrite every edit made to it. "
+                         "Pass --force to do it anyway.")
     prepare(args.ref)
     normalised, notes = [], []
     for slug in slugs:

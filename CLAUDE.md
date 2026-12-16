@@ -64,11 +64,12 @@ python extract/to_book.py lizardmen
 # entries as #unit(..) records; it renders identically, so the check is a
 # byte-compare of the PDF before and after.
 python extract/to_records.py src/lizardmen.typ
-# Both still write a Typst book, not the JSON. The one-off move of a Typst
-# book to src/<slug>.json and its stub reads the book at --ref (main), never
-# the working copy, and lists in build/faction-src/normalised.txt every line
-# it changed by design. Never against a book already moved and edited.
-python extract/to_faction.py lizardmen
+# Both still write a Typst book, not the JSON. This moves one to
+# src/<slug>.json and its stub: any Typst army book at --ref (by default
+# aa50ea2, main before the move), never the working copy, listing in
+# build/faction-src/normalised.txt every line it changed by design. It
+# refuses a book whose JSON exists unless --force (see Invariants).
+python extract/to_faction.py albion
 
 # The three verification gates. Zero tolerance on all of them.
 python extract/coverage.py "path/to/book.pdf" build/lizardmen.json   # words lost
@@ -155,8 +156,11 @@ prose as it goes.
 
 - **IMPORTANT: never run `to_book.py` against a slug that already has a file in
   `src/`.** It overwrites, and a book is hand-owned from the moment it is
-  imported, so re-importing silently throws away every edit since. The same
-  goes for `to_faction.py` once a moved book's JSON has been edited.
+  imported, so re-importing silently throws away every edit since.
+- **IMPORTANT: never run `to_faction.py --force` against a book whose
+  `src/<slug>.json` exists.** The JSON is hand-owned from the moment it is
+  written; without `--force` the script refuses, and with it every edit since
+  is overwritten from the Typst at `--ref`.
 - **Smart quotes stay off** (`set smartquote(enabled: false)` in `book()`), and
   hyphens before digits are handled at import. Typst would otherwise curl every
   apostrophe and turn `-1` into a minus sign in text the colophon promises is

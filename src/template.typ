@@ -3253,6 +3253,7 @@
     }
     if "per" in o {
       _need(o, "per", str, "what the price is per, \"model\"", at)
+      if o.per.trim() == "" { panic(at + ": per is empty") }
       if "cost" not in o or o.cost == 0 { panic(at + ": per needs a cost above 0") }
     }
     if "choices" in o and "options" in o {
@@ -3274,10 +3275,15 @@
   let where = if _typeof(u.at("name", default: none)) == str { "unit " + u.name } else { at }
   _closed(u, _UNIT_DATA_KEYS, where)
   _need(u, "name", str, "a string", where)
+  // A block under no label would be dropped from the page without a word.
+  for k in u.keys().filter(k => k.ends-with("-body") and k.slice(0, -5) not in u) {
+    panic(where + ": " + k + " is set without " + k.slice(0, -5) + ", the field it belongs under")
+  }
   _need(u, "profiles", array, "an array of rows", where)
   if u.profiles.len() == 0 { panic(where + ": profiles needs at least one row") }
-  for r in u.profiles {
+  for (i, r) in u.profiles.enumerate() {
     if _typeof(r) != dictionary { panic(where + ": a profile row must be a dictionary") }
+    _need(r, "name", str, "a string", where + ", profile row " + str(i + 1))
     for (k, v) in r {
       if k != "name" and _typeof(v) not in (int, float, str) {
         panic(where + ": profile " + k + " must be a number or a string, not " + repr(v))
@@ -3323,11 +3329,16 @@
           panic(at + ": type must be one of " + singulars.join(", ") + ", not " + repr(v.type))
         }
         if "keywords" in v {
-          v.type + " (" + _names(v.keywords, "keywords", at).join(", ") + ")"
+          let words = _names(v.keywords, "keywords", at)
+          if words.len() == 0 { panic(at + ": keywords needs at least one; leave it out for none") }
+          v.type + " (" + words.join(", ") + ")"
         } else { v.type }
       }
     } else if key in _NAME_FIELDS {
       let names = _names(v, key, at)
+      if names.len() == 0 and body == none {
+        panic(at + ": no names and no " + key + "-body would print an empty label")
+      }
       // No names over a block: the block is the field's value, as the markup wrote it.
       if names.len() == 0 and body != none {
         let b = _f-field-body(body, at + "-body")
