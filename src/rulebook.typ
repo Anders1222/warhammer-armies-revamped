@@ -2046,7 +2046,7 @@ If a war machine fails a Panic or Terror test, it does not flee, but it cannot s
 
 All physical models in a unit should as much as possible be armed with the same weapon and armour type for ease of distinguishing their armament. Some variation is acceptable, but it should be clear to the opponent what sort of equipment a unit has. In case it might not be apparent at first glance, this should be clearly declared upon deploying the unit.
 
-If a model has more than one weapon, they must choose which weapon they want to use before resolving their attack. A model cannot choose to use two different weapons in the same shooting phase or close combat unless clearly specified. However, if the model has multiple crew or riders (like chariots or ridden monsters), each crew or rider may use one weapon each as normal. Whichever weapon they select must then be used for the entire close combat, unless the weapon they are using is somehow destroyed.
+If a model has more than one weapon, they must choose which weapon they want to use before resolving their attack. A model armed with another close combat weapon besides their hand weapon must use that weapon at all times, unless specified otherwise. A model cannot choose to use two different weapons in the same shooting phase or close combat unless clearly specified. However, if the model has multiple crew or riders (like chariots or ridden monsters), each crew or rider may use one weapon each as normal. Whichever weapon they select must then be used for the entire close combat, unless the weapon they are using is somehow destroyed.
 
 === WEAPON PROFILES
 
@@ -2062,7 +2062,7 @@ Artillery weapons instead often have a minimum range, such as 12\-48". This mean
 
 *Strength:* A weapon's Strength can take three forms. If the Strength is shown as a modifier, for example +1, then this is the modifier the weapon applies to the wielding model's Strength when attacking. If a weapon's Strength is shown as 'as user' then attacks made with the weapon use the wielder's own Strength. Alternatively, if a weapon has a fixed Strength, then all attacks made with that weapon use the Strength value shown – the wielder's Strength is ignored.
 
-*Special Rules:* Many weapons confer special abilities on the attacks made by the wielder, which are explained in the weapon profile. Note that any characteristics bonuses or penalties from weapons normally apply when the model actually attacks – they cannot be used for characteristic tests or spell effects etc. When a weapon does not say when the characteristic bonus applies, then it only applies when striking, or being struck, in close combat.
+*Special Rules:* Many weapons confer special abilities on the attacks made by the wielder, which are explained in the weapon profile. A bonus or penalty to the wielder's characteristics is listed there too, as the characteristic with the modifier in brackets: Attacks (+1) gives the wielder +1 Attack. Note that any characteristics bonuses or penalties from weapons normally apply when the model actually attacks – they cannot be used for characteristic tests or spell effects etc. When a weapon does not say when the characteristic bonus applies, then it only applies when striking, or being struck, in close combat.
 
 #weapons(core.weapons)
 
