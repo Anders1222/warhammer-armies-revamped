@@ -3060,8 +3060,11 @@
           "name": "BARDING",
           "combat": 1,
           "missile": 1,
-          "special-rules": [
-            "Movement (-1)"
+          "special-rules": [],
+          "notes": [
+            {
+              "note": "Mounts with barding suffer -1 to their Movement characteristic."
+            }
           ]
         }
       ]
