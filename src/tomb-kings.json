@@ -593,49 +593,6 @@
               "body": [
                 "The bearer of this item gains +1 Leadership and the Disciplined special rule."
               ]
-            },
-            {
-              "name": "ICON OF THE SACRED EYE",
-              "cost": 30,
-              "body": [
-                "The unit carrying the Icon of the Sacred Eye (including any mounts) may re-roll failed rolls To Hit in the first round of close combat."
-              ]
-            },
-            {
-              "name": "ROYAL STANDARD OF SETTRA",
-              "cost": 30,
-              "body": [
-                "The unit carrying this standard gains the Hatred (Characters) and Fear special rules."
-              ]
-            },
-            {
-              "name": "TAPESTRY OF CONQUERED LANDS",
-              "cost": 30,
-              "body": [
-                "The unit carrying this standard gains a +D3 Combat Resolution bonus (roll each time it is used)."
-              ]
-            },
-            {
-              "name": "BANNER OF THE HIDDEN DEAD",
-              "cost": 25,
-              "body": [
-                "The unit carrying this standard gains the Entombed Beneath the Sands special rule."
-              ]
-            },
-            {
-              "name": "STANDARD OF THE CURSING WORD",
-              "cost": 25,
-              "body": [
-                "All enemy units in base contact with the unit carrying the Standard of the Cursing Word must pass a Leadership test or suffer D6 Wounds which Ignores Armour Saves at the start of each round of close combat."
-              ]
-            },
-            {
-              "name": "STANDARD OF THE UNDYING LEGION",
-              "cost": 25,
-              "bound": {"level": 1, "cast": "6+"},
-              "body": [
-                ["This banner contains an ", {"strong": "augment"}, " spell that targets the bearer's unit. If successfully cast, the bearer's unit immediately recovers a number of Wounds' worth of models, as described in the Restless Dead."]
-              ]
             }
           ]
         },
@@ -678,6 +635,49 @@
               "cost": 40,
               "body": [
                 "The Mirage Standard forces all Hits from missile attacks targeting the unit carrying it to be re-rolled."
+              ]
+            },
+            {
+              "name": "ICON OF THE SACRED EYE",
+              "cost": 30,
+              "body": [
+                "The unit carrying the Icon of the Sacred Eye (including any mounts) may re-roll failed rolls To Hit in the first round of close combat."
+              ]
+            },
+            {
+              "name": "ROYAL STANDARD OF SETTRA",
+              "cost": 30,
+              "body": [
+                "The unit carrying this standard gains the Hatred (Characters) and Fear special rules."
+              ]
+            },
+            {
+              "name": "TAPESTRY OF CONQUERED LANDS",
+              "cost": 30,
+              "body": [
+                "The unit carrying this standard gains a +D3 Combat Resolution bonus (roll each time it is used)."
+              ]
+            },
+            {
+              "name": "BANNER OF THE HIDDEN DEAD",
+              "cost": 25,
+              "body": [
+                "The unit carrying this standard gains the Entombed Beneath the Sands special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF THE CURSING WORD",
+              "cost": 25,
+              "body": [
+                "All enemy units in base contact with the unit carrying the Standard of the Cursing Word must pass a Leadership test or suffer D6 Wounds which Ignores Armour Saves at the start of each round of close combat."
+              ]
+            },
+            {
+              "name": "STANDARD OF THE UNDYING LEGION",
+              "cost": 25,
+              "bound": {"level": 1, "cast": "6+"},
+              "body": [
+                ["This banner contains an ", {"strong": "augment"}, " spell that targets the bearer's unit. If successfully cast, the bearer's unit immediately recovers a number of Wounds' worth of models, as described in the Restless Dead."]
               ]
             }
           ]
