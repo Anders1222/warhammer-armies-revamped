@@ -2638,12 +2638,7 @@
           "strength": {
             "user": 0
           },
-          "special-rules": [],
-          "notes": [
-            {
-              "note": "If a model is armed with another close combat weapon besides their hand weapon, they must use this at all times (unless specified)."
-            }
-          ]
+          "special-rules": []
         },
         {
           "name": "TWO/ADDITIONAL HAND WEAPONS",
