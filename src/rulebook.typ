@@ -2062,7 +2062,7 @@ Artillery weapons instead often have a minimum range, such as 12\-48". This mean
 
 *Strength:* A weapon's Strength can take three forms. If the Strength is shown as a modifier, for example +1, then this is the modifier the weapon applies to the wielding model's Strength when attacking. If a weapon's Strength is shown as 'as user' then attacks made with the weapon use the wielder's own Strength. Alternatively, if a weapon has a fixed Strength, then all attacks made with that weapon use the Strength value shown – the wielder's Strength is ignored.
 
-*Special Rules:* Many weapons confer special abilities on the attacks made by the wielder, which are explained in the weapon profile. Note that any characteristics bonuses or penalties from weapons normally apply when the model actually attacks – they cannot be used for characteristic tests or spell effects etc. When a weapon does not say when the characteristic bonus applies, then it only applies when striking, or being struck, in close combat.
+*Special Rules:* Many weapons confer special abilities on the attacks made by the wielder, which are explained in the weapon profile. A bonus or penalty to the wielder's characteristics is listed there too, as the characteristic with the modifier in brackets: Attacks (+1) gives the wielder +1 Attack. Note that any characteristics bonuses or penalties from weapons normally apply when the model actually attacks – they cannot be used for characteristic tests or spell effects etc. When a weapon does not say when the characteristic bonus applies, then it only applies when striking, or being struck, in close combat.
 
 #weapons(core.weapons)
 

@@ -2651,13 +2651,9 @@
             "user": 0
           },
           "special-rules": [
+            "Attacks (+1)",
             "Parry (6+)",
             "Requires Two Hands"
-          ],
-          "notes": [
-            {
-              "note": "A model with two hand weapons gains +1 Attack."
-            }
           ]
         },
         {
@@ -2666,11 +2662,15 @@
             "user": 1
           },
           "special-rules": [
+            "Initiative (+1)",
             "Requires Two Hands"
           ],
+          "marks": {
+            "Initiative (+1)": 1
+          },
           "notes": [
             {
-              "note": "A model with a polearm gains +1 Initiative in the first round of close combat."
+              "note": "*Only applies in the first round of close combat."
             }
           ]
         },
@@ -2680,13 +2680,9 @@
             "user": 1
           },
           "special-rules": [
+            "Initiative (-2)",
             "Mighty Blow (1)",
             "Requires Two Hands"
-          ],
-          "notes": [
-            {
-              "note": "A model with a great weapon suffers -2 Initiative."
-            }
           ]
         },
         {
@@ -2706,19 +2702,21 @@
           },
           "special-rules": [
             "Fight in Extra Ranks (1)",
+            "Initiative (+1)",
             "Mighty Blow (1)",
             "Requires Two Hands"
           ],
           "marks": {
+            "Initiative (+1)": 2,
             "Mighty Blow (1)": 1,
             "Requires Two Hands": 1
           },
           "notes": [
             {
-              "note": "Model on foot only. A model with a spear gains +1 Initiative in the first round of close combat."
+              "note": "Model on foot only."
             },
             {
-              "note": "*Only applies in turns the model is charged to its front, chose either Hold or Stand & Shoot as a charge reaction and the model chooses to use Requires Two Hands. Mighty Blow does not apply towards Infantry, Swarms and Shrines."
+              "note": "*Only applies in turns the model is charged to its front, chose either Hold or Stand & Shoot as a charge reaction and the model chooses to use Requires Two Hands. Mighty Blow does not apply towards Infantry, Swarms and Shrines. **Only applies in the first round of close combat."
             }
           ]
         },
@@ -2729,18 +2727,20 @@
           },
           "special-rules": [
             "Fight in Extra Ranks (3)",
+            "Initiative (+2)",
             "Mighty Blow (1)",
             "Requires Two Hands"
           ],
           "marks": {
+            "Initiative (+2)": 2,
             "Mighty Blow (1)": 1
           },
           "notes": [
             {
-              "note": "Model on foot only. A model with a pike gains +2 Initiative in the first round of close combat."
+              "note": "Model on foot only."
             },
             {
-              "note": "*Only applies in turns the model is charged to its front and chose either Hold or Stand & Shoot as a charge reaction. Mighty Blow does not apply towards Infantry, Swarms and Shrines."
+              "note": "*Only applies in turns the model is charged to its front and chose either Hold or Stand & Shoot as a charge reaction. Mighty Blow does not apply towards Infantry, Swarms and Shrines. **Only applies in the first round of close combat."
             }
           ]
         },
@@ -2750,14 +2750,19 @@
             "user": 0
           },
           "special-rules": [
+            "Initiative (+1)",
             "Mighty Blow (1)"
           ],
           "marks": {
+            "Initiative (+1)": 1,
             "Mighty Blow (1)": 1
           },
           "notes": [
             {
-              "note": "*Mounted model only. A model with a light lance gains +1 Initiative and Mighty Blow in turns that the model charges, and only against the unit they charged."
+              "note": "Mounted model only."
+            },
+            {
+              "note": "*Only applies in turns that the model charges, and only against the unit they charged."
             }
           ]
         },
@@ -2767,14 +2772,19 @@
             "user": 0
           },
           "special-rules": [
+            "Initiative (+2)",
             "Mighty Blow (2)"
           ],
           "marks": {
+            "Initiative (+2)": 1,
             "Mighty Blow (2)": 1
           },
           "notes": [
             {
-              "note": "*Mounted model only. A model with a heavy lance gains +2 Initiative and Mighty Blow in turns that the model charges, and only against the unit they charged."
+              "note": "Mounted model only."
+            },
+            {
+              "note": "*Only applies in turns that the model charges, and only against the unit they charged."
             }
           ]
         }
@@ -2798,12 +2808,9 @@
             "Multiple Shots (2)": 1
           },
           "notes": [
-            [
-              "*",
-              {
-                "emph": "Only applies in turns the model has not marched. Cannot be used as a charge reaction."
-              }
-            ]
+            {
+              "note": "*Only applies in turns the model has not marched. Cannot be used as a charge reaction."
+            }
           ]
         },
         {
@@ -2821,12 +2828,9 @@
             "Multiple Shots (2)": 1
           },
           "notes": [
-            [
-              "*",
-              {
-                "emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."
-              }
-            ]
+            {
+              "note": "*Only applies in turns the model has not moved. Cannot be used as a charge reaction."
+            }
           ]
         },
         {
@@ -2846,12 +2850,9 @@
             "Multiple Shots (2)": 1
           },
           "notes": [
-            [
-              "*",
-              {
-                "emph": "Only applies in turns the model has not moved. Cannot be used as a charge reaction."
-              }
-            ]
+            {
+              "note": "*Only applies in turns the model has not moved. Cannot be used as a charge reaction."
+            }
           ]
         },
         {
@@ -3064,11 +3065,8 @@
           "name": "BARDING",
           "combat": 1,
           "missile": 1,
-          "special-rules": [],
-          "notes": [
-            {
-              "note": "Mounts with barding suffer -1 to their Movement characteristic."
-            }
+          "special-rules": [
+            "Movement (-1)"
           ]
         }
       ]
