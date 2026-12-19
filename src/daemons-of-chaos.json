@@ -1683,19 +1683,46 @@
               "body": [
                 "If a Warptongue Blade causes an unsaved Wound in close combat, the target must pass a Leadership test or be removed as casualty, with no saves allowed."
               ]
+            }
+          ]
+        },
+        {
+          "category": "talisman",
+          "items": [
+            {
+              "name": "DAEMONIC ROBES",
+              "cost": 25,
+              "body": [
+                "The Daemon can never be wounded on better than a 4+."
+              ]
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "items": [
+            {
+              "name": "NINE-EYED TOME",
+              "cost": 30,
+              "type": "Relic",
+              "body": [
+                "The bearer can re-roll one casting or dispel attempt each Magic phase."
+              ]
             },
             {
               "name": "WAND OF WHIMSY",
               "cost": 30,
+              "type": "Staff",
               "body": [
-                "Staff. Whenever the bearer successfully casts or dispels a spell, roll a D6 – the Wand of Whimsy gains a charge token on a roll of 5+. The Wand of Whimsy grants the bearer a bonus to both Strength and Attacks equal to the number of charge tokens for the remainder of the game."
+                "Whenever the bearer successfully casts or dispels a spell, roll a D6 – the Wand of Whimsy gains a charge token on a roll of 5+. The Wand of Whimsy grants the bearer a bonus to both Strength and Attacks equal to the number of charge tokens for the remainder of the game."
               ]
             },
             {
               "name": "THE CHROMATIC TOME",
               "cost": 10,
+              "type": "Relic",
               "body": [
-                "Relic. You can choose to re-roll the Winds of Magic dice in your turn. However, if you do so, your opponent can also re-roll the Winds of Magic dice in their next turn if they wish. In either case, all of the Winds of Magic dice must be re-rolled."
+                "You can choose to re-roll the Winds of Magic dice in your turn. However, if you do so, your opponent can also re-roll the Winds of Magic dice in their next turn if they wish. In either case, all of the Winds of Magic dice must be re-rolled."
               ]
             }
           ]
@@ -1749,31 +1776,6 @@
               "cost": 10,
               "body": [
                 "When a model with the Split special rule in the unit carrying this standard is slain, you may re-roll dice results of 1-3 to see if it turns into two Blue Horrors."
-              ]
-            }
-          ]
-        },
-        {
-          "category": "talisman",
-          "items": [
-            {
-              "name": "DAEMONIC ROBES",
-              "cost": 25,
-              "body": [
-                "The Daemon can never be wounded on better than a 4+."
-              ]
-            }
-          ]
-        },
-        {
-          "category": "arcane",
-          "items": [
-            {
-              "name": "NINE-EYED TOME",
-              "cost": 30,
-              "type": "Relic",
-              "body": [
-                "The bearer can re-roll one casting or dispel attempt each Magic phase."
               ]
             }
           ]
