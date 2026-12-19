@@ -112,14 +112,11 @@ write back into it:
   `main` and compiles each id with the same two flags as above. It has only the
   Typst compiler — no Python, and never the source PDFs — so anything Python
   produces must be committed before it can ship.
-- **`extract/rule_nodes.py` / `item_nodes.py`** write memory-graph nodes for
-  an external consumer. `rule_nodes.py` reads the special rules from
-  `special-rules` in `src/core-rules.json` and the troop types from its
-  `troop-types`; the common magic items are in its `magic-items`, which
-  `item_nodes.py` does not read yet — it still looks for priced `#namecost`
-  lines in `src/*.typ`, which no book has had since items became records, so
-  it finds none. They preserve hand-written `## Traps` sections across
-  regeneration — don't clobber those.
+- **`extract/rule_nodes.py`** writes memory-graph nodes for an external
+  consumer, reading the special rules from `special-rules` in
+  `src/core-rules.json` and the troop types from its `troop-types`. It
+  preserves hand-written `## Traps` sections across regeneration — don't
+  clobber those.
 - **`check_books.py`**, after a build, holds every string the JSON prints to
   the PDF in `out/`, prices, unit sizes, troop types and profile rows as the
   template prints them, and the rulebook's data sections to `rulebook.typ`'s
