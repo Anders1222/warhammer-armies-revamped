@@ -893,6 +893,41 @@
               "body": [
                 "Any shots fired from the bearer's weapons have the Multiple Wounds (D3) special rule against Daemons, Undead and Vampires."
               ]
+            }
+          ]
+        },
+        {
+          "category": "standard",
+          "items": [
+            {
+              "name": "THE IMPERIAL BANNER",
+              "cost": 55,
+              "body": [
+                "The bearer of this standard gains the Hold Your Ground (6) special rule. In addition, all friendly units within the bearers Hold Your Ground range gain the Disciplined special rule."
+              ]
+            },
+            {
+              "name": "BANNER OF SIGISMUND",
+              "cost": 50,
+              "only": "Sigmarite",
+              "body": [
+                "A unit with this standard gains the Inspiring Presence (6) and Stubborn special rules."
+              ]
+            },
+            {
+              "name": "GRIFFON STANDARD",
+              "cost": 50,
+              "only": "Sigmarite",
+              "body": [
+                "A unit with this standard doubles any combat result bonus granted for having extra ranks. However, the unit carrying the Griffon Banner cannot pursue a fleeing enemy and must hold their ground instead."
+              ]
+            },
+            {
+              "name": "FLAG OF THE CONQUEROR",
+              "cost": 40,
+              "body": [
+                "All friendly units with the State Troops or Militia special rules within 12\" of this standard gain +1 to their Leadership."
+              ]
             },
             {
               "name": "BANNER OF THE KNIGHTS PANTHER",
@@ -937,41 +972,6 @@
               "cost": 5,
               "body": [
                 "A unit with this standard automatically pass any Rally tests."
-              ]
-            }
-          ]
-        },
-        {
-          "category": "standard",
-          "items": [
-            {
-              "name": "THE IMPERIAL BANNER",
-              "cost": 55,
-              "body": [
-                "The bearer of this standard gains the Hold Your Ground (6) special rule. In addition, all friendly units within the bearers Hold Your Ground range gain the Disciplined special rule."
-              ]
-            },
-            {
-              "name": "BANNER OF SIGISMUND",
-              "cost": 50,
-              "only": "Sigmarite",
-              "body": [
-                "A unit with this standard gains the Inspiring Presence (6) and Stubborn special rules."
-              ]
-            },
-            {
-              "name": "GRIFFON STANDARD",
-              "cost": 50,
-              "only": "Sigmarite",
-              "body": [
-                "A unit with this standard doubles any combat result bonus granted for having extra ranks. However, the unit carrying the Griffon Banner cannot pursue a fleeing enemy and must hold their ground instead."
-              ]
-            },
-            {
-              "name": "FLAG OF THE CONQUEROR",
-              "cost": 40,
-              "body": [
-                "All friendly units with the State Troops or Militia special rules within 12\" of this standard gain +1 to their Leadership."
               ]
             }
           ]

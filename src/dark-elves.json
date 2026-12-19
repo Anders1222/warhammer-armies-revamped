@@ -848,49 +848,6 @@
               "body": [
                 "Instead of moving normally in the Remaining Moves sub-phase, the model may be moved to anywhere on the battlefield, as long as they do not end their move within 6\" of any enemy unit or 1\" of impassable terrain."
               ]
-            },
-            {
-              "name": "SEA SERPENT STANDARD",
-              "cost": 25,
-              "only": "Corsairs",
-              "body": [
-                "The unit carrying this standard gains the Frenzy special rule."
-              ]
-            },
-            {
-              "name": "SACRIFICIAL BANNER",
-              "cost": 25,
-              "body": [
-                "All enemy Monstrous Creatures or Monsters with Line of Sight to the unit carrying this standard gain the Berserk Rage portion of the Frenzy special rule against it. In addition, they suffer a -3 Leadership modifier for any Berserk Rage tests against the unit bearing this standard."
-              ]
-            },
-            {
-              "name": "DREAD BANNER",
-              "cost": 20,
-              "body": [
-                "The unit carrying this standard gains the Fear special rule."
-              ]
-            },
-            {
-              "name": "STANDARD OF SLAUGHTER",
-              "cost": 20,
-              "body": [
-                "The unit carrying this standard gains +D3 to their combat resolution bonus on any turn the unit charges."
-              ]
-            },
-            {
-              "name": "SOUL SHADOWS STANDARD",
-              "cost": 15,
-              "body": [
-                "If the unit carrying this standard chooses Flee as a charge reaction it automatically rallies at the end of their Flee move (as long as the charging unit does not reach it)."
-              ]
-            },
-            {
-              "name": "TRAITOR'S BANNER",
-              "cost": 10,
-              "body": [
-                "Enemy units attempting to target the unit carrying this standard with missile attacks or spells must pass a Leadership test. If failed, they must choose another target. If no other target is available, they cannot choose to cast that spell this turn."
-              ]
             }
           ]
         },
@@ -946,6 +903,49 @@
               "only": "Cold One Knights",
               "body": [
                 "The unit carrying this banner are not subject to Stupidity caused by Cold Ones."
+              ]
+            },
+            {
+              "name": "SEA SERPENT STANDARD",
+              "cost": 25,
+              "only": "Corsairs",
+              "body": [
+                "The unit carrying this standard gains the Frenzy special rule."
+              ]
+            },
+            {
+              "name": "SACRIFICIAL BANNER",
+              "cost": 25,
+              "body": [
+                "All enemy Monstrous Creatures or Monsters with Line of Sight to the unit carrying this standard gain the Berserk Rage portion of the Frenzy special rule against it. In addition, they suffer a -3 Leadership modifier for any Berserk Rage tests against the unit bearing this standard."
+              ]
+            },
+            {
+              "name": "DREAD BANNER",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard gains the Fear special rule."
+              ]
+            },
+            {
+              "name": "STANDARD OF SLAUGHTER",
+              "cost": 20,
+              "body": [
+                "The unit carrying this standard gains +D3 to their combat resolution bonus on any turn the unit charges."
+              ]
+            },
+            {
+              "name": "SOUL SHADOWS STANDARD",
+              "cost": 15,
+              "body": [
+                "If the unit carrying this standard chooses Flee as a charge reaction it automatically rallies at the end of their Flee move (as long as the charging unit does not reach it)."
+              ]
+            },
+            {
+              "name": "TRAITOR'S BANNER",
+              "cost": 10,
+              "body": [
+                "Enemy units attempting to target the unit carrying this standard with missile attacks or spells must pass a Leadership test. If failed, they must choose another target. If no other target is available, they cannot choose to cast that spell this turn."
               ]
             }
           ]
